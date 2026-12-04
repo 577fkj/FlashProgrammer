@@ -1,0 +1,1184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--- 
+  Regtype - registers (maximum 3, Reg1,Reg2,Reg3) R/W opcodes categories for SPI Flash devices.
+  0 = reserved
+  1 = one   register,  Read opcode  Reg1= 05,                     Write opcode  Reg1= 01 (default)
+  2 = two   registers, Read opcodes Reg1= 05, Reg2= 35,           Write opcode  Reg1+Reg2= 01 (GIGADEVICE,WINBOND)
+  3 = three registers, Read opcodes Reg1= 05, Reg2= 35, Reg3= 15, Write opcodes Reg1+Reg2= 01, Reg3= 11 (WINBOND)
+  4 = three registers, Read opcodes Reg1= 05, Reg2= 35, Reg3= 15, Write opcodes Reg1= 01, Reg2= 31, Reg3= 11 (WINBOND, some GIGADEVICE)
+  5 = two   registers, Read opcodes Reg1= 05, Reg2= A1,           Write opcodes Reg1= 01, Reg2= F1  (PFLASH, PMC)
+  6 = three registers, Read opcodes Reg1= 05, Reg2= 15, Reg3= 2B, Write opcode  Reg1+Reg2= 01, Reg3= 2F (MACRONIX)
+  7 = two   registers, Read opcode  Reg1,Reg2= 05                 Write opcodes Reg1= 01, Reg2= 31 (ADESTO AT25DF...)
+  8 = two   registers, Read opcodes Reg1= 05, Reg2= 35            Write opcodes Reg1= 01, Reg2= 31 (some GIGADEVICE)
+  9 =
+  10= NAND SPI flash
+ -->
+<StatusBits>
+  <FLASH25>
+    <DEFAULT>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,S4,S5,S6,S7</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="default25N" Regtype="10" signature="">
+        <sreg1>S0,S1,S2,BP0,BP1,BP2,S6,S7</sreg1>
+        <sreg2>S8,S9,S10,S11,ECC-EN,S13,S14,S15</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,S20,S21,S22,S23</sreg3>
+      </flash>
+    </DEFAULT>
+    <AMIC>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,(QE),SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="A25LQ64" Regtype="1" signature="374017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </AMIC>
+    <ADESTO>
+      <flash name="AT25DF256" Regtype="7" signature="1F4000">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25F512B" Regtype="7" signature="1F6500">
+        <sreg1>BUSY,WEL,BP0,,WPP,EPE,,BPL</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF512" Regtype="7" signature="1F6501">
+        <sreg1>BUSY,WEL,BP0,,WPP,EPE,,BPL</sreg1>
+        <sreg2>BUSY,,,,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF011" Regtype="7" signature="1F4200">
+        <sreg1>BUSY,WEL,BP0,,WPP,EPE,,BPL</sreg1>
+        <sreg2>BUSY,,,,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF021" Regtype="7" signature="1F4300">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF021A" Regtype="7" signature="1F4301">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,,,,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF041B" Regtype="7" signature="1F4402">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,SPM,SPRL</sreg1>
+        <sreg2>BUSY,,,,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25SF041x" Regtype="2" signature="1F8401">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,P_SUS,LB1,LB2,LB3,CMP,E_SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25FF041A" Regtype="4" signature="1F4408">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUSP</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,HOLD</sreg3>
+      </flash>
+      <flash name="AT25XE041D" Regtype="4" signature="1F440C">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,BPSIZE,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUSP</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,HOLD</sreg3>
+      </flash>
+      <flash name="AT26DL81" Regtype="7" signature="1F4502">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF81A" Regtype="7" signature="1F4501">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,,,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25SF081" Regtype="2" signature="1F8501">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25XE081D" Regtype="4" signature="1F450C">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUSP</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,HOLD</sreg3>
+      </flash>
+      <flash name="AT25XFF81A" Regtype="4" signature="1F4508">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUSP</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,HOLD</sreg3>
+      </flash>
+      <flash name="AT25XE161D" Regtype="4" signature="1F460C">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,BPSIZE,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUSP</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,HOLD</sreg3>
+      </flash>
+      <flash name="AT25FF161A" Regtype="4" signature="1F4606">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,BPSIZE,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUSP</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,HOLD</sreg3>
+      </flash>
+      <flash name="AT26DF161" Regtype="7" signature="1F4600">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF161" Regtype="7" signature="1F4601">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF161" Regtype="7" signature="1F4602">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DL161" Regtype="7" signature="1F4603">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25SF161B" Regtype="4" signature="1F8601">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,P_SUS,LB1,LB2,LB3,CMP,E_SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="AT25DF321" Regtype="7" signature="1F4700">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF321A" Regtype="7" signature="1F4701">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25SF321B" Regtype="4" signature="1F8701">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,P_SUS,LB1,LB2,LB3,CMP,E_SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="AT25XE321D" Regtype="4" signature="1F470C">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,BPSIZE,SRP0</sreg1>
+        <sreg2>SRP1,QE,P_SUS,LB1,LB2,LB3,CMP,E_SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="AT25FF321A" Regtype="4" signature="1F4708">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,BPSIZE,SRP0</sreg1>
+        <sreg2>SRP1,QE,P_SUS,LB1,LB2,LB3,CMP,E_SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="AT25QL321" Regtype="2" signature="1F4216">
+        <sreg1>BUSY,WEL,,,,,,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25QL641" Regtype="2" signature="1F4317">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,CMP,SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25xF641B" Regtype="4" signature="1F8801">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,P_SUS,LB1,LB2,LB3,CMP,E_SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="AT25xF641" Regtype="2" signature="1F3217">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,CMP,SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25DF641A" Regtype="7" signature="1F4800">
+        <sreg1>BUSY,WEL,SWP,SWP,WPP,EPE,,SPRL</sreg1>
+        <sreg2>BUSY,ES,PS,SLE,RSTE,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25xL128A" Regtype="2" signature="1F4218">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,CMP,SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="AT25xF128A" Regtype="4" signature="1F8901">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,P_SUS,LB1,LB2,LB3,CMP,E_SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,</sreg3>
+      </flash>
+    </ADESTO>
+    <BOHONG>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="BH25D80" Regtype="1" signature="684014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </BOHONG>
+    <ETRON>
+      <flash name="EM73C044VCF" Regtype="10" signature="D525">
+        <sreg1>,CMP,INV,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-EN,,OTP-EN,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+      <flash name="EM73D044VCL" Regtype="10" signature="D52E">
+        <sreg1>,CMP,INV,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-EN,,OTP-EN,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+      <flash name="EM73E044VCB" Regtype="10" signature="D52F">
+        <sreg1>,CMP,INV,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-EN,,OTP-EN,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+    </ETRON>
+    <EON>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="EN25B64" Regtype="1" signature="1C2017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </EON>
+    <MICRON>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,SRP0</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MT25Q512" Regtype="1" signature="20BA20">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,SRP0</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MT29F1G01AAADD" Regtype="10" signature="2C12">
+        <sreg1>,,,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>,,,,ECC-E,,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+    </MICRON>
+    <PMC>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD256" Regtype="5" signature="9D2F">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV512" Regtype="5" signature="9D7B">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV10" Regtype="5" signature="9D7C">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV20" Regtype="5" signature="9D7D">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV40" Regtype="5" signature="9D7E">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV80" Regtype="5" signature="9D13">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV16" Regtype="5" signature="9D14">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD512" Regtype="1" signature="9D20">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD010" Regtype="1" signature="9D21">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD020" Regtype="1" signature="9D22">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </PMC>
+    <PFLASH>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,(BP3),(QE),SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD256" Regtype="5" signature="7F9D2F">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV512" Regtype="5" signature="7F9D7B">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV10" Regtype="5" signature="7F9D7C">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV20" Regtype="5" signature="7F9D7D">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV40" Regtype="5" signature="7F9D7E">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV80" Regtype="5" signature="7F9D13">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LV16" Regtype="5" signature="7F9D14">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>SCFG,SP0_0,SP0_1,SP0_2,SP0_3,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD512" Regtype="1" signature="7F9D20">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD010" Regtype="1" signature="7F9D21">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LD020" Regtype="1" signature="7F9D22">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ020" Regtype="1" signature="7F9D42">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ040" Regtype="1" signature="7F9D43">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ080" Regtype="1" signature="7F9D44">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ080_1.8V" Regtype="1" signature="7F9D54">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ016" Regtype="1" signature="7F9D45">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ032" Regtype="1" signature="7F9D46">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ064" Regtype="1" signature="7F9D47">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25LQ128" Regtype="1" signature="7F9D48">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25WD020" Regtype="1" signature="7F9D32">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="Pm25WD040" Regtype="1" signature="7F9D33">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </PFLASH>
+    <MACRONIX>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,(BP2),(BP3),S6,S7</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L512" Regtype="1" signature="C22010">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L1005" Regtype="1" signature="C22011">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L2005" Regtype="1" signature="C22012">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L4005" Regtype="1" signature="C22013">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L8005" Regtype="1" signature="C22014">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L1605D" Regtype="1" signature="C22015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,CP,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L3205" Regtype="1" signature="C22016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,CP,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L6405" Regtype="1" signature="C22017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,S6,S7</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L12805" Regtype="1" signature="C22018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,CP,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L25673" Regtype="6" signature="C22019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,(QE),(RES)</sreg1>
+        <sreg2>ODS0,ODS1,,TB,PBE,4B,DC0,DC1</sreg2>
+        <sreg3>OTP,LDSO,PSB,ESB,,P_FAIL,E_FAIL,WPSEL</sreg3>
+      </flash>
+      <flash name="MX25U25673" Regtype="6" signature="C22539">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,</sreg1>
+        <sreg2>ODS0,ODS1,ODS2,TB,PBE,4B,DC0,DC1</sreg2>
+        <sreg3>OTP,LDSO,PSB,ESB,,P_FAIL,E_FAIL,WPSEL</sreg3>
+      </flash>
+      <flash name="MX25L51245" Regtype="1" signature="C2201A">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,CP,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L1G45G" Regtype="1" signature="C2201B">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,CP,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L5121E" Regtype="1" signature="C22210">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25L1021E" Regtype="1" signature="C22211">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25V512" Regtype="1" signature="C22310">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25V1035" Regtype="1" signature="C22311">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25V2035" Regtype="1" signature="C22312">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25V4035" Regtype="1" signature="C22313">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25V8035" Regtype="1" signature="C22314">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25V1635F" Regtype="1" signature="C22315">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX25V1675E" Regtype="1" signature="C22415">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="MX35LF1GE4AB" Regtype="10" signature="C212">
+        <sreg1>SP,Comp,Inv,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-E,,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,CRBSY,</sreg3>
+      </flash>
+      <flash name="MX35LF2GE4AB" Regtype="10" signature="C222">
+        <sreg1>,,,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-E,,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+      <flash name="MX35LF2G14AC" Regtype="10" signature="C220">
+        <sreg1>SP,Comp,Inv,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,,,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,,,CRBSY,</sreg3>
+      </flash>
+      <flash name="MX35UF1G14AC_1.8V" Regtype="10" signature="C290">
+        <sreg1>SP,Comp,Inv,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,,,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,,,,</sreg3>
+      </flash>
+      <flash name="MX35UF2G14AC_1.8V" Regtype="10" signature="C2A0">
+        <sreg1>SP,Comp,Inv,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,,,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,,,,</sreg3>
+      </flash>
+    </MACRONIX>
+    <PUYA>
+      <flash name="default" Regtype="2" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,LB1,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </PUYA>
+    <FM>
+      <flash name="default" Regtype="3" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,RFU,SRP0</sreg1>
+        <sreg2>SRP1,QE,S10,S11,S12,S13,S14,S15</sreg2>
+        <sreg3>S16,S17,S18,S19,S20,S21,S22,S23</sreg3>
+      </flash>
+    </FM>
+    <WINBOND>
+      <flash name="default" Regtype="3" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q20" Regtype="3" signature="EF4012">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q20_1.8V" Regtype="3" signature="EF6012">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q40" Regtype="3" signature="EF4013">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="W25Q40_1.8V" Regtype="3" signature="EF6013">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q80" Regtype="3" signature="EF4014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q80_1.8V" Regtype="3" signature="EF6014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q80_1.2V" Regtype="3" signature="EF6514">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q16" Regtype="3" signature="EF4015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q16_1.8V" Regtype="3" signature="EF6015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q16_1.2V" Regtype="3" signature="EF6515">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q32" Regtype="3" signature="EF4016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q32_1.8V" Regtype="3" signature="EF6016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q32_1.2V" Regtype="3" signature="EF6516">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q64xV" Regtype="2" signature="EF4017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="W25Q64FW_1.8V" Regtype="3" signature="EF6017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q64NE_1.2V" Regtype="3" signature="EF6517">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q128FV" Regtype="3" signature="EF4018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q128FW_1.8V" Regtype="3" signature="EF6018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q256FV" Regtype="3" signature="EF4019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>ADS,ADP,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q256JW_1.8V" Regtype="3" signature="EF6019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>ADS,ADP,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q256JW-xM_1.8V" Regtype="3" signature="EF8019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>ADS,ADP,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25M512JV" Regtype="4" signature="EF7119">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,</sreg1>
+        <sreg2>SRL,(R),,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>ADS,ADP,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25M512JW" Regtype="4" signature="EF6119">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,</sreg1>
+        <sreg2>SRL,(R),,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>ADS,ADP,WPS,,,DRV0,DRV1,(R)</sreg3>
+      </flash>
+      <flash name="W25Q01JV" Regtype="4" signature="EF4021">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>ADS,ADP,WPS,,,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="W25Q01JV-iM" Regtype="4" signature="EF7021">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,TB,SRP</sreg1>
+        <sreg2>SRL,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>ADS,ADP,WPS,,,DRV0,DRV1,HOLD</sreg3>
+      </flash>
+      <flash name="W25N01GV" Regtype="10" signature="EFAA21">
+        <sreg1>SRP1,WP-E,TB,BP0,BP1,BP2,BP3,SRP0</sreg1>
+        <sreg2>,,,BUF,ECC-E,SR1-L,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-0,ECC-1,LUT-F,</sreg3>
+      </flash>
+      <flash name="W25N01GW_1.8V" Regtype="10" signature="EFBA21">
+        <sreg1>SRP1,WP-E,TB,BP0,BP1,BP2,BP3,SRP0</sreg1>
+        <sreg2>,,,BUF,ECC-E,SR1-L,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-0,ECC-1,LUT-F,</sreg3>
+      </flash>
+      <flash name="W25N02GV" Regtype="10" signature="EFAB21">
+        <sreg1>SRP1,WP-E,TB,BP0,BP1,BP2,BP3,SRP0</sreg1>
+        <sreg2>,,,BUF,ECC-E,SR1-L,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-0,ECC-1,LUT-F,</sreg3>
+      </flash>
+    </WINBOND>
+    <GIGADEVICE>
+      <flash name="default" Regtype="2" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q512" Regtype="2" signature="C84010">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q10" Regtype="2" signature="C84011">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q20" Regtype="2" signature="C84012">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q40" Regtype="2" signature="C84013">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q80" Regtype="2" signature="C84014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q16" Regtype="2" signature="C84015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q32" Regtype="2" signature="C84016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25Q64" Regtype="4" signature="C84017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,LB1,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,HPF,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="GD25Q128" Regtype="4" signature="C84018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,LB1,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,HPF,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="GD25LQ256" Regtype="4" signature="C84019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,LB1,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,HPF,DRV0,DRV1,</sreg3>
+      </flash>
+      <flash name="GD25B512" Regtype="8" signature="C8471A">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>ADS,SUS2,LB,PE,EE,SRP1,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD55B01GE" Regtype="8" signature="C8471B">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>ADS,SUS2,LB,PE,EE,SRP1,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD55B02GE" Regtype="8" signature="C8471C">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>ADS,SUS2,LB,PE,EE,SRP1,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25LQ32_1.8V" Regtype="2" signature="C86016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,LB1,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25LQ64_1.8V" Regtype="2" signature="C86017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,LB1,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25LQ128_1.8V" Regtype="2" signature="C86018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,LB1,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD25LQ256_1.8V" Regtype="2" signature="C86019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,SUS2,EN4B,LB2,LB3,CMP,SUS1</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="GD5F1GQ4UExxG" Regtype="10" signature="C8D1">
+        <sreg1>,Comp,Inv,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,BBI,,ECC-E,,OTP-E,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,CBSY,</sreg3>
+      </flash>
+    </GIGADEVICE>
+    <ISSI>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ025" Regtype="1" signature="9D4009">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ512" Regtype="1" signature="9D4010">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ010" Regtype="1" signature="9D4011">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ020" Regtype="1" signature="9D4012">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ040" Regtype="1" signature="9D4013">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ080" Regtype="1" signature="9D4014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ016" Regtype="1" signature="9D4015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ032" Regtype="1" signature="9D4016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ020" Regtype="1" signature="9D1142">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ040" Regtype="1" signature="9D1243">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ080" Regtype="1" signature="9D1344">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ080_1.8V" Regtype="1" signature="9D1354">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ016" Regtype="1" signature="9D1445">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ032" Regtype="1" signature="9D1546">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ064" Regtype="1" signature="9D1647">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LQ128" Regtype="1" signature="9D1648">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LP080" Regtype="1" signature="9D6014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LP016" Regtype="1" signature="9D6015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LP032" Regtype="1" signature="9D6016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LP064" Regtype="1" signature="9D6017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LP128" Regtype="1" signature="9D6018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LP256" Regtype="1" signature="9D6019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25LP512" Regtype="1" signature="9D601A">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP020_1.8V" Regtype="1" signature="9D7012">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP040_1.8V" Regtype="1" signature="9D7013">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP080_1.8V" Regtype="1" signature="9D7014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP016_1.8V" Regtype="1" signature="9D7015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP032_1.8V" Regtype="1" signature="9D7016">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP064_1.8V" Regtype="1" signature="9D7017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP128_1.8V" Regtype="1" signature="9D7018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP256_1.8V" Regtype="1" signature="9D7019">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS25WP512_1.8V" Regtype="1" signature="9D701A">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,QE,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="IS37SML01G1" Regtype="10" signature="C8217F">
+        <sreg1>,,,BP0,BP1,BP2,,BRWD</sreg1>
+        <sreg2>,,,,ECC-E,,OTP-E,OTP-L</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+    </ISSI>
+    <ST>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRWD</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </ST>
+    <SST>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,AAI,BPL</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="SST26VF064B" Regtype="2" signature="BF2643">
+        <sreg1>BUSY,WEL,WSE,WSP,WPLD,SEC,,BUSY</sreg1>
+        <sreg2>,IOC,,BPNV,,,,WPEN</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </SST>
+    <PCT>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,AAI,BPL</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </PCT>
+    <XTX>
+      <flash name="default" Regtype="1" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,(BP3),(BP4),SRP(0)</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="XT25F64B" Regtype="2" signature="0B4017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,LB,,,,CMP,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="XT25F128B" Regtype="2" signature="0B4018">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,LB0,LB1,WPS,,CMP,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </XTX>
+    <ZBIT>
+      <flash name="default" Regtype="2" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25WD20" Regtype="1" signature="5E3212">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25WD40" Regtype="1" signature="5E3213">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25WD80" Regtype="1" signature="5E3214">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25WQ16" Regtype="1" signature="5E3215">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25D20" Regtype="1" signature="5E4012">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25D40" Regtype="1" signature="5E4013">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25D80" Regtype="1" signature="5E4014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25D16" Regtype="1" signature="5E4015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZB25VQ64" Regtype="2" signature="5E4017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,TB,SEC,SRP0</sreg1>
+        <sreg2>SRP1,QE,,LB1,LB2,LB3,CMP,SUS</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+    </ZBIT>
+    <Zetta>
+      <flash name="default" Regtype="2" signature="">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZD25D20" Regtype="1" signature="BA4012">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZD25D40" Regtype="1" signature="BA4013">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZD25D80" Regtype="1" signature="BA4014">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZD25D16" Regtype="1" signature="BA4015">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,,,SRP</sreg1>
+        <sreg2>,,,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZD25Q64" Regtype="2" signature="BA4017">
+        <sreg1>BUSY,WEL,BP0,BP1,BP2,BP3,BP4,SRP0</sreg1>
+        <sreg2>SRP1,QE,LB,,,,,</sreg2>
+        <sreg3>,,,,,,,</sreg3>
+      </flash>
+      <flash name="ZD35Q1GA" Regtype="10" signature="BA71">
+        <sreg1>,CMP,INV,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-E,,OTP-E,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+      <flash name="ZD35M1GA" Regtype="10" signature="BA21">
+        <sreg1>,CMP,INV,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-E,,OTP-E,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+      <flash name="ZD35Q2GA" Regtype="10" signature="BA72">
+        <sreg1>,CMP,INV,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-E,,OTP-E,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+      <flash name="ZD35M2GA" Regtype="10" signature="BA22">
+        <sreg1>,CMP,INV,BP0,BP1,BP2,,BPRWD</sreg1>
+        <sreg2>QE,,,,ECC-E,,OTP-E,OTP-PRT</sreg2>
+        <sreg3>BUSY,WEL,E-FAIL,P-FAIL,ECC-S0,ECC-S1,,</sreg3>
+      </flash>
+    </Zetta>
+  </FLASH25>
+  <EEPROM>
+    <EEP95>
+      <eep name="default">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,</sreg1>
+      </eep>
+      <eep name="X25043">
+        <sreg1>BUSY,WEL,BL0,BL1,WD0,WD1,,</sreg1>
+      </eep>
+      <eep name="X25045">
+        <sreg1>BUSY,WEL,BL0,BL1,WD0,WD1,,</sreg1>
+      </eep>
+      <eep name="X5043">
+        <sreg1>BUSY,WEL,BL0,BL1,WD0,WD1,,</sreg1>
+      </eep>
+      <eep name="X5045">
+        <sreg1>BUSY,WEL,BL0,BL1,WD0,WD1,,</sreg1>
+      </eep>
+      <eep name="M35080">
+        <sreg1>BUSY,WEL,BP0,BP1,INC,,UV,SRWD</sreg1>
+      </eep>
+      <eep name="M95M01">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+      </eep>
+      <eep name="M95M02">
+        <sreg1>BUSY,WEL,BP0,BP1,,,,SRWD</sreg1>
+      </eep>
+    </EEP95>
+  </EEPROM>
+</StatusBits>

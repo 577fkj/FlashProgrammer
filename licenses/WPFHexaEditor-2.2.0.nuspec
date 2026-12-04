@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>WPFHexaEditor</id>
+    <version>2.2.0</version>
+    <title>WPF HexEditor - Modern Binary File Editor Control</title>
+    <authors>Derek Tremblay,ehsan69h,Janus Tida,Claude Sonnet 4.5</authors>
+    <license type="file">license.txt</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <icon>Logo-Icon.png</icon>
+    <readme>PACKAGE_README.md</readme>
+    <projectUrl>https://github.com/abbaye/WpfHexEditorControl</projectUrl>
+    <description>WPF HexEditor is a powerful, fully customizable hex editor control for .NET applications with modern service-based architecture.
+
+      ✨ Features:
+      • Binary file editing (hex, decimal, binary views)
+      • 10 specialized services (Find, Undo/Redo, Clipboard, Selection, Highlight, ByteModification, Bookmark, TBL, Position, CustomBackground)
+      • Search &amp; Replace with intelligent caching
+      • Unlimited Undo/Redo support
+      • Custom character tables (TBL) for game hacking
+      • Insert/Overwrite modes
+      • 80+ unit tests for quality assurance
+      • Localized in 6 languages (EN, FR, PL, PT, RU, ZH)
+      • Comprehensive documentation with 19 README files
+
+      📦 Supports: .NET Framework 4.8 and .NET 8.0-windows
+      🎯 Use in: WPF and WinForms applications
+
+      Perfect for: Binary analysis, ROM hacking, file patching, hex editing tools, data forensics</description>
+    <releaseNotes>Version 2.2.0 (2026) - Major Architecture Update:
+
+      🏗️ New Architecture:
+      • Complete service-based architecture with 10 specialized services
+      • Separation of concerns: UI layer vs business logic layer
+      • 6 stateless + 4 stateful services for maximum flexibility
+
+      🧪 Quality &amp; Testing:
+      • 80+ unit tests for all service layer components (xUnit)
+      • Test coverage for SelectionService, FindReplaceService, HighlightService
+      • Services are testable in isolation without UI dependencies
+
+      📚 Documentation:
+      • Complete GitHub Wiki with 6+ comprehensive pages
+      • 19 README files covering every major folder
+      • Getting Started, Architecture, FAQ, Contributing guides
+      • Learning path from beginner to advanced
+
+      🐛 Critical Bug Fixes:
+      • Fixed search cache not being invalidated after data modifications
+      • Cache properly cleared at all 11 modification points
+      • Users now receive accurate search results after editing
+
+      ⚡ Performance:
+      • Intelligent caching in FindReplaceService (10-100x faster repeated searches)
+      • Optimized memory usage with stateless services
+      • Memory-mapped files for large file support
+
+      ✨ New Features:
+      • Service Usage Sample - Use services without UI in console apps
+      • NuGet package with comprehensive README
+      • 8 sample applications demonstrating all features
+
+      🔧 Compatibility:
+      • Full .NET 8.0-windows support alongside .NET Framework 4.8
+      • No breaking changes - 100% backward compatible API
+      • Works in WPF and WinForms applications
+
+      📖 Documentation: https://github.com/abbaye/WpfHexEditorControl/wiki</releaseNotes>
+    <copyright>Apache 2.0 - 2016-2026</copyright>
+    <tags>hexeditor hex binary editor wpf service-architecture tbl character-table rom-hacking game-modding file-editor hexedit hexadecimal undo-redo search-replace unit-tested</tags>
+    <repository type="git" url="https://github.com/abbaye/WpfHexEditorControl" commit="29e50fb988ed5cdbb8feaef32429911175b95d9e" />
+    <dependencies>
+      <group targetFramework=".NETFramework4.8" />
+      <group targetFramework="net8.0-windows7.0" />
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework="net8.0-windows7.0">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+      <group targetFramework=".NETFramework4.8" />
+    </frameworkReferences>
+    <contentFiles>
+      <files include="any/net48/Resources/EBCDIC-NoSpecialChar.tbl" buildAction="Content" />
+      <files include="any/net8.0-windows7.0/Resources/EBCDIC-NoSpecialChar.tbl" buildAction="Content" />
+      <files include="any/net48/Resources/EBCDIC.tbl" buildAction="Content" />
+      <files include="any/net8.0-windows7.0/Resources/EBCDIC.tbl" buildAction="Content" />
+    </contentFiles>
+  </metadata>
+</package>

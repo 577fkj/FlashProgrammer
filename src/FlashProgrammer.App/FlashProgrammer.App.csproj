@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/FlashProgrammer.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FlashProgrammer.Chips/FlashProgrammer.Chips.csproj" />
+    <ProjectReference Include="../FlashProgrammer.Core/FlashProgrammer.Core.csproj" />
+    <ProjectReference Include="../FlashProgrammer.Devices/FlashProgrammer.Devices.csproj" />
+    <PackageReference Include="WPF-UI" Version="[4.3.0]" />
+    <PackageReference Include="WPFHexaEditor" Version="[2.2.0]" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="[8.4.2]" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets/FlashProgrammer.ico" />
+    <Resource Include="Assets/FlashProgrammer.png" />
+    <Resource Include="Assets/Neo/*.png" />
+    <None Include="../../chips.json" Link="chips.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../chips.schema.json" Link="chips.schema.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../licenses/**/*" Link="licenses/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

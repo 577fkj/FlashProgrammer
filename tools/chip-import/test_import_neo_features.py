@@ -1,0 +1,49 @@
+import copy
+import json
+from pathlib import Path
+import unittest
+
+from import_neo_features import apply
+
+
+class NeoFeatureTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.chips = json.loads((Path(__file__).resolve().parents[2] / "chips.json").read_text(encoding="utf-8"))["chips"]
+
+    def test_catalog_import_is_repeatable(self):
+        imported = apply(copy.deepcopy(self.chips))
+        self.assertEqual(imported, self.chips)
+        self.assertEqual(apply(imported), self.chips)
+
+    def test_avr_signature_case_and_exact_model(self):
+        mega = next(c for c in self.chips if c["model"] == "ATmega328P")
+        self.assertEqual(mega["features"]["avr"]["eepromBytes"], 1024)
+        self.assertEqual([r["name"] for r in mega["features"]["avr"]["registers"]], ["low", "high", "ext", "lock"])
+        self.assertFalse(mega["features"]["avr"]["registers"][-1]["writable"])
+        unknown = copy.deepcopy(mega)
+        unknown["idMatch"][0]["value"] = "1E0000"
+        apply([unknown])
+        self.assertNotIn("features", unknown)
+
+    def test_per_chip_i2c_options(self):
+        for chip in self.chips:
+            f = chip.get("features", {}).get("i2c")
+            if f is None:
+                continue
+            if f.get("protection"):
+                self.assertEqual(chip["bus"], "I2C_SPD")
+                self.assertIn(chip["model"], ("AT34C02", "AT34C04", "M34E02", "M34E04"))
+            if f["byteReadWrite"]:
+                self.assertTrue("profile" in chip or "i2cRead" in chip)
+
+    def test_model_specific_mcu_config(self):
+        for model, brownout_bits in (("N76E003", 2), ("N76E616", 2), ("N76E885", 3)):
+            chip = next(c for c in self.chips if c["model"] == model)
+            f = chip["features"]["mcu"]
+            self.assertEqual(f["ldromSizes"], [0, 1024, 2048, 3072, 4096])
+            self.assertEqual(sum(b.startswith("BOV") for b in f["registers"][2]["bits"]), brownout_bits)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,2988 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CH347 single-file chip configuration v1",
+  "description": "Structure only; no chip records or built-in database. Run check_chip_config.py for cross-field checks. Algorithm names are an implementation contract, not a hardware-support claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "version",
+    "matchPolicy",
+    "protocolProfiles",
+    "chips"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./chips.schema.json"
+    },
+    "version": {
+      "const": 1
+    },
+    "matchPolicy": {
+      "const": "all-candidates-manual-confirm"
+    },
+    "protocolProfiles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/profile"
+      }
+    },
+    "chips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/chip"
+          },
+          {
+            "$ref": "#/$defs/selectionChip"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "byte": {
+      "type": "string",
+      "pattern": "^[0-9A-F]{2}$"
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^(?:[0-9A-F]{2}){1,16}$"
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "nonnegative": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "registerSetting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "register",
+        "mask",
+        "value"
+      ],
+      "properties": {
+        "register": {
+          "$ref": "#/$defs/byte"
+        },
+        "mask": {
+          "$ref": "#/$defs/byte"
+        },
+        "value": {
+          "$ref": "#/$defs/byte"
+        }
+      }
+    },
+    "spiReadId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "opcode",
+        "addressHex",
+        "dummyBytes",
+        "lengthBytes"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "spi-opcode",
+            "spi-opcode-address",
+            "spi-opcode-dummy"
+          ]
+        },
+        "opcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "addressHex": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-F]{2}){0,4}$"
+        },
+        "dummyBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "lengthBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "spi-opcode"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "addressHex": {
+                "const": ""
+              },
+              "dummyBytes": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "spi-opcode-address"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "addressHex": {
+                "minLength": 2
+              },
+              "dummyBytes": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "spi-opcode-dummy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "addressHex": {
+                "const": ""
+              },
+              "dummyBytes": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "norStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "read1Opcode",
+        "read2Opcode",
+        "read3Opcode",
+        "writePairOpcode",
+        "volatileEnableOpcode",
+        "bpMask",
+        "cmpMask",
+        "wpsMask",
+        "lock2Mask",
+        "suspendMask",
+        "unsupported1Mask",
+        "refreshWaitMs"
+      ],
+      "properties": {
+        "strategy": {
+          "const": "w25q64jv-iq-volatile-v1"
+        },
+        "read1Opcode": {
+          "const": "05"
+        },
+        "read2Opcode": {
+          "const": "35"
+        },
+        "read3Opcode": {
+          "const": "15"
+        },
+        "writePairOpcode": {
+          "const": "01"
+        },
+        "volatileEnableOpcode": {
+          "const": "50"
+        },
+        "bpMask": {
+          "const": "1C"
+        },
+        "cmpMask": {
+          "const": "40"
+        },
+        "wpsMask": {
+          "const": "04"
+        },
+        "lock2Mask": {
+          "const": "01"
+        },
+        "suspendMask": {
+          "const": "80"
+        },
+        "unsupported1Mask": {
+          "const": "80"
+        },
+        "refreshWaitMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "norParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addressStrategy",
+        "readOpcode",
+        "programOpcode",
+        "writeEnableOpcode",
+        "readStatusOpcode",
+        "busyMask",
+        "welMask"
+      ],
+      "properties": {
+        "addressStrategy": {
+          "enum": [
+            "3-byte",
+            "4-byte-opcodes"
+          ]
+        },
+        "readOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "programOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "writeEnableOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "readStatusOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "busyMask": {
+          "$ref": "#/$defs/byte"
+        },
+        "welMask": {
+          "$ref": "#/$defs/byte"
+        }
+      }
+    },
+    "nandParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rowAddressBytes",
+        "columnAddressBytes",
+        "readCacheDummyBytes",
+        "pageReadOpcode",
+        "readCacheOpcode",
+        "programLoadOpcode",
+        "programExecuteOpcode",
+        "writeEnableOpcode",
+        "readFeatureOpcode",
+        "writeFeatureOpcode",
+        "resetOpcode",
+        "statusRegister",
+        "busyMask",
+        "welMask",
+        "programFailMask",
+        "eraseFailMask",
+        "bufferMode"
+      ],
+      "properties": {
+        "rowAddressBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "columnAddressBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "readCacheDummyBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "pageReadOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "readCacheOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "programLoadOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "programExecuteOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "writeEnableOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "readFeatureOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "writeFeatureOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "resetOpcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "statusRegister": {
+          "$ref": "#/$defs/byte"
+        },
+        "busyMask": {
+          "$ref": "#/$defs/byte"
+        },
+        "welMask": {
+          "$ref": "#/$defs/byte"
+        },
+        "programFailMask": {
+          "$ref": "#/$defs/byte"
+        },
+        "eraseFailMask": {
+          "$ref": "#/$defs/byte"
+        },
+        "bufferMode": {
+          "$ref": "#/$defs/registerSetting"
+        }
+      }
+    },
+    "i2cParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addressStrategy",
+        "baseAddress7Bit",
+        "wordAddressBytes",
+        "wordAddressBits",
+        "bankAddressBits",
+        "pinAddressBits",
+        "writeCompletion"
+      ],
+      "properties": {
+        "addressStrategy": {
+          "const": "word-plus-control-bits"
+        },
+        "baseAddress7Bit": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 119
+        },
+        "wordAddressBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "wordAddressBits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "bankAddressBits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "pinAddressBits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "writeCompletion": {
+          "const": "ack-poll"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bus",
+        "algorithm",
+        "readId",
+        "parameters"
+      ],
+      "properties": {
+        "bus": {
+          "enum": [
+            "SPI_NOR",
+            "SPI_NAND",
+            "I2C_EEPROM",
+            "SPI_EEPROM",
+            "MICROWIRE"
+          ]
+        },
+        "algorithm": {
+          "enum": [
+            "spi-nor-uniform-v1",
+            "spi-nand-cache-v1",
+            "i2c-eeprom-banked-v1",
+            "25lc256-spi-v1",
+            "93lc46b-x16-v1"
+          ]
+        },
+        "readId": {},
+        "parameters": {}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "algorithm": {
+                "const": "spi-nor-uniform-v1"
+              },
+              "readId": {
+                "$ref": "#/$defs/spiReadId"
+              },
+              "parameters": {
+                "$ref": "#/$defs/norParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "SPI_NAND"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "algorithm": {
+                "const": "spi-nand-cache-v1"
+              },
+              "readId": {
+                "$ref": "#/$defs/spiReadId"
+              },
+              "parameters": {
+                "$ref": "#/$defs/nandParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "I2C_EEPROM"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "algorithm": {
+                "const": "i2c-eeprom-banked-v1"
+              },
+              "readId": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "const": "manual"
+                  }
+                }
+              },
+              "parameters": {
+                "$ref": "#/$defs/i2cParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "SPI_EEPROM"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "algorithm": {
+                "const": "25lc256-spi-v1"
+              },
+              "readId": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "const": "manual"
+                  }
+                }
+              },
+              "parameters": {
+                "$ref": "#/$defs/spiEepromParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "MICROWIRE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "algorithm": {
+                "const": "93lc46b-x16-v1"
+              },
+              "readId": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "const": "manual"
+                  }
+                }
+              },
+              "parameters": {
+                "$ref": "#/$defs/microwireParameters"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "eraseType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sizeBytes",
+        "opcode",
+        "timeoutMs"
+      ],
+      "properties": {
+        "sizeBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "opcode": {
+          "$ref": "#/$defs/byte"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        }
+      }
+    },
+    "norGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capacityBytes",
+        "pageBytes",
+        "eraseTypes"
+      ],
+      "properties": {
+        "capacityBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "pageBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "eraseTypes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/eraseType"
+          }
+        }
+      }
+    },
+    "nandGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capacityBytes",
+        "pageBytes",
+        "eraseTypes",
+        "pagesPerBlock",
+        "blocksPerDie",
+        "dieCount",
+        "planesPerDie"
+      ],
+      "properties": {
+        "capacityBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "pageBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "eraseTypes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/eraseType"
+          }
+        },
+        "pagesPerBlock": {
+          "$ref": "#/$defs/positive"
+        },
+        "blocksPerDie": {
+          "$ref": "#/$defs/positive"
+        },
+        "dieCount": {
+          "$ref": "#/$defs/positive"
+        },
+        "planesPerDie": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "i2cGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capacityBytes",
+        "pageBytes",
+        "eraseTypes"
+      ],
+      "properties": {
+        "capacityBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "pageBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "eraseTypes": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offset",
+        "length"
+      ],
+      "properties": {
+        "offset": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "length": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "ecc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "stepDataBytes",
+        "strengthBits",
+        "enable",
+        "statusRegister",
+        "statusMask",
+        "cleanValues",
+        "correctedValues",
+        "uncorrectableValues"
+      ],
+      "properties": {
+        "mode": {
+          "const": "on-die"
+        },
+        "stepDataBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "strengthBits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "enable": {
+          "$ref": "#/$defs/registerSetting"
+        },
+        "statusRegister": {
+          "$ref": "#/$defs/byte"
+        },
+        "statusMask": {
+          "$ref": "#/$defs/byte"
+        },
+        "cleanValues": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/byte"
+          }
+        },
+        "correctedValues": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/byte"
+          }
+        },
+        "uncorrectableValues": {
+          "description": "Fail-closed ECC bucket: uncorrectable or unsupported/reserved masked status values; never return their page as trusted data.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/byte"
+          }
+        }
+      }
+    },
+    "oob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sizeBytes",
+        "hostWritePolicy",
+        "reservedRegions",
+        "freeRegions",
+        "eccRegions"
+      ],
+      "properties": {
+        "sizeBytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "hostWritePolicy": {
+          "const": "forbidden"
+        },
+        "reservedRegions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/region"
+          }
+        },
+        "freeRegions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/region"
+          }
+        },
+        "eccRegions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/region"
+          }
+        }
+      }
+    },
+    "badBlocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scanPages",
+        "markers",
+        "erasedByte",
+        "writePolicy",
+        "lut"
+      ],
+      "properties": {
+        "scanPages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonnegative"
+          }
+        },
+        "markers": {
+          "description": "Device-datasheet factory markers only. For the supported W25N01GV programming strategy, the exact set is main offset 0 length 1 and OOB offset 0 length 1; OOB byte 1 is not a factory marker.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "area",
+              "offset",
+              "length"
+            ],
+            "properties": {
+              "area": {
+                "enum": [
+                  "main",
+                  "oob"
+                ]
+              },
+              "offset": {
+                "$ref": "#/$defs/nonnegative"
+              },
+              "length": {
+                "$ref": "#/$defs/positive"
+              }
+            }
+          }
+        },
+        "erasedByte": {
+          "const": "FF"
+        },
+        "writePolicy": {
+          "const": "abort-on-bad-block"
+        },
+        "lut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "readOpcode",
+            "dummyBytes",
+            "entries",
+            "policy"
+          ],
+          "properties": {
+            "readOpcode": {
+              "$ref": "#/$defs/byte"
+            },
+            "dummyBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "entries": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "policy": {
+              "const": "refuse-nonempty"
+            }
+          }
+        }
+      }
+    },
+    "nand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planeSelect",
+        "dieSelect",
+        "programOrder",
+        "partialProgramPolicy",
+        "ecc",
+        "oob",
+        "badBlocks"
+      ],
+      "properties": {
+        "planeSelect": {
+          "const": "none"
+        },
+        "dieSelect": {
+          "const": "none"
+        },
+        "programOrder": {
+          "const": "ascending-pages"
+        },
+        "partialProgramPolicy": {
+          "const": "full-page-once"
+        },
+        "ecc": {
+          "$ref": "#/$defs/ecc"
+        },
+        "oob": {
+          "$ref": "#/$defs/oob"
+        },
+        "badBlocks": {
+          "$ref": "#/$defs/badBlocks"
+        },
+        "programming": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy",
+            "protectionRegister",
+            "unprotectedValue",
+            "writeDisableOpcode",
+            "lutEntryBytes",
+            "lutEncoding",
+            "lutUnusedEntry"
+          ],
+          "properties": {
+            "strategy": {
+              "const": "w25n01gv-main-v1"
+            },
+            "protectionRegister": {
+              "const": "A0"
+            },
+            "unprotectedValue": {
+              "const": "00"
+            },
+            "writeDisableOpcode": {
+              "const": "04"
+            },
+            "lutEntryBytes": {
+              "const": 4
+            },
+            "lutEncoding": {
+              "const": "be16-lba15-enable-lba14-invalid-be16-pba"
+            },
+            "lutUnusedEntry": {
+              "const": "00000000"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "programming"
+            ]
+          },
+          "then": {
+            "properties": {
+              "badBlocks": {
+                "properties": {
+                  "markers": {
+                    "maxItems": 2,
+                    "allOf": [
+                      {
+                        "contains": {
+                          "type": "object",
+                          "required": [
+                            "area",
+                            "offset",
+                            "length"
+                          ],
+                          "properties": {
+                            "area": {
+                              "const": "main"
+                            },
+                            "offset": {
+                              "const": 0
+                            },
+                            "length": {
+                              "const": 1
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "contains": {
+                          "type": "object",
+                          "required": [
+                            "area",
+                            "offset",
+                            "length"
+                          ],
+                          "properties": {
+                            "area": {
+                              "const": "oob"
+                            },
+                            "offset": {
+                              "const": 0
+                            },
+                            "length": {
+                              "const": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "voltage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "selected"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 5500
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 5500
+        },
+        "selected": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 5500
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "location",
+        "details"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "datasheet",
+            "source-code",
+            "import-xml"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/text"
+        },
+        "details": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "chip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "manufacturer",
+        "model",
+        "bus",
+        "profile",
+        "idMatch",
+        "geometry",
+        "voltageMv",
+        "clockHz",
+        "timeoutBasis",
+        "timeoutsMs",
+        "source"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/name"
+        },
+        "manufacturer": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "bus": {
+          "enum": [
+            "SPI_NOR",
+            "SPI_NAND",
+            "I2C_EEPROM",
+            "SPI_EEPROM",
+            "MICROWIRE"
+          ]
+        },
+        "profile": {
+          "$ref": "#/$defs/name"
+        },
+        "idMatch": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "mask"
+            ],
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/hex"
+              },
+              "mask": {
+                "$ref": "#/$defs/hex"
+              }
+            }
+          }
+        },
+        "geometry": {},
+        "voltageMv": {
+          "$ref": "#/$defs/voltage"
+        },
+        "clockHz": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 100000000
+        },
+        "timeoutBasis": {
+          "const": "host-policy"
+        },
+        "timeoutsMs": {},
+        "nand": {
+          "$ref": "#/$defs/nand"
+        },
+        "norStatus": {
+          "$ref": "#/$defs/norStatus"
+        },
+        "source": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "contains": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "datasheet"
+              }
+            }
+          }
+        },
+        "norStatusEditor": {
+          "$ref": "#/$defs/norStatusEditor"
+        },
+        "manualIdSelection": {
+          "const": true
+        },
+        "statusRegisters": {
+          "$ref": "#/$defs/statusRegisters"
+        },
+        "features": {
+          "$ref": "#/$defs/features"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "manualIdSelection"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "norStatusEditor"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "nand"
+              ]
+            },
+            "properties": {
+              "geometry": {
+                "$ref": "#/$defs/norGeometry"
+              },
+              "idMatch": {
+                "minItems": 1
+              },
+              "timeoutsMs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "transfer",
+                  "program"
+                ],
+                "properties": {
+                  "transfer": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "program": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "SPI_NAND"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nand"
+            ],
+            "properties": {
+              "geometry": {
+                "$ref": "#/$defs/nandGeometry"
+              },
+              "idMatch": {
+                "minItems": 1
+              },
+              "timeoutsMs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "transfer",
+                  "program",
+                  "pageRead",
+                  "reset"
+                ],
+                "properties": {
+                  "transfer": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "program": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "pageRead": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "reset": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "norStatus"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "norStatusEditor"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "I2C_EEPROM"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "nand"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "norStatus"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "norStatusEditor"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "geometry": {
+                "$ref": "#/$defs/i2cGeometry"
+              },
+              "idMatch": {
+                "maxItems": 0
+              },
+              "clockHz": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 1000000
+              },
+              "timeoutsMs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "transfer",
+                  "writeCycle"
+                ],
+                "properties": {
+                  "transfer": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "writeCycle": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "SPI_EEPROM"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "nand"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "norStatus"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "norStatusEditor"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "idMatch": {
+                "maxItems": 0
+              },
+              "geometry": {
+                "$ref": "#/$defs/i2cGeometry"
+              },
+              "timeoutsMs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "transfer",
+                  "writeCycle"
+                ],
+                "properties": {
+                  "transfer": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "writeCycle": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bus": {
+                "const": "MICROWIRE"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "nand"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "norStatus"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "norStatusEditor"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "idMatch": {
+                "maxItems": 0
+              },
+              "geometry": {
+                "$ref": "#/$defs/i2cGeometry"
+              },
+              "timeoutsMs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "transfer",
+                  "writeCycle"
+                ],
+                "properties": {
+                  "transfer": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "writeCycle": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "norStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "w25q64jv-iq-volatile-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "w25q32bv-status-v1"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "manualIdSelection"
+            ],
+            "properties": {
+              "manualIdSelection": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "w25q64jv-iq-volatile-v1"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "norStatus"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "catalog-status-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "norStatusEditor"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "w25q64jv-iq-volatile-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "w25q64jv-iq-volatile-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "gd25q80c-status-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "gd25q80c-status-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "w25q32bv-status-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "w25q32bv-status-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "statusRegisters": {
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "spiEepromParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addressBytes",
+        "readOpcode",
+        "writeOpcode",
+        "readStatusOpcode",
+        "writeEnableOpcode",
+        "writeDisableOpcode",
+        "busyMask",
+        "welMask",
+        "protectionMask",
+        "writeStatusOpcode",
+        "writeProtectEnableMask"
+      ],
+      "properties": {
+        "addressBytes": {
+          "const": 2
+        },
+        "readOpcode": {
+          "const": "03"
+        },
+        "writeOpcode": {
+          "const": "02"
+        },
+        "readStatusOpcode": {
+          "const": "05"
+        },
+        "writeEnableOpcode": {
+          "const": "06"
+        },
+        "writeDisableOpcode": {
+          "const": "04"
+        },
+        "busyMask": {
+          "const": "01"
+        },
+        "welMask": {
+          "const": "02"
+        },
+        "protectionMask": {
+          "const": "0C"
+        },
+        "writeStatusOpcode": {
+          "const": "01"
+        },
+        "writeProtectEnableMask": {
+          "const": "80"
+        }
+      }
+    },
+    "microwireParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addressBits",
+        "wordBits",
+        "dummyReadBits",
+        "halfCycleUs"
+      ],
+      "properties": {
+        "addressBits": {
+          "const": 6
+        },
+        "wordBits": {
+          "const": 16
+        },
+        "dummyReadBits": {
+          "const": 1
+        },
+        "halfCycleUs": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 1000000
+        }
+      }
+    },
+    "norStatusEditor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "writeOpcode",
+        "writeEnableOpcode",
+        "volatileEnableOpcode",
+        "registerCount",
+        "volatileWrite",
+        "manualTargetConfirmation",
+        "registers",
+        "writeTimeoutMs",
+        "forbiddenWrites",
+        "idle1Mask",
+        "idle2Mask",
+        "idle3Mask"
+      ],
+      "properties": {
+        "strategy": {},
+        "writeOpcode": {},
+        "writeEnableOpcode": {},
+        "volatileEnableOpcode": {},
+        "registerCount": {},
+        "volatileWrite": {},
+        "manualTargetConfirmation": {},
+        "registers": {},
+        "writeTimeoutMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "forbiddenWrites": {},
+        "idle1Mask": {},
+        "idle2Mask": {},
+        "idle3Mask": {}
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "strategy": {
+              "const": "w25q64jv-iq-volatile-v1"
+            },
+            "writeOpcode": {
+              "const": "01"
+            },
+            "writeEnableOpcode": {
+              "const": "06"
+            },
+            "volatileEnableOpcode": {
+              "const": "50"
+            },
+            "registerCount": {
+              "const": 3
+            },
+            "volatileWrite": {
+              "const": true
+            },
+            "manualTargetConfirmation": {
+              "const": false
+            },
+            "registers": {
+              "const": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readOpcode": "05",
+                  "readOnlyMask": "E3",
+                  "editableMask": "1C",
+                  "oneTimeMask": "00",
+                  "fields": [
+                    {
+                      "key": "SRP",
+                      "name": "SRP",
+                      "registerIndex": 0,
+                      "mask": "80",
+                      "editable": false
+                    },
+                    {
+                      "key": "SEC",
+                      "name": "SEC",
+                      "registerIndex": 0,
+                      "mask": "40",
+                      "editable": false
+                    },
+                    {
+                      "key": "TB",
+                      "name": "TB",
+                      "registerIndex": 0,
+                      "mask": "20",
+                      "editable": false
+                    },
+                    {
+                      "key": "BP",
+                      "name": "BP[2:0]",
+                      "registerIndex": 0,
+                      "mask": "1C",
+                      "editable": true
+                    },
+                    {
+                      "key": "WEL",
+                      "name": "WEL",
+                      "registerIndex": 0,
+                      "mask": "02",
+                      "editable": false
+                    },
+                    {
+                      "key": "BUSY",
+                      "name": "BUSY",
+                      "registerIndex": 0,
+                      "mask": "01",
+                      "editable": false
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "name": "SR2",
+                  "readOpcode": "35",
+                  "readOnlyMask": "87",
+                  "editableMask": "40",
+                  "oneTimeMask": "38",
+                  "fields": [
+                    {
+                      "key": "SUS",
+                      "name": "SUS",
+                      "registerIndex": 1,
+                      "mask": "80",
+                      "editable": false
+                    },
+                    {
+                      "key": "CMP",
+                      "name": "CMP",
+                      "registerIndex": 1,
+                      "mask": "40",
+                      "editable": true
+                    },
+                    {
+                      "key": "LB",
+                      "name": "LB[3:1] (OTP)",
+                      "registerIndex": 1,
+                      "mask": "38",
+                      "editable": false,
+                      "oneTime": true
+                    },
+                    {
+                      "key": "QE",
+                      "name": "QE",
+                      "registerIndex": 1,
+                      "mask": "02",
+                      "editable": false
+                    },
+                    {
+                      "key": "SRL",
+                      "name": "SRL",
+                      "registerIndex": 1,
+                      "mask": "01",
+                      "editable": false
+                    }
+                  ]
+                },
+                {
+                  "index": 2,
+                  "name": "SR3",
+                  "readOpcode": "15",
+                  "readOnlyMask": "FF",
+                  "editableMask": "00",
+                  "oneTimeMask": "00",
+                  "fields": [
+                    {
+                      "key": "DRV",
+                      "name": "DRV[1:0]",
+                      "registerIndex": 2,
+                      "mask": "60",
+                      "editable": false
+                    },
+                    {
+                      "key": "WPS",
+                      "name": "WPS",
+                      "registerIndex": 2,
+                      "mask": "04",
+                      "editable": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "forbiddenWrites": {
+              "const": []
+            },
+            "idle1Mask": {
+              "const": "03"
+            },
+            "idle2Mask": {
+              "const": "80"
+            },
+            "idle3Mask": {
+              "const": "00"
+            }
+          }
+        },
+        {
+          "properties": {
+            "strategy": {
+              "const": "w25q32bv-status-v1"
+            },
+            "writeOpcode": {
+              "const": "01"
+            },
+            "writeEnableOpcode": {
+              "const": "06"
+            },
+            "volatileEnableOpcode": {
+              "const": "50"
+            },
+            "registerCount": {
+              "const": 2
+            },
+            "volatileWrite": {
+              "const": false
+            },
+            "manualTargetConfirmation": {
+              "const": true
+            },
+            "registers": {
+              "const": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readOpcode": "05",
+                  "readOnlyMask": "03",
+                  "editableMask": "FC",
+                  "oneTimeMask": "00",
+                  "fields": [
+                    {
+                      "key": "SRP0",
+                      "name": "SRP0",
+                      "registerIndex": 0,
+                      "mask": "80",
+                      "editable": true
+                    },
+                    {
+                      "key": "SEC",
+                      "name": "SEC",
+                      "registerIndex": 0,
+                      "mask": "40",
+                      "editable": true
+                    },
+                    {
+                      "key": "TB",
+                      "name": "TB",
+                      "registerIndex": 0,
+                      "mask": "20",
+                      "editable": true
+                    },
+                    {
+                      "key": "BP",
+                      "name": "BP[2:0]",
+                      "registerIndex": 0,
+                      "mask": "1C",
+                      "editable": true
+                    },
+                    {
+                      "key": "WEL",
+                      "name": "WEL",
+                      "registerIndex": 0,
+                      "mask": "02",
+                      "editable": false
+                    },
+                    {
+                      "key": "BUSY",
+                      "name": "BUSY",
+                      "registerIndex": 0,
+                      "mask": "01",
+                      "editable": false
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "name": "SR2",
+                  "readOpcode": "35",
+                  "readOnlyMask": "84",
+                  "editableMask": "43",
+                  "oneTimeMask": "38",
+                  "fields": [
+                    {
+                      "key": "SUS",
+                      "name": "SUS",
+                      "registerIndex": 1,
+                      "mask": "80",
+                      "editable": false
+                    },
+                    {
+                      "key": "CMP",
+                      "name": "CMP",
+                      "registerIndex": 1,
+                      "mask": "40",
+                      "editable": true
+                    },
+                    {
+                      "key": "LB",
+                      "name": "LB[3:1] (OTP)",
+                      "registerIndex": 1,
+                      "mask": "38",
+                      "editable": false,
+                      "oneTime": true
+                    },
+                    {
+                      "key": "QE",
+                      "name": "QE",
+                      "registerIndex": 1,
+                      "mask": "02",
+                      "editable": true
+                    },
+                    {
+                      "key": "SRP1",
+                      "name": "SRP1",
+                      "registerIndex": 1,
+                      "mask": "01",
+                      "editable": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "forbiddenWrites": {
+              "const": [
+                {
+                  "sr1Mask": "80",
+                  "sr2Mask": "01",
+                  "sr3Mask": "00"
+                }
+              ]
+            },
+            "idle1Mask": {
+              "const": "03"
+            },
+            "idle2Mask": {
+              "const": "80"
+            },
+            "idle3Mask": {
+              "const": "00"
+            }
+          }
+        },
+        {
+          "properties": {
+            "strategy": {
+              "const": "gd25q80c-status-v1"
+            },
+            "writeOpcode": {
+              "const": "01"
+            },
+            "writeEnableOpcode": {
+              "const": "06"
+            },
+            "volatileEnableOpcode": {
+              "const": "50"
+            },
+            "registerCount": {
+              "const": 2
+            },
+            "volatileWrite": {
+              "const": false
+            },
+            "manualTargetConfirmation": {
+              "const": true
+            },
+            "registers": {
+              "const": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readOpcode": "05",
+                  "readOnlyMask": "03",
+                  "editableMask": "FC",
+                  "oneTimeMask": "00",
+                  "fields": [
+                    {
+                      "key": "SRP0",
+                      "name": "SRP0",
+                      "registerIndex": 0,
+                      "mask": "80",
+                      "editable": true
+                    },
+                    {
+                      "key": "BP",
+                      "name": "BP[4:0]",
+                      "registerIndex": 0,
+                      "mask": "7C",
+                      "editable": true
+                    },
+                    {
+                      "key": "WEL",
+                      "name": "WEL",
+                      "registerIndex": 0,
+                      "mask": "02",
+                      "editable": false
+                    },
+                    {
+                      "key": "BUSY",
+                      "name": "BUSY",
+                      "registerIndex": 0,
+                      "mask": "01",
+                      "editable": false
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "name": "SR2",
+                  "readOpcode": "35",
+                  "readOnlyMask": "B8",
+                  "editableMask": "43",
+                  "oneTimeMask": "04",
+                  "fields": [
+                    {
+                      "key": "CMP",
+                      "name": "CMP",
+                      "registerIndex": 1,
+                      "mask": "40",
+                      "editable": true
+                    },
+                    {
+                      "key": "QE",
+                      "name": "QE",
+                      "registerIndex": 1,
+                      "mask": "02",
+                      "editable": true
+                    },
+                    {
+                      "key": "SRP1",
+                      "name": "SRP1",
+                      "registerIndex": 1,
+                      "mask": "01",
+                      "editable": true
+                    },
+                    {
+                      "key": "LB",
+                      "name": "LB (OTP)",
+                      "registerIndex": 1,
+                      "mask": "04",
+                      "editable": false,
+                      "oneTime": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "forbiddenWrites": {
+              "const": [
+                {
+                  "sr1Mask": "00",
+                  "sr2Mask": "01",
+                  "sr3Mask": "00"
+                }
+              ]
+            },
+            "idle1Mask": {
+              "const": "03"
+            },
+            "idle2Mask": {
+              "const": "00"
+            },
+            "idle3Mask": {
+              "const": "00"
+            }
+          }
+        }
+      ]
+    },
+    "selectionChip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "manufacturer",
+        "model",
+        "bus",
+        "idMatch",
+        "geometry",
+        "voltageMv",
+        "clockHz"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/name"
+        },
+        "manufacturer": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "bus": {
+          "$ref": "#/$defs/text"
+        },
+        "idMatch": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "mask"
+            ],
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/hex"
+              },
+              "mask": {
+                "$ref": "#/$defs/hex"
+              }
+            }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "capacityBytes",
+            "pageBytes"
+          ],
+          "properties": {
+            "capacityBytes": {
+              "$ref": "#/$defs/nonnegative"
+            },
+            "pageBytes": {
+              "$ref": "#/$defs/nonnegative"
+            }
+          }
+        },
+        "voltageMv": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selected"
+          ],
+          "properties": {
+            "selected": {
+              "anyOf": [
+                {
+                  "const": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 5500
+                }
+              ]
+            }
+          }
+        },
+        "clockHz": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000
+        },
+        "i2cRead": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseAddress7Bit",
+            "wordAddressBytes",
+            "wordAddressBits",
+            "bankAddressBits",
+            "pinAddressBits",
+            "writeCycleTimeoutMs",
+            "writeCompletion",
+            "bankBitsLow"
+          ],
+          "properties": {
+            "baseAddress7Bit": {
+              "type": "integer",
+              "minimum": 80,
+              "maximum": 80
+            },
+            "wordAddressBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "wordAddressBits": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 16
+            },
+            "bankAddressBits": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "pinAddressBits": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "writeCycleTimeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "writeCompletion": {
+              "const": "ack-poll"
+            },
+            "bankBitsLow": {
+              "const": true
+            }
+          }
+        },
+        "statusRegisters": {
+          "$ref": "#/$defs/statusRegisters"
+        },
+        "features": {
+          "$ref": "#/$defs/features"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "i2cRead"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bus": {
+                "const": "I2C_EEPROM"
+              },
+              "clockHz": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 1000000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "catalog-status-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "norStatusEditor"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "w25q64jv-iq-volatile-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "w25q64jv-iq-volatile-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "gd25q80c-status-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "gd25q80c-status-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              },
+              "statusRegisters": {
+                "properties": {
+                  "protocol": {
+                    "const": "w25q32bv-status-v1"
+                  }
+                },
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "norStatusEditor"
+            ],
+            "properties": {
+              "norStatusEditor": {
+                "properties": {
+                  "strategy": {
+                    "const": "w25q32bv-status-v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bus",
+              "statusRegisters"
+            ],
+            "properties": {
+              "bus": {
+                "const": "SPI_NOR"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "statusRegisters": {
+                "required": [
+                  "protocol"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "statusRegisters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "model",
+        "match",
+        "regtype",
+        "registers",
+        "writeCommands"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "match": {
+          "enum": [
+            "id",
+            "model",
+            "manufacturer-default",
+            "default"
+          ]
+        },
+        "regtype": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "registers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "index",
+              "name",
+              "readCommand",
+              "readLength",
+              "readByteIndex",
+              "bits"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "readCommand": {
+                "type": "string",
+                "pattern": "^(?:[0-9A-F]{2}){1,2}$"
+              },
+              "readLength": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "readByteIndex": {
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "bits": {
+                "type": "array",
+                "minItems": 8,
+                "maxItems": 8,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "readOnlyMask": {
+                "$ref": "#/$defs/byte"
+              },
+              "editableMask": {
+                "$ref": "#/$defs/byte"
+              },
+              "oneTimeMask": {
+                "$ref": "#/$defs/byte"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "readOnlyMask"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "editableMask"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "oneTimeMask"
+                      ]
+                    }
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "readOnlyMask",
+                    "editableMask",
+                    "oneTimeMask"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "writeCommands": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "command",
+              "registers"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "pattern": "^(?:[0-9A-F]{2}){1,2}$"
+              },
+              "registers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              }
+            }
+          }
+        },
+        "protocol": {
+          "enum": [
+            "catalog-status-v1",
+            "w25q64jv-iq-volatile-v1",
+            "gd25q80c-status-v1",
+            "w25q32bv-status-v1"
+          ]
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "i2c": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "byteReadWrite": {
+              "type": "boolean"
+            },
+            "address": {
+              "type": "boolean"
+            },
+            "protection": {
+              "const": "spd-reversible"
+            }
+          },
+          "required": [
+            "byteReadWrite",
+            "address"
+          ]
+        },
+        "avr": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "eepromBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192
+            },
+            "eepromPageBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "clockHz": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 2000000
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "registers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "low",
+                      "high",
+                      "ext",
+                      "lock"
+                    ]
+                  },
+                  "bits": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 8,
+                    "maxItems": 8
+                  },
+                  "writable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "bits",
+                  "writable"
+                ]
+              },
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "eepromBytes",
+            "eepromPageBytes",
+            "clockHz",
+            "registers"
+          ]
+        },
+        "mcu": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strategy": {
+              "const": "n76e-icp"
+            },
+            "codeBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65536
+            },
+            "pageBytes": {
+              "enum": [
+                128,
+                256
+              ]
+            },
+            "ldromSizes": {
+              "const": [
+                0,
+                1024,
+                2048,
+                3072,
+                4096
+              ]
+            },
+            "configBytes": {
+              "const": 5
+            },
+            "registers": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "bits",
+                  "writable"
+                ],
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "CONFIG0",
+                      "CONFIG1",
+                      "CONFIG2",
+                      "CONFIG3",
+                      "CONFIG4"
+                    ]
+                  },
+                  "bits": {
+                    "type": "array",
+                    "minItems": 8,
+                    "maxItems": 8,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "writable": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "strategy",
+            "codeBytes",
+            "pageBytes",
+            "ldromSizes",
+            "configBytes",
+            "registers"
+          ]
+        }
+      },
+      "required": []
+    }
+  }
+}
