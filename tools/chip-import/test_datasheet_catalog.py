@@ -224,15 +224,28 @@ class DatasheetReviewChecks(unittest.TestCase):
                             self.assertEqual(facts["modeBitsInTransmissionOrder"]["write"], "0010")
                             self.assertEqual(facts["dataOrder"], "D7 first")
                         continue
-                    self.assertTrue(facts["powerUpWritesDisabled"])
-                    if facts.get("frameFormat") in ("AK64", "BR90"):
+                    if facts.get("frameFormat") == "M6M800":
+                        self.assertEqual(chip["manufacturer"], "MITSUBISHI")
+                        self.assertEqual(facts["unusedTrailingAddressBits"], "0" * (8 - facts["significantAddressBits"]))
+                        self.assertEqual(facts["powerUpWriteState"], "undefined")
+                        self.assertTrue(facts["writeEnableRequired"])
+                        self.assertEqual(facts["modeBits"]["enable"], "10100011")
+                        self.assertEqual(facts["dataOrder"], "D0 through D7, then D8 through D15")
+                    elif chip["model"].split("_")[0] in ("NMC9306", "NMC9307", "ER5911", "CAT35C204", "BR93C46"):
+                        self.assertNotIn("powerUpWritesDisabled", facts)
+                        self.assertEqual(facts["powerUpWriteState"], "not specified")
+                        self.assertTrue(facts["writeEnableRequired"])
+                    else:
+                        self.assertTrue(facts["powerUpWritesDisabled"])
+                    if facts.get("frameFormat") in ("AK64", "BR90", "M6M800"):
                         self.assertEqual(facts["csActiveLevel"], 0)
                         self.assertEqual(facts["headerClockCycles"], 16)
                         self.assertEqual(facts["programClocks"], 32)
                         self.assertEqual(facts["writeEnableClocks"], 16)
                         self.assertEqual(facts["writeDisableClocks"], 16)
                         self.assertEqual(page << facts["significantAddressBits"], chip["geometry"]["capacityBytes"])
-                        self.assertEqual(facts["dataOrder"], "D15 first" if facts["frameFormat"] == "AK64" else "D0 first")
+                        if facts["frameFormat"] != "M6M800":
+                            self.assertEqual(facts["dataOrder"], "D15 first" if facts["frameFormat"] == "AK64" else "D0 first")
                         self.assertNotIn("profile", chip)
                         continue
                     if page:
@@ -1497,6 +1510,37 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["ER5911_16bits"]["verifiedValues"]["programPulseMs"]["max"], 75)
         self.assertEqual(self.reviews["ER59256_16bits"]["verifiedValues"]["eraseWritePulseMs"]["max"], 30)
         self.assertTrue(self.reviews["ER59256_16bits"]["protocolFacts"]["eraseBeforeWrite"])
+
+    def test_four_bit_serial_commands_and_external_programming_pulses(self):
+        for model, read, write, address in (("ER5911_8bits", "1000", "X100", 7),
+                                            ("ER5911_16bits", "1000", "X100", 6),
+                                            ("ER59256_16bits", "1000", "0100", 4),
+                                            ("NMC9306_16bits", "10XX", "01XX", 4),
+                                            ("NMC9307_16bits", "10XX", "01XX", 4)):
+            with self.subTest(model=model):
+                self.assertEqual(self.reviews[model]["status"], "reviewed")
+                facts = self.reviews[model]["protocolFacts"]
+                self.assertEqual((facts["opcodeBits"], facts["addressBits"]), (4, address))
+                self.assertEqual((facts["readOpcodeBits"], facts["writeOpcodeBits"]), (read, write))
+                if model.startswith("ER"):
+                    self.assertEqual(self.chips[model]["manufacturer"], "MICROCHIP")
+                if model.startswith("ER5911"):
+                    self.assertFalse(facts["eraseBeforeWrite"])
+                    self.assertNotIn("csLowPulseMs", facts)
+                else:
+                    self.assertTrue(facts["eraseBeforeWrite"])
+                    self.assertEqual(facts["csLowPulseMs"], dict(min=10, max=30))
+
+    def test_rohm_conflicting_low_voltage_clock_units(self):
+        for model in ("BR93LC46", "BR93LC56", "BR93LC66"):
+            with self.subTest(model=model):
+                row = self.reviews[model]
+                self.assertEqual(row["status"], "fields-reviewed")
+                high, low, read = row["verifiedValues"]["acLimitsByDocument"][0]["limits"]
+                self.assertEqual(high["maxClockHz"], 1000000)
+                self.assertEqual((low["printedClock"], read["printedClock"]), ("250 MHz", "200 MHz"))
+                self.assertNotIn("maxClockHz", low)
+                self.assertNotIn("maxClockHz", read)
 
     def test_historical_winbond_selection_guide_scope(self):
         for model in ("W25Q20NE", "W25Q40NE", "W25Q80NE", "W25M641AV", "W25M641AV_DIE1"):
