@@ -1,9 +1,49 @@
+from copy import deepcopy
 import unittest
 
 from normalize_catalogs import normalize
 
 
 class NormalizeChecks(unittest.TestCase):
+    def test_microwire_adapter_and_pinless_i2c_device(self):
+        records = [dict(model="_93C46_8bits", manufacturer="Generic", family=family,
+                        parameters=dict(adapt="adap93C", size="128")) for family in ("I2C", "Microwire")]
+        records.append(dict(model="_24C00", manufacturer="Generic", family="I2C",
+                            parameters=dict(size="16", page="1", addrtype="1")))
+        microwire, eeprom = normalize([], [dict(format="neo-encrypted-xml", records=records)])
+        self.assertEqual(microwire["bus"], "MICROWIRE")
+        self.assertNotIn("i2cRead", microwire)
+        self.assertEqual(eeprom["i2cRead"]["wordAddressBits"], 4)
+        self.assertEqual(eeprom["i2cRead"]["pinAddressBits"], 0)
+
+    def test_preserves_reviewed_bus_classification(self):
+        for model, bus, old_bus in [("AT45DB041D", "SPI_DATAFLASH", "SPI Flash NOR"),
+                                    ("M95M02", "SPI_EEPROM", "SPI Flash NOR"),
+                                    ("FM25640", "SPI_FRAM", "SPI EEPROM"),
+                                    ("MR25H256", "SPI_MRAM", "SPI_F-RAM"),
+                                    ("FM24CL64", "I2C_FRAM", "I2C"),
+                                    ("ST25C16", "I2C_EEPROM", "SPI EEPROM")]:
+            with self.subTest(model=model):
+                chip = dict(key="reviewed-chip", model=model, bus=bus,
+                            source=[dict(kind="datasheet", location="https://example.org/datasheet.pdf")])
+                catalogs = [dict(format="chiplist-xml", records=[dict(model=model, manufacturer="Test",
+                                family=old_bus, parameters={})])]
+                self.assertEqual(normalize([chip], catalogs), [chip])
+
+    def test_preserves_datasheet_selection_entry(self):
+        chip = dict(key="reviewed-w25x10", manufacturer="Winbond", model="W25X10", bus="SPI_NOR",
+                    idMatch=[dict(value="EF3011", mask="FFFFFF")],
+                    geometry=dict(capacityBytes=131072, pageBytes=256), voltageMv=dict(selected=3300), clockHz=1000000,
+                    source=[dict(kind="source-code", location="https://github.com/flashrom/flashrom"),
+                            dict(kind="datasheet", location="https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25X10%2C20%2C40%2C80.pdf")])
+        catalogs = [dict(format="chiplist-xml", records=[dict(manufacturer="WINBOND", model="w25x10", family="SPI",
+                         parameters=dict(id="ABCDEF", size="1048576", page="16", vcc="5.0"))])]
+        original = deepcopy(chip)
+        for imported in ([], catalogs):
+            with self.subTest(imported=bool(imported)):
+                self.assertEqual(normalize([chip], imported), [original])
+                self.assertEqual(chip, original)
+
     def test_flashrom_programmer_placeholder_is_not_a_chip(self):
         placeholder = dict(key="prog-opaque-flash-chip", model="Opaque flash chip", bus="PROG")
         catalogs = [dict(format="flashrom-compiled", records=[

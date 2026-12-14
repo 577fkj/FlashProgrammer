@@ -31,6 +31,8 @@ def apply(chips):
                             registers.append(dict(name=name, bits=bits, writable=name != "lock"))
                 features["avr"] = dict(eepromBytes=int(entry.get("sizeep", "0")),
                     eepromPageBytes=int(entry.get("pageep", "1")), clockHz=[468750, 937500, 1875000], registers=registers)
+                if "avr" in chip.get("features", {}) and any(s["kind"] == "datasheet" for s in chip.get("source", [])):
+                    features["avr"] = chip["features"]["avr"]
         if bus == "MCU" and model in ("N76E003", "N76E616", "N76E885"):
             config_bits = [
                 ["", "LOCK", "PWM", "", "OCD", "RST", "", "BOOT"],

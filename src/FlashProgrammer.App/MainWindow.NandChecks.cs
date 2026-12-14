@@ -47,8 +47,8 @@ public partial class MainWindow
             }
             else if (kind == SpiTransferKind.CommandRead && output.Length == 4 && output[0] == 0x03)
             {
-                if (output[1] == 0x08 && output[2] == 0 && inputLength == 1)
-                    return Task.FromResult(new byte[] { 0xFF });
+                if (output[1] == 0x08 && output[2] == 0 && inputLength == 2)
+                    return Task.FromResult(new byte[] { 0xFF, 0xFF });
                 int address = page * 2048 + (output[1] << 8) + output[2];
                 cacheRanges.Add((address, inputLength));
                 response = Enumerable.Range(0, inputLength).Select(i => (byte)(address + i)).ToArray();

@@ -235,8 +235,15 @@ internal static class NorProgramChecks
             parameters["readOpcode"] = "13";
             parameters["programOpcode"] = "12";
             string[] eraseOpcodes = ["21", "5C", "DC"];
-            foreach (JsonNode? chip in root["chips"]!.AsArray().Where(item => item!["bus"]!.GetValue<string>() == "SPI_NOR"))
+            foreach (JsonNode? chip in root["chips"]!.AsArray().Where(item =>
+                item!["bus"]!.GetValue<string>() == "SPI_NOR" && item["profile"] is not null))
             {
+                if (chip!["norStatusEditor"] is not null)
+                {
+                    chip.AsObject().Remove("norStatus");
+                    chip.AsObject().Remove("norStatusEditor");
+                    chip.AsObject().Remove("statusRegisters");
+                }
                 JsonNode geometry = chip!["geometry"]!;
                 geometry["capacityBytes"] = 32L << 20;
                 foreach (JsonNode erase in geometry["eraseTypes"]!.AsArray().Select(item => item!))

@@ -13,16 +13,35 @@ public static class CatalogChecks
     public static void Run(string catalogPath)
     {
         ChipCatalog catalog = Load(catalogPath);
+        AvrChipOptions Avr(string model) => catalog.SelectableChips.Single(c => c.Model == model).AvrOptions!;
+        byte FuseMask(string model, string name) => AvrProgrammer.WritableMask(Avr(model).Registers.Single(r => r.Name == name));
+        Require(Avr("ATtiny13").EepromWriteDelayMs == 10 && Avr("ATmega128RFA1").EepromWriteDelayMs == 13 &&
+            Avr("ATmega2564RFR2").EepromWriteDelayMs == 13, "AVR EEPROM delay accounts for the device write cycle");
+        Require(FuseMask("ATtiny13", "low") == 0x7F && FuseMask("ATmega16HVB", "low") == 0xDC &&
+            FuseMask("ATmega128RFR2", "ext") == 0x07 && FuseMask("AT90S4433", "lock") == 0,
+            "AVR ISP preserves protected oscillator, SPI enable, reserved and lock bits");
         Require(catalog.Chips.Count == 18 && catalog.ProfileCount == 5, "catalog contains eighteen reviewed records and five implemented protocols");
-        Require(catalog.SelectableChips.Count == 3206 &&
+        Require(!new SpiNandBlockMarker(0, 0xFF, 0xFF, 0xFF, 0).IsBad &&
+            new SpiNandBlockMarker(0, 0xFF, 0xFF, 0, 0).IsBad, "W25N01GV Rev R also checks the second spare marker");
+        try
+        {
+            JsonSerializer.Deserialize<SpiNandBlockMarker>("""{"Block":0,"Main0":255,"Spare0":255,"EccStatus":0}""");
+            throw new Exception("Accepted a NAND marker without the second spare byte.");
+        }
+        catch (JsonException) { }
+        Require(catalog.SelectableChips.Count == 3185 &&
             catalog.SelectableChips.Take(catalog.Chips.Count).SequenceEqual(catalog.Chips) &&
             catalog.SelectableChips.Select(c => c.Key).Distinct().Count() == catalog.SelectableChips.Count &&
             catalog.SelectableChips.Select(c => (c.Bus, c.Model.Trim().ToUpperInvariant())).Distinct().Count() == catalog.SelectableChips.Count,
             "the chip array contains unique models and keys with programming profiles first");
         Require(!catalog.SelectableChips.Any(c => c.Bus == "PROG" || c.Key == "prog-opaque-flash-chip"),
             "selectable models contain only chip entries");
+        Require(catalog.SelectableChips.Single(c => c.Model == "_93C46_8bits").Bus == "MICROWIRE",
+            "93C46 is a single Microwire selection even when listed under two source buses");
+        Require(catalog.SelectableChips.Single(c => c.Model == "_24C00").I2cEepromProtocol is
+            { WordAddressBits: 4, BankAddressBits: 0, PinAddressBits: 0 }, "24C00 ignores all three chip-select bits");
         foreach (string bus in new[] { "SPI_NOR", "SPI_NAND", "I2C_EEPROM", "SPI_EEPROM", "MICROWIRE",
-            "SPI_DATAFLASH", "SPI_FRAM", "I2C_FRAM", "AVR", "MCU", "PARALLEL", "LPC", "FWH", "LPC_FWH", "SPI_STACK" })
+            "SPI_DATAFLASH", "SPI_FRAM", "SPI_MRAM", "I2C_FRAM", "AVR", "MCU", "PARALLEL", "LPC", "FWH", "LPC_FWH", "SPI_STACK" })
             Require(catalog.SelectableChips.Any(c => c.IsImported && c.Bus == bus), bus + " imported models are selectable");
         ChipEntry importedNor = catalog.SelectableChips.Single(c => c.IsImported && c.Model == "MX25L6433F");
         Require(importedNor.Manufacturer == "MACRONIX" && importedNor.IdText == "C22017" &&
@@ -65,6 +84,8 @@ public static class CatalogChecks
         var root = JsonNode.Parse(File.ReadAllText(catalogPath))!.AsObject();
         JsonObject selectionFixture = root["chips"]!.AsArray().First(chip => chip!["profile"] is null)!.DeepClone().AsObject();
         JsonObject i2cFixture = root["chips"]!.AsArray().First(chip => chip!["i2cRead"] is not null)!.DeepClone().AsObject();
+        JsonObject avrFixture = root["chips"]!.AsArray().Single(chip => chip!["model"]!.GetValue<string>() == "ATmega128RFA1")!.DeepClone().AsObject();
+        JsonObject sourcedSelectionFixture = root["chips"]!.AsArray().Single(chip => chip!["model"]!.GetValue<string>() == "GPR25L161B")!.DeepClone().AsObject();
         Require(root["chips"]!.AsArray().Count == catalog.SelectableChips.Count,
             "every selectable model is declared directly in the chip array");
         // Keep mutation fixtures focused on the original protocol representatives; additions are checked above.
@@ -105,6 +126,15 @@ public static class CatalogChecks
         Require(catalog.MatchNorJedecId([0xEF, 0x40, 0x16]).Count == 0 &&
             catalog.Match(w25q32.ProfileName, [0xEF, 0x40, 0x16]).Count == 0,
             "shared EF4016 never auto-selects the manually selected W25Q32BV entry");
+        NorStatusProfile gd80Status = NorStatusProfile.FromCatalog(catalog, catalog.Chips.Single(chip => chip.Model == "GD25Q80C"));
+        Require(gd80Status.EditorProtocol.Idle2Mask == 0x80, "GD25Q80C status writes require SUS to be clear");
+        foreach (var (key, mask) in new (string, byte)[] { ("HPF", 0x20), ("SUS", 0x80) })
+        {
+            NorStatusRegisterDescriptor register = gd80Status.Registers[1];
+            NorStatusFieldDescriptor field = register.Fields.Single(field => field.Key == key);
+            Require(field.Mask == mask && !field.Editable && !field.OneTimeProgrammable &&
+                (register.ReadOnlyMask & mask) == mask, "GD25Q80C " + key + " remains read-only");
+        }
         Require(catalog.Match(norProfile, Array.Empty<byte>()).Count == 0, "wrong response length must not match");
         Require(catalog.Match(norProfile, new byte[response.Length]).Count == 0, "floating zero response must not match");
         Require(catalog.Match(norProfile, Enumerable.Repeat((byte)255, response.Length).ToArray()).Count == 0, "floating FF response must not match");
@@ -169,6 +199,12 @@ public static class CatalogChecks
                 withSelection.Chips.Count == profilesOnly.Chips.Count &&
                 withSelection.MatchNorJedecId(Convert.FromHexString(selection.IdText)).All(chip => chip.Key != selection.Key),
                 "selection metadata never becomes an executable or auto-detected programming profile");
+            ChipCatalog withSourcedSelection = Good(c => c["chips"]!.AsArray().Add(sourcedSelectionFixture.DeepClone()));
+            ChipEntry sourcedSelection = withSourcedSelection.SelectableChips.Single(chip => chip.Model == "GPR25L161B");
+            Require(sourcedSelection.IsImported && !sourcedSelection.WritesAllowed && sourcedSelection.IdText == "C22015" &&
+                sourcedSelection.CapacityBytes == 2097152 && sourcedSelection.PageBytes == 256 &&
+                withSourcedSelection.Chips.Count == profilesOnly.Chips.Count,
+                "datasheet references are accepted on selection metadata without creating a programming profile");
             ChipCatalog withI2c = Good(c => c["chips"]!.AsArray().Add(i2cFixture.DeepClone()));
             ChipEntry i2cSelection = withI2c.SelectableChips.Single(chip => chip.Key == i2cFixture["key"]!.GetValue<string>());
             Require(i2cSelection.I2cEepromProtocol is { BankBitsLow: true } && i2cSelection.WritesAllowed &&
@@ -193,6 +229,52 @@ public static class CatalogChecks
                     c["chips"]!.AsArray().Add(chip);
                 });
             BadSelection("unknown selection field", chip => chip["parameters"] = new JsonObject());
+            foreach (int delay in new[] { 9, 1001 })
+                BadSelection("AVR EEPROM delay out of bounds", chip => chip["features"]!["avr"]!["eepromWriteDelayMs"] = delay, avrFixture);
+            BadSelection("empty selection sources", chip => chip["source"] = new JsonArray(), sourcedSelectionFixture);
+            BadSelection("selection sources require a datasheet", chip => chip["source"]![0]!["kind"] = "source-code", sourcedSelectionFixture);
+            BadSelection("selection source kind is required", chip => chip["source"]![0]!.AsObject().Remove("kind"), sourcedSelectionFixture);
+            foreach (string field in new[] { "details", "location" })
+                foreach (string value in new[] { "", "  " })
+                    BadSelection("empty selection source " + field, chip => chip["source"]![0]![field] = value, sourcedSelectionFixture);
+            BadSelection("unknown selection source field", chip => chip["source"]![0]!["unexpected"] = true, sourcedSelectionFixture);
+            JsonObject readOnlyStatusFixture = sourcedSelectionFixture.DeepClone().AsObject();
+            JsonObject readOnlyStatus = readOnlyStatusFixture["statusRegisters"]!.AsObject();
+            readOnlyStatus["writeCommands"] = new JsonArray();
+            foreach (JsonNode? register in readOnlyStatus["registers"]!.AsArray())
+            {
+                register!["readOnlyMask"] = "FF";
+                register["editableMask"] = "00";
+                register["oneTimeMask"] = "00";
+            }
+            ChipCatalog withReadOnlyStatus = Good(c => c["chips"]!.AsArray().Add(readOnlyStatusFixture.DeepClone()));
+            NorStatusProfile readOnlyStatusProfile = NorStatusProfile.FromCatalog(withReadOnlyStatus,
+                withReadOnlyStatus.SelectableChips.Single(chip => chip.Key == sourcedSelection.Key));
+            Require(!readOnlyStatusProfile.CanWriteProtection &&
+                readOnlyStatusProfile.Registers.All(register => register.ReadOnlyMask == 0xFF),
+                "read-only status registers require no write command");
+            BadSelection("read-only status cannot declare editable bits", chip =>
+            {
+                chip["statusRegisters"]!["registers"]![0]!["readOnlyMask"] = "FB";
+                chip["statusRegisters"]!["registers"]![0]!["editableMask"] = "04";
+            }, readOnlyStatusFixture);
+            JsonObject documentationStatusFixture = readOnlyStatusFixture.DeepClone().AsObject();
+            documentationStatusFixture["statusRegisters"]!["protocol"] = "datasheet-only";
+            ChipCatalog documentationStatusCatalog = Good(c => c["chips"]!.AsArray().Add(documentationStatusFixture.DeepClone()));
+            try
+            {
+                _ = NorStatusProfile.FromCatalog(documentationStatusCatalog,
+                    documentationStatusCatalog.SelectableChips.Single(chip => chip.Key == sourcedSelection.Key));
+                throw new Exception("datasheet-only status execution accepted");
+            }
+            catch (NotSupportedException) { }
+            BadSelection("datasheet-only status cannot declare writes", chip =>
+                chip["statusRegisters"]!["writeCommands"] = new JsonArray(
+                    new JsonObject { ["command"] = "01", ["registers"] = new JsonArray(0) }), documentationStatusFixture);
+            BadSelection("datasheet-only status requires a datasheet", chip =>
+                chip["statusRegisters"]!["source"] = "imported", documentationStatusFixture);
+            Bad("GD25Q80C cannot omit the suspend check", c => c["chips"]!.AsArray()
+                .Single(chip => chip!["model"]!.GetValue<string>() == "GD25Q80C")!["norStatusEditor"]!["idle2Mask"] = "00");
             BadSelection("negative selection capacity", chip => chip["geometry"]!["capacityBytes"] = -1);
             BadSelection("selection voltage", chip => chip["voltageMv"]!["selected"] = 999);
             BadSelection("selection ID mask", chip => chip["idMatch"]![0]!["mask"] = "00");
@@ -200,6 +282,7 @@ public static class CatalogChecks
             BadSelection("incomplete programming profile", chip => chip["profile"] = norProfile);
             BadSelection("I2C read bus", chip => chip["bus"] = "SPI_NOR", i2cFixture);
             BadSelection("I2C read capacity", chip => chip["geometry"]!["capacityBytes"] = 17, i2cFixture);
+            BadSelection("I2C missing address bit", chip => chip["i2cRead"]!["pinAddressBits"] = 2, i2cFixture);
             BadSelection("I2C read bank order", chip => chip["i2cRead"]!["bankBitsLow"] = false, i2cFixture);
             BadSelection("I2C read clock", chip => chip["clockHz"] = 2000000, i2cFixture);
             BadValue("unknown profile field", true, "protocolProfiles", norProfile, "unexpected");
@@ -388,7 +471,7 @@ public static class CatalogChecks
             BadValue("NAND overflow", 9007199254740991L, "chips", nand, "geometry", "pagesPerBlock");
             BadValue("OOB overlap", 0, "chips", nand, "nand", "oob", "freeRegions", 0, "offset");
             BadValue("OOB marker not reserved", 2, "chips", nand, "nand", "badBlocks", "markers", 1, "offset");
-            BadValue("W25N01GV OOB marker overclaim", 2, "chips", nand, "nand", "badBlocks", "markers", 1, "length");
+        BadValue("W25N01GV incomplete OOB marker", 1, "chips", nand, "nand", "badBlocks", "markers", 1, "length");
             BadValue("main marker out of bounds", 9007199254740991L, "chips", nand, "nand", "badBlocks", "markers", 0, "offset");
             BadValue("NAND scan page", 9007199254740991L, "chips", nand, "nand", "badBlocks", "scanPages", 0);
             Bad("duplicate NAND scan page", c => c["chips"]![nand]!["nand"]!["badBlocks"]!["scanPages"]!.AsArray().Add(0));
@@ -429,6 +512,8 @@ public static class CatalogChecks
             {
                 c["chips"]![nor]!["idMatch"]![0]!["mask"] = Convert.ToHexString(partialMask);
                 c["chips"]![nor]!["idMatch"]![0]!["value"] = Convert.ToHexString(maskedValue);
+                foreach (string field in new[] { "norStatus", "norStatusEditor", "statusRegisters" })
+                    c["chips"]![nor]!.AsObject().Remove(field);
             });
             Require(masked.Match(norProfile, changedResponse).Count == 1, "matching must apply the mask");
 

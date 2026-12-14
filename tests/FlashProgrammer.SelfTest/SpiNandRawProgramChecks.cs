@@ -37,25 +37,22 @@ internal static class SpiNandRawProgramChecks
         Check(sim.Configuration == 0x98 && sim.ConfigurationWrites.SequenceEqual(new byte[] { 0x88, 0x98 }),
             "ECC is disabled with BUF enabled while preserving unrelated B0 bits, then the original B0 is restored");
         Check(sim.Pages[0].AsSpan().SequenceEqual(image.AsSpan(0, 2112)) && sim.Pages[63].AsSpan().SequenceEqual(image.AsSpan(63 * 2112, 2112)),
-            "raw programming preserves and verifies every OOB byte, including OOB[1]");
+            "raw programming preserves and verifies every OOB byte");
         Check(sim.Calls.Count(call => call.Output[0] == 0xD8) == 1 && sim.Calls.Count(call => call.Output[0] == 0x10) == 64 &&
             sim.Calls.All(call => call.Output.Length + call.InputLength <= 4096),
             "one physical block is erased once and every page is fully programmed in bounded transactions");
 
         var badSourceSim = new RawNandFake();
         map = await CaptureAsync(profile, badSourceSim);
-        byte[] badSource = MakeImage(profile); badSource[2048] = 0;
-        var badSourcePlan = SpiNandRawProgramPlan.Create(profile, map, Binding, Target, 0, 64, Digest(badSource), true);
         badSourceSim.ClearCalls();
-        using (var source = new MemoryStream(badSource, writable: false))
+        foreach (int offset in new[] { 0, 2048, 2049 })
+        {
+            byte[] badSource = MakeImage(profile); badSource[offset] = 0;
+            var badSourcePlan = SpiNandRawProgramPlan.Create(profile, map, Binding, Target, 0, 64, Digest(badSource), true);
+            using var source = new MemoryStream(badSource, writable: false);
             await ExpectAsync<InvalidDataException>(() => SpiNandRawProgrammer.ProgramAsync(badSourcePlan, source, 0, Binding, Target, badSourceSim));
-        Check(badSourceSim.Calls.Count == 0, "source factory marker bytes are rejected before any hardware access");
-
-        var badMainMarkerImage = MakeImage(profile); badMainMarkerImage[0] = 0;
-        var badMainMarkerPlan = SpiNandRawProgramPlan.Create(profile, map, Binding, Target, 0, 64, Digest(badMainMarkerImage), true);
-        using (var source = new MemoryStream(badMainMarkerImage, writable: false))
-            await ExpectAsync<InvalidDataException>(() => SpiNandRawProgrammer.ProgramAsync(badMainMarkerPlan, source, 0, Binding, Target, badSourceSim));
-        Check(badSourceSim.Calls.Count == 0, "raw source main[0] factory marker must remain erased");
+            Check(badSourceSim.Calls.Count == 0, "source factory marker bytes are rejected before any hardware access");
+        }
 
         var targetBadSim = new RawNandFake();
         map = await CaptureAsync(profile, targetBadSim);
@@ -94,11 +91,8 @@ internal static class SpiNandRawProgramChecks
         preexistingPage[2049] = 0x5A;
         oob1TargetSim.Pages[0] = preexistingPage;
         map = await CaptureAsync(profile, oob1TargetSim);
-        Check(map.BadBlockCount == 0, "a non-FF OOB[1] value does not mark the block bad");
-        var oob1TargetPlan = SpiNandRawProgramPlan.Create(profile, map, Binding, Target, 0, 64, Digest(image), true);
-        using (var source = new MemoryStream(image, writable: false))
-            await SpiNandRawProgrammer.ProgramAsync(oob1TargetPlan, source, 0, Binding, Target, oob1TargetSim);
-        Check(oob1TargetSim.Pages[0][2049] == image[2049], "raw restore remains byte-exact for OOB[1] on an otherwise good block");
+        Check(map.BadBlockCount == 1 && map.Markers[0].Spare1 == 0x5A, "OOB[1] alone marks the block bad");
+        Expect<InvalidOperationException>(() => SpiNandRawProgramPlan.Create(profile, map, Binding, Target, 0, 64, Digest(image), true));
 
         var factoryBadSim = new RawNandFake { FactoryBadBlock = 0 };
         map = await CaptureAsync(profile, factoryBadSim);
@@ -125,8 +119,7 @@ internal static class SpiNandRawProgramChecks
         byte[] image = new byte[64 * (int)(profile.PageBytes + profile.Protocol.OobBytes)];
         for (int i = 0; i < image.Length; i++) image[i] = (byte)(i * 31 + i / 2112);
         image[0] = 0xFF;       // Main-area factory marker on the block's first page.
-        image[2048] = 0xFF;    // OOB factory marker; OOB[1] remains caller data.
-        image[2049] = 0x37;
+        image[2048] = image[2049] = 0xFF;
         return image;
     }
 

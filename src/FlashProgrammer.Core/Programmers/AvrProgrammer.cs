@@ -35,7 +35,7 @@ public static class AvrProgrammer
         for (int address = 0; address < image.Length; address++)
         {
             await Command(session, [0xC0, (byte)(address >> 8), (byte)address, image[address]], token).ConfigureAwait(false);
-            await Task.Delay(10, token).ConfigureAwait(false);
+            await Task.Delay(chip.AvrOptions.EepromWriteDelayMs, token).ConfigureAwait(false);
             byte actual = await Command(session, [0xA0, (byte)(address >> 8), (byte)address, 0], token).ConfigureAwait(false);
             if (actual != image[address]) throw new IOException($"AVR EEPROM verification failed at 0x{address:X4}.");
             progress?.Report(address + 1);
@@ -81,7 +81,9 @@ public static class AvrProgrammer
     }
 
     public static byte WritableMask(ControllerRegister register)
-        => register.Writable ? (byte)register.Bits.Select((name, bit) => string.IsNullOrWhiteSpace(name) ? 0 : 1 << bit).Sum() : (byte)0;
+        // Preserve ISP enable, HVB/HVE test oscillator settings and explicitly reserved bits.
+        => register.Writable ? (byte)register.Bits.Select((name, bit) =>
+            string.IsNullOrWhiteSpace(name) || name is "SPIEN" or "OSCSEL0" or "OSCSEL1" or "RESERVED" ? 0 : 1 << bit).Sum() : (byte)0;
 
     private static Task<byte> ReadRegister(AvrIspSession s, string name, CancellationToken token)
         => Command(s, name switch

@@ -41,8 +41,9 @@ internal static partial class CatalogValidator
                 CheckStatusDefinition(status, bus, At(path, "statusRegisters"));
                 if (bus == "SPI_NOR")
                 {
-                    Need(status.GetProperty("protocol").GetString() == (chip.TryGetProperty("norStatusEditor", out JsonElement editor)
-                        ? editor.GetProperty("strategy").GetString() : "catalog-status-v1"),
+                    Need(chip.TryGetProperty("norStatusEditor", out JsonElement editor)
+                        ? status.GetProperty("protocol").GetString() == editor.GetProperty("strategy").GetString()
+                        : status.GetProperty("protocol").GetString() is "catalog-status-v1" or "datasheet-only",
                         At(path, "statusRegisters.protocol"), "status definition and editor must use the same protocol");
                     if (editor.ValueKind == JsonValueKind.Object)
                     {
@@ -68,7 +69,7 @@ internal static partial class CatalogValidator
 
     private static void CheckSelectionChip(JsonElement chip, HashSet<string> keys, string path)
     {
-        Object(chip, path, "key manufacturer model bus idMatch geometry voltageMv clockHz", "i2cRead statusRegisters features");
+        Object(chip, path, "key manufacturer model bus idMatch geometry voltageMv clockHz", "i2cRead statusRegisters features source");
         string key = Name(Text(chip.GetProperty("key"), At(path, "key")), At(path, "key"));
         Need(keys.Add(key), At(path, "key"), $"duplicate chip key '{key}'");
         foreach (string field in Words("manufacturer model bus")) Text(chip.GetProperty(field), At(path, field));
@@ -82,6 +83,7 @@ internal static partial class CatalogValidator
         long voltage = N(chip.GetProperty("voltageMv"), "selected", vp, 0, 5500);
         Need(voltage == 0 || voltage >= 1000, vp, "voltage must be unknown or at least 1000 mV");
         N(chip, "clockHz", path, 0, 100000000);
+        if (chip.TryGetProperty("source", out _)) CheckSources(chip, path);
         int index = 0;
         foreach (JsonElement match in Items(chip.GetProperty("idMatch"), At(path, "idMatch")))
         {
@@ -99,7 +101,8 @@ internal static partial class CatalogValidator
             N(read, "baseAddress7Bit", rp, 0x50, 0x50);
             long width = N(read, "wordAddressBytes", rp, 1, 2), bits = N(read, "wordAddressBits", rp, 4, 16);
             long banks = N(read, "bankAddressBits", rp, 0, 3), pins = N(read, "pinAddressBits", rp, 0, 3);
-            Need(bits <= width * 8 && banks + pins == 3 && capacity <= 65536 &&
+            bool ignoresAddressPins = capacity == 16 && banks == 0 && pins == 0;
+            Need(bits <= width * 8 && (banks + pins == 3 || ignoresAddressPins) && capacity <= 65536 &&
                 capacity == 1L << (int)(bits + banks), rp, "I2C address capacity mismatch");
             Is(read.GetProperty("writeCompletion"), At(rp, "writeCompletion"), "ack-poll");
             N(read, "writeCycleTimeoutMs", rp, 1, 1000);
@@ -302,15 +305,6 @@ internal static partial class CatalogValidator
                 editor.GetProperty("strategy").GetString() == norStatus.GetProperty("strategy").GetString(),
                 sp, "protection and editor protocols must use the same strategy");
         }
-        if (chip.TryGetProperty("norStatusEditor", out JsonElement statusEditor))
-        {
-            CheckNorStatusEditor(statusEditor, chip, path);
-            Need(p.GetProperty("addressStrategy").GetString() == "3-byte" &&
-                p.GetProperty("readOpcode").GetString() == "03" && p.GetProperty("programOpcode").GetString() == "02" &&
-                p.GetProperty("readStatusOpcode").GetString() == "05" && p.GetProperty("busyMask").GetString() == "01" &&
-                p.GetProperty("welMask").GetString() == "02", At(path, "norStatusEditor"),
-                "typed status protocol requires its declared three-byte NOR command layout");
-        }
         string profilePath = At("$.protocolProfiles", name);
         HashSet<byte> protocolOpcodes = bus is "I2C_EEPROM" or "SPI_EEPROM" or "MICROWIRE"
             ? new HashSet<byte>()
@@ -320,6 +314,15 @@ internal static partial class CatalogValidator
         Object(g, gp, "capacityBytes pageBytes eraseTypes" + (bus == "SPI_NAND" ? " pagesPerBlock blocksPerDie dieCount planesPerDie" : ""));
         long capacity = N(g, "capacityBytes", gp), page = N(g, "pageBytes", gp);
         Need(capacity % page == 0, gp, "capacity must be a multiple of page size");
+        if (chip.TryGetProperty("norStatusEditor", out JsonElement statusEditor))
+        {
+            CheckNorStatusEditor(statusEditor, chip, path);
+            Need(p.GetProperty("addressStrategy").GetString() == "3-byte" &&
+                p.GetProperty("readOpcode").GetString() == "03" && p.GetProperty("programOpcode").GetString() == "02" &&
+                p.GetProperty("readStatusOpcode").GetString() == "05" && p.GetProperty("busyMask").GetString() == "01" &&
+                p.GetProperty("welMask").GetString() == "02", At(path, "norStatusEditor"),
+                "typed status protocol requires its declared three-byte NOR command layout");
+        }
         JsonElement[] erases = Items(g.GetProperty("eraseTypes"), At(gp, "eraseTypes"), bus is "I2C_EEPROM" or "SPI_EEPROM" or "MICROWIRE" ? 0 : 1);
         var sizes = new HashSet<long>();
         var opcodes = new HashSet<byte>();
@@ -389,6 +392,11 @@ internal static partial class CatalogValidator
         if (manual) N(times, "writeCycle", tp, 1, 1000);
         else N(times, "program", tp, 1, 60000);
         if (bus == "SPI_NAND") { N(times, "pageRead", tp, 1, 10000); N(times, "reset", tp, 1, 10000); }
+        CheckSources(chip, path);
+    }
+
+    private static void CheckSources(JsonElement chip, string path)
+    {
         bool datasheet = false;
         JsonElement[] sources = Items(chip.GetProperty("source"), At(path, "source"), 1);
         for (int i = 0; i < sources.Length; i++)
@@ -422,7 +430,7 @@ internal static partial class CatalogValidator
             ep, "write mode and target confirmation must match the status protocol");
         N(editor, "writeTimeoutMs", ep, 1, 60000);
         Is(editor.GetProperty("idle1Mask"), ep, "03");
-        Is(editor.GetProperty("idle2Mask"), ep, bp4 ? "00" : "80");
+        Is(editor.GetProperty("idle2Mask"), ep, "80");
         Is(editor.GetProperty("idle3Mask"), ep, "00");
         JsonElement[] rules = Items(editor.GetProperty("forbiddenWrites"), At(ep, "forbiddenWrites"));
         Need(rules.Length == (volatileWrite ? 0 : 1), ep, "status-lock restrictions must match the protocol");
@@ -457,7 +465,8 @@ internal static partial class CatalogValidator
                    ("BP", "BP[2:0]", "1C", true, false), ("WEL", "WEL", "02", false, false), ("BUSY", "BUSY", "01", false, false)]);
             CheckEditorRegister(registers[1], ep, 1, "SR2", "35", bp4 ? "B8" : "84", "43", bp4 ? "04" : "38", bp4
                 ? [("CMP", "CMP", "40", true, false), ("QE", "QE", "02", true, false),
-                   ("SRP1", "SRP1", "01", true, false), ("LB", "LB (OTP)", "04", false, true)]
+                   ("SRP1", "SRP1", "01", true, false), ("LB", "LB (OTP)", "04", false, true),
+                   ("HPF", "HPF", "20", false, false), ("SUS", "SUS", "80", false, false)]
                 : [("SUS", "SUS", "80", false, false), ("CMP", "CMP", "40", true, false),
                    ("LB", "LB[3:1] (OTP)", "38", false, true), ("QE", "QE", "02", true, false), ("SRP1", "SRP1", "01", true, false)]);
             if (!bp4) Need(chip.TryGetProperty("manualIdSelection", out JsonElement manual) && manual.ValueKind == JsonValueKind.True,
@@ -606,8 +615,8 @@ internal static partial class CatalogValidator
             Need(markers.Add((area, start, length)), mp, "duplicate bad-block marker");
         }
         if (n.TryGetProperty("programming", out _))
-            Need(markers.SetEquals(new[] { ("main", 0L, 1L), ("oob", 0L, 1L) }), At(bp, "markers"),
-                "the W25N01GV marker layout is main[0] and OOB[0] only");
+            Need(markers.SetEquals(new[] { ("main", 0L, 1L), ("oob", 0L, 2L) }), At(bp, "markers"),
+                "the W25N01GV marker layout is main[0] and OOB[0..1]");
         Is(bad.GetProperty("erasedByte"), At(bp, "erasedByte"), "FF");
         Is(bad.GetProperty("writePolicy"), At(bp, "writePolicy"), "abort-on-bad-block");
         JsonElement lut = bad.GetProperty("lut");

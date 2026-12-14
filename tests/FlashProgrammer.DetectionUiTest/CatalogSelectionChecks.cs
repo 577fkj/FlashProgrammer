@@ -11,7 +11,7 @@ internal static partial class Program
     {
         var buses = (ComboBox)main.FindName("BusList");
         var models = (ComboBox)main.FindName("ChipList");
-        Check(catalog.SelectableChips.Count == 3206 && buses.Items.Count == 17, "all normalized models and types are available offline");
+        Check(catalog.SelectableChips.Count == 3185 && buses.Items.Count == 19, "all normalized models and types are available offline");
         Check(!buses.Items.Contains("PROG"), "type selector contains only chip types");
         ChipEntry target = catalog.SelectableChips.Single(chip => chip.Model == "MX25L6433F");
         buses.SelectedItem = target.TypeName;

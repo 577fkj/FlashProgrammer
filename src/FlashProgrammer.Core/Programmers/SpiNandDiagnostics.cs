@@ -63,8 +63,8 @@ public static class SpiNandDiagnostics
                 int page = block * profile.Protocol.PagesPerBlock;
                 await bus.WriteAsync([0x13, (byte)(page >> 16), (byte)(page >> 8), (byte)page], token).ConfigureAwait(false);
                 await bus.WaitReadyAsync(token).ConfigureAwait(false);
-                byte[] marker = await bus.ReadAsync([0x03, 0x08, 0, 0], 1, token).ConfigureAwait(false);
-                markers[block] = new(block, 0xFF, marker[0], 0);
+                byte[] marker = await bus.ReadAsync([0x03, 0x08, 0, 0], 2, token).ConfigureAwait(false);
+                markers[block] = new(block, 0xFF, marker[0], marker[1], 0);
                 progress?.Report(block + 1);
             }
             return SpiNandBadBlockMap.CreateCurrent(profile, deviceBinding, markers);
@@ -146,8 +146,8 @@ public static class SpiNandDiagnostics
             int blockPage = (int)(segment.DeviceAddress / plan.Profile.BlockBytes * plan.Profile.Protocol.PagesPerBlock);
             await bus.WriteAsync([0x13, 0, (byte)(blockPage >> 8), (byte)blockPage], token).ConfigureAwait(false);
             await bus.WaitReadyAsync(token).ConfigureAwait(false);
-            byte[] marker = await bus.ReadAsync([0x03, 0x08, 0, 0], 1, token).ConfigureAwait(false);
-            if (marker[0] != 0xFF) throw new IOException("A mapped NAND block now has a bad-block spare marker; the fixed logical plan stops without skipping or changing addresses.");
+            byte[] marker = await bus.ReadAsync([0x03, 0x08, 0, 0], 2, token).ConfigureAwait(false);
+            if (marker[0] != 0xFF || marker[1] != 0xFF) throw new IOException("A mapped NAND block now has a bad-block spare marker; the fixed logical plan stops without skipping or changing addresses.");
             long baseCompleted = completed;
             var segmentProgress = progress is null ? null : new ForwardProgress(value => progress.Report(baseCompleted + value));
             SpiNandReadResult result;

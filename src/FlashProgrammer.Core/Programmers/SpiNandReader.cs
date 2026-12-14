@@ -151,8 +151,8 @@ public static class SpiNandReader
                     long firstPage = block * 64;
                     await bus.WriteAsync([0x13, (byte)(firstPage >> 16), (byte)(firstPage >> 8), (byte)firstPage], token).ConfigureAwait(false);
                     await bus.WaitReadyAsync(token).ConfigureAwait(false);
-                    byte[] marker = await bus.ReadAsync([0x03, 0x08, 0, 0], 1, token).ConfigureAwait(false);
-                    if (marker[0] != 0xFF) throw new IOException($"NAND block {block} has a bad-block marker.");
+                    byte[] marker = await bus.ReadAsync([0x03, 0x08, 0, 0], 2, token).ConfigureAwait(false);
+                    if (marker[0] != 0xFF || marker[1] != 0xFF) throw new IOException($"NAND block {block} has a bad-block marker.");
                     checkedBlock = block;
                 }
                 await bus.WriteAsync([profile.Protocol.PageReadOpcode,

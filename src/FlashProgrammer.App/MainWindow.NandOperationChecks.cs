@@ -51,8 +51,8 @@ public partial class MainWindow
                     0xA5 => new byte[count],
                     0x03 when count == 2112 => pages.TryGetValue(page, out byte[]? rawPage) && rawPage.Length == 2112
                         ? rawPage.ToArray() : Enumerable.Repeat((byte)0xFF, count).ToArray(),
-                    0x03 when output[1] == 0x08 && count == 1 =>
-                        [pages.TryGetValue(page, out byte[]? markedPage) && markedPage.Length == 2112 ? markedPage[2048] : (byte)0xFF],
+                    0x03 when output[1] == 0x08 && count == 2 =>
+                        pages.TryGetValue(page, out byte[]? markedPage) && markedPage.Length == 2112 ? markedPage[2048..2050] : [0xFF, 0xFF],
                     0x03 => Enumerable.Range((output[1] << 8) | output[2], count)
                         .Select(column => column < 2048 && pages.TryGetValue(page, out byte[]? bytes) ? bytes[column] : (byte)0xFF).ToArray(),
                     _ => throw new IOException("Unexpected NAND read command.")

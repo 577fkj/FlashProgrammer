@@ -121,7 +121,7 @@ internal static class ControllerFeatureChecks
         check((await AvrProgrammer.ReadRegistersAsync(avr, isp.Session)).SequenceEqual(desired) && isp.Commands.Any(c => c[0] == 0xAC && c[1] == 0xA0), "AVR configured fuse write and verification");
         int commands = isp.Commands.Count;
         check(await ThrowsAsync<IOException>(() => AvrProgrammer.WriteRegistersAsync(avr, isp.Session, fuses, desired)) && isp.Commands.Skip(commands).All(c => c[0] != 0xAC), "AVR rejects stale fuse snapshot before writing");
-        ChipEntry lockChip = catalog.SelectableChips.First(c => c.Model == "AT90S1200");
+        ChipEntry lockChip = catalog.SelectableChips.First(c => c.Model == "AT90S4433");
         var lockIsp = new AvrMemory(lockChip);
         fuses = await AvrProgrammer.ReadRegistersAsync(lockChip, lockIsp.Session); desired = (byte[])fuses.Clone(); desired[0] ^= 2;
         check(await ThrowsAsync<InvalidOperationException>(() => AvrProgrammer.WriteRegistersAsync(lockChip, lockIsp.Session, fuses, desired)), "AVR lock register remains read-only");

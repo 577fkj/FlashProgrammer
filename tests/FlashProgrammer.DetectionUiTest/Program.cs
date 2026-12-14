@@ -760,10 +760,10 @@ internal static partial class Program
                 else if (output[0] == 0x03)
                 {
                     int column = output[1] << 8 | output[2];
-                    if (column == 2048 && inputLength == 1)
+                    if (column == 2048 && inputLength == 2)
                     {
                         BeforeNandMarkerRead?.Invoke(); token.ThrowIfCancellationRequested();
-                        result = [NandPage / 64 == NandBadBlock ? (byte)0 : (byte)0xFF];
+                        result = [0xFF, NandPage / 64 == NandBadBlock ? (byte)0 : (byte)0xFF];
                     }
                     else
                     {

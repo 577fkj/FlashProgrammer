@@ -37,6 +37,20 @@ class NeoFeatureTests(unittest.TestCase):
             if f["byteReadWrite"]:
                 self.assertTrue("profile" in chip or "i2cRead" in chip)
 
+    def test_datasheet_avr_options_are_retained(self):
+        chip = copy.deepcopy(next(c for c in self.chips if c["model"] == "ATmega328P"))
+        chip["source"] = [dict(kind="datasheet", location="https://example.com/ATmega328P.pdf")]
+        options = chip["features"]["avr"]
+        options.update(eepromBytes=512, eepromPageBytes=1, registers=[
+            dict(name="low", bits=["SPIEN"] + [""] * 7, writable=False)])
+        expected = copy.deepcopy(options)
+        apply([chip])
+        self.assertEqual(chip["features"]["avr"], expected)
+        chip.pop("source")
+        apply([chip])
+        self.assertEqual(chip["features"]["avr"]["eepromBytes"], 1024)
+        self.assertEqual([r["name"] for r in chip["features"]["avr"]["registers"]], ["low", "high", "ext", "lock"])
+
     def test_model_specific_mcu_config(self):
         for model, brownout_bits in (("N76E003", 2), ("N76E616", 2), ("N76E885", 3)):
             chip = next(c for c in self.chips if c["model"] == model)

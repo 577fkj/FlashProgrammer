@@ -40,6 +40,8 @@ def definition(chip, tree):
         return dict(source="Datasheet", model=chip["model"], match="model", regtype=3 if len(registers) == 3 else 2,
                     registers=registers, writeCommands=[dict(command=chip["norStatusEditor"]["writeOpcode"], registers=[0, 1])],
                     protocol=chip["norStatusEditor"]["strategy"])
+    if chip.get("statusRegisters", {}).get("source") == "Datasheet":
+        return chip["statusRegisters"]
     nand = chip["bus"] == "SPI_NAND"
     if chip["bus"] == "SPI_EEPROM":
         records = list(tree.find("EEPROM/EEP95"))

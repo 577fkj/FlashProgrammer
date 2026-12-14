@@ -6,19 +6,19 @@ internal static partial class CatalogValidator
 {
     private static void CheckStatusDefinition(JsonElement value, string bus, string path)
     {
-        Need(bus is "SPI_NOR" or "SPI_NAND" or "SPI_EEPROM", path, "status definitions require an SPI memory bus");
+        Need(bus is "SPI_NOR" or "SPI_NAND" or "SPI_EEPROM" or "SPI_FRAM", path, "status definitions require an SPI memory bus");
         Object(value, path, "source model match regtype registers writeCommands", "protocol");
         if (bus == "SPI_NOR")
         {
             Need(value.TryGetProperty("protocol", out _), At(path, "protocol"), "NOR status protocol is required");
             Choice(value.GetProperty("protocol"), At(path, "protocol"), "catalog-status-v1",
-                "w25q64jv-iq-volatile-v1", "gd25q80c-status-v1", "w25q32bv-status-v1");
+                "w25q64jv-iq-volatile-v1", "gd25q80c-status-v1", "w25q32bv-status-v1", "datasheet-only");
         }
         Text(value.GetProperty("source"), At(path, "source"));
         Text(value.GetProperty("model"), At(path, "model"));
         Choice(value.GetProperty("match"), At(path, "match"), "id", "model", "manufacturer-default", "default");
         long kind = N(value, "regtype", path, 0, 10);
-        Need(bus == "SPI_NAND" ? kind == 10 : bus == "SPI_EEPROM" ? kind == 0 : kind is >= 1 and <= 8,
+        Need(bus == "SPI_NAND" ? kind == 10 : bus is "SPI_EEPROM" or "SPI_FRAM" ? kind == 0 : kind is >= 1 and <= 8,
             path, "register category does not match the bus");
         var indices = new HashSet<long>();
         foreach (JsonElement register in Items(value.GetProperty("registers"), At(path, "registers"), 1))
@@ -54,7 +54,7 @@ internal static partial class CatalogValidator
         }
         Need(indices.Contains(0), path, "the first register is required");
         int count = 0;
-        foreach (JsonElement write in Items(value.GetProperty("writeCommands"), At(path, "writeCommands"), 1))
+        foreach (JsonElement write in Items(value.GetProperty("writeCommands"), At(path, "writeCommands")))
         {
             Need(++count <= 3, path, "at most three write commands are supported");
             Object(write, path, "command registers");
@@ -66,5 +66,13 @@ internal static partial class CatalogValidator
                 Need(targets.Add(target), path, "duplicate write register index");
             }
         }
+        Need(count != 0 || value.GetProperty("registers").EnumerateArray().All(register =>
+            !register.TryGetProperty("editableMask", out var mask) || Octet(mask, path) == 0),
+            path, "read-only status definitions cannot declare editable bits");
+        if (bus == "SPI_NOR" && value.GetProperty("protocol").GetString() == "datasheet-only")
+            Need(value.GetProperty("source").GetString() == "Datasheet" && count == 0 &&
+                value.GetProperty("registers").EnumerateArray().All(register =>
+                    register.TryGetProperty("readOnlyMask", out var mask) && Octet(mask, path) == 0xFF),
+                path, "datasheet-only definitions require read-only permissions and no write commands");
     }
 }

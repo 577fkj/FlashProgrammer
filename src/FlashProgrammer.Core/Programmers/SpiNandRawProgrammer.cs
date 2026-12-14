@@ -246,7 +246,7 @@ public static class SpiNandRawProgrammer
             token.ThrowIfCancellationRequested();
             snapshot.Position = (long)(target.FirstDevicePage - plan.FirstDevicePage) * plan.RawPageBytes;
             await snapshot.ReadExactlyAsync(firstPage, token).ConfigureAwait(false);
-            if (firstPage[0] != 0xFF || firstPage[2048] != 0xFF)
+            if (firstPage[0] != 0xFF || firstPage[2048] != 0xFF || firstPage[2049] != 0xFF)
                 throw new InvalidDataException($"Raw input contains non-erased factory marker bytes at device block {target.DeviceBlock}; restore is refused before hardware access.");
         }
     }
@@ -262,7 +262,7 @@ public static class SpiNandRawProgrammer
         CancellationToken token, Action<byte> statusRead)
     {
         byte[] firstPage = await ReadRawPageAsync(bus, page, timeoutMs, token, statusRead).ConfigureAwait(false);
-        if (firstPage[0] != 0xFF || firstPage[2048] != 0xFF)
+        if (firstPage[0] != 0xFF || firstPage[2048] != 0xFF || firstPage[2049] != 0xFF)
             throw new IOException($"Raw target block at device page 0x{page:X} has a non-erased first-page factory marker; no erase was sent for it.");
     }
 

@@ -837,7 +837,7 @@
           }
         },
         "markers": {
-          "description": "Device-datasheet factory markers only. For the supported W25N01GV programming strategy, the exact set is main offset 0 length 1 and OOB offset 0 length 1; OOB byte 1 is not a factory marker.",
+          "description": "W25N01GV Rev R sections 8.2.7 and 10.2: check main[0] and OOB[0..1] on the first page of each block.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
@@ -1023,7 +1023,7 @@
                               "const": 0
                             },
                             "length": {
-                              "const": 1
+                              "const": 2
                             }
                           }
                         }
@@ -2286,6 +2286,20 @@
                       "mask": "04",
                       "editable": false,
                       "oneTime": true
+                    },
+                    {
+                      "key": "HPF",
+                      "name": "HPF",
+                      "registerIndex": 1,
+                      "mask": "20",
+                      "editable": false
+                    },
+                    {
+                      "key": "SUS",
+                      "name": "SUS",
+                      "registerIndex": 1,
+                      "mask": "80",
+                      "editable": false
                     }
                   ]
                 }
@@ -2304,7 +2318,7 @@
               "const": "03"
             },
             "idle2Mask": {
-              "const": "00"
+              "const": "80"
             },
             "idle3Mask": {
               "const": "00"
@@ -2458,6 +2472,24 @@
         },
         "features": {
           "$ref": "#/$defs/features"
+        },
+        "source": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "contains": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "datasheet"
+              }
+            }
+          }
         }
       },
       "allOf": [
@@ -2777,7 +2809,7 @@
         },
         "writeCommands": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "maxItems": 3,
           "items": {
             "type": "object",
@@ -2810,10 +2842,37 @@
             "catalog-status-v1",
             "w25q64jv-iq-volatile-v1",
             "gd25q80c-status-v1",
-            "w25q32bv-status-v1"
+            "w25q32bv-status-v1",
+            "datasheet-only"
           ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["protocol"],
+            "properties": {
+              "protocol": { "const": "datasheet-only" }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": { "const": "Datasheet" },
+              "writeCommands": { "maxItems": 0 },
+              "registers": {
+                "items": {
+                  "required": ["readOnlyMask", "editableMask", "oneTimeMask"],
+                  "properties": {
+                    "readOnlyMask": { "const": "FF" },
+                    "editableMask": { "const": "00" },
+                    "oneTimeMask": { "const": "00" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "features": {
       "type": "object",
@@ -2851,6 +2910,12 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 8192
+            },
+            "eepromWriteDelayMs": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 1000,
+              "default": 10
             },
             "clockHz": {
               "type": "array",

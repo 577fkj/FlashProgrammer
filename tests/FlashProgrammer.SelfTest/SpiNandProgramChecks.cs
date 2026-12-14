@@ -28,7 +28,7 @@ internal static class SpiNandProgramChecks
                 root => Nand(root)["idMatch"]![0]!["value"] = "EFAA22"
             }) Expect<NotSupportedException>(() => Profile(Load(path, mutate)));
             Expect<InvalidDataException>(() => Load(path, root =>
-                Nand(root)["nand"]!["badBlocks"]!["markers"]![1]!["length"] = 2));
+                Nand(root)["nand"]!["badBlocks"]!["markers"]![1]!["length"] = 1));
             Expect<InvalidDataException>(() => Load(path, root =>
                 Nand(root)["nand"]!["programming"]!["lutUnusedEntry"] = "FFFFFFFF"));
 
@@ -179,9 +179,7 @@ internal static class SpiNandProgramChecks
         sim.SpareMarkers[2] = [0, 0xFF];
         await ExpectAsync<IOException>(() => SpiNandDiagnostics.ReadLogicalMainAsync(plan, new MemoryStream(), sim));
         sim.SpareMarkers[2] = [0xFF, 0];
-        using var oob1Data = new MemoryStream();
-        SpiNandReadResult oob1Read = await SpiNandDiagnostics.ReadLogicalMainAsync(plan, oob1Data, sim);
-        Check(oob1Read.BytesWritten == 8, "logical reads accept non-FF OOB[1] while checking the documented OOB[0] marker");
+        await ExpectAsync<IOException>(() => SpiNandDiagnostics.ReadLogicalMainAsync(plan, new MemoryStream(), sim));
         sim.SpareMarkers.Clear(); sim.EccByPage[128] = 0x20;
         SpiNandReadException ecc = await ExpectAsync<SpiNandReadException>(() => SpiNandDiagnostics.ReadLogicalMainAsync(plan, new MemoryStream(), sim));
         Check(ecc.BytesWritten == 4 && ecc.FailingPage == 128, "logical ECC error reports already emitted prefix without jumping to another block");
@@ -205,11 +203,11 @@ internal static class SpiNandProgramChecks
         sim.EccByPage[4 * 64] = 0x10;
         var progress = new ProgressRecorder();
         SpiNandBadBlockMap map = await SpiNandProgrammer.CaptureBadBlockMapAsync(profile, Binding, Target, true, sim, progress);
-        Check(map.Markers.Count == 1024 && map.BadBlockCount == 4 && map.Markers[1].Main0 == 0 &&
-            map.Markers[2].Spare0 == 0xFF && map.Markers[5].Spare0 == 0 &&
+        Check(map.Markers.Count == 1024 && map.BadBlockCount == 5 && map.Markers[1].Main0 == 0 &&
+            map.Markers[2] is { Spare0: 0xFF, Spare1: 0, IsBad: true } && map.Markers[5].Spare0 == 0 &&
             map.Markers[3].EccStatus == 0x20 && map.FactoryMarkersIntactConfirmed &&
             map.Origin == SpiNandBadBlockMapOrigin.FactoryMarkerScanBeforeFirstModification && progress.Values.Last() == 1024,
-            "the map counts only main[0]/OOB[0] factory markers plus nonclean ECC; OOB[1] is not a marker");
+            "the map checks main[0], both spare marker bytes and nonclean ECC");
         Check(sim.Calls.Where(c => c.Output[0] == 0x13).Select(c => Row(c.Output)).SequenceEqual(Enumerable.Range(0, 1024).Select(b => b * 64)),
             "factory scanning reads every block's first page only");
         Check(!sim.Calls.Any(c => c.Output[0] is 0x06 or 0x02 or 0x10 or 0xD8 or 0x1F or 0xA1),
@@ -225,7 +223,7 @@ internal static class SpiNandProgramChecks
         using var invalid = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(edited.ToJsonString()));
         Expect<InvalidDataException>(() => SpiNandBadBlockMap.Load(invalid));
         JsonObject staleMap = JsonNode.Parse(json.ToArray())!.AsObject();
-        staleMap["Version"] = 1;
+        staleMap["Version"] = 2;
         using var stale = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(staleMap.ToJsonString()));
         Expect<InvalidDataException>(() => SpiNandBadBlockMap.Load(stale));
         Expect<InvalidOperationException>(() => SpiNandOperationPlan.CreateErase(profile, loaded, "other", Target, 0, profile.BlockBytes, true));

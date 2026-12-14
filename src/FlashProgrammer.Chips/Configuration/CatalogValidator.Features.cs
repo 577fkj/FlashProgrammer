@@ -28,9 +28,10 @@ internal static partial class CatalogValidator
         if (f.TryGetProperty("avr", out JsonElement a))
         {
             Need(bus == "AVR", path, "AVR options require AVR");
-            Object(a, path, "eepromBytes eepromPageBytes clockHz registers");
+            Object(a, path, "eepromBytes eepromPageBytes clockHz registers", "eepromWriteDelayMs");
             long size = N(a, "eepromBytes", path, 0, 8192);
             N(a, "eepromPageBytes", path, 1, Math.Max(1, size));
+            if (a.TryGetProperty("eepromWriteDelayMs", out _)) N(a, "eepromWriteDelayMs", path, 10, 1000);
             var clocks = new HashSet<long>();
             foreach (JsonElement c in Items(a.GetProperty("clockHz"), path, 1)) Need(clocks.Add(Number(c, path, 1000, 2000000)), path, "duplicate clock");
             Need(clocks.Count <= 8, path, "too many clocks");

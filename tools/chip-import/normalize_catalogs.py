@@ -22,13 +22,16 @@ def i2c_read(bus, address_type, capacity, model):
     banks = {("2", 512): 1, ("3", 1024): 2, ("4", 2048): 3}.get((address_type, capacity), 0)
     if not banks and not (address_type == "1" and capacity <= 256 or address_type == "5" and capacity >= 4096):
         return None
+    pins = 0 if capacity == 16 and model.lstrip("_").upper() in ("24C00", "24AA00", "24LC00") else 3 - banks
     return dict(baseAddress7Bit=0x50, wordAddressBytes=2 if address_type == "5" else 1,
                 wordAddressBits=8 if banks else capacity.bit_length() - 1,
-                bankAddressBits=banks, pinAddressBits=3 - banks, writeCompletion="ack-poll",
+                bankAddressBits=banks, pinAddressBits=pins, writeCompletion="ack-poll",
                 writeCycleTimeoutMs=10, bankBitsLow=True)
 
 
 def bus_name(format_name, family, parameters):
+    if family == "I2C" and text(parameters, "adapt") == "adap93C":
+        return "MICROWIRE"
     if format_name == "skygz-database":
         return "SPI_NOR" if family == "0" else "I2C_EEPROM"
     if format_name == "flashrom-compiled":
@@ -49,7 +52,8 @@ def bus_name(format_name, family, parameters):
 
 
 def normalize(chips, catalogs):
-    result = {(chip["bus"], chip["model"].strip().upper()): chip for chip in chips if "profile" in chip}
+    result = {(chip["bus"], chip["model"].strip().upper()): chip for chip in chips
+              if "profile" in chip or any(source["kind"] == "datasheet" for source in chip.get("source", []))}
     existing = {(chip["bus"], chip["model"].strip().upper()): chip["key"] for chip in chips}
     keys = {chip["key"] for chip in chips}
     ordered = sorted(catalogs, key=lambda catalog: catalog["format"] in ("neo-fusebits", "neo-statbits", "neo-device-list"))
@@ -65,10 +69,15 @@ def normalize(chips, catalogs):
             identity = bus, model.strip().upper()
             if identity == ("PROG", "OPAQUE FLASH CHIP"):
                 continue
+            if identity not in result and any(chip["model"].strip().upper() == identity[1]
+                    and chip["bus"] != bus and any(source["kind"] == "datasheet" for source in chip.get("source", []))
+                    for chip in result.values()):
+                continue
             capacity = number(parameters, "capacityBytes", "size", "Capacity", "Size")
             protocol = i2c_read(bus, text(parameters, "addrtype"), capacity, model)
             previous = result.get(identity)
-            if previous and ("profile" in previous or "i2cRead" in previous or protocol is None):
+            if previous and ("profile" in previous or "i2cRead" in previous or protocol is None
+                             or any(source["kind"] == "datasheet" for source in previous.get("source", []))):
                 continue
             identifier = text(parameters, "id", "signature", "ChipID").upper()
             if format_name == "skygz-database" and family == "0":

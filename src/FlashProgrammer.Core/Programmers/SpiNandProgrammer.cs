@@ -24,7 +24,7 @@ public sealed class SpiNandProgramProfile
             p.LutEntries != 20 || p.LutDummyBytes != 1 || p.LutReadOpcode != 0xA5 || p.LutEntryBytes != 4 ||
             p.LutEncoding != "be16-lba15-enable-lba14-invalid-be16-pba" || p.LutUnusedEntry != "00000000" ||
             !p.ScanPages.SequenceEqual(new long[] { 0 }) ||
-            !p.Markers.OrderBy(m => m.Area).SequenceEqual(new[] { new NandMarkerRegion("main", 0, 1), new NandMarkerRegion("oob", 0, 1) }))
+            !p.Markers.OrderBy(m => m.Area).SequenceEqual(new[] { new NandMarkerRegion("main", 0, 1), new NandMarkerRegion("oob", 0, 2) }))
             throw new NotSupportedException("The selected NAND layout is not the exact supported W25N01GV main-area strategy.");
     }
 
@@ -40,9 +40,9 @@ public sealed class SpiNandProgramProfile
         => new(catalog, chip, maximumClockHz);
 }
 
-public sealed record SpiNandBlockMarker(int Block, byte Main0, byte Spare0, byte EccStatus)
+public sealed record SpiNandBlockMarker(int Block, byte Main0, byte Spare0, [property: JsonRequired] byte Spare1, byte EccStatus)
 {
-    public bool IsBad => Main0 != 0xFF || Spare0 != 0xFF || (EccStatus & 0x30) != 0;
+    public bool IsBad => Main0 != 0xFF || Spare0 != 0xFF || Spare1 != 0xFF || (EccStatus & 0x30) != 0;
 }
 
 public enum SpiNandBadBlockMapOrigin { FactoryMarkerScanBeforeFirstModification = 1, CurrentSpareMarkerScan = 2 }
@@ -59,7 +59,7 @@ public sealed class SpiNandBadBlockMap
     private SpiNandBadBlockMap(Snapshot snapshot)
     {
         this.snapshot = snapshot;
-        if (snapshot.Version != 2 || snapshot.JedecId != "EFAA21" || snapshot.CapacityBytes != 128L << 20 ||
+        if (snapshot.Version != 3 || snapshot.JedecId != "EFAA21" || snapshot.CapacityBytes != 128L << 20 ||
             snapshot.PageBytes != 2048 || snapshot.PagesPerBlock != 64 ||
             !(snapshot.Origin == SpiNandBadBlockMapOrigin.FactoryMarkerScanBeforeFirstModification &&
                 snapshot.FactoryMarkersIntactConfirmed && !string.IsNullOrWhiteSpace(snapshot.TargetLabel) ||
@@ -83,14 +83,14 @@ public sealed class SpiNandBadBlockMap
     public int BadBlockCount => Markers.Count(marker => marker.IsBad);
 
     internal static SpiNandBadBlockMap Create(SpiNandProgramProfile profile, string deviceBinding,
-        string targetLabel, SpiNandBlockMarker[] markers) => new(new Snapshot(2, profile.ChipKey,
+        string targetLabel, SpiNandBlockMarker[] markers) => new(new Snapshot(3, profile.ChipKey,
             profile.CatalogSha256, "EFAA21", profile.CapacityBytes, (int)profile.PageBytes,
             profile.Protocol.PagesPerBlock, deviceBinding, targetLabel,
             SpiNandBadBlockMapOrigin.FactoryMarkerScanBeforeFirstModification, true, DateTimeOffset.UtcNow,
             new string('0', 160), markers));
 
     internal static SpiNandBadBlockMap CreateCurrent(SpiNandProgramProfile profile, string deviceBinding,
-        SpiNandBlockMarker[] markers) => new(new Snapshot(2, profile.ChipKey,
+        SpiNandBlockMarker[] markers) => new(new Snapshot(3, profile.ChipKey,
             profile.CatalogSha256, "EFAA21", profile.CapacityBytes, (int)profile.PageBytes,
             profile.Protocol.PagesPerBlock, deviceBinding, "", SpiNandBadBlockMapOrigin.CurrentSpareMarkerScan,
             false, DateTimeOffset.UtcNow, new string('0', 160), markers));
@@ -215,8 +215,8 @@ public static class SpiNandProgrammer
             long page = (long)block * profile.Protocol.PagesPerBlock;
             byte status = await bus.LoadPageAsync(page, token).ConfigureAwait(false);
             byte[] main = await bus.ReadCacheAsync(0, 1, token).ConfigureAwait(false);
-            byte[] spare = await bus.ReadCacheAsync((int)profile.PageBytes, 1, token).ConfigureAwait(false);
-            markers[block] = new SpiNandBlockMarker(block, main[0], spare[0], (byte)(status & 0x30));
+            byte[] spare = await bus.ReadCacheAsync((int)profile.PageBytes, 2, token).ConfigureAwait(false);
+            markers[block] = new SpiNandBlockMarker(block, main[0], spare[0], spare[1], (byte)(status & 0x30));
             progress?.Report(block + 1);
         }
         await bus.CheckTargetAsync(requireUnprotected: false, token).ConfigureAwait(false);
@@ -292,8 +292,8 @@ public static class SpiNandProgrammer
             {
                 byte status = await bus.LoadPageAsync(address / profile.PageBytes, token).ConfigureAwait(false);
                 bus.RequireCleanEcc(status);
-                byte[] spareMarker = await bus.ReadCacheAsync((int)profile.PageBytes, 1, token).ConfigureAwait(false);
-                if (spareMarker[0] != 0xFF)
+                byte[] spareMarker = await bus.ReadCacheAsync((int)profile.PageBytes, 2, token).ConfigureAwait(false);
+                if (spareMarker[0] != 0xFF || spareMarker[1] != 0xFF)
                     throw new IOException($"NAND block at 0x{address:X8} now has a bad-block spare marker; no destructive command was sent.");
             }
             for (long blockAddress = plan.Address; blockAddress < plan.Address + plan.Length; blockAddress += profile.BlockBytes)
