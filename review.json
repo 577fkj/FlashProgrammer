@@ -135205,6 +135205,21 @@
             ],
             "id": [
               43
+            ],
+            "identificationOrder": [
+              18,
+              43,
+              44
+            ],
+            "mainStatusAccess": [
+              13,
+              14,
+              18,
+              37
+            ],
+            "read03hTiming": [
+              18,
+              57
             ]
           },
           "model": "IS25LQ025B",
@@ -135215,18 +135230,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LQ025B."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 32768,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4009",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LQ025B": {
+            "document": "datasheets/issi/IS25LQ010B-1036624.pdf",
+            "capacityBytes": 32768,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4009",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LQ025B"
@@ -135249,6 +135290,21 @@
             ],
             "id": [
               43
+            ],
+            "identificationOrder": [
+              18,
+              43,
+              44
+            ],
+            "mainStatusAccess": [
+              13,
+              14,
+              18,
+              37
+            ],
+            "read03hTiming": [
+              18,
+              57
             ]
           },
           "model": "IS25LQ512B",
@@ -135265,6 +135321,21 @@
             ],
             "id": [
               10
+            ],
+            "identificationOrder": [
+              9,
+              10,
+              11
+            ],
+            "mainStatusAccess": [
+              6,
+              7,
+              9,
+              15
+            ],
+            "read03hTiming": [
+              9,
+              34
             ]
           },
           "model": "IS25LQ512A"
@@ -135274,18 +135345,100 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence",
+        "statusRegisters.layout"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The A and B variants share the same 9Fh response. Bit 5 is X on A and BP3 on B. Only common labels are displayed and status writes are disabled pending suffix selection."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4010",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LQ512B": {
+            "document": "datasheets/issi/IS25LQ010B-1036624.pdf",
+            "capacityBytes": 65536,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4010",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          },
+          "IS25LQ512A": {
+            "document": "datasheets/issi/IS25LQ512A-010A-DA.pdf",
+            "capacityBytes": 65536,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4010",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "X",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "IS25LQ512",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "QE",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        }
       },
       "referenceModels": [
         "IS25LQ512B",
@@ -135309,6 +135462,21 @@
             ],
             "id": [
               43
+            ],
+            "identificationOrder": [
+              18,
+              43,
+              44
+            ],
+            "mainStatusAccess": [
+              13,
+              14,
+              18,
+              37
+            ],
+            "read03hTiming": [
+              18,
+              57
             ]
           },
           "model": "IS25LQ010B",
@@ -135325,6 +135493,21 @@
             ],
             "id": [
               10
+            ],
+            "identificationOrder": [
+              9,
+              10,
+              11
+            ],
+            "mainStatusAccess": [
+              6,
+              7,
+              9,
+              15
+            ],
+            "read03hTiming": [
+              9,
+              34
             ]
           },
           "model": "IS25LQ010A"
@@ -135334,18 +135517,100 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence",
+        "statusRegisters.layout"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The A and B variants share the same 9Fh response. Bit 5 is X on A and BP3 on B. Only common labels are displayed and status writes are disabled pending suffix selection."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4011",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LQ010B": {
+            "document": "datasheets/issi/IS25LQ010B-1036624.pdf",
+            "capacityBytes": 131072,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4011",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          },
+          "IS25LQ010A": {
+            "document": "datasheets/issi/IS25LQ512A-010A-DA.pdf",
+            "capacityBytes": 131072,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4011",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "X",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "IS25LQ010",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "QE",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        }
       },
       "referenceModels": [
         "IS25LQ010B",
@@ -135366,26 +135631,73 @@
             "page": 1,
             "voltage": 1,
             "status": 8,
-            "commands": 11
+            "commands": 11,
+            "mainStatusAccess": [
+              8,
+              9,
+              11,
+              17
+            ],
+            "read03hTiming": [
+              11,
+              37
+            ],
+            "identificationOrder": [
+              11,
+              12,
+              13
+            ]
           },
           "pageCount": 54,
           "version": "Rev. A 11/13/2012",
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/issi/IS25LQ010B-1036624.pdf",
+          "url": "https://datasheet4u.com/pdf/1036624/IS25LQ010B.pdf",
+          "version": "Rev.D11 09/22/2021",
+          "pageCount": 69,
+          "pages": {
+            "geometry": [
+              1,
+              2
+            ],
+            "id": [
+              43
+            ],
+            "identificationOrder": [
+              18,
+              43,
+              44
+            ],
+            "mainStatusAccess": [
+              13,
+              14,
+              18,
+              37
+            ],
+            "read03hTiming": [
+              18,
+              57
+            ]
+          },
+          "model": "IS25LQ020B",
+          "identityScope": "The B suffix has a separate JEDEC response table. This evidence is limited to IS25LQ020B."
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "protocolFacts",
+        "documentedIdentification",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers",
-        "catalog ID match and identification-command mapping"
+        "The identification table lists IS25LQ020C, not the unsuffixed model. The catalog ID 9D4012 needs an exact revision reference. The catalog ID is documented for IS25LQ020B only among the cited revisions."
       ],
       "verifiedValues": {
         "capacityBytes": 262144,
@@ -135397,7 +135709,7 @@
           "3": "writable",
           "4": "writable",
           "5": "writable",
-          "6": "writable",
+          "6": "not established by WRSR description",
           "7": "writable"
         },
         "statusBitsLowFirst": [
@@ -135429,7 +135741,55 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
+        },
+        "documentedIdentification": {
+          "command": "9F",
+          "bytes": "9D1142",
+          "scope": "IS25LQ020C in the product identification table"
+        },
+        "revisionEvidence": {
+          "IS25LQ020B": {
+            "document": "datasheets/issi/IS25LQ010B-1036624.pdf",
+            "capacityBytes": 262144,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4012",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "quadEnableScope": "QE is named in the status format. The WRSR description lists only protection bits and SRWD. The catalog does not permit editing QE.",
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0
       }
     },
     {
@@ -135446,26 +135806,73 @@
             "page": 1,
             "voltage": 1,
             "status": 8,
-            "commands": 11
+            "commands": 11,
+            "mainStatusAccess": [
+              8,
+              9,
+              11,
+              17
+            ],
+            "read03hTiming": [
+              11,
+              37
+            ],
+            "identificationOrder": [
+              11,
+              12,
+              13
+            ]
           },
           "pageCount": 54,
           "version": "Rev. A 11/13/2012",
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/issi/IS25LQ010B-1036624.pdf",
+          "url": "https://datasheet4u.com/pdf/1036624/IS25LQ010B.pdf",
+          "version": "Rev.D11 09/22/2021",
+          "pageCount": 69,
+          "pages": {
+            "geometry": [
+              1,
+              2
+            ],
+            "id": [
+              43
+            ],
+            "identificationOrder": [
+              18,
+              43,
+              44
+            ],
+            "mainStatusAccess": [
+              13,
+              14,
+              18,
+              37
+            ],
+            "read03hTiming": [
+              18,
+              57
+            ]
+          },
+          "model": "IS25LQ040B",
+          "identityScope": "The B suffix has a separate JEDEC response table. This evidence is limited to IS25LQ040B."
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "protocolFacts",
+        "documentedIdentification",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers",
-        "catalog ID match and identification-command mapping"
+        "The identification table lists IS25LQ040C, not the unsuffixed model. The catalog ID 9D4013 needs an exact revision reference. The catalog ID is documented for IS25LQ040B only among the cited revisions."
       ],
       "verifiedValues": {
         "capacityBytes": 524288,
@@ -135477,7 +135884,7 @@
           "3": "writable",
           "4": "writable",
           "5": "writable",
-          "6": "writable",
+          "6": "not established by WRSR description",
           "7": "writable"
         },
         "statusBitsLowFirst": [
@@ -135509,13 +135916,61 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
+        },
+        "documentedIdentification": {
+          "command": "9F",
+          "bytes": "9D1243",
+          "scope": "IS25LQ040C in the product identification table"
+        },
+        "revisionEvidence": {
+          "IS25LQ040B": {
+            "document": "datasheets/issi/IS25LQ010B-1036624.pdf",
+            "capacityBytes": 524288,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4013",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "quadEnableScope": "QE is named in the status format. The WRSR description lists only protection bits and SRWD. The catalog does not permit editing QE.",
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0
       }
     },
     {
       "key": "spi-nor-is25lq080b",
       "model": "IS25LQ080B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LQ080B",
@@ -135527,7 +135982,22 @@
             "voltage": 2,
             "status": 14,
             "commands": 19,
-            "jedec": 45
+            "jedec": 45,
+            "mainStatusAccess": [
+              14,
+              15,
+              19,
+              39
+            ],
+            "read03hTiming": [
+              19,
+              59
+            ],
+            "identificationOrder": [
+              19,
+              45,
+              46
+            ]
           },
           "pageCount": 74,
           "version": "Rev. H5 09/03/2019",
@@ -135541,13 +136011,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 1048576,
         "jedecId": "9D4014",
@@ -135591,13 +136061,43 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D4014"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D4014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25lq016b",
       "model": "IS25LQ016B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LQ016B",
@@ -135609,7 +136109,22 @@
             "voltage": 2,
             "status": 14,
             "commands": 19,
-            "jedec": 45
+            "jedec": 45,
+            "mainStatusAccess": [
+              14,
+              15,
+              19,
+              39
+            ],
+            "read03hTiming": [
+              19,
+              59
+            ],
+            "identificationOrder": [
+              19,
+              45,
+              46
+            ]
           },
           "pageCount": 74,
           "version": "Rev. H5 09/03/2019",
@@ -135623,13 +136138,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 2097152,
         "jedecId": "9D4015",
@@ -135673,13 +136188,43 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 2097152,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D4015"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D4015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25lq032b",
       "model": "IS25LQ032B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LQ032B",
@@ -135691,7 +136236,22 @@
             "voltage": 2,
             "status": 14,
             "commands": 19,
-            "jedec": 45
+            "jedec": 45,
+            "mainStatusAccess": [
+              14,
+              15,
+              19,
+              39
+            ],
+            "read03hTiming": [
+              19,
+              59
+            ],
+            "identificationOrder": [
+              19,
+              45,
+              46
+            ]
           },
           "pageCount": 74,
           "version": "Rev. H5 09/03/2019",
@@ -135705,13 +136265,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "jedecId": "9D4016",
@@ -135755,7 +136315,37 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D4016"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D4016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -135903,7 +136493,22 @@
             "voltage": 1,
             "status": 8,
             "commands": 11,
-            "jedec": 13
+            "jedec": 13,
+            "mainStatusAccess": [
+              8,
+              9,
+              11,
+              17
+            ],
+            "read03hTiming": [
+              11,
+              40
+            ],
+            "identificationOrder": [
+              11,
+              12,
+              13
+            ]
           },
           "pageCount": 54,
           "version": "Rev. A 08/20/2012",
@@ -135916,13 +136521,12 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "protocolFacts",
+        "documentedIdentification"
       ],
       "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers",
-        "catalog ID match and identification-command mapping"
+        "Rev. A describes 7F9D46 for 9Fh. Confirm the revision associated with catalog ID 9D1546 before changing the match."
       ],
       "verifiedValues": {
         "capacityBytes": 4194304,
@@ -135939,7 +136543,7 @@
           "3": "writable",
           "4": "writable",
           "5": "writable",
-          "6": "writable",
+          "6": "not established by WRSR description",
           "7": "writable"
         },
         "statusBitsLowFirst": [
@@ -135972,6 +136576,22 @@
           "min": 2700,
           "max": 3600
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "quadEnableScope": "QE is named in the status format. The WRSR description lists only protection bits and SRWD. The catalog does not permit editing QE.",
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0
       }
     },
     {
@@ -135991,7 +136611,7 @@
     {
       "key": "spi-nor-is25lq128",
       "model": "IS25LQ128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LQ128",
@@ -136003,7 +136623,22 @@
             "voltage": 1,
             "status": 10,
             "commands": 16,
-            "jedec": 56
+            "jedec": 56,
+            "mainStatusAccess": [
+              9,
+              10,
+              11,
+              16,
+              44
+            ],
+            "read03hTiming": [
+              15,
+              69
+            ],
+            "identificationOrder": [
+              17,
+              56
+            ]
           },
           "pageCount": 85,
           "version": "Rev. 0A 11/12/2012",
@@ -136017,13 +136652,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16777216,
         "jedecId": "9D1648",
@@ -136067,7 +136702,37 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D1648"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D1648",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -136087,6 +136752,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25LP025E",
@@ -136097,18 +136777,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LP025E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 32768,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4009",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LP025E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 32768,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4009",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LP025E"
@@ -136131,6 +136837,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25LP512E",
@@ -136141,18 +136862,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LP512E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4010",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LP512E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 65536,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4010",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LP512E"
@@ -136175,6 +136922,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25LP010E",
@@ -136185,18 +136947,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LP010E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4011",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LP010E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 131072,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4011",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LP010E"
@@ -136219,6 +137007,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25LP020E",
@@ -136229,18 +137032,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LP020E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4012",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LP020E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 262144,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4012",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LP020E"
@@ -136263,6 +137092,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25LP040E",
@@ -136273,18 +137117,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LP040E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D4013",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LP040E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 524288,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4013",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LP040E"
@@ -136307,6 +137177,21 @@
             ],
             "id": [
               70
+            ],
+            "identificationOrder": [
+              29,
+              70,
+              72
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              28,
+              56
+            ],
+            "read03hTiming": [
+              28,
+              99
             ]
           },
           "model": "IS25LP080D",
@@ -136317,18 +137202,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LP080D."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D6014",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LP080D": {
+            "document": "datasheets/issi/IS25LP080D-1340357.pdf",
+            "capacityBytes": 1048576,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D6014",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LP080D"
@@ -136351,6 +137262,21 @@
             ],
             "id": [
               67
+            ],
+            "identificationOrder": [
+              26,
+              67,
+              69
+            ],
+            "mainStatusAccess": [
+              15,
+              16,
+              25,
+              53
+            ],
+            "read03hTiming": [
+              25,
+              96
             ]
           },
           "model": "IS25LP016D",
@@ -136361,18 +137287,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LP016D."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D6015",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25LP016D": {
+            "document": "datasheets/issi/IS25LP016D-1322218.pdf",
+            "capacityBytes": 2097152,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D6015",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LP016D"
@@ -136381,7 +137333,7 @@
     {
       "key": "spi-nor-is25lp032",
       "model": "IS25LP032",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LP032",
@@ -136394,7 +137346,22 @@
             "status": 12,
             "statusRead": 43,
             "statusWrite": 44,
-            "jedec": 53
+            "jedec": 53,
+            "mainStatusAccess": [
+              12,
+              13,
+              19,
+              44
+            ],
+            "read03hTiming": [
+              17,
+              76
+            ],
+            "identificationOrder": [
+              20,
+              53,
+              55
+            ]
           },
           "pageCount": 90,
           "version": "Rev. D 10/03/2014",
@@ -136408,13 +137375,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "jedecId": "9D6016",
@@ -136458,13 +137425,43 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D6016"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D6016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25lp064",
       "model": "IS25LP064",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LP064",
@@ -136477,7 +137474,22 @@
             "status": 12,
             "statusRead": 43,
             "statusWrite": 44,
-            "jedec": 53
+            "jedec": 53,
+            "mainStatusAccess": [
+              12,
+              13,
+              19,
+              44
+            ],
+            "read03hTiming": [
+              17,
+              76
+            ],
+            "identificationOrder": [
+              20,
+              53,
+              55
+            ]
           },
           "pageCount": 90,
           "version": "Rev. D 10/03/2014",
@@ -136491,13 +137503,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 8388608,
         "jedecId": "9D6017",
@@ -136541,13 +137553,43 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D6017"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D6017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25lp128",
       "model": "IS25LP128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LP128",
@@ -136560,7 +137602,22 @@
             "status": 14,
             "statusRead": 47,
             "statusWrite": 48,
-            "jedec": 58
+            "jedec": 58,
+            "mainStatusAccess": [
+              14,
+              15,
+              21,
+              48
+            ],
+            "read03hTiming": [
+              19,
+              83
+            ],
+            "identificationOrder": [
+              22,
+              58,
+              60
+            ]
           },
           "pageCount": 96,
           "version": "Rev. L9 02/20/2022",
@@ -136574,13 +137631,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16777216,
         "jedecId": "9D6018",
@@ -136624,13 +137681,43 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D6018"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D6018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25lp256",
       "model": "IS25LP256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LP256",
@@ -136643,7 +137730,22 @@
             "status": 15,
             "jedec": 99,
             "statusRead": 83,
-            "statusWrite": 84
+            "statusWrite": 84,
+            "mainStatusAccess": [
+              15,
+              16,
+              41,
+              84
+            ],
+            "read03hTiming": [
+              38,
+              159
+            ],
+            "identificationOrder": [
+              42,
+              99,
+              101
+            ]
           },
           "pageCount": 170,
           "version": "Rev.00A 05/14/2015",
@@ -136657,13 +137759,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 33554432,
         "jedecId": "9D6019",
@@ -136707,7 +137809,37 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 33554432,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 80000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D6019"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D6019",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -136760,7 +137892,7 @@
     {
       "key": "spi-nor-is25wq020",
       "model": "IS25WQ020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WQ020",
@@ -136774,7 +137906,22 @@
             "commands": 17,
             "statusRead": 37,
             "statusWrite": 37,
-            "jedec": 44
+            "jedec": 44,
+            "mainStatusAccess": [
+              12,
+              13,
+              17,
+              37
+            ],
+            "read03hTiming": [
+              17,
+              55
+            ],
+            "identificationOrder": [
+              17,
+              43,
+              44
+            ]
           },
           "pageCount": 65,
           "version": "Rev. B2 06/24/2019",
@@ -136788,13 +137935,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
         "jedecId": "9D1152",
@@ -136838,13 +137985,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D1152"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D1152",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wq040",
       "model": "IS25WQ040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WQ040",
@@ -136858,7 +138035,22 @@
             "commands": 17,
             "statusRead": 37,
             "statusWrite": 37,
-            "jedec": 44
+            "jedec": 44,
+            "mainStatusAccess": [
+              12,
+              13,
+              17,
+              37
+            ],
+            "read03hTiming": [
+              17,
+              55
+            ],
+            "identificationOrder": [
+              17,
+              43,
+              44
+            ]
           },
           "pageCount": 65,
           "version": "Rev. B2 06/24/2019",
@@ -136872,13 +138064,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 524288,
         "jedecId": "9D1253",
@@ -136922,7 +138114,37 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D1253"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D1253",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -136940,7 +138162,22 @@
             "voltage": 1,
             "status": 7,
             "commands": 11,
-            "jedec": 13
+            "jedec": 13,
+            "mainStatusAccess": [
+              7,
+              8,
+              11,
+              17
+            ],
+            "read03hTiming": [
+              11,
+              41
+            ],
+            "identificationOrder": [
+              11,
+              12,
+              13
+            ]
           },
           "pageCount": 60,
           "version": "Rev. A 09/18/2012",
@@ -136953,13 +138190,12 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "protocolFacts",
+        "documentedIdentification"
       ],
       "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers",
-        "catalog ID match and identification-command mapping"
+        "Rev. A describes 7F9D54 for 9Fh. Confirm the revision associated with catalog ID 9D1354 before changing the match."
       ],
       "verifiedValues": {
         "capacityBytes": 1048576,
@@ -136976,7 +138212,7 @@
           "3": "writable",
           "4": "writable",
           "5": "writable",
-          "6": "writable",
+          "6": "not established by WRSR description",
           "7": "writable"
         },
         "statusBitsLowFirst": [
@@ -137009,6 +138245,22 @@
           "min": 1650,
           "max": 2000
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "quadEnableScope": "QE is named in the status format. The WRSR description lists only protection bits and SRWD. The catalog does not permit editing QE.",
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0
       }
     },
     {
@@ -137028,6 +138280,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25WP025E",
@@ -137038,17 +138305,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25WP025E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 32768,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D7009",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25WP025E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 32768,
+            "voltageOperatingRangeMv": {
+              "min": 1700,
+              "max": 1950
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D7009",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25WP025E"
@@ -137071,6 +138365,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25WP512E",
@@ -137081,17 +138390,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25WP512E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D7010",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25WP512E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 65536,
+            "voltageOperatingRangeMv": {
+              "min": 1700,
+              "max": 1950
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D7010",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25WP512E"
@@ -137114,6 +138450,21 @@
             ],
             "id": [
               62
+            ],
+            "identificationOrder": [
+              25,
+              62,
+              64
+            ],
+            "mainStatusAccess": [
+              18,
+              19,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              80
             ]
           },
           "model": "IS25WP010E",
@@ -137124,17 +138475,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25WP010E."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D7011",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25WP010E": {
+            "document": "datasheets/issi/IS25LP040E-1539097.pdf",
+            "capacityBytes": 131072,
+            "voltageOperatingRangeMv": {
+              "min": 1700,
+              "max": 1950
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D7011",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25WP010E"
@@ -137143,7 +138521,7 @@
     {
       "key": "spi-nor-is25wp020",
       "model": "IS25WP020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP020",
@@ -137156,7 +138534,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -137170,13 +138563,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
         "jedecId": "9D7012",
@@ -137220,13 +138613,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7012"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp040",
       "model": "IS25WP040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP040",
@@ -137239,7 +138662,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -137253,13 +138691,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 524288,
         "jedecId": "9D7013",
@@ -137303,13 +138741,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7013"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp080",
       "model": "IS25WP080",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP080",
@@ -137322,7 +138790,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -137336,13 +138819,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 1048576,
         "jedecId": "9D7014",
@@ -137386,13 +138869,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7014"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp016",
       "model": "IS25WP016",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP016",
@@ -137405,7 +138918,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -137419,13 +138947,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 2097152,
         "jedecId": "9D7015",
@@ -137469,13 +138997,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 2097152,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7015"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp032",
       "model": "IS25WP032",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP032",
@@ -137488,7 +139046,22 @@
             "status": 15,
             "statusRead": 51,
             "statusWrite": 52,
-            "jedec": 65
+            "jedec": 65,
+            "mainStatusAccess": [
+              15,
+              16,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              94
+            ],
+            "identificationOrder": [
+              25,
+              65,
+              67
+            ]
           },
           "pageCount": 110,
           "version": "Rev. 0C 03/30/2016",
@@ -137502,13 +139075,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "jedecId": "9D7016",
@@ -137552,13 +139125,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7016"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp064",
       "model": "IS25WP064",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP064",
@@ -137571,7 +139174,22 @@
             "status": 15,
             "statusRead": 51,
             "statusWrite": 52,
-            "jedec": 65
+            "jedec": 65,
+            "mainStatusAccess": [
+              15,
+              16,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              94
+            ],
+            "identificationOrder": [
+              25,
+              65,
+              67
+            ]
           },
           "pageCount": 110,
           "version": "Rev. 0C 03/30/2016",
@@ -137585,13 +139203,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 8388608,
         "jedecId": "9D7017",
@@ -137635,13 +139253,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7017"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp128",
       "model": "IS25WP128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP128",
@@ -137654,7 +139302,22 @@
             "status": 15,
             "statusRead": 51,
             "statusWrite": 52,
-            "jedec": 65
+            "jedec": 65,
+            "mainStatusAccess": [
+              15,
+              16,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              94
+            ],
+            "identificationOrder": [
+              25,
+              65,
+              67
+            ]
           },
           "pageCount": 110,
           "version": "Rev. 0C 03/30/2016",
@@ -137668,13 +139331,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16777216,
         "jedecId": "9D7018",
@@ -137718,13 +139381,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7018"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp256",
       "model": "IS25WP256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP256",
@@ -137737,7 +139430,22 @@
             "status": 15,
             "jedec": 99,
             "statusRead": 83,
-            "statusWrite": 84
+            "statusWrite": 84,
+            "mainStatusAccess": [
+              15,
+              16,
+              41,
+              84
+            ],
+            "read03hTiming": [
+              38,
+              159
+            ],
+            "identificationOrder": [
+              42,
+              99,
+              101
+            ]
           },
           "pageCount": 170,
           "version": "Rev.00A 05/14/2015",
@@ -137751,13 +139459,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 33554432,
         "jedecId": "9D7019",
@@ -137801,7 +139509,37 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 33554432,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 80000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7019"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "9D7019",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -330747,7 +332485,7 @@
     {
       "key": "spi-nor-is25lq016",
       "model": "IS25LQ016",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25LQ016",
@@ -330759,7 +332497,21 @@
             "voltage": 2,
             "status": 7,
             "commands": 10,
-            "jedec": 15
+            "jedec": 15,
+            "mainStatusAccess": [
+              7,
+              8,
+              10,
+              20
+            ],
+            "read03hTiming": [
+              10,
+              44
+            ],
+            "identificationOrder": [
+              10,
+              15
+            ]
           },
           "pageCount": 55,
           "version": "Rev. D 4/21/2015",
@@ -330773,13 +332525,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 2097152,
         "jedecId": "9D1445",
@@ -330823,7 +332575,37 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 2097152,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D1445"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2300,
+        "idMatch": [
+          {
+            "value": "9D1445",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -371461,26 +373243,75 @@
             "voltage": 1,
             "status": 8,
             "commands": 11,
-            "jedec": 13
+            "jedec": 13,
+            "mainStatusAccess": [
+              8,
+              9,
+              11,
+              17
+            ],
+            "read03hTiming": [
+              11,
+              37
+            ],
+            "identificationOrder": [
+              11,
+              12,
+              13
+            ]
           },
           "pageCount": 54,
           "version": "Rev. A 10/18/2012",
           "versionPages": [
             1
           ]
+        },
+        {
+          "model": "IS25LQ080B",
+          "path": "datasheets/issi/IS25LQ080B-1303760.pdf",
+          "url": "https://datasheet4u.com/pdf/1303760/IS25LQ080B.pdf",
+          "pages": {
+            "geometry": 2,
+            "page": 2,
+            "voltage": 2,
+            "status": 14,
+            "commands": 19,
+            "jedec": 45,
+            "identificationOrder": [
+              19,
+              45,
+              46
+            ],
+            "mainStatusAccess": [
+              14,
+              15,
+              19,
+              39
+            ],
+            "read03hTiming": [
+              19,
+              59
+            ]
+          },
+          "pageCount": 74,
+          "version": "Rev. H5 09/03/2019",
+          "versionPages": [
+            2
+          ],
+          "identityScope": "The B suffix has a separate JEDEC response table. This evidence is limited to IS25LQ080B."
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "protocolFacts",
+        "documentedIdentification",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers",
-        "catalog ID match and identification-command mapping"
+        "Rev. A describes 7F9D44 for 9Fh. Confirm the revision associated with catalog ID 9D4014 before changing the match. The catalog ID is documented for IS25LQ080B only among the cited revisions."
       ],
       "verifiedValues": {
         "capacityBytes": 1048576,
@@ -371497,7 +373328,7 @@
           "3": "writable",
           "4": "writable",
           "5": "writable",
-          "6": "writable",
+          "6": "not established by WRSR description",
           "7": "writable"
         },
         "statusBitsLowFirst": [
@@ -371529,7 +373360,50 @@
         "voltageMv": {
           "min": 2300,
           "max": 3600
+        },
+        "revisionEvidence": {
+          "IS25LQ080B": {
+            "document": "datasheets/issi/IS25LQ080B-1303760.pdf",
+            "capacityBytes": 1048576,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4014",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "quadEnableScope": "QE is named in the status format. The WRSR description lists only protection bits and SRWD. The catalog does not permit editing QE.",
+        "read03hClockHzFullRange": 33000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0
       }
     },
     {
@@ -371544,7 +373418,22 @@
           "pages": {
             "geometry": 2,
             "page": 2,
-            "jedec": 45
+            "jedec": 45,
+            "identificationOrder": [
+              19,
+              45,
+              46
+            ],
+            "mainStatusAccess": [
+              14,
+              15,
+              19,
+              39
+            ],
+            "read03hTiming": [
+              19,
+              59
+            ]
           },
           "pageCount": 74,
           "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
@@ -371558,21 +373447,44 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "Only the B variant with 9D4016 is represented. The C variant is a separate catalog entry."
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25LQ032B."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "9D4016"
+        "idMatch.value": "9D4016",
+        "revisionEvidence": {
+          "IS25LQ032B": {
+            "document": "datasheets/issi/IS25LQ032B-1303758.pdf",
+            "capacityBytes": 4194304,
+            "voltageOperatingRangeMv": {
+              "min": 2300,
+              "max": 3600
+            },
+            "read03hClockHzFullRange": 33000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D4016",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "pageBytes": 256
+          }
+        }
       },
       "referenceModels": [
         "IS25LQ032B"
@@ -371619,7 +373531,7 @@
     {
       "key": "spi-nor-is25wp020-1-8v",
       "model": "IS25WP020_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP020_1.8V",
@@ -371632,7 +373544,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -371646,13 +373573,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
         "jedecId": "9D7012",
@@ -371696,13 +373623,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7012"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp040-1-8v",
       "model": "IS25WP040_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP040_1.8V",
@@ -371715,7 +373672,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -371729,13 +373701,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 524288,
         "jedecId": "9D7013",
@@ -371779,13 +373751,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7013"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp080-1-8v",
       "model": "IS25WP080_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP080_1.8V",
@@ -371798,7 +373800,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -371812,13 +373829,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 1048576,
         "jedecId": "9D7014",
@@ -371862,13 +373879,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7014"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp016-1-8v",
       "model": "IS25WP016_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP016_1.8V",
@@ -371881,7 +373928,22 @@
             "status": 14,
             "statusRead": 50,
             "statusWrite": 51,
-            "jedec": 64
+            "jedec": 64,
+            "mainStatusAccess": [
+              14,
+              15,
+              23,
+              51
+            ],
+            "read03hTiming": [
+              23,
+              93
+            ],
+            "identificationOrder": [
+              24,
+              64,
+              66
+            ]
           },
           "pageCount": 111,
           "version": "Rev. 0A 09/24/2015",
@@ -371895,13 +373957,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 2097152,
         "jedecId": "9D7015",
@@ -371945,13 +374007,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 2097152,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7015"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp032-1-8v",
       "model": "IS25WP032_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP032_1.8V",
@@ -371964,7 +374056,22 @@
             "status": 15,
             "statusRead": 51,
             "statusWrite": 52,
-            "jedec": 65
+            "jedec": 65,
+            "mainStatusAccess": [
+              15,
+              16,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              94
+            ],
+            "identificationOrder": [
+              25,
+              65,
+              67
+            ]
           },
           "pageCount": 110,
           "version": "Rev. 0C 03/30/2016",
@@ -371978,13 +374085,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "jedecId": "9D7016",
@@ -372028,13 +374135,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7016"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp064-1-8v",
       "model": "IS25WP064_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP064_1.8V",
@@ -372047,7 +374184,22 @@
             "status": 15,
             "statusRead": 51,
             "statusWrite": 52,
-            "jedec": 65
+            "jedec": 65,
+            "mainStatusAccess": [
+              15,
+              16,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              94
+            ],
+            "identificationOrder": [
+              25,
+              65,
+              67
+            ]
           },
           "pageCount": 110,
           "version": "Rev. 0C 03/30/2016",
@@ -372061,13 +374213,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 8388608,
         "jedecId": "9D7017",
@@ -372111,13 +374263,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7017"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp128-1-8v",
       "model": "IS25WP128_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP128_1.8V",
@@ -372130,7 +374312,22 @@
             "status": 15,
             "statusRead": 51,
             "statusWrite": 52,
-            "jedec": 65
+            "jedec": 65,
+            "mainStatusAccess": [
+              15,
+              16,
+              24,
+              52
+            ],
+            "read03hTiming": [
+              24,
+              94
+            ],
+            "identificationOrder": [
+              25,
+              65,
+              67
+            ]
           },
           "pageCount": 110,
           "version": "Rev. 0C 03/30/2016",
@@ -372144,13 +374341,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16777216,
         "jedecId": "9D7018",
@@ -372194,13 +374391,43 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7018"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-is25wp256-1-8v",
       "model": "IS25WP256_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25WP256_1.8V",
@@ -372213,7 +374440,22 @@
             "status": 15,
             "jedec": 99,
             "statusRead": 83,
-            "statusWrite": 84
+            "statusWrite": 84,
+            "mainStatusAccess": [
+              15,
+              16,
+              41,
+              84
+            ],
+            "read03hTiming": [
+              38,
+              159
+            ],
+            "identificationOrder": [
+              42,
+              99,
+              101
+            ]
           },
           "pageCount": 170,
           "version": "Rev.00A 05/14/2015",
@@ -372227,13 +374469,13 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.mainStatus"
+        "statusRegisters.mainStatus",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 33554432,
         "jedecId": "9D7019",
@@ -372277,7 +374519,37 @@
         "voltageMv": {
           "min": 1650,
           "max": 1950
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 33554432,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "writeEnableLatch": "WREN sets WEL and WRDI clears it. WEL is not a programmable bit of the WRSR data byte.",
+        "catalogEditableBits": [
+          "BP0",
+          "BP1",
+          "BP2",
+          "BP3"
+        ],
+        "read03hClockHzFullRange": 80000000,
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "9D7019"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D7019",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -372298,6 +374570,26 @@
             ],
             "id": [
               111
+            ],
+            "identificationOrder": [
+              54,
+              111,
+              113
+            ],
+            "mainStatusAccess": [
+              21,
+              22,
+              53,
+              96
+            ],
+            "read03hTiming": [
+              50,
+              173
+            ],
+            "pageOptions": [
+              2,
+              10,
+              183
             ]
           },
           "model": "IS25WP512M",
@@ -372308,19 +374600,49 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "revisionEvidence"
       ],
       "remainingFields": [
-        "other revisions, supply range and status register profile",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "optional 512-byte page with 256 KB blocks depends on order code"
+        "The exact suffix of the unsuffixed catalog entry remains unresolved. The documented operating limits and register map are scoped to IS25WP512M.",
+        "The 256-byte page applies to the standard option. K and T ordering options use 512-byte pages."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
         "geometry.pageBytes": 256,
         "idMatch.value": "9D701A",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "revisionEvidence": {
+          "IS25WP512M": {
+            "document": "datasheets/issi/IS25LP512M-1540044.pdf",
+            "capacityBytes": 67108864,
+            "voltageOperatingRangeMv": {
+              "min": 1700,
+              "max": 1950
+            },
+            "read03hClockHzFullRange": 50000000,
+            "readIdCommand": "9F",
+            "readIdResponseHex": "9D701A",
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readStatusCommand": "05",
+            "writeStatusCommand": "01",
+            "statusWriteBytes": 1,
+            "standardPageBytes": 256,
+            "pageBytesByOption": {
+              "K": 512,
+              "T": 512
+            }
+          }
+        }
       },
       "referenceModels": [
         "IS25WP512M"
