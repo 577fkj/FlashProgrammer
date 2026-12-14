@@ -727,6 +727,10 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual((bits[4], bits[6]), ("", ""))
         self.assertEqual(self.chips["CAT25C65"]["statusRegisters"]["registers"][0]["bits"][4], "BP2")
         self.assertEqual(self.chips["CAT25C32"]["geometry"]["pageBytes"], 32)
+        self.assertEqual(self.reviews["CAT25C32"]["verifiedValues"]["physicalPageBytes"]["value"], 64)
+        variants = self.reviews["CAT25C33"]["protocolFacts"]["variants"]
+        self.assertEqual([(v["physicalPageBytes"], v["bit0"]) for v in variants], [(32, "IDL0"), (64, "RDY")])
+        self.assertEqual(self.reviews["CAT25C33"]["status"], "fields-reviewed")
         for model, page in (("FM93C56A@8", 1), ("FM93C56A@16", 2)):
             with self.subTest(model=model):
                 self.assertEqual(self.chips[model]["geometry"]["pageBytes"], page)
@@ -1633,9 +1637,21 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(chip["statusRegisters"]["source"], "Datasheet")
                 self.assertEqual(chip["statusRegisters"]["registers"][0]["bits"][2:],
                                  ["BP0", "BP1", "", "", "", "WPEN"])
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "reviewed")
                 addressing = record["verifiedValues"]["memoryAddressing"]["value"]
                 self.assertEqual(addressing, dict(addressBytes=2, significantAddressBits=address_bits))
+
+    def test_atmel_spi_eeprom_page_only_and_revision_limits(self):
+        for model in ("AT25HP256", "AT25HP512"):
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertFalse(facts["byteWrite"])
+            self.assertEqual((facts["minimumWriteBytes"], facts["maximumWriteBytes"]), (128, 128))
+        self.assertEqual(self.chips["AT25040-x"]["statusRegisters"]["registers"][0]["bits"][7], "")
+        for model in ("AT25080-x", "AT25128-x", "AT25512-x"):
+            self.assertEqual(self.chips[model]["statusRegisters"]["registers"][0]["bits"][7], "WPEN")
+        limits = self.reviews["AT25080-x"]["protocolFacts"]["acLimits"]
+        self.assertEqual([(v["maxClockHz"], v["maxWriteCycleMs"]) for v in limits],
+                         [(500000, 20), (5000000, 5), (5000000, 5)])
 
     def test_atmel_automotive_grade_limits_are_not_industrial_limits(self):
         for model in ("AT25320B", "AT25640B"):
