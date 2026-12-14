@@ -560,6 +560,34 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(register["editableMask"], "1C")
         self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
 
+    def test_winbond_legacy_commands_and_ew_lock_bits(self):
+        for model, response in (("W25P10", "EF10"), ("W25P20", "EF11"), ("W25P40", "EF12")):
+            chip, record = self.chips[model], self.reviews[model]
+            self.assertEqual(record["status"], "reviewed")
+            self.assertEqual(chip["idMatch"], [])
+            self.assertEqual(chip["statusRegisters"]["protocol"], "datasheet-only")
+            facts = record["protocolFacts"]
+            self.assertEqual((facts["readIdCommand"], facts["readIdDummyBytes"], facts["readIdAddressByte"],
+                              facts["readIdResponse"]), ("90", 2, "00", response))
+        p32 = self.reviews["W25P32"]["protocolFacts"]
+        self.assertEqual(p32["programParameterPageCommand"], "52")
+        self.assertEqual(p32["eraseCommands"], ["D8", "C7"])
+        self.assertNotIn("52", self.reviews["W25X10V"]["protocolFacts"]["eraseCommands"])
+        for model, limit in (("W25X10L", 20000000), ("W25X05CL", 33000000)):
+            self.assertEqual(self.reviews[model]["protocolFacts"]["read03hClockHzFullRange"], limit)
+        for suffix in ("", "_1.8V"):
+            for size in (10, 20, 40, 80):
+                model = f"W25Q{size}EW{suffix}"
+                sr2 = self.chips[model]["statusRegisters"]["registers"][1]
+                self.assertEqual((sr2["bits"][2], sr2["oneTimeMask"], sr2["readOnlyMask"], sr2["editableMask"]),
+                                 ("LB0 (OTP)", "3C", "83", "40") if size == 80 else ("", "38", "87", "40"))
+                self.assertEqual(self.reviews[model]["status"], "reviewed" if size == 80 else "fields-reviewed")
+        for model in ("W25Q20", "W25Q40", "W25Q40.V", "W25Q20_1.8V", "W25Q40_1.8V", "W25Q80_1.8V"):
+            status = self.chips[model]["statusRegisters"]
+            self.assertEqual([reg["readCommand"] for reg in status["registers"]], ["05", "35"])
+            self.assertEqual(status["writeCommands"], [])
+            self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
+
     def test_winbond_identification_and_register_revisions(self):
         for model, chip in self.chips.items():
             record = self.reviews[model]
@@ -567,6 +595,9 @@ class DatasheetReviewChecks(unittest.TestCase):
                 continue
             with self.subTest(model=model):
                 values, facts = record["verifiedValues"], record["protocolFacts"]
+                if model in ("W25P10", "W25P20", "W25P40"):
+                    self.assertEqual(values["readId.legacyBytes"], facts["readIdResponse"])
+                    continue
                 code = values["idMatch.value"]
                 self.assertEqual(chip["idMatch"], [dict(value=code, mask="F" * len(code))])
                 if chip["bus"] not in ("SPI_NOR", "SPI_NAND"):
@@ -1909,7 +1940,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                                  ["BUSY", "WEL", "BP0", "BP1", "BP2", "TB", "", "SRP"])
                 self.assertEqual(status["registers"][0]["editableMask"], "1C")
                 self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "reviewed")
         chip, record = self.chips["W25Q80RV"], self.reviews["W25Q80RV"]
         status = chip["statusRegisters"]
         self.assertEqual(status["protocol"], "datasheet-only")
