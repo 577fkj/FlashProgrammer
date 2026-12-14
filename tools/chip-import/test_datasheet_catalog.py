@@ -965,6 +965,42 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["IS93C66@8"]["geometry"]["pageBytes"], 1)
         self.assertEqual(self.chips["IS93C66@16"]["geometry"]["pageBytes"], 2)
 
+    def test_issi_status_and_id_depend_on_revision(self):
+        for model, identifier in (("IS25LQ512", "9D4010"), ("IS25LQ010", "9D4011")):
+            with self.subTest(model=model):
+                values = self.reviews[model]["verifiedValues"]
+                for suffix, bit in (("A", "X"), ("B", "BP3")):
+                    variant = values["revisionEvidence"][model + suffix]
+                    self.assertEqual(variant["readIdResponseHex"], identifier)
+                    self.assertEqual(variant["statusBitsLowFirst"][5], bit)
+                status = self.chips[model]["statusRegisters"]
+                self.assertEqual(values["statusRegisters.layout"], status)
+                self.assertEqual(status["registers"][0]["bits"][5], "")
+                self.assertEqual(status["registers"][0]["readCommand"], "05")
+                self.assertEqual(status["registers"][0]["editableMask"], "00")
+                self.assertEqual(status["writeCommands"], [])
+        for model, identifier in (("IS25LQ020", "9D1142"), ("IS25LQ040", "9D1243"),
+                                  ("IS25LQ032C", "7F9D46"), ("IS25LQ080", "7F9D44"), ("IS25WQ080", "7F9D54")):
+            with self.subTest(model=model):
+                row = self.reviews[model]
+                self.assertEqual(row["status"], "fields-reviewed")
+                self.assertEqual(row["verifiedValues"]["documentedIdentification"]["bytes"], identifier)
+                self.assertNotIn("idMatch", row["reviewedFields"])
+        options = self.reviews["IS25WP512_1.8V"]["verifiedValues"]["revisionEvidence"]["IS25WP512M"]
+        self.assertEqual(options["pageBytesByOption"], {"K": 512, "T": 512})
+        self.assertEqual(options["standardPageBytes"], 256)
+
+    def test_issi_nor_normal_read_limits(self):
+        for model, mhz in (("IS25WQ040", 33), ("IS25LQ080B", 33), ("IS25LP128", 50),
+                           ("IS25WP032_1.8V", 50), ("IS25LP256", 80), ("IS25WP256", 80)):
+            with self.subTest(model=model):
+                row = self.reviews[model]
+                self.assertEqual(row["status"], "reviewed")
+                facts = row["protocolFacts"]
+                self.assertEqual(facts["readIdResponseHex"], self.chips[model]["idMatch"][0]["value"])
+                self.assertEqual(facts["read03hClockHzFullRange"], mhz * 1000000)
+                self.assertEqual(facts["statusWriteBytes"], 1)
+
     def test_microchip_exact_serial_memory_datasheets(self):
         chip = self.chips["25C640"]
         status = chip["statusRegisters"]
