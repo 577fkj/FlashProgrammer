@@ -976,12 +976,27 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(chip["voltageMv"]["selected"], 5000)
                 self.assertEqual(chip["statusRegisters"]["registers"][0]["bits"],
                                  ["BUSY", "WEL", "BP0", "BP1", "", "", "", "SRWD"])
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(chip["statusRegisters"]["source"], "Datasheet")
+                self.assertEqual(record["protocolFacts"]["addressBytes"], 3)
+                self.assertEqual(record["protocolFacts"]["maxClockHz"], maximum_clock)
                 self.assertEqual(record["verifiedValues"]["voltageMv.operatingRange"],
                                  dict(min=voltage_min, max=5500))
                 self.assertEqual(record["verifiedValues"]["clockHz.maximum"], maximum_clock)
                 self.assertEqual(record["verifiedValues"]["writeCycleMaximumMs"], 5)
                 self.assertEqual(record["documents"][0]["pageCount"], 46 if model == "M95M01R" else 37)
+
+    def test_st_eeprom_address_and_write_constraints(self):
+        for name, address_bytes, opcode_bits in (("M95020", 1, 0), ("M95040", 1, 1),
+                                                 ("M95080", 2, 0), ("ST95P08", 1, 2)):
+            facts = self.reviews[name]["protocolFacts"]
+            self.assertEqual((facts["addressBytes"], facts["addressBitsInOpcode"]), (address_bytes, opcode_bits))
+        for suffix, hz in (("3", 2100000), ("6", 5000000), ("3-6", 2100000)):
+            facts = self.reviews["M35080-" + suffix]["protocolFacts"]
+            self.assertEqual(facts["maxClockHz"], hz)
+            self.assertEqual(facts["ordinaryWriteStart"], 32)
+            self.assertEqual(facts["incrementOnly"]["command"], "07")
+            self.assertEqual(facts["incrementOnly"]["clocks"], 40)
 
     def test_legacy_serial_write_units_and_interfaces(self):
         for model, page in (("NMC9306_16bits", 2), ("HT24LC64", 32),
@@ -1011,6 +1026,17 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["PCF8582C"]["verifiedValues"]["maximumWriteTransferBytes"]["value"], 2)
         self.assertNotIn("i2cRead", self.chips["PCA9500"])
         self.assertEqual(self.reviews["PCA9500"]["verifiedValues"]["voltageWriteOperatingRangeMv"]["value"], dict(min=2500, max=3600))
+
+    def test_dataflash_id_length_is_independent_of_page_mode(self):
+        for model, prefix, pages, native in (("AT45DB641E", "1F280001", 32768, 264),
+                                             ("AT45DB642D", "1F280000", 8192, 1056)):
+            for name in (model, f"{model}_page{native}"):
+                with self.subTest(model=name):
+                    chip, record = self.chips[name], self.reviews[name]
+                    self.assertEqual(chip["idMatch"], [dict(value=prefix, mask="FFFFFFFF")])
+                    self.assertTrue(record["verifiedValues"]["readId.fullSequence"].startswith(prefix))
+                    self.assertEqual(record["protocolFacts"]["pageSizeBitRequired"], int(name == model))
+                    self.assertEqual(record["protocolFacts"]["addressing"]["pageCount"], pages)
 
     def test_dataflash_page_modes_and_status_polarity(self):
         chip = self.chips["AT45DB321C"]
