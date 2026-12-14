@@ -602,7 +602,7 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(record["verifiedValues"]["idMatch.value"], "EF4015")
         self.assertEqual(record["verifiedValues"]["voltageMv.operatingRange"], {"min": 2700, "max": 3600})
 
-    def test_macronix_pending_nor_exact_datasheets(self):
+    def test_macronix_nor_exact_datasheets(self):
         expected = {
             "MX25U2032E_1.8V": (262144, "C22532", ["WIP", "WEL", "BP0", "BP1", "BP2", "", "QE", "SRWD"], "0C"),
             "MX25U2033E_1.8V": (262144, "C22532", ["WIP", "WEL", "BP0", "BP1", "BP2", "", "QE", "SRWD"], "0C"),
@@ -615,7 +615,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
                 status = chip["statusRegisters"]
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "fields-reviewed" if "/" in model else "reviewed")
                 self.assertEqual(chip["geometry"]["capacityBytes"], capacity)
                 self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
                 self.assertEqual(status["registers"][0]["bits"], bits)
@@ -626,6 +626,31 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertTrue(record["documents"])
         self.assertEqual(self.chips["MX25U2032E_1.8V"]["voltageMv"]["selected"], 0)
         self.assertEqual(self.chips["MX25L3205D/MX25L3208D"]["voltageMv"]["selected"], 2700)
+
+    def test_macronix_spi_status_writes_follow_documented_data_lengths(self):
+        for model in ("MX25L3233F", "MX25L3235E", "MX25L3239E", "MX25L3273F",
+                      "MX25L6435E", "MX25L6473E", "MX25L6473F"):
+            with self.subTest(model=model):
+                status = self.chips[model]["statusRegisters"]
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertEqual(status["writeCommands"], [])
+                self.assertEqual(status["registers"][0]["editableMask"], "00")
+                self.assertEqual(self.reviews[model]["protocolFacts"]["wrsrDataOrder"], ["SR1", "CR"])
+        for model, lengths in (("MX25L6406E", [1]), ("MX25L12835F", [1, 2]), ("MX25R4035F", [1, 2, 3])):
+            self.assertEqual(self.reviews[model]["protocolFacts"]["verifiedWrsrDataByteCounts"], lengths)
+        for chip, record in zip(self.catalog["chips"], self.review["chips"]):
+            facts = record.get("protocolFacts", {})
+            if "verifiedWrsrDataByteCounts" not in facts:
+                continue
+            with self.subTest(model=chip["model"]):
+                self.assertEqual(chip["idMatch"], [dict(value="".join(facts["identificationBytes"]), mask="FFFFFF")])
+                self.assertLessEqual(chip["clockHz"], facts["normalArrayReadClockLimitHz"])
+                status = chip["statusRegisters"]
+                self.assertEqual([reg["readCommand"] for reg in status["registers"]], facts["statusReadCommands"])
+                for write in status["writeCommands"]:
+                    self.assertEqual(write["command"], facts["writeStatusCommand"])
+                    self.assertIn(len(write["registers"]), facts["verifiedWrsrDataByteCounts"])
+                    self.assertEqual(write["registers"], list(range(facts["catalogWrsrBytes"])))
 
     def test_fram_classification_status_and_voltage(self):
         for model in ("FM25640", "FM25040", "FM25C160", "FM25CL64", "FM25L16", "FM25L512", "FM25W256"):
