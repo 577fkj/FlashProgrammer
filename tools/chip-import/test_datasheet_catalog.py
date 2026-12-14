@@ -225,6 +225,16 @@ class DatasheetReviewChecks(unittest.TestCase):
                             self.assertEqual(facts["dataOrder"], "D7 first")
                         continue
                     self.assertTrue(facts["powerUpWritesDisabled"])
+                    if facts.get("frameFormat") in ("AK64", "BR90"):
+                        self.assertEqual(facts["csActiveLevel"], 0)
+                        self.assertEqual(facts["headerClockCycles"], 16)
+                        self.assertEqual(facts["programClocks"], 32)
+                        self.assertEqual(facts["writeEnableClocks"], 16)
+                        self.assertEqual(facts["writeDisableClocks"], 16)
+                        self.assertEqual(page << facts["significantAddressBits"], chip["geometry"]["capacityBytes"])
+                        self.assertEqual(facts["dataOrder"], "D15 first" if facts["frameFormat"] == "AK64" else "D0 first")
+                        self.assertNotIn("profile", chip)
+                        continue
                     if page:
                         self.assertEqual(facts["writeEnableClocks"],
                                          1 + facts.get("opcodeBits", 2) + facts["addressBits"])
@@ -1356,6 +1366,20 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(facts["read03hClockHzByModel"], {"GD25Q16": 90000000, "GD25Q16B": 80000000})
         self.assertEqual(self.reviews["GD55B02GE"]["protocolFacts"]["readIdResponseHex"], "C8471CFF")
 
+    def test_atmel_59c_four_bit_opcodes_and_address_widths(self):
+        for part, address in (("AT59C11", 6), ("AT59C22", 7), ("AT59C13", 8)):
+            for bits in (8, 16):
+                model = f"{part}_{bits}bits"
+                with self.subTest(model=model):
+                    self.assertEqual(self.chips[model]["manufacturer"], "ATMEL")
+                    record = self.reviews[model]
+                    self.assertEqual(record["status"], "reviewed")
+                    facts = record["protocolFacts"]
+                    self.assertEqual(facts["opcodeBits"], 4)
+                    self.assertEqual(facts["addressBits"], address + (bits == 8))
+                    self.assertEqual((facts["readOpcodeBits"], facts["writeOpcodeBits"]), ("10XX", "X1XX"))
+                    self.assertEqual(facts["selectedOrganizationPin"], "GND" if bits == 8 else "VCC")
+
     def test_rohm_eeprom_identity_and_custom_serial_framing(self):
         for model, address_bits, opcodes in (
             ("BR9080_16bits", 9, ("100", "010")),
@@ -1366,7 +1390,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             with self.subTest(model=model):
                 chip = self.chips[model]
                 record = self.reviews[model]["verifiedValues"]
-                self.assertEqual(chip["geometry"]["pageBytes"], 0)
+                self.assertEqual(chip["geometry"]["pageBytes"], 2)
                 self.assertEqual(chip["voltageMv"]["selected"], 0)
                 self.assertNotIn("profile", chip)
                 self.assertEqual(record["writeUnitBytes"]["value"], 2)
@@ -2115,7 +2139,10 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(chip["geometry"], dict(capacityBytes=128, pageBytes=bits // 8))
             self.assertEqual(chip["voltageMv"]["selected"], 5000)
             self.assertNotIn("profile", chip)
-            self.assertEqual(record["status"], "fields-reviewed")
+            self.assertEqual(record["status"], "reviewed")
+            limits = record["verifiedValues"]["acLimitsByDocument"][0]["limits"]
+            self.assertEqual([(x["maxClockHz"], x["maxWordWriteMs"]) for x in limits],
+                             [(250000, 5), (1000000, 5), (2000000, 5)])
             self.assertEqual(record["verifiedValues"]["memoryOrganization"]["value"],
                              dict(wordBits=bits, wordCount=words, addressBits=address_bits))
             self.assertEqual(record["verifiedValues"]["readFraming"]["value"]["dummyReadBits"], 1)
