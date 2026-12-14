@@ -88916,7 +88916,7 @@
     {
       "key": "spi-nor-w25p10",
       "model": "W25P10",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25P10.pdf",
@@ -88935,11 +88935,20 @@
               4
             ],
             "id": [
-              12
+              12,
+              24
             ],
             "statusRegisters": [
+              9,
               10,
               15
+            ],
+            "spiCommands": [
+              12
+            ],
+            "acLimits": [
+              29,
+              30
             ]
           }
         }
@@ -88948,13 +88957,18 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "readId.legacyBytes"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "Catalog uses a padded legacy ID, while the PDF documents 90h/ABh manufacturer/device identification; do not change idMatch under the current 9Fh protocol without protocol review",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
@@ -88963,7 +88977,55 @@
           "max": 3600
         },
         "readId.method": "90h with address 000000h, manufacturer/device bytes",
-        "readId.legacyBytes": "EF10"
+        "readId.legacyBytes": "EF10",
+        "idMatch": [],
+        "statusRegisters.layout": {
+          "writeCommands": [],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "90",
+        "readIdDummyBytes": 2,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 5.0,
+        "readIdAddressByte": "00",
+        "readIdResponse": "EF10",
+        "statusWriteCommand": "01",
+        "selectionRestriction": "The 9Fh detector cannot match the two-byte 90h response. Manual selection only. Status writes require an exact 9Fh match."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -89086,7 +89148,7 @@
     {
       "key": "spi-nor-w25p20",
       "model": "W25P20",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25P10.pdf",
@@ -89105,11 +89167,20 @@
               4
             ],
             "id": [
-              12
+              12,
+              24
             ],
             "statusRegisters": [
+              9,
               10,
               15
+            ],
+            "spiCommands": [
+              12
+            ],
+            "acLimits": [
+              29,
+              30
             ]
           }
         }
@@ -89118,13 +89189,18 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "readId.legacyBytes"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "Catalog uses a padded legacy ID, while the PDF documents 90h/ABh manufacturer/device identification; do not change idMatch under the current 9Fh protocol without protocol review",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -89133,13 +89209,61 @@
           "max": 3600
         },
         "readId.method": "90h with address 000000h, manufacturer/device bytes",
-        "readId.legacyBytes": "EF11"
+        "readId.legacyBytes": "EF11",
+        "idMatch": [],
+        "statusRegisters.layout": {
+          "writeCommands": [],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "90",
+        "readIdDummyBytes": 2,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 5.0,
+        "readIdAddressByte": "00",
+        "readIdResponse": "EF11",
+        "statusWriteCommand": "01",
+        "selectionRestriction": "The 9Fh detector cannot match the two-byte 90h response. Manual selection only. Status writes require an exact 9Fh match."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-nor-w25p32",
       "model": "W25P32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25P32-RevJ.pdf",
@@ -89177,6 +89301,13 @@
             ],
             "timing": [
               37
+            ],
+            "spiCommands": [
+              14
+            ],
+            "acLimits": [
+              36,
+              37
             ]
           }
         }
@@ -89192,13 +89323,16 @@
         "statusRegisters.normalMode",
         "commands",
         "maxClockHzBySupply",
-        "maxCycleTimeMs"
+        "maxCycleTimeMs",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "host clock and timeout policy",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -89255,13 +89389,73 @@
           "pageProgram": 8,
           "sectorErase": 1500,
           "chipErase": 80000
-        }
+        },
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 30,
+        "pageProgramMaxMs": 8.0,
+        "programParameterPageCommand": "52"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF2016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25p40",
       "model": "W25P40",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25P10.pdf",
@@ -89280,11 +89474,20 @@
               4
             ],
             "id": [
-              12
+              12,
+              24
             ],
             "statusRegisters": [
+              9,
               10,
               15
+            ],
+            "spiCommands": [
+              12
+            ],
+            "acLimits": [
+              29,
+              30
             ]
           }
         }
@@ -89293,13 +89496,18 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "readId.legacyBytes"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "Catalog uses a padded legacy ID, while the PDF documents 90h/ABh manufacturer/device identification; do not change idMatch under the current 9Fh protocol without protocol review",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -89308,7 +89516,55 @@
           "max": 3600
         },
         "readId.method": "90h with address 000000h, manufacturer/device bytes",
-        "readId.legacyBytes": "EF12"
+        "readId.legacyBytes": "EF12",
+        "idMatch": [],
+        "statusRegisters.layout": {
+          "writeCommands": [],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "90",
+        "readIdDummyBytes": 2,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 5.0,
+        "readIdAddressByte": "00",
+        "readIdResponse": "EF12",
+        "statusWriteCommand": "01",
+        "selectionRestriction": "The 9Fh detector cannot match the two-byte 90h response. Manual selection only. Status writes require an exact 9Fh match."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -89464,7 +89720,11 @@
             ],
             "statusRegisters": [
               14,
-              23
+              19,
+              22,
+              23,
+              49,
+              50
             ],
             "statusVerification": [
               14,
@@ -89476,7 +89736,8 @@
               19
             ],
             "acLimits": [
-              56
+              56,
+              57
             ]
           }
         }
@@ -89497,7 +89758,7 @@
         "selectionSettings"
       ],
       "remainingFields": [
-        "SR2 S10 is reserved in the diagram and LB3–LB1 heading on p. 14, but pp. 22–23 mention LB0. S10 remains unavailable for editing pending clarification."
+        "The SR2 diagram reserves S10 and security operations use LB[3:1], but the status write description includes LB0. S10 remains noneditable."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
@@ -89509,6 +89770,15 @@
         "idMatch.value": "EF6011",
         "readId.method": "9Fh, manufacturer followed by device ID",
         "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
@@ -89540,15 +89810,6 @@
                 "SUS"
               ]
             }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
           ]
         },
         "manufacturer": "WINBOND",
@@ -89561,7 +89822,23 @@
         "writeDisableCommand": "04",
         "readDataCommand": "03",
         "pageProgramCommand": "02",
-        "read03hClockHzFullRange": 50000000
+        "read03hClockHzFullRange": 50000000,
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8,
+        "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31"
       },
       "selectionSettings": {
         "clockHz": 468750,
@@ -91163,7 +91440,19 @@
             ],
             "statusRegisters": [
               14,
-              22
+              19,
+              21,
+              22,
+              47,
+              48
+            ],
+            "spiCommands": [
+              18,
+              19
+            ],
+            "acLimits": [
+              53,
+              54
             ]
           }
         }
@@ -91173,12 +91462,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
       "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "SR2 bit2: register diagram reserves this bit while prose mentions LB0; no new OTP permission is proposed",
-        "clockHz host policy"
+        "The SR2 diagram reserves S10 and security operations use LB[3:1], but the status write description includes LB0. S10 remains noneditable."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -91188,7 +91482,87 @@
           "max": 1950
         },
         "idMatch.value": "EF6012",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8,
+        "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF6012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -91640,7 +92014,7 @@
     {
       "key": "spi-nor-w25q32v",
       "model": "W25Q32V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q32V-721461.pdf",
@@ -91665,6 +92039,17 @@
               14,
               17,
               18
+            ],
+            "ordering": [
+              56
+            ],
+            "spiCommands": [
+              14,
+              15
+            ],
+            "acLimits": [
+              47,
+              48
             ]
           },
           "version": "August 19, 2009, Preliminary, Revision E",
@@ -91678,12 +92063,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -91693,18 +92080,20 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q32V",
-          "match": "model",
-          "regtype": 2,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -91714,17 +92103,12 @@
                 "TB",
                 "SEC",
                 "SRP0"
-              ],
-              "readOnlyMask": "E3",
-              "editableMask": "1C",
-              "oneTimeMask": "00"
+              ]
             },
             {
               "index": 1,
               "name": "SR2",
               "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "SRP1",
                 "QE",
@@ -91734,34 +92118,51 @@
                 "",
                 "",
                 "SUS"
-              ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
-              "oneTimeMask": "00"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "singleByteWrsrClearsBits": [
           "QE",
           "SRP1"
+        ],
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 40000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF4016",
+            "mask": "FFFFFF"
+          }
         ]
       }
     },
     {
       "key": "spi-nor-w25q40bl",
       "model": "W25Q40BL",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q40BL-721462.pdf",
@@ -91785,6 +92186,15 @@
               14,
               19,
               20
+            ],
+            "spiCommands": [
+              14,
+              15,
+              16
+            ],
+            "acLimits": [
+              59,
+              60
             ]
           },
           "version": "May 04, 2012, Revision D",
@@ -91798,12 +92208,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -91813,18 +92225,20 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q40BL",
-          "match": "model",
-          "regtype": 2,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -91834,17 +92248,12 @@
                 "TB",
                 "SEC",
                 "SRP0"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
+              ]
             },
             {
               "index": 1,
               "name": "SR2",
               "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "SRP1",
                 "QE",
@@ -91854,22 +92263,12 @@
                 "LB3 (OTP)",
                 "CMP",
                 "SUS"
-              ],
-              "editableMask": "40",
-              "oneTimeMask": "38",
-              "readOnlyMask": "87"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
@@ -91880,13 +92279,39 @@
         "singleByteWrsrClearsBits": [
           "CMP",
           "QE"
+        ],
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF4013",
+            "mask": "FFFFFF"
+          }
         ]
       }
     },
     {
       "key": "spi-nor-w25q40bv",
       "model": "W25Q40BV",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q40BV-721463.pdf",
@@ -91911,6 +92336,15 @@
               10,
               19,
               20
+            ],
+            "spiCommands": [
+              14,
+              15,
+              16
+            ],
+            "acLimits": [
+              59,
+              60
             ]
           },
           "version": "May 04, 2012, Revision C",
@@ -91924,12 +92358,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeouts",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -91939,52 +92375,6 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q40BV",
-          "match": "model",
-          "regtype": 2,
-          "registers": [
-            {
-              "index": 0,
-              "name": "SR1",
-              "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "BUSY",
-                "WEL",
-                "BP0",
-                "BP1",
-                "BP2",
-                "TB",
-                "SEC",
-                "SRP0"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            },
-            {
-              "index": 1,
-              "name": "SR2",
-              "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "SRP1",
-                "QE",
-                "",
-                "LB1 (OTP)",
-                "LB2 (OTP)",
-                "LB3 (OTP)",
-                "CMP",
-                "SUS"
-              ],
-              "editableMask": "40",
-              "oneTimeMask": "38",
-              "readOnlyMask": "87"
-            }
-          ],
           "writeCommands": [
             {
               "command": "01",
@@ -91994,8 +92384,41 @@
               ]
             }
           ],
-          "protocol": "catalog-status-v1"
-        }
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRP1",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "singleByteWrsrClearsBits": [
@@ -92003,7 +92426,34 @@
           "QE"
         ],
         "writeEnableNonvolatile": "06",
-        "writeEnableVolatile": "50"
+        "writeEnableVolatile": "50",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF4013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -92166,7 +92616,20 @@
             ],
             "statusRegisters": [
               15,
-              16
+              16,
+              26,
+              27,
+              28,
+              57,
+              58
+            ],
+            "spiCommands": [
+              20,
+              21
+            ],
+            "acLimits": [
+              69,
+              70
             ]
           }
         }
@@ -92176,12 +92639,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
       "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "SR2 bit2: register diagram reserves this bit while prose mentions LB0; no new OTP permission is proposed",
-        "clockHz host policy"
+        "The SR2 diagram reserves S10 and security operations use LB[3:1], but the status write description includes LB0. S10 remains noneditable."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -92191,7 +92659,87 @@
           "max": 1950
         },
         "idMatch.value": "EF6013",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8,
+        "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF6013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -93156,7 +93704,7 @@
     {
       "key": "spi-nor-w25q80ew-1-8v",
       "model": "W25Q80EW_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q80EW.pdf",
@@ -93178,7 +93726,21 @@
               19
             ],
             "statusRegisters": [
-              15
+              15,
+              16,
+              26,
+              27,
+              28,
+              57,
+              58
+            ],
+            "spiCommands": [
+              20,
+              21
+            ],
+            "acLimits": [
+              69,
+              70
             ]
           }
         }
@@ -93188,13 +93750,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "SR2 bit2: register diagram reserves this bit while prose mentions LB0; no new OTP permission is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -93203,7 +93768,87 @@
           "max": 1950
         },
         "idMatch.value": "EF6014",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "LB0 (OTP)",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31",
+        "lockBits": "Figure 3b and the 01h/31h description label S10 as LB0 (OTP). The security erase/program instructions refer to LB[3:1]. No fourth security area is inferred."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF6014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -93233,7 +93878,7 @@
     {
       "key": "spi-nor-w25x05cl",
       "model": "W25X05CL",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X05CL-1556944.pdf",
@@ -93258,6 +93903,13 @@
               14,
               16,
               17
+            ],
+            "spiCommands": [
+              14
+            ],
+            "acLimits": [
+              40,
+              41
             ]
           },
           "version": "August 6, 2012, Revision A",
@@ -93271,12 +93923,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeouts",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 256,
@@ -93286,17 +93940,19 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X05CL",
-          "match": "model",
-          "regtype": 1,
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -93306,22 +93962,41 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "0C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "F3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
-          ],
-          "protocol": "catalog-status-v1"
-        }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3010",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -93444,7 +94119,7 @@
     {
       "key": "spi-nor-w25x10bl",
       "model": "W25X10BL",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X10BL-713152.pdf",
@@ -93467,6 +94142,13 @@
               13,
               16,
               17
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              41,
+              42
             ]
           },
           "version": "October 14, 2009, Preliminary, Revision A",
@@ -93480,12 +94162,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
@@ -93495,18 +94179,19 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X10BL",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -93516,28 +94201,45 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3011",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -93778,7 +94480,7 @@
     {
       "key": "spi-nor-w25x10l",
       "model": "W25X10L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X10L-713163.pdf",
@@ -93801,6 +94503,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "version": "February 27, 2008, Revision I",
@@ -93814,12 +94523,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
@@ -93829,18 +94540,19 @@
           "max": 3300
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X10L",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -93850,34 +94562,49 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 20000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 5.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3011",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x10v",
       "model": "W25X10V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spi-nor/W25X10,20,40,80.pdf",
@@ -93905,6 +94632,15 @@
             "ordering": [
               45,
               46
+            ],
+            "spiCommands": [
+              15
+            ],
+            "acLimits": [
+              35,
+              36,
+              37,
+              38
             ]
           }
         }
@@ -93914,13 +94650,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "V voltage suffix is explicitly listed in the ordering table",
-        "clockHz host policy",
-        "voltageMv.selected is unspecified; datasheet confirms operating range only"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
@@ -93929,7 +94668,64 @@
           "max": 3600
         },
         "idMatch.value": "EF3011",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "read03hClockHzIn40MHzComparisonTable": 20000000
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3011",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -94286,7 +95082,7 @@
     {
       "key": "spi-nor-w25x16bv",
       "model": "W25X16BV",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X16BV-713158.pdf",
@@ -94309,6 +95105,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              34,
+              35
             ]
           },
           "version": "October 7, 2009, Preliminary, Revision C",
@@ -94322,12 +95125,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -94337,18 +95142,19 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X16BV",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -94358,34 +95164,51 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x16v",
       "model": "W25X16V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X16.pdf",
@@ -94412,6 +95235,13 @@
             ],
             "ordering": [
               45
+            ],
+            "spiCommands": [
+              17
+            ],
+            "acLimits": [
+              37,
+              38
             ]
           }
         }
@@ -94421,13 +95251,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "V voltage suffix is explicitly listed in the ordering table",
-        "clockHz host policy",
-        "voltageMv.selected is unspecified; datasheet confirms operating range only"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -94436,7 +95269,63 @@
           "max": 3600
         },
         "idMatch.value": "EF3015",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -94676,7 +95565,7 @@
     {
       "key": "spi-nor-w25x20bl",
       "model": "W25X20BL",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X20BL-713153.pdf",
@@ -94699,6 +95588,13 @@
               13,
               16,
               17
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              41,
+              42
             ]
           },
           "version": "October 14, 2009, Preliminary, Revision A",
@@ -94712,12 +95608,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -94727,18 +95625,19 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X20BL",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -94748,28 +95647,45 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -95010,7 +95926,7 @@
     {
       "key": "spi-nor-w25x20l",
       "model": "W25X20L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X10L-713163.pdf",
@@ -95033,6 +95949,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "version": "February 27, 2008, Revision I",
@@ -95046,12 +95969,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -95061,18 +95986,19 @@
           "max": 3300
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X20L",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -95082,34 +96008,49 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 20000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 5.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x20v",
       "model": "W25X20V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spi-nor/W25X10,20,40,80.pdf",
@@ -95137,6 +96078,15 @@
             "ordering": [
               45,
               46
+            ],
+            "spiCommands": [
+              15
+            ],
+            "acLimits": [
+              35,
+              36,
+              37,
+              38
             ]
           }
         }
@@ -95146,13 +96096,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "V voltage suffix is explicitly listed in the ordering table",
-        "clockHz host policy",
-        "voltageMv.selected is unspecified; datasheet confirms operating range only"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -95161,7 +96114,64 @@
           "max": 3600
         },
         "idMatch.value": "EF3012",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "read03hClockHzIn40MHzComparisonTable": 20000000
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -95284,7 +96294,7 @@
     {
       "key": "spi-nor-w25x32av",
       "model": "W25X32AV",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X32A-online-713159.pdf",
@@ -95319,6 +96329,13 @@
             "ordering": [
               41,
               42
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -95330,14 +96347,16 @@
         "readId",
         "statusRegisters",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange"
       ],
-      "remainingFields": [
-        "physical package and complete ordering option",
-        "host clock and timeout policy",
-        "hardware operation",
-        "selected supply operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 4194304,
@@ -95434,7 +96453,40 @@
             41
           ]
         },
-        "idMatch.value": "EF3016"
+        "idMatch.value": "EF3016",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "identityFacts": {
         "coverName": "W25X32A",
@@ -95449,12 +96501,39 @@
           41,
           42
         ]
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x32bv",
       "model": "W25X32BV",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X32BV-713160.pdf",
@@ -95477,6 +96556,13 @@
               12,
               14,
               15
+            ],
+            "spiCommands": [
+              12
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "version": "October 7, 2009, Preliminary, Revision C",
@@ -95490,12 +96576,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -95505,18 +96593,19 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X32BV",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -95526,34 +96615,51 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x32v",
       "model": "W25X32V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X16.pdf",
@@ -95580,6 +96686,13 @@
             ],
             "ordering": [
               45
+            ],
+            "spiCommands": [
+              17
+            ],
+            "acLimits": [
+              37,
+              38
             ]
           }
         }
@@ -95589,13 +96702,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "V voltage suffix is explicitly listed in the ordering table",
-        "clockHz host policy",
-        "voltageMv.selected is unspecified; datasheet confirms operating range only"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -95604,7 +96720,63 @@
           "max": 3600
         },
         "idMatch.value": "EF3016",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -95844,7 +97016,7 @@
     {
       "key": "spi-nor-w25x40bl",
       "model": "W25X40BL",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X40BL-713154.pdf",
@@ -95867,6 +97039,13 @@
               13,
               16,
               17
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              41,
+              42
             ]
           },
           "version": "October 14, 2009, Preliminary, Revision A",
@@ -95880,12 +97059,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -95895,18 +97076,19 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X40BL",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -95916,28 +97098,45 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 25000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -96178,7 +97377,7 @@
     {
       "key": "spi-nor-w25x40l",
       "model": "W25X40L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X10L-713163.pdf",
@@ -96201,6 +97400,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "version": "February 27, 2008, Revision I",
@@ -96214,12 +97420,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -96229,18 +97437,19 @@
           "max": 3300
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X40L",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -96250,34 +97459,49 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 20000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 5.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x40v",
       "model": "W25X40V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spi-nor/W25X10,20,40,80.pdf",
@@ -96305,6 +97529,15 @@
             "ordering": [
               45,
               46
+            ],
+            "spiCommands": [
+              15
+            ],
+            "acLimits": [
+              35,
+              36,
+              37,
+              38
             ]
           }
         }
@@ -96314,13 +97547,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "V voltage suffix is explicitly listed in the ordering table",
-        "clockHz host policy",
-        "voltageMv.selected is unspecified; datasheet confirms operating range only"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -96329,7 +97565,64 @@
           "max": 3600
         },
         "idMatch.value": "EF3013",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "read03hClockHzIn40MHzComparisonTable": 20000000
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -96452,7 +97745,7 @@
     {
       "key": "spi-nor-w25x64bv",
       "model": "W25X64BV",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X64BV-713161.pdf",
@@ -96475,6 +97768,13 @@
               12,
               14,
               15
+            ],
+            "spiCommands": [
+              12
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "version": "August 7, 2009, Preliminary, Revision B",
@@ -96488,12 +97788,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -96503,18 +97805,19 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X64BV",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -96524,34 +97827,51 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x64v",
       "model": "W25X64V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X16.pdf",
@@ -96578,6 +97898,13 @@
             ],
             "ordering": [
               45
+            ],
+            "spiCommands": [
+              17
+            ],
+            "acLimits": [
+              37,
+              38
             ]
           }
         }
@@ -96587,13 +97914,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "V voltage suffix is explicitly listed in the ordering table",
-        "clockHz host policy",
-        "voltageMv.selected is unspecified; datasheet confirms operating range only"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -96602,7 +97932,63 @@
           "max": 3600
         },
         "idMatch.value": "EF3017",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -96878,7 +98264,7 @@
     {
       "key": "spi-nor-w25x80l",
       "model": "W25X80L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25X10L-713163.pdf",
@@ -96901,6 +98287,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "version": "February 27, 2008, Revision I",
@@ -96914,12 +98307,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -96929,18 +98324,19 @@
           "max": 3300
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25X80L",
-          "match": "model",
-          "regtype": 1,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -96950,34 +98346,49 @@
                 "TB",
                 "",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "readId": "9F",
         "readCommand": "03",
         "addressBytes": 3,
         "pageProgram": "02",
-        "writeEnable": "06"
+        "writeEnable": "06",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 20000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 5.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25x80v",
       "model": "W25X80V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spi-nor/W25X10,20,40,80.pdf",
@@ -97005,6 +98416,15 @@
             "ordering": [
               45,
               46
+            ],
+            "spiCommands": [
+              15
+            ],
+            "acLimits": [
+              35,
+              36,
+              37,
+              38
             ]
           }
         }
@@ -97014,13 +98434,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "V voltage suffix is explicitly listed in the ordering table",
-        "clockHz host policy",
-        "voltageMv.selected is unspecified; datasheet confirms operating range only"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -97029,7 +98452,64 @@
           "max": 3600
         },
         "idMatch.value": "EF3014",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "read03hClockHzIn40MHzComparisonTable": 20000000
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -162256,7 +163736,11 @@
             ],
             "statusRegisters": [
               14,
-              23
+              19,
+              22,
+              23,
+              49,
+              50
             ],
             "statusVerification": [
               14,
@@ -162268,7 +163752,8 @@
               19
             ],
             "acLimits": [
-              56
+              56,
+              57
             ]
           }
         }
@@ -162290,7 +163775,7 @@
         "selectionSettings"
       ],
       "remainingFields": [
-        "SR2 S10 is reserved in the diagram and LB3–LB1 heading on p. 14, but pp. 22–23 mention LB0. S10 remains unavailable for editing pending clarification."
+        "The SR2 diagram reserves S10 and security operations use LB[3:1], but the status write description includes LB0. S10 remains noneditable."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
@@ -162303,6 +163788,15 @@
         "readId.method": "9Fh, manufacturer followed by device ID",
         "voltageMv.selectedValid": true,
         "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
@@ -162334,15 +163828,6 @@
                 "SUS"
               ]
             }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
           ]
         },
         "manufacturer": "WINBOND",
@@ -162355,7 +163840,23 @@
         "writeDisableCommand": "04",
         "readDataCommand": "03",
         "pageProgramCommand": "02",
-        "read03hClockHzFullRange": 50000000
+        "read03hClockHzFullRange": 50000000,
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8,
+        "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31"
       },
       "selectionSettings": {
         "clockHz": 468750,
@@ -162394,7 +163895,19 @@
             ],
             "statusRegisters": [
               14,
-              22
+              19,
+              21,
+              22,
+              47,
+              48
+            ],
+            "spiCommands": [
+              18,
+              19
+            ],
+            "acLimits": [
+              53,
+              54
             ]
           }
         }
@@ -162404,11 +163917,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
       "remainingFields": [
-        "SR2 bit2: register diagram reserves this bit while prose mentions LB0; no new OTP permission is proposed",
-        "clockHz host policy"
+        "The SR2 diagram reserves S10 and security operations use LB[3:1], but the status write description includes LB0. S10 remains noneditable."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -162419,7 +163938,87 @@
         },
         "idMatch.value": "EF6012",
         "readId.method": "9Fh, manufacturer followed by device ID",
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8,
+        "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "EF6012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -162494,7 +164093,20 @@
             ],
             "statusRegisters": [
               15,
-              16
+              16,
+              26,
+              27,
+              28,
+              57,
+              58
+            ],
+            "spiCommands": [
+              20,
+              21
+            ],
+            "acLimits": [
+              69,
+              70
             ]
           }
         }
@@ -162504,11 +164116,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
       "remainingFields": [
-        "SR2 bit2: register diagram reserves this bit while prose mentions LB0; no new OTP permission is proposed",
-        "clockHz host policy"
+        "The SR2 diagram reserves S10 and security operations use LB[3:1], but the status write description includes LB0. S10 remains noneditable."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -162519,7 +164137,87 @@
         },
         "idMatch.value": "EF6013",
         "readId.method": "9Fh, manufacturer followed by device ID",
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 0.8,
+        "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31"
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "EF6013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -162731,7 +164429,7 @@
     {
       "key": "spi-nor-w25q80ew",
       "model": "W25Q80EW",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q80EW.pdf",
@@ -162753,7 +164451,21 @@
               19
             ],
             "statusRegisters": [
-              15
+              15,
+              16,
+              26,
+              27,
+              28,
+              57,
+              58
+            ],
+            "spiCommands": [
+              20,
+              21
+            ],
+            "acLimits": [
+              69,
+              70
             ]
           }
         }
@@ -162763,12 +164475,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "idMatch.value"
       ],
-      "remainingFields": [
-        "SR2 bit2: register diagram reserves this bit while prose mentions LB0; no new OTP permission is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -162778,7 +164494,87 @@
         },
         "idMatch.value": "EF6014",
         "readId.method": "9Fh, manufacturer followed by device ID",
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "LB0 (OTP)",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusRegister2WriteCommand": "31",
+        "lockBits": "Figure 3b and the 01h/31h description label S10 as LB0 (OTP). The security erase/program instructions refer to LB[3:1]. No fourth security area is inferred."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "EF6014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -166097,7 +167893,7 @@
     {
       "key": "spi-nor-w25d10",
       "model": "W25D10",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25D10-online-924141.pdf",
@@ -166127,6 +167923,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -166138,14 +167941,16 @@
         "readId",
         "statusRegisters",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange"
       ],
-      "remainingFields": [
-        "physical package and complete ordering option",
-        "host clock and timeout policy",
-        "hardware operation",
-        "selected supply operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 131072,
@@ -166241,13 +168046,73 @@
             2
           ]
         },
-        "idMatch.value": "EF3011"
+        "idMatch.value": "EF3011",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3011",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25d20",
       "model": "W25D20",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25D10-online-924141.pdf",
@@ -166277,6 +168142,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -166288,14 +168160,16 @@
         "readId",
         "statusRegisters",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange"
       ],
-      "remainingFields": [
-        "physical package and complete ordering option",
-        "host clock and timeout policy",
-        "hardware operation",
-        "selected supply operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 262144,
@@ -166391,13 +168265,73 @@
             2
           ]
         },
-        "idMatch.value": "EF3012"
+        "idMatch.value": "EF3012",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25d40",
       "model": "W25D40",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25D10-online-924141.pdf",
@@ -166427,6 +168361,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -166438,14 +168379,16 @@
         "readId",
         "statusRegisters",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange"
       ],
-      "remainingFields": [
-        "physical package and complete ordering option",
-        "host clock and timeout policy",
-        "hardware operation",
-        "selected supply operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
@@ -166541,13 +168484,73 @@
             2
           ]
         },
-        "idMatch.value": "EF3013"
+        "idMatch.value": "EF3013",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25d80",
       "model": "W25D80",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25D10-online-924141.pdf",
@@ -166577,6 +168580,13 @@
               13,
               15,
               16
+            ],
+            "spiCommands": [
+              13
+            ],
+            "acLimits": [
+              33,
+              34
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -166588,14 +168598,16 @@
         "readId",
         "statusRegisters",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange"
       ],
-      "remainingFields": [
-        "physical package and complete ordering option",
-        "host clock and timeout policy",
-        "hardware operation",
-        "selected supply operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1048576,
@@ -166691,7 +168703,67 @@
             2
           ]
         },
-        "idMatch.value": "EF3014"
+        "idMatch.value": "EF3014",
+        "statusRegisters.layout": {
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "",
+                "SRP"
+              ]
+            }
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "D8",
+          "C7"
+        ],
+        "read03hClockHzFullRange": 33000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF3014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -317114,7 +319186,7 @@
     {
       "key": "spi-nor-w25q80v",
       "model": "W25Q80V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q80VSSIG-1461875.pdf",
@@ -317139,6 +319211,17 @@
               16,
               20,
               56
+            ],
+            "ordering": [
+              56
+            ],
+            "spiCommands": [
+              16,
+              17
+            ],
+            "acLimits": [
+              47,
+              48
             ]
           },
           "version": "September 26, 2007, Preliminary, Revision B",
@@ -317152,12 +319235,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -317167,18 +319252,20 @@
           "max": 3600
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q80V",
-          "match": "model",
-          "regtype": 2,
-          "protocol": "catalog-status-v1",
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -317188,17 +319275,12 @@
                 "TB",
                 "SEC",
                 "SRP0"
-              ],
-              "readOnlyMask": "E3",
-              "editableMask": "1C",
-              "oneTimeMask": "00"
+              ]
             },
             {
               "index": 1,
               "name": "SR2",
               "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "SRP1",
                 "QE",
@@ -317208,27 +319290,44 @@
                 "",
                 "",
                 ""
-              ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
-              "oneTimeMask": "00"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
               ]
             }
           ]
-        }
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
       },
       "protocolFacts": {
         "singleByteWrsrClearsBits": [
           "QE",
           "SRP1"
+        ],
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "addressBytes": 3,
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF4014",
+            "mask": "FFFFFF"
+          }
         ]
       }
     },
@@ -367596,6 +369695,18 @@
             "id": [
               13,
               50
+            ],
+            "spiCommands": [
+              14,
+              15,
+              16
+            ],
+            "statusRegisters": [
+              10
+            ],
+            "acLimits": [
+              59,
+              60
             ]
           },
           "model": "W25Q40BV",
@@ -367613,10 +369724,7 @@
         "idMatch.value"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy"
+        "The catalog alias does not specify a revision. The listed member protocols do not establish a third register or a safe write command for the alias. Supply and timing limits are member-specific."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -367626,7 +369734,40 @@
       },
       "referenceModels": [
         "W25Q40BV"
-      ]
+      ],
+      "memberProtocols": {
+        "W25Q40BV": {
+          "operatingVoltageMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            2
+          ],
+          "s10": "Reserved in diagram",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 50000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 3.0
+        }
+      }
     },
     {
       "key": "spi-nor-w25q40bw",
@@ -376977,6 +379118,22 @@
             ],
             "id": [
               16
+            ],
+            "spiCommands": [
+              17,
+              18,
+              19
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              22,
+              49,
+              50
+            ],
+            "acLimits": [
+              56,
+              57
             ]
           },
           "model": "W25Q20CL",
@@ -376990,11 +379147,7 @@
         "idMatch.value"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The catalog alias does not specify a revision. The listed member protocols do not establish a third register or a safe write command for the alias. Supply and timing limits are member-specific."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -377004,7 +379157,40 @@
       },
       "referenceModels": [
         "W25Q20CL"
-      ]
+      ],
+      "memberProtocols": {
+        "W25Q20CL": {
+          "operatingVoltageMv": {
+            "min": 2300,
+            "max": 3600
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            2
+          ],
+          "s10": "LB0 (OTP)",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 33000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 0.8
+        }
+      }
     },
     {
       "key": "spi-nor-w25q20-1-8v",
@@ -377026,6 +379212,22 @@
             ],
             "id": [
               17
+            ],
+            "spiCommands": [
+              18,
+              19
+            ],
+            "statusRegisters": [
+              14,
+              19,
+              21,
+              22,
+              47,
+              48
+            ],
+            "acLimits": [
+              53,
+              54
             ]
           },
           "model": "W25Q20EW",
@@ -377039,11 +379241,7 @@
         "idMatch.value"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The catalog alias does not specify a revision. The listed member protocols do not establish a third register or a safe write command for the alias. Supply and timing limits are member-specific."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -377053,7 +379251,43 @@
       },
       "referenceModels": [
         "W25Q20EW"
-      ]
+      ],
+      "memberProtocols": {
+        "W25Q20EW": {
+          "operatingVoltageMv": {
+            "min": 1650,
+            "max": 1950
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            1,
+            2
+          ],
+          "s10": "Reserved in diagram",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 50000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 0.8,
+          "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+          "statusRegister2WriteCommand": "31"
+        }
+      }
     },
     {
       "key": "spi-nor-w25q40",
@@ -377071,6 +379305,18 @@
             ],
             "id": [
               13
+            ],
+            "spiCommands": [
+              14,
+              15,
+              16
+            ],
+            "statusRegisters": [
+              10
+            ],
+            "acLimits": [
+              59,
+              60
             ]
           },
           "model": "W25Q40BL",
@@ -377093,6 +379339,18 @@
             "id": [
               13,
               50
+            ],
+            "spiCommands": [
+              14,
+              15,
+              16
+            ],
+            "statusRegisters": [
+              10
+            ],
+            "acLimits": [
+              59,
+              60
             ]
           },
           "model": "W25Q40BV",
@@ -377117,6 +379375,22 @@
             ],
             "id": [
               16
+            ],
+            "spiCommands": [
+              17,
+              18,
+              19
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              22,
+              50,
+              51
+            ],
+            "acLimits": [
+              57,
+              58
             ]
           },
           "model": "W25Q40CL",
@@ -377130,10 +379404,7 @@
         "idMatch.value"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The catalog alias does not specify a revision. The listed member protocols do not establish a third register or a safe write command for the alias. Supply and timing limits are member-specific."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -377145,7 +379416,102 @@
         "W25Q40BL",
         "W25Q40BV",
         "W25Q40CL"
-      ]
+      ],
+      "memberProtocols": {
+        "W25Q40BL": {
+          "operatingVoltageMv": {
+            "min": 2300,
+            "max": 3600
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            2
+          ],
+          "s10": "Reserved in diagram",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 25000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 0.8
+        },
+        "W25Q40BV": {
+          "operatingVoltageMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            2
+          ],
+          "s10": "Reserved in diagram",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 50000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 3.0
+        },
+        "W25Q40CL": {
+          "operatingVoltageMv": {
+            "min": 2300,
+            "max": 3600
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            2
+          ],
+          "s10": "LB0 (OTP)",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 33000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 0.8
+        }
+      }
     },
     {
       "key": "spi-nor-w25q40-1-8v",
@@ -377167,6 +379533,23 @@
             ],
             "id": [
               19
+            ],
+            "spiCommands": [
+              20,
+              21
+            ],
+            "statusRegisters": [
+              15,
+              16,
+              26,
+              27,
+              28,
+              57,
+              58
+            ],
+            "acLimits": [
+              69,
+              70
             ]
           },
           "model": "W25Q40EW",
@@ -377180,11 +379563,7 @@
         "idMatch.value"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The catalog alias does not specify a revision. The listed member protocols do not establish a third register or a safe write command for the alias. Supply and timing limits are member-specific."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -377194,7 +379573,43 @@
       },
       "referenceModels": [
         "W25Q40EW"
-      ]
+      ],
+      "memberProtocols": {
+        "W25Q40EW": {
+          "operatingVoltageMv": {
+            "min": 1650,
+            "max": 1950
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            1,
+            2
+          ],
+          "s10": "Reserved in diagram",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 50000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 0.8,
+          "pageProgramMaxCondition": "Page program and 4 KiB sector erase cycling (note 5).",
+          "statusRegister2WriteCommand": "31"
+        }
+      }
     },
     {
       "key": "spi-nor-w25q80",
@@ -377348,6 +379763,23 @@
             ],
             "id": [
               19
+            ],
+            "spiCommands": [
+              20,
+              21
+            ],
+            "statusRegisters": [
+              15,
+              16,
+              26,
+              27,
+              28,
+              57,
+              58
+            ],
+            "acLimits": [
+              69,
+              70
             ]
           },
           "model": "W25Q80EW",
@@ -377361,11 +379793,7 @@
         "idMatch.value"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The catalog alias does not specify a revision. The listed member protocols do not establish a third register or a safe write command for the alias. Supply and timing limits are member-specific."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -377375,7 +379803,42 @@
       },
       "referenceModels": [
         "W25Q80EW"
-      ]
+      ],
+      "memberProtocols": {
+        "W25Q80EW": {
+          "operatingVoltageMv": {
+            "min": 1650,
+            "max": 1950
+          },
+          "readStatusCommands": [
+            "05",
+            "35"
+          ],
+          "statusWrite01hDataBytes": [
+            1,
+            2
+          ],
+          "s10": "LB0 (OTP)",
+          "readIdCommand": "9F",
+          "readIdDummyBytes": 0,
+          "writeEnableCommand": "06",
+          "writeDisableCommand": "04",
+          "readDataCommand": "03",
+          "pageProgramCommand": "02",
+          "addressBytes": 3,
+          "eraseCommands": [
+            "20",
+            "52",
+            "D8",
+            "C7",
+            "60"
+          ],
+          "read03hClockHzFullRange": 50000000,
+          "writeStatusMaxMs": 15,
+          "pageProgramMaxMs": 3.0,
+          "statusRegister2WriteCommand": "31"
+        }
+      }
     },
     {
       "key": "spi-nor-w25q80-1-2v",
