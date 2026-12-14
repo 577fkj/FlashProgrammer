@@ -231,7 +231,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                         self.assertTrue(facts["writeEnableRequired"])
                         self.assertEqual(facts["modeBits"]["enable"], "10100011")
                         self.assertEqual(facts["dataOrder"], "D0 through D7, then D8 through D15")
-                    elif chip["model"].split("_")[0] in ("NMC9306", "NMC9307", "ER5911", "CAT35C204", "BR93C46"):
+                    elif chip["model"].split("_")[0] in ("NMC9306", "NMC9307", "ER5911", "ER5912", "CAT35C204", "BR93C46"):
                         self.assertNotIn("powerUpWritesDisabled", facts)
                         self.assertEqual(facts["powerUpWriteState"], "not specified")
                         self.assertTrue(facts["writeEnableRequired"])
@@ -1546,6 +1546,20 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["ER5911_16bits"]["verifiedValues"]["programPulseMs"]["max"], 75)
         self.assertEqual(self.reviews["ER59256_16bits"]["verifiedValues"]["eraseWritePulseMs"]["max"], 30)
         self.assertTrue(self.reviews["ER59256_16bits"]["protocolFacts"]["eraseBeforeWrite"])
+
+    def test_er5912_organization_and_separate_write(self):
+        for bits, address in ((8, 8), (16, 7)):
+            model = f"ER5912_{bits}bits"
+            chip, record = self.chips[model], self.reviews[model]
+            self.assertEqual(chip["manufacturer"], "GENERAL INSTRUMENT")
+            self.assertEqual(chip["geometry"], dict(capacityBytes=256, pageBytes=bits // 8))
+            self.assertEqual(record["status"], "reviewed")
+            facts = record["protocolFacts"]
+            self.assertEqual((facts["opcodeBits"], facts["addressBits"]), (4, address))
+            self.assertEqual(facts["opcodes"]["program"], "X100")
+            self.assertEqual(facts["opcodes"]["write"], "0110")
+            self.assertTrue(facts["eraseBeforeWrite"])
+            self.assertTrue(facts["programIncludesErase"])
 
     def test_four_bit_serial_commands_and_external_programming_pulses(self):
         for model, read, write, address in (("ER5911_8bits", "1000", "X100", 7),
