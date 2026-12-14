@@ -17644,6 +17644,10 @@
               6,
               7,
               8
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec D3, July 2016",
@@ -17670,7 +17674,8 @@
             3,
             4,
             7,
-            9
+            9,
+            12
           ],
           "pageNumbering": "one-based PDF pages"
         },
@@ -17699,16 +17704,12 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "addressableBytes"
+        "addressableBytes",
+        "protocolFacts"
       ],
       "remainingFields": [
         "geometry.capacityBytes",
-        "D3 pp. 1, 3 state 2 Kbit (256 x 8), inconsistent with A6-A0 and the full-array protection range 00h-7Fh. Only the 128 addressable bytes are confirmed.",
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
+        "D3 pp. 1, 3 state 2 Kbit (256 x 8), inconsistent with A6-A0 and the full-array protection range 00h-7Fh. Only the 128 addressable bytes are confirmed."
       ],
       "verifiedValues": {
         "geometry.pageBytes": {
@@ -17805,12 +17806,68 @@
             }
           ]
         }
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 7,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "bit7": "Table 5.1 marks bit 7 as don’t care despite the WPEN reference in the WRSR text. No WPEN bit is exposed.",
+        "timingDocument": "d3",
+        "earlierTiming": {
+          "document": "a0",
+          "pages": [
+            12
+          ],
+          "acLimitsByVoltage": [
+            {
+              "minSupplyMv": 1800,
+              "maxClockHz": 5000000,
+              "maxWriteCycleMs": 5
+            },
+            {
+              "minSupplyMv": 2500,
+              "maxClockHz": 10000000,
+              "maxWriteCycleMs": 5
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxClockHz": 20000000,
+              "maxWriteCycleMs": 5
+            }
+          ]
+        }
       }
     },
     {
       "key": "spi-eeprom-gt25c02",
       "model": "GT25C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C02-online-1312625.pdf",
@@ -17842,6 +17899,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code D3",
@@ -17857,15 +17918,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 16,
@@ -17938,13 +17998,52 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 8,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "bit7": "Table 5.1 marks bit 7 as don’t care despite the WPEN reference in the WRSR text. No WPEN bit is exposed."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c04",
       "model": "GT25C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C04-online-1312626.pdf",
@@ -17976,6 +18075,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code D3",
@@ -17991,15 +18094,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 16,
@@ -18072,13 +18174,52 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "bit7": "Table 5.1 marks bit 7 as don’t care despite the WPEN reference in the WRSR text. No WPEN bit is exposed."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c08",
       "model": "GT25C08",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C08-online-1312627.pdf",
@@ -18110,6 +18251,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code D4",
@@ -18125,15 +18270,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 32,
@@ -18206,13 +18350,51 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 5000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1700,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 20000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c16",
       "model": "GT25C16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C16-online-1312628.pdf",
@@ -18244,6 +18426,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code D4",
@@ -18259,15 +18445,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 32,
@@ -18340,13 +18525,51 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 5000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1700,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 20000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c32",
       "model": "GT25C32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C32-online-1312630.pdf",
@@ -18378,6 +18601,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code C3",
@@ -18393,15 +18620,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 32,
@@ -18474,13 +18700,51 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 5000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1700,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c32a",
       "model": "GT25C32A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C32A-online-1312629.pdf",
@@ -18512,6 +18776,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code C3",
@@ -18527,15 +18795,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 32,
@@ -18608,13 +18875,51 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 5000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1700,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 20000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c64",
       "model": "GT25C64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C64-online-1312631.pdf",
@@ -18646,6 +18951,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code D4",
@@ -18661,15 +18970,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 32,
@@ -18742,13 +19050,51 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 13,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 5000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1700,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 20000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c128",
       "model": "GT25C128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C128-online-1312633.pdf",
@@ -18780,6 +19126,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              10,
+              14
             ]
           },
           "version": "Giantec document code C2",
@@ -18795,15 +19145,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 64,
@@ -18876,13 +19225,51 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 14,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c128a",
       "model": "GT25C128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C128A-online-1312632.pdf",
@@ -18914,6 +19301,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              11,
+              16
             ]
           },
           "version": "Giantec document code C1",
@@ -18929,15 +19320,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 64,
@@ -19010,13 +19400,51 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 14,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 5000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1700,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 20000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-gt25c256",
       "model": "GT25C256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/giantec/GT25C256-online-1312608.pdf",
@@ -19048,6 +19476,10 @@
             "geometry.capacityBytes": [
               3,
               6
+            ],
+            "statusWriteAndTiming": [
+              11,
+              16
             ]
           },
           "version": "Giantec document code C2",
@@ -19063,15 +19495,14 @@
         "memoryAddressing",
         "instructionOpcodes",
         "writeBehavior",
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "physical package selection",
-        "status-write execution",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.pageBytes": {
           "value": 64,
@@ -19144,7 +19575,45 @@
             3,
             6
           ]
-        }
+        },
+        "manufacturer": "GIANTEC",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 15,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 5000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1700,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 20000000,
+            "maxWriteCycleMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -23995,10 +24464,11 @@
         "statusReadCommands",
         "statusWriteCommands",
         "statusWritableBits",
-        "manufacturer"
+        "manufacturer",
+        "statusRegisters",
+        "protocolFacts"
       ],
       "remainingFields": [
-        "host clock and supply selection (both unset)",
         "X25128-2.7 minimum supply: recommended conditions on p. 8 and ordering information on p. 15 differ."
       ],
       "verifiedValues": {
@@ -24084,7 +24554,14 @@
           4096,
           8192,
           16384
-        ]
+        ],
+        "significantAddressBits": 14,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "manufacturerEvidence": "The acquisition notice on PDF p. 1 identifies IC Microsystems as the owner of this Xicor part.",
+        "capacityEvidence": "16K x 8 on p. 1 and wrap at 3FFFh on pp. 3 and 4 agree. The 8K x 8 description on p. 3 conflicts with that address range."
       }
     },
     {
@@ -25196,7 +25673,7 @@
     {
       "key": "spi-eeprom-in25aa020",
       "model": "IN25AA020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "IN25AA020N",
@@ -25207,6 +25684,7 @@
           "pages": [
             1,
             2,
+            3,
             4,
             5,
             6,
@@ -25222,14 +25700,15 @@
         "orderingSuffixes",
         "memoryAddressing",
         "statusBitsLowFirst",
-        "instructionOpcodes"
+        "instructionOpcodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "physical package selection",
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "status register bits 4 through 7"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 256,
@@ -25301,13 +25780,44 @@
           "pages": [
             4
           ]
-        }
+        },
+        "manufacturer": "INTEGRAL",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 8,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "clockLimitByMinSupplyMv": {
+          "1800": 1000000,
+          "2500": 2000000,
+          "4500": 3000000
+        },
+        "maxWriteCycleMs": 5,
+        "writeCycleTestConditions": {
+          "supplyMv": 4500,
+          "clockHz": 3000000
+        },
+        "upperStatusBits": "Only bits 0 to 3 are defined on p. 6. Bits 4 to 7 are unlabeled, with no assumed values."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-in25aa040",
       "model": "IN25AA040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "IN25AA040N",
@@ -25318,6 +25828,7 @@
           "pages": [
             1,
             2,
+            3,
             4,
             5,
             6,
@@ -25333,14 +25844,15 @@
         "orderingSuffixes",
         "memoryAddressing",
         "statusBitsLowFirst",
-        "instructionOpcodes"
+        "instructionOpcodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "physical package selection",
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "status register bits 4 through 7"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 512,
@@ -25412,13 +25924,44 @@
           "pages": [
             4
           ]
-        }
+        },
+        "manufacturer": "INTEGRAL",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "clockLimitByMinSupplyMv": {
+          "1800": 1000000,
+          "2500": 2000000,
+          "4500": 3000000
+        },
+        "maxWriteCycleMs": 5,
+        "writeCycleTestConditions": {
+          "supplyMv": 4500,
+          "clockHz": 3000000
+        },
+        "upperStatusBits": "Only bits 0 to 3 are defined on p. 6. Bits 4 to 7 are unlabeled, with no assumed values."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-in25aa080",
       "model": "IN25AA080",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "IN25AA080N",
@@ -25429,6 +25972,7 @@
           "pages": [
             1,
             2,
+            3,
             4,
             5,
             6,
@@ -25444,14 +25988,15 @@
         "orderingSuffixes",
         "memoryAddressing",
         "statusBitsLowFirst",
-        "instructionOpcodes"
+        "instructionOpcodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "physical package selection",
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "status register bits 4 through 7"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1024,
@@ -25523,13 +26068,44 @@
           "pages": [
             4
           ]
-        }
+        },
+        "manufacturer": "INTEGRAL",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "clockLimitByMinSupplyMv": {
+          "1800": 1000000,
+          "2500": 2000000,
+          "4500": 3000000
+        },
+        "maxWriteCycleMs": 5,
+        "writeCycleTestConditions": {
+          "supplyMv": 4500,
+          "clockHz": 3000000
+        },
+        "upperStatusBits": "Only bits 0 to 3 are defined on p. 6. Bits 4 to 7 are unlabeled, with no assumed values."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-in25aa160",
       "model": "IN25AA160",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "IN25AA160N",
@@ -25540,6 +26116,7 @@
           "pages": [
             1,
             2,
+            3,
             4,
             5,
             6,
@@ -25555,14 +26132,15 @@
         "orderingSuffixes",
         "memoryAddressing",
         "statusBitsLowFirst",
-        "instructionOpcodes"
+        "instructionOpcodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "physical package selection",
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "status register bits 4 through 7"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 2048,
@@ -25634,7 +26212,38 @@
           "pages": [
             4
           ]
-        }
+        },
+        "manufacturer": "INTEGRAL",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "clockLimitByMinSupplyMv": {
+          "1800": 1000000,
+          "2500": 2000000,
+          "4500": 3000000
+        },
+        "maxWriteCycleMs": 5,
+        "writeCycleTestConditions": {
+          "supplyMv": 4500,
+          "clockHz": 3000000
+        },
+        "upperStatusBits": "Only bits 0 to 3 are defined on p. 6. Bits 4 to 7 are unlabeled, with no assumed values."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -26224,7 +26833,7 @@
     {
       "key": "spi-eeprom-is25c01",
       "model": "IS25C01",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C01",
@@ -26235,7 +26844,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 17,
           "version": "Rev. 00B 12/23/05",
@@ -26248,13 +26863,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 128,
         "pageBytes": 8,
@@ -26297,13 +26914,54 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 128,
+        "geometry.pageBytes": 8
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 7,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c02",
       "model": "IS25C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C02",
@@ -26314,7 +26972,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 17,
           "version": "Rev. 00F 12/22/05",
@@ -26327,13 +26991,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 256,
         "pageBytes": 16,
@@ -26376,13 +27042,54 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 256,
+        "geometry.pageBytes": 16
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 8,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c04",
       "model": "IS25C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C04",
@@ -26393,7 +27100,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 17,
           "version": "Rev. 00F 12/22/05",
@@ -26406,13 +27119,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 512,
         "pageBytes": 16,
@@ -26455,13 +27170,54 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 512,
+        "geometry.pageBytes": 16
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c08",
       "model": "IS25C08",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C08",
@@ -26472,7 +27228,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 14,
           "version": "Rev. 00H 02/23/06",
@@ -26485,13 +27247,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 1024,
         "pageBytes": 16,
@@ -26534,13 +27298,54 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 1024,
+        "geometry.pageBytes": 16
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c16",
       "model": "IS25C16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C16",
@@ -26551,7 +27356,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 14,
           "version": "Rev. 00H 02/23/06",
@@ -26564,13 +27375,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 2048,
         "pageBytes": 16,
@@ -26613,13 +27426,54 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 2048,
+        "geometry.pageBytes": 16
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c32",
       "model": "IS25C32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/issi/IS25C32-IS25C64-Rev00C.pdf",
@@ -26636,6 +27490,11 @@
             ],
             "voltageOptions": [
               1
+            ],
+            "commandsAndTiming": [
+              4,
+              5,
+              8
             ]
           }
         }
@@ -26643,14 +27502,15 @@
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "supplyByOptionMv"
+        "supplyByOptionMv",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "supply and speed grade",
-        "write protection and status commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4096,
         "geometry.pageBytes": 32,
@@ -26663,13 +27523,90 @@
             "min": 2500,
             "max": 5500
           }
-        }
+        },
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "WPEN"
+            ]
+          ],
+          "pages": [
+            4
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            4
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            4
+          ]
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 500000,
+        "maxWriteCycleMs": 20,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 500000,
+            "maxWriteCycleMs": 20
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 2100000,
+            "maxWriteCycleMs": 10
+          }
+        ],
+        "timingScope": "Supply options -2 (1.8 V) and -3 (2.5 V), respectively."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c32a",
       "model": "IS25C32A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C32A",
@@ -26680,7 +27617,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 17,
           "version": "Rev. 00E 02/07/06",
@@ -26693,13 +27636,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4096,
         "pageBytes": 32,
@@ -26742,13 +27687,54 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 4096,
+        "geometry.pageBytes": 32
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 2000000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 4500,
+            "maxClockHz": 10000000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c64",
       "model": "IS25C64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/issi/IS25C32-IS25C64-Rev00C.pdf",
@@ -26765,6 +27751,11 @@
             ],
             "voltageOptions": [
               1
+            ],
+            "commandsAndTiming": [
+              4,
+              5,
+              8
             ]
           }
         }
@@ -26772,14 +27763,15 @@
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "supplyByOptionMv"
+        "supplyByOptionMv",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "supply and speed grade",
-        "write protection and status commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8192,
         "geometry.pageBytes": 32,
@@ -26792,13 +27784,90 @@
             "min": 2500,
             "max": 5500
           }
-        }
+        },
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "WPEN"
+            ]
+          ],
+          "pages": [
+            4
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            4
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            4
+          ]
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 13,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 500000,
+        "maxWriteCycleMs": 20,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 500000,
+            "maxWriteCycleMs": 20
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 2100000,
+            "maxWriteCycleMs": 10
+          }
+        ],
+        "timingScope": "Supply options -2 (1.8 V) and -3 (2.5 V), respectively."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c128",
       "model": "IS25C128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C128",
@@ -26809,7 +27878,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 17,
           "version": "Rev. 00E 06/13/06",
@@ -26822,13 +27897,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16384,
         "pageBytes": 64,
@@ -26871,13 +27948,49 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 16384,
+        "geometry.pageBytes": 64
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 14,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 500000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 500000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 2100000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-is25c256",
       "model": "IS25C256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "IS25C256",
@@ -26888,7 +28001,13 @@
             "page": 1,
             "voltage": 1,
             "status": 4,
-            "commands": 5
+            "commands": 5,
+            "commandsAndTiming": [
+              4,
+              5,
+              6,
+              9
+            ]
           },
           "pageCount": 17,
           "version": "Rev. 00E 06/13/06",
@@ -26901,13 +28020,15 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "statusRegisters.normalMode",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "function, read-parameter and autoboot registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 32768,
         "pageBytes": 64,
@@ -26950,7 +28071,43 @@
         "voltageMv": {
           "min": 1800,
           "max": 5500
-        }
+        },
+        "manufacturer": "ISSI",
+        "bus": "SPI_EEPROM",
+        "geometry.capacityBytes": 32768,
+        "geometry.pageBytes": 64
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 15,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 500000,
+        "maxWriteCycleMs": 10,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 500000,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 2100000,
+            "maxWriteCycleMs": 5
+          }
+        ],
+        "timingScope": "Industrial temperature range."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -64703,6 +65860,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -64714,12 +65881,13 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts"
       ],
       "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Page size conflict. PDF p. 1 specifies 16 bytes, but p. 15 says 32 bytes. Keep the 16-byte write boundary.",
+        "Reserved bits 6 to 4. The register format on p. 9 shows ones, but WRSR on p. 13 says they read as zero. No labels or fixed values assigned."
       ],
       "candidateModelFacts": {
         "HN58X2502IAG": {
@@ -64784,6 +65952,75 @@
           "HN58X2502FPIAG",
           "HN58X2502IAG",
           "HN58X2502TIAG"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        }
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 8,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
       }
     },
@@ -64812,6 +66049,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -64823,12 +66070,13 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts"
       ],
       "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Page size conflict. PDF p. 1 specifies 16 bytes, but p. 15 says 32 bytes. Keep the 16-byte write boundary.",
+        "Reserved bits 6 to 4. The register format on p. 9 shows ones, but WRSR on p. 13 says they read as zero. No labels or fixed values assigned."
       ],
       "candidateModelFacts": {
         "HN58X2504IAG": {
@@ -64893,13 +66141,82 @@
           "HN58X2504FPIAG",
           "HN58X2504IAG",
           "HN58X2504TIAG"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        }
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
       }
     },
     {
       "key": "spi-eeprom-hn58x2508",
       "model": "HN58X2508",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "HN58X2508FPIE / HN58X2508TIE",
@@ -64921,6 +66238,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -64932,13 +66259,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "HN58X2508I": {
           "document": "datasheets/renesas/HN58X2508I.pdf",
@@ -65001,13 +66329,88 @@
         "orderingCodes": [
           "HN58X2508FPIE",
           "HN58X2508TIE"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-hn58x25128",
       "model": "HN58X25128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "HN58X25128FPIE / HN58X25128TIE",
@@ -65029,6 +66432,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65040,13 +66453,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "HN58X25128I": {
           "document": "datasheets/renesas/HN58X25128I.pdf",
@@ -65109,13 +66523,88 @@
         "orderingCodes": [
           "HN58X25128FPIE",
           "HN58X25128TIE"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 14,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-hn58x2516",
       "model": "HN58X2516",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "HN58X2516FPIE / HN58X2516TIE",
@@ -65137,6 +66626,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65148,13 +66647,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "HN58X2516I": {
           "document": "datasheets/renesas/HN58X2516I.pdf",
@@ -65217,13 +66717,88 @@
         "orderingCodes": [
           "HN58X2516FPIE",
           "HN58X2516TIE"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-hn58x25256",
       "model": "HN58X25256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "HN58X25256FPIE / HN58X25256TIE",
@@ -65245,6 +66820,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65256,13 +66841,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "HN58X25256I": {
           "document": "datasheets/renesas/HN58X25256I.pdf",
@@ -65325,13 +66911,88 @@
         "orderingCodes": [
           "HN58X25256FPIE",
           "HN58X25256TIE"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 15,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-hn58x2532",
       "model": "HN58X2532",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "HN58X2532FPIE / HN58X2532TIE",
@@ -65353,6 +67014,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65364,13 +67035,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "HN58X2532I": {
           "document": "datasheets/renesas/HN58X2532I.pdf",
@@ -65433,13 +67105,88 @@
         "orderingCodes": [
           "HN58X2532FPIE",
           "HN58X2532TIE"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-hn58x2564",
       "model": "HN58X2564",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "HN58X2564FPIE / HN58X2564TIE",
@@ -65461,6 +67208,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65472,13 +67229,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "HN58X2564I": {
           "document": "datasheets/renesas/HN58X2564I.pdf",
@@ -65541,7 +67299,82 @@
         "orderingCodes": [
           "HN58X2564FPIE",
           "HN58X2564TIE"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 13,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -65569,6 +67402,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65580,12 +67423,13 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts"
       ],
       "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Page size conflict. PDF p. 1 specifies 16 bytes, but p. 15 says 32 bytes. Keep the 16-byte write boundary.",
+        "Reserved bits 6 to 4. The register format on p. 9 shows ones, but WRSR on p. 13 says they read as zero. No labels or fixed values assigned."
       ],
       "candidateModelFacts": {
         "R1EX25002ASA00A / R1EX25002ATA00A": {
@@ -65632,6 +67476,75 @@
         "orderingCodes": [
           "R1EX25002ASA00A",
           "R1EX25002ATA00A"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        }
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 8,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
       }
     },
@@ -65660,6 +67573,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65671,12 +67594,13 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts"
       ],
       "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Page size conflict. PDF p. 1 specifies 16 bytes, but p. 15 says 32 bytes. Keep the 16-byte write boundary.",
+        "Reserved bits 6 to 4. The register format on p. 9 shows ones, but WRSR on p. 13 says they read as zero. No labels or fixed values assigned."
       ],
       "candidateModelFacts": {
         "R1EX25004ASA00A / R1EX25004ATA00A": {
@@ -65723,13 +67647,82 @@
         "orderingCodes": [
           "R1EX25004ASA00A",
           "R1EX25004ATA00A"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        }
+      },
+      "protocolFacts": {
+        "addressBytes": 1,
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
       }
     },
     {
       "key": "spi-eeprom-r1ex25008a",
       "model": "R1EX25008A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/renesas/R1EX25008A-R1EX25016A-REJ03C0385.pdf",
@@ -65749,6 +67742,16 @@
             ],
             "write": [
               3,
+              17
+            ],
+            "commandsAndTiming": [
+              7,
+              8,
+              11,
+              13,
+              14,
+              15,
+              16,
               17
             ]
           },
@@ -65773,13 +67776,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "R1EX25008ASA00I / R1EX25008ATA00I": {
           "document": "datasheets/renesas/R1EX25008A-R1EX25016A-datasheetlive.pdf",
@@ -65822,13 +67826,88 @@
         "orderingCodes": [
           "R1EX25008ASA00A",
           "R1EX25008ATA00A"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            11
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            11
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            11
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-r1ex25016a",
       "model": "R1EX25016A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/renesas/R1EX25008A-R1EX25016A-REJ03C0385.pdf",
@@ -65848,6 +67927,16 @@
             ],
             "write": [
               3,
+              17
+            ],
+            "commandsAndTiming": [
+              7,
+              8,
+              11,
+              13,
+              14,
+              15,
+              16,
               17
             ]
           },
@@ -65872,13 +67961,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "R1EX25016ASA00I / R1EX25016ATA00I": {
           "document": "datasheets/renesas/R1EX25008A-R1EX25016A-datasheetlive.pdf",
@@ -65921,13 +68011,88 @@
         "orderingCodes": [
           "R1EX25016ASA00A",
           "R1EX25016ATA00A"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            11
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            11
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            11
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 8,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 8
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-r1ex25032a",
       "model": "R1EX25032A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "R1EX25032ASA00A / R1EX25032ATA00A",
@@ -65949,6 +68114,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -65960,13 +68135,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "R1EX25032ASA00A / R1EX25032ATA00A": {
           "document": "datasheets/renesas/R1EX25032ASA00A.pdf",
@@ -66012,13 +68188,88 @@
         "orderingCodes": [
           "R1EX25032ASA00A",
           "R1EX25032ATA00A"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-r1ex25064a",
       "model": "R1EX25064A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "R1EX25064ASA00A / R1EX25064ATA00A",
@@ -66040,6 +68291,16 @@
             "write": [
               1,
               15
+            ],
+            "commandsAndTiming": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15
             ]
           },
           "identityScope": "The catalog uses the base part number. The ordering table supplies the package-specific part numbers for the same organization.",
@@ -66051,13 +68312,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "bus",
-        "orderingCodes"
+        "orderingCodes",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package and speed grade, status registers and write timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "R1EX25064ASA00A / R1EX25064ATA00A": {
           "document": "datasheets/renesas/R1EX25064ASA00A.pdf",
@@ -66103,7 +68365,82 @@
         "orderingCodes": [
           "R1EX25064ASA00A",
           "R1EX25064ATA00A"
+        ],
+        "statusBitsLowFirst": {
+          "value": [
+            [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ]
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusWriteCommands": {
+          "value": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "statusReadCommands": {
+          "value": [
+            {
+              "command": "05",
+              "registerIndex": 0,
+              "readLength": 1,
+              "readByteIndex": 0
+            }
+          ],
+          "pages": [
+            9
+          ]
+        },
+        "manufacturer": "RENESAS"
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 13,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3000000,
+        "maxWriteCycleMs": 5,
+        "acLimitsByVoltage": [
+          {
+            "minSupplyMv": 1800,
+            "maxClockHz": 3000000,
+            "maxWriteCycleMs": 5
+          },
+          {
+            "minSupplyMv": 2500,
+            "maxClockHz": 5000000,
+            "maxWriteCycleMs": 5
+          }
         ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -70491,7 +72828,7 @@
     {
       "key": "spi-eeprom-sa25c1024h",
       "model": "SA25C1024H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "SA25C1024",
@@ -70538,6 +72875,15 @@
             ],
             "voltageOperatingRangeMv": [
               6
+            ],
+            "addressAndTiming": [
+              1,
+              6,
+              8,
+              10,
+              11,
+              12,
+              14
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -70555,20 +72901,15 @@
         "documentStatusRegisterLayout",
         "documentStatusRegisterAccess",
         "documentStatusDuringInternalWrite",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "protocolFacts",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "catalog voltage selection and host clock",
-        "identification command",
-        "transfer profile and host timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "manufacturer": {
-          "value": "SAIFUN",
-          "pages": [
-            1
-          ]
-        },
+        "manufacturer": "SAIFUN",
         "physicalModel": {
           "value": "SA25C1024H",
           "pages": [
@@ -70663,12 +73004,33 @@
             6
           ]
         }
+      },
+      "protocolFacts": {
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 10000000,
+        "maxWriteCycleMs": 10,
+        "qualifiedWriteCycle": "The 8 ms value on p. 8 is for 128-byte checkerboard programming with at most half the array programmed.",
+        "writeBoundary": "Page 12 specifies 128 bytes maximum. Its reference to eight incrementing low bits is not used to infer a longer transfer or wrap behavior."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-sa25c1024l",
       "model": "SA25C1024L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "SA25C1024",
@@ -70715,6 +73077,15 @@
             ],
             "voltageOperatingRangeMv": [
               6
+            ],
+            "addressAndTiming": [
+              1,
+              6,
+              8,
+              10,
+              11,
+              12,
+              14
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -70732,20 +73103,15 @@
         "documentStatusRegisterLayout",
         "documentStatusRegisterAccess",
         "documentStatusDuringInternalWrite",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "protocolFacts",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "catalog voltage selection and host clock",
-        "identification command",
-        "transfer profile and host timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "manufacturer": {
-          "value": "SAIFUN",
-          "pages": [
-            1
-          ]
-        },
+        "manufacturer": "SAIFUN",
         "physicalModel": {
           "value": "SA25C1024L",
           "pages": [
@@ -70840,12 +73206,33 @@
             6
           ]
         }
+      },
+      "protocolFacts": {
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 10000000,
+        "maxWriteCycleMs": 10,
+        "qualifiedWriteCycle": "The 8 ms value on p. 8 is for 128-byte checkerboard programming with at most half the array programmed.",
+        "writeBoundary": "Page 12 specifies 128 bytes maximum. Its reference to eight incrementing low bits is not used to infer a longer transfer or wrap behavior."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-sa25c512h",
       "model": "SA25C512H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "SA25C512",
@@ -70892,6 +73279,15 @@
             ],
             "voltageOperatingRangeMv": [
               6
+            ],
+            "addressAndTiming": [
+              1,
+              6,
+              8,
+              10,
+              11,
+              12,
+              14
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -70909,20 +73305,15 @@
         "documentStatusRegisterLayout",
         "documentStatusRegisterAccess",
         "documentStatusDuringInternalWrite",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "protocolFacts",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "catalog voltage selection and host clock",
-        "identification command",
-        "transfer profile and host timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "manufacturer": {
-          "value": "SAIFUN",
-          "pages": [
-            1
-          ]
-        },
+        "manufacturer": "SAIFUN",
         "physicalModel": {
           "value": "SA25C512H",
           "pages": [
@@ -71017,12 +73408,33 @@
             6
           ]
         }
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 16,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 10000000,
+        "maxWriteCycleMs": 10,
+        "qualifiedWriteCycle": "The 8 ms value on p. 8 is for 128-byte checkerboard programming with at most half the array programmed.",
+        "writeBoundary": "Page 12 specifies 128 bytes maximum. Its reference to eight incrementing low bits is not used to infer a longer transfer or wrap behavior."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-sa25c512l",
       "model": "SA25C512L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "SA25C512",
@@ -71069,6 +73481,15 @@
             ],
             "voltageOperatingRangeMv": [
               6
+            ],
+            "addressAndTiming": [
+              1,
+              6,
+              8,
+              10,
+              11,
+              12,
+              14
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -71086,20 +73507,15 @@
         "documentStatusRegisterLayout",
         "documentStatusRegisterAccess",
         "documentStatusDuringInternalWrite",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "protocolFacts",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "catalog voltage selection and host clock",
-        "identification command",
-        "transfer profile and host timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "manufacturer": {
-          "value": "SAIFUN",
-          "pages": [
-            1
-          ]
-        },
+        "manufacturer": "SAIFUN",
         "physicalModel": {
           "value": "SA25C512L",
           "pages": [
@@ -71194,6 +73610,27 @@
             6
           ]
         }
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 16,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 10000000,
+        "maxWriteCycleMs": 10,
+        "qualifiedWriteCycle": "The 8 ms value on p. 8 is for 128-byte checkerboard programming with at most half the array programmed.",
+        "writeBoundary": "Page 12 specifies 128 bytes maximum. Its reference to eight incrementing low bits is not used to infer a longer transfer or wrap behavior."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -71529,7 +73966,7 @@
     {
       "key": "spi-eeprom-s-25a010a",
       "model": "S-25A010A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25A010_020_040",
@@ -71539,8 +73976,11 @@
           "pageCount": 35,
           "pages": [
             1,
+            7,
+            10,
             13,
-            14
+            14,
+            15
           ]
         }
       ],
@@ -71555,14 +73995,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -71657,7 +74096,8 @@
           "pages": [
             13
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "catalogWriteBoundary": {
@@ -71669,13 +74109,34 @@
           "bits4to7": "1111"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 1,
+        "significantAddressBits": 7,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 16,
+        "clockLimitByMinSupplyMv": {
+          "2500": 3500000,
+          "3000": 5000000,
+          "4500": 6500000
+        },
+        "maxClockHz": 3500000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25a020a",
       "model": "S-25A020A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25A010_020_040",
@@ -71685,8 +74146,11 @@
           "pageCount": 35,
           "pages": [
             1,
+            7,
+            10,
             13,
-            14
+            14,
+            15
           ]
         }
       ],
@@ -71701,14 +74165,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -71803,7 +74266,8 @@
           "pages": [
             13
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "catalogWriteBoundary": {
@@ -71815,13 +74279,34 @@
           "bits4to7": "1111"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 1,
+        "significantAddressBits": 8,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 16,
+        "clockLimitByMinSupplyMv": {
+          "2500": 3500000,
+          "3000": 5000000,
+          "4500": 6500000
+        },
+        "maxClockHz": 3500000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25a040a",
       "model": "S-25A040A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25A010_020_040",
@@ -71831,8 +74316,11 @@
           "pageCount": 35,
           "pages": [
             1,
+            7,
+            10,
             13,
-            14
+            14,
+            15
           ]
         }
       ],
@@ -71847,14 +74335,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -71949,7 +74436,8 @@
           "pages": [
             13
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "catalogWriteBoundary": {
@@ -71961,13 +74449,34 @@
           "bits4to7": "1111"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 1,
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 16,
+        "clockLimitByMinSupplyMv": {
+          "2500": 3500000,
+          "3000": 5000000,
+          "4500": 6500000
+        },
+        "maxClockHz": 3500000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25a080a",
       "model": "S-25A080A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25A080_160_320",
@@ -71977,7 +74486,9 @@
           "pageCount": 33,
           "pages": [
             1,
-            14
+            9,
+            14,
+            15
           ]
         }
       ],
@@ -71992,14 +74503,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -72093,20 +74603,42 @@
           "pages": [
             14
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "2500": 3500000,
+          "3000": 5000000,
+          "4500": 6500000
+        },
+        "maxClockHz": 3500000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25a160a",
       "model": "S-25A160A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25A080_160_320",
@@ -72116,7 +74648,9 @@
           "pageCount": 33,
           "pages": [
             1,
-            14
+            9,
+            14,
+            15
           ]
         }
       ],
@@ -72131,14 +74665,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -72232,20 +74765,42 @@
           "pages": [
             14
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "2500": 3500000,
+          "3000": 5000000,
+          "4500": 6500000
+        },
+        "maxClockHz": 3500000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25a320a",
       "model": "S-25A320A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25A080_160_320",
@@ -72255,7 +74810,9 @@
           "pageCount": 33,
           "pages": [
             1,
-            14
+            9,
+            14,
+            15
           ]
         }
       ],
@@ -72270,14 +74827,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -72371,20 +74927,42 @@
           "pages": [
             14
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "2500": 3500000,
+          "3000": 5000000,
+          "4500": 6500000
+        },
+        "maxClockHz": 3500000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25a640a",
       "model": "S-25A640A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25A640",
@@ -72394,7 +74972,9 @@
           "pageCount": 32,
           "pages": [
             1,
-            13
+            8,
+            13,
+            14
           ]
         }
       ],
@@ -72409,14 +74989,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -72510,20 +75089,42 @@
           "pages": [
             13
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 13,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "2500": 2500000,
+          "3000": 3500000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2500000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25c010a",
       "model": "S-25C010A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25C010A_020A_040A",
@@ -72533,8 +75134,11 @@
           "pageCount": 48,
           "pages": [
             1,
+            7,
+            8,
             11,
-            12
+            12,
+            14
           ]
         }
       ],
@@ -72549,14 +75153,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -72651,7 +75254,8 @@
           "pages": [
             11
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "catalogWriteBoundary": {
@@ -72663,13 +75267,34 @@
           "bits4to7": "1111"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 1,
+        "significantAddressBits": 7,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 16,
+        "clockLimitByMinSupplyMv": {
+          "1600": 2000000,
+          "2500": 5000000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25c020a",
       "model": "S-25C020A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25C010A_020A_040A",
@@ -72679,8 +75304,11 @@
           "pageCount": 48,
           "pages": [
             1,
+            7,
+            8,
             11,
-            12
+            12,
+            14
           ]
         }
       ],
@@ -72695,14 +75323,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -72797,7 +75424,8 @@
           "pages": [
             11
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "catalogWriteBoundary": {
@@ -72809,13 +75437,34 @@
           "bits4to7": "1111"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 1,
+        "significantAddressBits": 8,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 16,
+        "clockLimitByMinSupplyMv": {
+          "1600": 2000000,
+          "2500": 5000000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25c040a",
       "model": "S-25C040A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25C010A_020A_040A",
@@ -72825,8 +75474,11 @@
           "pageCount": 48,
           "pages": [
             1,
+            7,
+            8,
             11,
-            12
+            12,
+            14
           ]
         }
       ],
@@ -72841,14 +75493,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -72943,7 +75594,8 @@
           "pages": [
             11
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "catalogWriteBoundary": {
@@ -72955,13 +75607,34 @@
           "bits4to7": "1111"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 1,
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 16,
+        "clockLimitByMinSupplyMv": {
+          "1600": 2000000,
+          "2500": 5000000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25c080a",
       "model": "S-25C080A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25C080A",
@@ -72971,8 +75644,11 @@
           "pageCount": 46,
           "pages": [
             1,
+            7,
+            8,
             11,
-            12
+            12,
+            14
           ]
         }
       ],
@@ -72987,14 +75663,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -73088,20 +75763,42 @@
           "pages": [
             11
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "1600": 2000000,
+          "2500": 5000000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 4
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25c160a",
       "model": "S-25C160A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25C160A",
@@ -73111,8 +75808,11 @@
           "pageCount": 39,
           "pages": [
             1,
+            7,
+            8,
             11,
-            12
+            12,
+            14
           ]
         }
       ],
@@ -73127,14 +75827,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -73228,20 +75927,42 @@
           "pages": [
             11
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "1600": 2000000,
+          "2500": 5000000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 5
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25c320a",
       "model": "S-25C320A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25C320A_640A",
@@ -73251,8 +75972,11 @@
           "pageCount": 39,
           "pages": [
             1,
+            7,
+            8,
             11,
-            12
+            12,
+            14
           ]
         }
       ],
@@ -73267,14 +75991,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -73368,20 +76091,42 @@
           "pages": [
             11
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "1600": 2000000,
+          "2500": 5000000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 5
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-s-25c640a",
       "model": "S-25C640A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S25C320A_640A",
@@ -73391,8 +76136,11 @@
           "pageCount": 39,
           "pages": [
             1,
+            7,
+            8,
             11,
-            12
+            12,
+            14
           ]
         }
       ],
@@ -73407,14 +76155,13 @@
         "statusBitsLowFirst",
         "statusReadCommands",
         "statusWriteCommands",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -73508,14 +76255,36 @@
           "pages": [
             11
           ]
-        }
+        },
+        "manufacturer": "SEIKO"
       },
       "protocolFacts": {
         "statusFixedBits": {
           "bits4to6": "000"
         },
         "writeEnableCommand": "06",
-        "writeDisableCommand": "04"
+        "writeDisableCommand": "04",
+        "addressBytes": 2,
+        "significantAddressBits": 13,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "physicalPageBytes": 32,
+        "clockLimitByMinSupplyMv": {
+          "1600": 2000000,
+          "2500": 5000000,
+          "4500": 5000000
+        },
+        "maxClockHz": 2000000,
+        "maxWriteCycleMs": 5
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -90356,7 +93125,7 @@
     {
       "key": "spi-eeprom-x25010",
       "model": "X25010",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-1992DataBookOCR",
@@ -90368,7 +93137,8 @@
             236,
             238,
             239,
-            242
+            242,
+            243
           ]
         }
       ],
@@ -90381,14 +93151,14 @@
         "geometry.pageBytes",
         "statusBitsLowFirst",
         "statusReadCommands",
-        "statusWriteCommands"
+        "statusWriteCommands",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -90473,7 +93243,8 @@
           "pages": [
             238
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "statusFixedBits": {},
@@ -90482,7 +93253,19 @@
         "addressBytes": 1,
         "readCommand": "03",
         "writeCommand": "02",
-        "statusDuringWriting": "all status bits read 1 while write is in progress"
+        "statusDuringWriting": "all status bits read 1 while write is in progress",
+        "significantAddressBits": 7,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "maxWriteCycleMs": 10
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -90863,7 +93646,7 @@
     {
       "key": "spi-eeprom-x25f008",
       "model": "X25F008",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-SerialFlashDataBookOCR",
@@ -90876,6 +93659,7 @@
             61,
             62,
             66,
+            67,
             70
           ]
         }
@@ -90892,15 +93676,14 @@
         "voltageOrderingVariantsMv",
         "statusBitsLowFirst",
         "statusReadCommands",
-        "statusWriteCommands"
+        "statusWriteCommands",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: Programming must transmit exactly 32 data bytes. Catalog bus label requires a SerialFlash-aware implementation."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -91017,7 +93800,8 @@
           "pages": [
             61
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "addressBytes": 2,
@@ -91027,13 +93811,35 @@
         "writeDisableCommand": "04",
         "programming": "CS rises only after exactly 32 data bytes; byte writes are not supported",
         "statusDuringProgramming": "PIP=1; all other status bits read as 1",
-        "statusFixedBits": {}
+        "statusFixedBits": {},
+        "significantAddressBits": 10,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "maxWriteCycleMs": 10,
+        "programCycleMaxMs": 10,
+        "commandNames": [
+          "PREN",
+          "PRDI",
+          "RDSR",
+          "PRSR",
+          "READ",
+          "PROGRAM"
+        ],
+        "programTransfer": "The SerialFlash PROGRAM command must send exactly 32 bytes in one sector. The catalog bus is a grouping only. No execution profile is assigned.",
+        "programStatusCommand": "01"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-x25f016",
       "model": "X25F016",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-SerialFlashDataBookOCR",
@@ -91046,6 +93852,7 @@
             61,
             62,
             66,
+            67,
             70
           ]
         }
@@ -91062,15 +93869,14 @@
         "voltageOrderingVariantsMv",
         "statusBitsLowFirst",
         "statusReadCommands",
-        "statusWriteCommands"
+        "statusWriteCommands",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: Programming must transmit exactly 32 data bytes. Catalog bus label requires a SerialFlash-aware implementation."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -91187,7 +93993,8 @@
           "pages": [
             61
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "addressBytes": 2,
@@ -91197,13 +94004,35 @@
         "writeDisableCommand": "04",
         "programming": "CS rises only after exactly 32 data bytes; byte writes are not supported",
         "statusDuringProgramming": "PIP=1; all other status bits read as 1",
-        "statusFixedBits": {}
+        "statusFixedBits": {},
+        "significantAddressBits": 11,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "maxWriteCycleMs": 10,
+        "programCycleMaxMs": 10,
+        "commandNames": [
+          "PREN",
+          "PRDI",
+          "RDSR",
+          "PRSR",
+          "READ",
+          "PROGRAM"
+        ],
+        "programTransfer": "The SerialFlash PROGRAM command must send exactly 32 bytes in one sector. The catalog bus is a grouping only. No execution profile is assigned.",
+        "programStatusCommand": "01"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-x25f032",
       "model": "X25F032",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-SerialFlashDataBookOCR",
@@ -91216,6 +94045,7 @@
             61,
             62,
             66,
+            67,
             70
           ]
         }
@@ -91232,15 +94062,14 @@
         "voltageOrderingVariantsMv",
         "statusBitsLowFirst",
         "statusReadCommands",
-        "statusWriteCommands"
+        "statusWriteCommands",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: Programming must transmit exactly 32 data bytes. Catalog bus label requires a SerialFlash-aware implementation."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -91357,7 +94186,8 @@
           "pages": [
             61
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "addressBytes": 2,
@@ -91367,13 +94197,35 @@
         "writeDisableCommand": "04",
         "programming": "CS rises only after exactly 32 data bytes; byte writes are not supported",
         "statusDuringProgramming": "PIP=1; all other status bits read as 1",
-        "statusFixedBits": {}
+        "statusFixedBits": {},
+        "significantAddressBits": 12,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "maxWriteCycleMs": 10,
+        "programCycleMaxMs": 10,
+        "commandNames": [
+          "PREN",
+          "PRDI",
+          "RDSR",
+          "PRSR",
+          "READ",
+          "PROGRAM"
+        ],
+        "programTransfer": "The SerialFlash PROGRAM command must send exactly 32 bytes in one sector. The catalog bus is a grouping only. No execution profile is assigned.",
+        "programStatusCommand": "01"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-x25f064",
       "model": "X25F064",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-SerialFlashDataBookOCR",
@@ -91386,6 +94238,7 @@
             61,
             62,
             66,
+            67,
             70
           ]
         }
@@ -91402,15 +94255,14 @@
         "voltageOrderingVariantsMv",
         "statusBitsLowFirst",
         "statusReadCommands",
-        "statusWriteCommands"
+        "statusWriteCommands",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: Programming must transmit exactly 32 data bytes. Catalog bus label requires a SerialFlash-aware implementation."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -91527,7 +94379,8 @@
           "pages": [
             61
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "addressBytes": 2,
@@ -91537,13 +94390,35 @@
         "writeDisableCommand": "04",
         "programming": "CS rises only after exactly 32 data bytes; byte writes are not supported",
         "statusDuringProgramming": "PIP=1; all other status bits read as 1",
-        "statusFixedBits": {}
+        "statusFixedBits": {},
+        "significantAddressBits": 13,
+        "addressBitsInOpcode": 0,
+        "readStatusCommand": "05",
+        "statusWriteBytes": 1,
+        "maxClockHz": 1000000,
+        "maxWriteCycleMs": 10,
+        "programCycleMaxMs": 10,
+        "commandNames": [
+          "PREN",
+          "PRDI",
+          "RDSR",
+          "PRSR",
+          "READ",
+          "PROGRAM"
+        ],
+        "programTransfer": "The SerialFlash PROGRAM command must send exactly 32 bytes in one sector. The catalog bus is a grouping only. No execution profile is assigned.",
+        "programStatusCommand": "01"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-x5043",
       "model": "X5043",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2641915",
@@ -91557,8 +94432,25 @@
             9,
             10,
             11,
-            13
+            13,
+            14
           ]
+        },
+        {
+          "path": "datasheets/eeprom-fram/Xicor-X5043-X5045-Rev1.1.2.pdf",
+          "url": "https://media.digikey.com/PDF/Data%20Sheets/Xicor%20PDFs/X5043%2C%2045.pdf",
+          "version": "Xicor Rev. 1.1.2, 29 May 2001",
+          "pageCount": 20,
+          "pages": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "id": "Xicor-X5043-X5045-Rev1.1.2"
         }
       ],
       "reviewedFields": [
@@ -91572,14 +94464,14 @@
         "statusReadCommands",
         "statusWriteCommands",
         "statusWritableBits",
-        "voltageOrderingVariantsMv"
+        "voltageOrderingVariantsMv",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -91691,7 +94583,8 @@
           "pages": [
             13
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "statusFixedBits": {
@@ -91710,13 +94603,27 @@
           4,
           5
         ],
-        "watchdogDefault": "disabled (WD1=WD0=1)"
+        "watchdogDefault": "disabled (WD1=WD0=1)",
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3300000,
+        "maxWriteCycleMs": 10
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-x5045",
       "model": "X5045",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2641915",
@@ -91730,8 +94637,25 @@
             9,
             10,
             11,
-            13
+            13,
+            14
           ]
+        },
+        {
+          "path": "datasheets/eeprom-fram/Xicor-X5043-X5045-Rev1.1.2.pdf",
+          "url": "https://media.digikey.com/PDF/Data%20Sheets/Xicor%20PDFs/X5043%2C%2045.pdf",
+          "version": "Xicor Rev. 1.1.2, 29 May 2001",
+          "pageCount": 20,
+          "pages": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "id": "Xicor-X5043-X5045-Rev1.1.2"
         }
       ],
       "reviewedFields": [
@@ -91745,14 +94669,14 @@
         "statusReadCommands",
         "statusWriteCommands",
         "statusWritableBits",
-        "voltageOrderingVariantsMv"
+        "voltageOrderingVariantsMv",
+        "statusRegisters",
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_EEPROM",
@@ -91864,7 +94788,8 @@
           "pages": [
             13
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "statusFixedBits": {
@@ -91883,7 +94808,21 @@
           4,
           5
         ],
-        "watchdogDefault": "disabled (WD1=WD0=1)"
+        "watchdogDefault": "disabled (WD1=WD0=1)",
+        "significantAddressBits": 9,
+        "addressBitsInOpcode": 1,
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 3300000,
+        "maxWriteCycleMs": 10
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -167301,7 +170240,7 @@
     {
       "key": "spi-eeprom-sa25c1024",
       "model": "SA25C1024",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "SA25C1024",
@@ -167349,6 +170288,15 @@
             "voltageVariantsMv": [
               1,
               6
+            ],
+            "addressAndTiming": [
+              1,
+              6,
+              8,
+              10,
+              11,
+              12,
+              14
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -167366,21 +170314,15 @@
         "documentStatusRegisterLayout",
         "documentStatusRegisterAccess",
         "documentStatusDuringInternalWrite",
-        "voltageVariantsMv"
+        "voltageVariantsMv",
+        "statusRegisters",
+        "protocolFacts",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "catalog voltage selection and host clock",
-        "identification command",
-        "transfer profile and host timeout policy",
-        "voltage suffix absent from catalog model"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "manufacturer": {
-          "value": "SAIFUN",
-          "pages": [
-            1
-          ]
-        },
+        "manufacturer": "SAIFUN",
         "physicalModel": {
           "value": "SA25C1024",
           "pages": [
@@ -167482,12 +170424,33 @@
             6
           ]
         }
+      },
+      "protocolFacts": {
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 10000000,
+        "maxWriteCycleMs": 10,
+        "qualifiedWriteCycle": "The 8 ms value on p. 8 is for 128-byte checkerboard programming with at most half the array programmed.",
+        "writeBoundary": "Page 12 specifies 128 bytes maximum. Its reference to eight incrementing low bits is not used to infer a longer transfer or wrap behavior."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-eeprom-sa25c512",
       "model": "SA25C512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "SA25C512",
@@ -167535,6 +170498,15 @@
             "voltageVariantsMv": [
               1,
               6
+            ],
+            "addressAndTiming": [
+              1,
+              6,
+              8,
+              10,
+              11,
+              12,
+              14
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -167552,21 +170524,15 @@
         "documentStatusRegisterLayout",
         "documentStatusRegisterAccess",
         "documentStatusDuringInternalWrite",
-        "voltageVariantsMv"
+        "voltageVariantsMv",
+        "statusRegisters",
+        "protocolFacts",
+        "idMatch",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "catalog voltage selection and host clock",
-        "identification command",
-        "transfer profile and host timeout policy",
-        "voltage suffix absent from catalog model"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "manufacturer": {
-          "value": "SAIFUN",
-          "pages": [
-            1
-          ]
-        },
+        "manufacturer": "SAIFUN",
         "physicalModel": {
           "value": "SA25C512",
           "pages": [
@@ -167668,6 +170634,27 @@
             6
           ]
         }
+      },
+      "protocolFacts": {
+        "addressBytes": 2,
+        "significantAddressBits": 16,
+        "addressBitsInOpcode": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "readCommand": "03",
+        "writeCommand": "02",
+        "statusWriteBytes": 1,
+        "maxClockHz": 10000000,
+        "maxWriteCycleMs": 10,
+        "qualifiedWriteCycle": "The 8 ms value on p. 8 is for 128-byte checkerboard programming with at most half the array programmed.",
+        "writeBoundary": "Page 12 specifies 128 bytes maximum. Its reference to eight incrementing low bits is not used to infer a longer transfer or wrap behavior."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
