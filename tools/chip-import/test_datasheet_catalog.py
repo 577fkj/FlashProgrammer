@@ -1317,6 +1317,45 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(status["registers"][2]["bits"][:2], ["DC0", "DC1"])
         self.assertEqual(self.chips["GD25LQ128C"]["statusRegisters"]["regtype"], 2)
 
+    def test_gigadevice_v_series_status_write_width(self):
+        for model in ("GD25VE20C", "GD25VQ20C", "GD25VQ40C", "GD25VQ80C", "GD25VE16C"):
+            with self.subTest(model=model):
+                status = self.chips[model]["statusRegisters"]
+                self.assertEqual(status["source"], "Datasheet")
+                self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
+                self.assertEqual(status["registers"][1]["bits"],
+                                 ["SRP1", "QE", "LB", "", "", "HPF", "CMP", "SUS"])
+                self.assertEqual(status["registers"][1]["readOnlyMask"], "FF")
+                write = self.reviews[model]["verifiedValues"]["statusWrite.transaction"]["value"]
+                self.assertEqual(write["dataBytes"], 2)
+                self.assertEqual(write["singleByteWriteSideEffect"], "Clears CMP and QE to 0")
+        status = self.chips["GD25VQ32C"]["statusRegisters"]
+        self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "15"])
+        self.assertEqual(status["writeCommands"], [dict(command=op, registers=[i])
+                                                   for i, op in enumerate(("01", "31", "11"))])
+        self.assertEqual(status["registers"][2]["bits"][4:7], ["HPF", "DRV0", "DRV1"])
+
+    def test_gigadevice_shared_id_status_labels_and_clock(self):
+        for model in ("GD25Q128E/GD25B128E/GD25R128E/GD25Q127C",
+                      "GD25Q256E/GD25B256E/GD25R256E/GD25Q256D"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                status = self.chips[model]["statusRegisters"]
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertFalse(status["writeCommands"])
+                variants = record["modelVariantFields"]["statusBitsLowFirstByModel"]
+                self.assertEqual(set(variants), set(model.split("/")))
+                for i, register in enumerate(status["registers"]):
+                    self.assertEqual(register["readOnlyMask"], "FF")
+                    for bit, label in enumerate(register["bits"]):
+                        names = {bits[i][bit] for bits in variants.values()}
+                        self.assertEqual(label, names.pop() if len(names) == 1 else "")
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["read03hClockHzFullRange"], min(facts["read03hClockHzByModel"].values()))
+        facts = self.reviews["GD25Q16(B)"]["protocolFacts"]
+        self.assertEqual(facts["read03hClockHzByModel"], {"GD25Q16": 90000000, "GD25Q16B": 80000000})
+        self.assertEqual(self.reviews["GD55B02GE"]["protocolFacts"]["readIdResponseHex"], "C8471CFF")
+
     def test_rohm_eeprom_identity_and_custom_serial_framing(self):
         for model, address_bits, opcodes in (
             ("BR9080_16bits", 9, ("100", "010")),
@@ -1828,7 +1867,10 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model in models:
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
-                self.assertEqual(record["status"], "fields-reviewed")
+                conflict = model in ("GD25LQ80", "GD25Q20(B)", "GD25Q40(B)")
+                self.assertEqual(record["status"], "fields-reviewed" if conflict else "reviewed")
+                if conflict:
+                    self.assertTrue(any("CMP/S14" in field for field in record["remainingFields"]))
                 self.assertEqual(chip["statusRegisters"]["protocol"], "datasheet-only")
                 self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
                 self.assertTrue(all(r["editableMask"] == "00" for r in chip["statusRegisters"]["registers"]))
