@@ -1322,11 +1322,17 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(chip["geometry"]["capacityBytes"], capacity)
                 self.assertEqual(chip["geometry"]["pageBytes"], 256)
                 self.assertEqual(chip["voltageMv"]["selected"], 2700)
-                self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
-                self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+                self.assertEqual(self.reviews[model]["status"], "reviewed")
+                self.assertEqual(chip["statusRegisters"]["source"], "Datasheet")
                 self.assertNotIn("profile", chip)
         self.assertEqual(self.reviews["EN25QH32B"]["verifiedValues"]["statusRegisterEvidenceByRevision"][0]["documentModel"], "EN25QH32B (2B)")
-        self.assertTrue(self.reviews["EN25QX128A"]["verifiedValues"]["statusRegisters"]["sr3FieldsNotTranscribed"])
+        status = self.chips["EN25QX128A"]["statusRegisters"]
+        self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "15"])
+        self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
+        self.assertEqual(status["registers"][1]["oneTimeMask"], "38")
+        sr3 = self.reviews["EN25QX128A"]["verifiedValues"]["statusRegisters"]["registers"][2]
+        self.assertEqual(sr3["bitsLowFirst"][2:], status["registers"][2]["bits"][2:])
+        self.assertEqual(sr3["bitsLowFirst"][7], "HRSW")
 
     def test_gigadevice_nand_identification_and_read_only_status(self):
         self.assertEqual(self.chips["GD5F2GQ4RBxx"]["idMatch"], [dict(value="C8C2", mask="FFFF")])
@@ -2013,13 +2019,38 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(len(record["modelVariantFacts"]), 1)
             self.assertFalse(record["reviewedFields"])
 
+    def test_eon_boot_identification_and_mode_sensitive_status_writes(self):
+        for density, bottom, top in (("05", "95", "25"), ("10", "30", "40"), ("20", "31", "41"),
+                                     ("40", "32", "42"), ("80", "33", "43"), ("16", "34", "44"),
+                                     ("32", "35", "45"), ("64", "36", "46")):
+            model = "EN25B" + density
+            self.assertEqual(self.chips[model]["idMatch"], self.chips[model + "T"]["idMatch"])
+            for name, code, boot in ((model, bottom, "bottom"), (model + "T", top, "top")):
+                self.assertEqual(self.reviews[name]["protocolFacts"]["legacyId90h"],
+                                 dict(dummyBytes=2, addressByte="00", responseHex="1C" + code, boot=boot))
+        for model, mask in (("EN25P05", "0C"), ("EN25B16T", "1C")):
+            status = self.chips[model]["statusRegisters"]
+            self.assertEqual(status["registers"][0]["editableMask"], mask)
+            self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
+        for model in ("EN25B32", "EN25F20", "EN25Q64", "EN25QH32B", "EN25QH64A", "EN25Q80A",
+                      "EN25Q32(A/B)", "EN25Q80(A)", "EN25QA32", "EN25QA64", "EN25QA128"):
+            status = self.chips[model]["statusRegisters"]
+            self.assertEqual(status["writeCommands"], [], model)
+            self.assertTrue(all(r["editableMask"] == "00" for r in status["registers"]), model)
+        self.assertEqual(self.chips["EN25QA32"]["statusRegisters"]["registers"][0]["bits"][5:], ["BP3", "EBL", "PPB"])
+        self.assertEqual(self.reviews["EN25QA32"]["status"], "fields-reviewed")
+        self.assertEqual(self.reviews["EN25S10"]["protocolFacts"]["blockEraseCommand"], "52")
+        self.assertEqual(self.reviews["EN25S20"]["protocolFacts"]["blockEraseCommand"], "D8")
+
     def test_eon_unsuffixed_models_and_status_variants(self):
         models = ("EN25F05", "EN25F10", "EN25LF10", "EN25LF20", "EN25LF40",
                   "EN25QH64", "EN25QH128", "EN25S10", "EN25S20", "EN25S16", "EN25S32", "EN25S64")
         for model in models:
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(record["protocolFacts"]["enterOtpModeCommand"], "3A")
+                self.assertFalse(record["protocolFacts"]["hostStatusWrites"])
                 self.assertEqual(chip["statusRegisters"]["protocol"], "datasheet-only")
                 self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
                 self.assertEqual(chip["geometry"]["pageBytes"], 256)
