@@ -1517,7 +1517,9 @@ class DatasheetReviewChecks(unittest.TestCase):
                     self.assertNotIn("profile", chip)
                     self.assertEqual(chip["statusRegisters"]["registers"][0]["bits"],
                                      ["/RDY", "WEN", "BP0", "BP1", "", "", "", "WPBEN"])
-                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertEqual(record["status"], "reviewed")
+                    self.assertEqual(record["protocolFacts"]["addressBytes"], 3 if capacity == 131072 else 2)
+                    self.assertEqual(record["protocolFacts"]["maxWriteCycleMs"], 10)
                     self.assertEqual(record["verifiedValues"]["geometry.pageBytes"]["value"], 128)
                     if suffix:
                         supply = dict(min=4500, max=5500) if suffix == "H" else dict(min=2700, max=3600)
@@ -1892,6 +1894,26 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(status["protocol"], "datasheet-only")
         self.assertFalse(status["writeCommands"])
 
+    def test_serial_eeprom_registers_and_voltage_dependent_limits(self):
+        for model, flag, low_voltage_ms in (("IS25C32", "WPEN", 20), ("IS25C64", "WPEN", 20),
+                                            ("IS25C32A", "WPEN", 10), ("HN58X2508", "SRWD", 8),
+                                            ("R1EX25008A", "SRWD", 8), ("R1EX25064A", "SRWD", 5)):
+            with self.subTest(model=model):
+                register, = self.chips[model]["statusRegisters"]["registers"]
+                self.assertEqual(register["bits"][7], flag)
+                limits = self.reviews[model]["protocolFacts"]["acLimitsByVoltage"]
+                self.assertEqual(limits[0]["minSupplyMv"], 1800)
+                self.assertEqual(limits[0]["maxWriteCycleMs"], low_voltage_ms)
+        for model in ("HN58X2502", "HN58X2504", "R1EX25002A", "R1EX25004A"):
+            self.assertEqual(self.chips[model]["geometry"]["pageBytes"], 16)
+            self.assertEqual(self.chips[model]["statusRegisters"]["registers"][0]["bits"][4:], [""] * 4)
+            self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
+        for prefix in ("S-25A", "S-25C"):
+            for density in ("010", "020", "040"):
+                model = prefix + density + "A"
+                self.assertEqual(self.chips[model]["geometry"]["pageBytes"], 8)
+                self.assertEqual(self.reviews[model]["protocolFacts"]["physicalPageBytes"], 16)
+
     def test_adesto_ff_xe_visible_id_and_direct_registers(self):
         for family, suffix, variant in (("FF", "A", "08"), ("XE", "D", "0C")):
             for size, density in ((4, "44"), (8, "45"), (16, "46"), (32, "47")):
@@ -1993,10 +2015,12 @@ class DatasheetReviewChecks(unittest.TestCase):
                                   "" if bits <= 9 else "WPEN"])
                 self.assertEqual(chip["voltageMv"]["selected"], 0)
                 self.assertNotIn("profile", chip)
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "fields-reviewed" if model == "GT25C01" else "reviewed")
                 self.assertEqual(record["verifiedValues"]["memoryAddressing"]["value"],
                                  dict(addressBytes=1 if bits <= 9 else 2,
                                       significantAddressBits=bits, addressBitsInOpcode=1 if bits == 9 else 0))
+        for model, clock in (("GT25C128", 2_000_000), ("GT25C128A", 5_000_000)):
+            self.assertEqual(self.reviews[model]["protocolFacts"]["acLimitsByVoltage"][0]["maxClockHz"], clock)
         record = self.reviews["GT25C01"]
         addressable = record["verifiedValues"]["addressableBytes"]
         self.assertEqual(addressable["value"], 128)
@@ -2241,7 +2265,9 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=16))
                 self.assertEqual(chip["voltageMv"]["selected"], 0)
                 self.assertNotIn("profile", chip)
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(record["protocolFacts"]["writeCycleTestConditions"],
+                                 dict(supplyMv=4500, clockHz=3_000_000))
                 self.assertEqual(record["verifiedValues"]["memoryAddressing"]["value"],
                                  dict(addressBytes=address_bytes, significantAddressBits=address_bits,
                                       addressBitsInOpcode=1 if capacity == 512 else 0))
