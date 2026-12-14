@@ -101856,6 +101856,11 @@
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1303539/CY15E004Q.pdf",
           "details": "CY15E004Q, *B. PDF pages 1, 6, 7, 8, 11, 13, 16. 512 bytes, SPI 0/3, 1 address byte plus A8 in opcode bit 3. Byte writes; no page buffer. SCK: AC table lists 14 and 16 MHz maxima without column conditions. No host frequency selected."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15e004q-4-kbit-512-8-serial-spi-automotive-f-ram-datasheet-en.pdf",
+          "details": "CY15E004Q-SXE, Rev. *C, PDF pages 2, 7–9, 12, 14, 17. The AC table still lists 14 and 16 MHz without identifying the conditions for the two columns. Erratum, PDF pages 20–21. WEL remains set after WRITE 0Ah at 0x100–0x1FF. Send WRDI 04h after CS goes high."
         }
       ]
     },
@@ -101966,6 +101971,11 @@
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1303541/CY15E016Q.pdf",
           "details": "CY15E016Q, *B. PDF pages 1, 6, 7, 8, 11, 13, 16. 2048 bytes, SPI 0/3, 2 address bytes. Byte writes; no page buffer. SCK: AC table lists 15 and 16 MHz maxima without column conditions. No host frequency selected."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15e016q-16-kbit-2-k-x-8-serial-spi-automotive-f-ram-datasheet-en.pdf",
+          "details": "CY15E016Q-SXE, Rev. *C, PDF pages 2, 7–9, 12, 14, 17. The AC table still lists 15 and 16 MHz without identifying the conditions for the two columns."
         }
       ]
     },
@@ -102076,6 +102086,11 @@
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1303540/CY15E064Q.pdf",
           "details": "CY15E064Q, *B. PDF pages 1, 6, 7, 8, 11, 13, 16. 8192 bytes, SPI 0/3, 2 address bytes. Byte writes; no page buffer. SCK: AC table lists 4 and 16 MHz maxima without column conditions. No host frequency selected."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15e064q-64-kbit-8k-x-8-serial-spi-automotive-f-ram-datasheet-en.pdf",
+          "details": "CY15E064Q-SXE, Rev. *C, PDF pages 2, 7–9, 12, 14, 17. The AC table still lists 4 and 16 MHz without identifying the conditions for the two columns."
         }
       ]
     },
@@ -102135,7 +102150,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1101526/CY15B128Q.pdf",
-          "details": "CY15B128Q, *F. PDF pages 1, 6, 7, 8, 9, 11, 15, 18. 16384 bytes, SPI 0/3, 2 address bytes. Byte writes; no page buffer. RDID 9F: 7F7F7F7F7F7FC22188 (SXA/SXAT only; catalog identifier unresolved). SCK: 25 MHz at 2.0–3.6 V; 40 MHz at 2.7–3.6 V."
+          "details": "CY15B128Q, *F. PDF pages 1, 6, 7, 8, 9, 11, 15, 18. 16384 bytes, SPI 0/3, 2 address bytes. Byte writes; no page buffer. RDID 9F: 7F7F7F7F7F7FC22188 (SXA/SXAT only). SXA/SXAT SCK: 25 MHz at 2.0–3.6 V; 40 MHz at 2.7–3.6 V."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-cy15b128q-128-kbit-16k-x-8-automotive-e-serial-spi-f-ram-datasheet-en.pdf",
+          "details": "CY15B128Q-SXE, Automotive-E Rev. *C. PDF pages 2, 6–10, 12, 13, 15, 18. RDID 9F returns 7F7F7F7F7F7FC221C8. Supply 2.7–3.6 V, SCK up to 33 MHz."
         }
       ]
     },
@@ -102626,13 +102646,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22A60",
+          "value": "602AC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 262144,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 0
@@ -102675,7 +102695,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1390233/CY15B102QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [9], \"id\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [9], \"id\": [24], \"idMatch\": [14, 24], \"addressAndTiming\": [6, 7, 8, 9, 10, 11, 12, 14, 18, 21, 24]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV. RDID returns byte 0 first (PDF pages 14, 24). The ID table prints 7F7F7F7F7F7FC22A60 and the wire response is 602AC27F7F7F7F7F7F."
         }
       ]
     },
@@ -102746,13 +102766,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22C40",
+          "value": "402CC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 524288,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 0
@@ -102795,7 +102815,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1525953/CY15B104QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [11, 12], \"id\": [31]}. Reviewed geometry.capacityBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [11, 12], \"id\": [31], \"idMatch\": [16, 31], \"addressAndTiming\": [8, 10, 11, 12, 13, 14, 15, 16, 21, 28, 31]}. Reviewed geometry.capacityBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV. RDID returns byte 0 first (PDF pages 16, 31). The ID table prints 7F7F7F7F7F7FC22C40 and the wire response is 402CC27F7F7F7F7F7F."
         }
       ]
     },
@@ -102806,7 +102826,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22CA1",
+          "value": "A12CC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -102855,7 +102875,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qn-cy15v104qn-4-mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-industrial-datasheet-en.pdf",
-          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 18, 34). The ID table prints 7F7F7F7F7F7FC22CA1 and the wire response is A12CC27F7F7F7F7F7F."
         }
       ]
     },
@@ -102866,7 +102886,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22C01",
+          "value": "012CC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -102915,7 +102935,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qn-cy15v104qn-4-mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-industrial-datasheet-en.pdf",
-          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 18, 34). The ID table prints 7F7F7F7F7F7FC22C01 and the wire response is 012CC27F7F7F7F7F7F."
         }
       ]
     },
@@ -102926,7 +102946,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22C00",
+          "value": "002CC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -102975,7 +102995,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qn-cy15v104qn-4-mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-industrial-datasheet-en.pdf",
-          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 18, 34). The ID table prints 7F7F7F7F7F7FC22C00 and the wire response is 002CC27F7F7F7F7F7F."
         }
       ]
     },
@@ -102986,7 +103006,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22DA1",
+          "value": "A12DC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103035,7 +103055,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qi-cy15v104qi-4mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22DA1 and the wire response is A12DC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103046,7 +103066,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22D01",
+          "value": "012DC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103095,7 +103115,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qi-cy15v104qi-4mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22D01 and the wire response is 012DC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103176,13 +103196,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22E03",
+          "value": "032EC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 1048576,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 0
@@ -103225,7 +103245,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1525848/CY15B108QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33], \"idMatch\": [18, 33], \"addressAndTiming\": [9, 11, 12, 13, 14, 15, 16, 18, 23, 30, 33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV. RDID returns byte 0 first (PDF pages 18, 33). The ID table prints 7F7F7F7F7F7FC22E03 and the wire response is 032EC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103236,13 +103256,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22EA1",
+          "value": "A12EC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 1048576,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 0
@@ -103285,7 +103305,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1525848/CY15B108QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33], \"idMatch\": [18, 33], \"addressAndTiming\": [9, 11, 12, 13, 14, 15, 16, 18, 23, 30, 33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV. RDID returns byte 0 first (PDF pages 18, 33). The ID table prints 7F7F7F7F7F7FC22EA1 and the wire response is A12EC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103296,13 +103316,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22E01",
+          "value": "012EC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 1048576,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 0
@@ -103345,7 +103365,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1525848/CY15B108QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33], \"idMatch\": [18, 33], \"addressAndTiming\": [9, 11, 12, 13, 14, 15, 16, 18, 23, 30, 33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1800-3600 mV. RDID returns byte 0 first (PDF pages 18, 33). The ID table prints 7F7F7F7F7F7FC22E01 and the wire response is 012EC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103356,7 +103376,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22FA1",
+          "value": "A12FC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103405,7 +103425,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b108qi-cy15v108qi-8mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-1024k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22FA1 and the wire response is A12FC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103416,7 +103436,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22F01",
+          "value": "012FC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103465,7 +103485,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b108qi-cy15v108qi-8mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-1024k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22F01 and the wire response is 012FC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103476,13 +103496,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22A64",
+          "value": "642AC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 262144,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 1800
@@ -103525,7 +103545,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1390233/CY15B102QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [9], \"id\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [9], \"id\": [24], \"idMatch\": [14, 24], \"addressAndTiming\": [6, 7, 8, 9, 10, 11, 12, 14, 18, 21, 24]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV. RDID returns byte 0 first (PDF pages 14, 24). The ID table prints 7F7F7F7F7F7FC22A64 and the wire response is 642AC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103536,7 +103556,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22C04",
+          "value": "042CC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103585,7 +103605,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qn-cy15v104qn-4-mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-industrial-datasheet-en.pdf",
-          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 18, 34). The ID table prints 7F7F7F7F7F7FC22C04 and the wire response is 042CC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103596,7 +103616,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22CA5",
+          "value": "A52CC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103645,7 +103665,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qn-cy15v104qn-4-mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-industrial-datasheet-en.pdf",
-          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 18, 34). The ID table prints 7F7F7F7F7F7FC22CA5 and the wire response is A52CC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103656,7 +103676,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22C05",
+          "value": "052CC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103705,7 +103725,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qn-cy15v104qn-4-mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-industrial-datasheet-en.pdf",
-          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-19436 Rev. *O; CY15B104QN, CY15V104QN, 4-Mb EXCELON LP F-RAM, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 18, 34). The ID table prints 7F7F7F7F7F7FC22C05 and the wire response is 052CC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103716,7 +103736,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22DA5",
+          "value": "A52DC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103765,7 +103785,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qi-cy15v104qi-4mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22DA5 and the wire response is A52DC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103776,7 +103796,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22D05",
+          "value": "052DC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -103825,7 +103845,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b104qi-cy15v104qi-4mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-512k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18671 Rev. *O; CY15B104QI, CY15V104QI, 4Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22D05 and the wire response is 052DC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103906,13 +103926,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22EA5",
+          "value": "A52EC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 1048576,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 1800
@@ -103955,7 +103975,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1525848/CY15B108QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33], \"idMatch\": [18, 33], \"addressAndTiming\": [9, 11, 12, 13, 14, 15, 16, 18, 23, 30, 33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV. RDID returns byte 0 first (PDF pages 18, 33). The ID table prints 7F7F7F7F7F7FC22EA5 and the wire response is A52EC27F7F7F7F7F7F."
         }
       ]
     },
@@ -103966,13 +103986,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22E05",
+          "value": "052EC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 1048576,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 1800
@@ -104015,7 +104035,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1525848/CY15B108QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33], \"idMatch\": [18, 33], \"addressAndTiming\": [9, 11, 12, 13, 14, 15, 16, 18, 23, 30, 33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV. RDID returns byte 0 first (PDF pages 18, 33). The ID table prints 7F7F7F7F7F7FC22E05 and the wire response is 052EC27F7F7F7F7F7F."
         }
       ]
     },
@@ -104026,13 +104046,13 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22E07",
+          "value": "072EC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
       "geometry": {
         "capacityBytes": 1048576,
-        "pageBytes": 0
+        "pageBytes": 1
       },
       "voltageMv": {
         "selected": 1800
@@ -104075,7 +104095,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1525848/CY15B108QN.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV."
+          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [13], \"id\": [33], \"idMatch\": [18, 33], \"addressAndTiming\": [9, 11, 12, 13, 14, 15, 16, 18, 23, 30, 33]}. Reviewed geometry.capacityBytes, geometry.pageBehavior, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, statusRegisters.fixedBits, voltageMv.selectedValid, geometry.programUnitBytes, geometry.physicalPageBoundaryBytes. Operating supply 1710-1890 mV. RDID returns byte 0 first (PDF pages 18, 33). The ID table prints 7F7F7F7F7F7FC22E07 and the wire response is 072EC27F7F7F7F7F7F."
         }
       ]
     },
@@ -104086,7 +104106,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22FA5",
+          "value": "A52FC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -104135,7 +104155,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b108qi-cy15v108qi-8mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-1024k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22FA5 and the wire response is A52FC27F7F7F7F7F7F."
         }
       ]
     },
@@ -104146,7 +104166,7 @@
       "bus": "SPI_FRAM",
       "idMatch": [
         {
-          "value": "7F7F7F7F7F7FC22F05",
+          "value": "052FC27F7F7F7F7F7F",
           "mask": "FFFFFFFFFFFFFFFFFF"
         }
       ],
@@ -104195,7 +104215,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b108qi-cy15v108qi-8mb-excelon-lp-ferroelectric-ram-f-ram-serial-spi-1024k-8-inrush-current-control-industrial-datasheet-en.pdf",
-          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions."
+          "details": "002-18148 Rev. *P; CY15B108QI, CY15V108QI, 8Mb EXCELON LP F-RAM, inrush current control, industrial. Exact model and ordering information, byte-write behavior and register definitions. RDID returns byte 0 first (PDF pages 17, 33). The ID table prints 7F7F7F7F7F7FC22F05 and the wire response is 052FC27F7F7F7F7F7F."
         }
       ]
     },

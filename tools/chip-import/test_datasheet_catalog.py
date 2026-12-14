@@ -1612,8 +1612,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(chip["bus"], "SPI_FRAM")
                 self.assertEqual(chip["geometry"]["pageBytes"], 1)
                 self.assertNotIn("profile", chip)
-                self.assertEqual(record["status"], "reviewed" if model in ("FM25V20", "CY15B104Q-PZXI")
-                                 else "fields-reviewed")
+                self.assertEqual(record["status"], "reviewed")
                 self.assertEqual(record["verifiedValues"]["writeBehavior"]["value"]["writeUnitBytes"], 1)
         for model, suffix, length in (("FM25V01A", "2108", 2), ("FM25V02", "2200", 2),
                                       ("FM25V05", "2300", 2), ("FM25V10", "2400", 3),
@@ -1644,9 +1643,48 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model in ("CY15B104QSN", "CY15V104QSN"):
             self.assertEqual([r["readCommand"] for r in self.chips[model]["statusRegisters"]["registers"]], ["05", "07"])
             self.assertEqual(self.chips[model]["statusRegisters"]["writeCommands"], [])
-        values = self.reviews["CY15B104QN-20LPXI"]["verifiedValues"]
-        self.assertNotIn("idMatch", values)
-        self.assertIsNone(values["readId.sourceByteOrder"]["value"]["wireResponseHex"])
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(facts["zeroLatencyReadMaxHz"], 50_000_000)
+            self.assertFalse(facts["welClearedAfterMemoryWrite"])
+
+    def test_excelon_qn_qi_id_bytes_are_transmitted_low_byte_first(self):
+        models = [model for model in self.chips if model.startswith(("CY15B", "CY15V"))
+                  and ("QN-" in model or "QI-" in model)]
+        self.assertEqual(len(models), 23)
+        for model in models:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "reviewed")
+                values, facts = record["verifiedValues"], record["protocolFacts"]
+                table_id = values["deviceId.documentHex"]["value"]
+                self.assertTrue(table_id.startswith("7F" * 6 + "C2"))
+                response = bytes.fromhex(table_id)[::-1].hex().upper()
+                self.assertEqual(chip["idMatch"], [dict(value=response, mask="FF" * 9)])
+                self.assertEqual(values["readId.sourceByteOrder"]["value"]["wireResponseHex"], response)
+                self.assertEqual(facts["readId"], dict(command="9F", responseHex=response))
+                self.assertEqual(facts["addressBytes"], 3)
+                self.assertEqual(1 << facts["significantAddressBits"], chip["geometry"]["capacityBytes"])
+                self.assertEqual(chip["geometry"]["pageBytes"], 1)
+                self.assertEqual(facts["readMaxClockHz"], min(facts["maxClockHz"], 40_000_000))
+                self.assertTrue(facts["welClearedAfterMemoryWrite"])
+        for model, prefix in (("CY15B104QN-50SXA", "402CC2"), ("CY15B104QN-20LPXI", "012CC2"),
+                              ("CY15V108QI-20LPXC", "A52FC2"), ("CY15B102QN-50SXE", "602AC2")):
+            self.assertEqual(self.chips[model]["idMatch"][0]["value"], prefix + "7F" * 6)
+
+    def test_cypress_automotive_fram_ordering_and_erratum(self):
+        record = self.reviews["CY15B128Q"]
+        self.assertEqual(record["status"], "reviewed")
+        self.assertEqual(record["protocolFacts"]["maxClockHz"], 33_000_000)
+        self.assertEqual(record["verifiedValues"]["voltageMv.operatingRange"], dict(min=2700, max=3600))
+        self.assertEqual(self.chips["CY15B128Q"]["idMatch"][0]["value"], "7F" * 6 + "C221C8")
+        self.assertEqual(record["protocolFacts"]["otherVariant"]["responseHex"], "7F" * 6 + "C22188")
+        for model, first in (("CY15E004Q", 14), ("CY15E016Q", 15), ("CY15E064Q", 4)):
+            record = self.reviews[model]
+            self.assertEqual(record["status"], "fields-reviewed")
+            self.assertEqual(record["protocolFacts"]["unlabeledClockMaximaMHz"], [first, 16])
+        erratum = self.reviews["CY15E004Q"]["protocolFacts"]["writeEnableErratum"]
+        self.assertEqual(erratum["addressRangeInclusive"], [0x100, 0x1FF])
+        self.assertEqual(erratum["writeDisableAfterWrite"], "04")
 
     def test_atmel_spi_eeprom_revision_b_and_unsuffixed_512(self):
         for model, capacity, page, address_bits in (
