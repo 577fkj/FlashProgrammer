@@ -884,6 +884,11 @@ class DatasheetReviewChecks(unittest.TestCase):
                 status = self.chips[model]["statusRegisters"]
                 self.assertEqual(status["writeCommands"], [])
                 self.assertTrue(all(register["editableMask"] == "00" for register in status["registers"]))
+                facts = self.reviews[model]["protocolFacts"]
+                self.assertEqual(facts["hardwareProtection"]["lengthBytes"], 256 * 256)
+                self.assertEqual(facts["pageEraseCommand"], "DB")
+                self.assertNotIn("bulkEraseCommand", facts)
+                self.assertNotIn("writeStatusCommand", facts)
         for model in ("MX23L12854", "MX23L6454", "MX23L3254", "MX23L1654"):
             with self.subTest(model=model):
                 self.assertEqual(self.chips[model]["bus"], "SPI_ROM")
@@ -2883,6 +2888,31 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(limits["65nm"]["writeStatusMaxMs"], 15)
         self.assertEqual(limits["130nm"]["writeStatusMaxMs"], 15)
         self.assertEqual((limits["65nm"]["pageProgramMaxMs"], limits["130nm"]["pageProgramMaxMs"]), (5, 7))
+
+    def test_m25pe_process_specific_protection_and_erase(self):
+        for model in ("M25PE10", "M25PE20", "M25PE40", "M25PE80"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                legacy = "T7Y" if model == "M25PE80" else "T7X"
+                variants = record["protocolFacts"]["processVariants"]
+                registers = record["verifiedValues"]["statusRegisters.byProcess"]
+                self.assertEqual(self.chips[model]["statusRegisters"]["writeCommands"], [])
+                self.assertEqual(registers[legacy]["writeCommands"], [])
+                self.assertNotIn("subsectorEraseCommand", variants[legacy])
+                self.assertEqual("bulkEraseCommand" in variants[legacy], legacy == "T7Y")
+                self.assertEqual(variants["T9HX"]["subsectorEraseBytes"], 4096)
+                self.assertEqual(variants["T9HX"]["writeStatusCommand"], "01")
+                self.assertEqual(registers["T9HX"]["bits"][4], "" if model in ("M25PE10", "M25PE20") else "BP2")
+        self.assertEqual(self.reviews["M25PE16"]["protocolFacts"]["timingLimits"]["bulkEraseMaxS"], 60)
+
+    def test_m25px_dual_commands_and_timing(self):
+        for model in ("M25PX80", "M25PX16", "M25PX32", "M25PX64"):
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual((facts["dualOutputFastReadCommand"], facts["dualInputFastProgramCommand"]), ("3B", "A2"))
+            self.assertEqual(self.chips[model]["statusRegisters"]["registers"][0]["bits"][4:6], ["BP2", "TB"])
+            self.assertEqual(facts["timingLimits"]["bulkEraseMaxS"], 160 if model == "M25PX64" else 80)
+        limits = self.reviews["M25PX80"]["protocolFacts"]["timingLimits"]
+        self.assertEqual((limits["pageProgramMaxMs"], limits["pageProgram256BytesMaxMsDateCode346AndLater"]), (5, 0.9))
 
     def test_m35080_temperature_and_eon_family_references(self):
         for suffix in ("3", "6", "3-6"):
