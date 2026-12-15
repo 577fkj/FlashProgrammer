@@ -2905,6 +2905,39 @@ class DatasheetReviewChecks(unittest.TestCase):
                              status["writeCommands"] + [dict(command="01", registers=[0, 1])])
             self.assertEqual(record["documents"][1]["pages"]["combinedStatusWrite"], 25)
 
+    def test_xmc_same_id_does_not_select_security_size_or_protection_layout(self):
+        for part in ("H16", "H32", "H64", "H128", "H256", "H512", "U256", "U512"):
+            base = "XM25Q" + part
+            model = base + "C/" + base + "D"
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                c, d = (facts["byModel"][base + suffix] for suffix in "CD")
+                self.assertEqual(c["jedecId"], d["jedecId"])
+                self.assertEqual(c["securityRegisters"]["bytesEach"], 256)
+                self.assertEqual(d["securityRegisters"]["bytesEach"], 2048 if int(part[1:]) >= 256 else 1024)
+                self.assertEqual(d["resetLatencyUs"]["whileErasing"], 12000)
+                self.assertEqual(facts["maxTimeMs"]["chipErase"],
+                                 max(c["maxTimeMs"]["chipErase"], d["maxTimeMs"]["chipErase"]))
+                self.assertEqual(record["verifiedValues"]["statusWriteCommands"][-1],
+                                 dict(command="01", registers=[0, 1]))
+                if part.endswith("512"):
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertNotIn("uniqueIdBits", c)
+                    self.assertEqual(c["uniqueIdConflict"]["commandTableBits"], 64)
+                if part not in ("H64", "H128"):
+                    status = self.chips[model]["statusRegisters"]
+                    self.assertEqual(status["protocol"], "datasheet-only")
+                    self.assertEqual(status["writeCommands"], [])
+                    self.assertEqual([reg["readOnlyMask"] for reg in status["registers"]], ["FF"] * 3)
+                    self.assertEqual(status["registers"][2]["bits"][2], "")
+        u256 = self.reviews["XM25QU256C/XM25QU256D"]["protocolFacts"]["byModel"]
+        self.assertNotIn("wpSelection", u256["XM25QU256C"])
+        self.assertEqual(u256["XM25QU256D"]["wpSelection"]["command"], "68")
+        h256 = self.reviews["XM25QH256C/XM25QH256D"]["protocolFacts"]
+        self.assertEqual(h256["byModel"]["XM25QH256D"]["dedicatedBlockErase32K"], "5C")
+        self.assertNotIn("blockErase32K", h256["dedicated4Byte"])
+
     def test_xmc_c_die_reserved_s18_and_grade_limits(self):
         for part in ("W16C", "W32C", "U16C", "U32C", "U32CH", "H32CH"):
             model = "XM25Q" + part
