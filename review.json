@@ -133039,7 +133039,7 @@
     {
       "key": "spi-nor-at25sf641",
       "model": "AT25SF641",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SF641.pdf",
@@ -133074,11 +133074,31 @@
             "statusRegisters": [
               10,
               11,
+              12,
+              13,
               14,
               18,
               19,
               20,
               21
+            ],
+            "instructions": [
+              14,
+              15,
+              30,
+              36
+            ],
+            "ordering": [
+              71
+            ],
+            "securedOtp": [
+              63,
+              64
+            ],
+            "acLimits": [
+              65,
+              68,
+              69
             ]
           },
           "versionPages": [
@@ -133093,14 +133113,13 @@
         "voltageOperatingRangeMv",
         "idMatch",
         "readId.transaction",
-        "statusRegisters"
+        "statusRegisters",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host clock, transfer profile and timeout policy",
-        "package and order-code suffix",
-        "protection and irreversible lock behavior",
-        "voltageMv.selected: unspecified (0)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_NOR",
@@ -133208,18 +133227,71 @@
             20,
             21
           ]
-        }
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 8388608,
+          "C7": 8388608
+        },
+        "manufacturer": "ADESTO"
       },
-      "protocolFacts": {},
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F3217",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "B",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 150000
+        },
+        "singleByte01Clears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "voltageEvidence": "Use 2.7–3.6 V per operating conditions and ordering code B. The 1.65–1.95 V label for other commands in the AC table is inconsistent; the 03h row and operating conditions agree on 50 MHz."
+      },
       "verification": {
         "pdfPageCountChecked": true,
         "hardwareTested": false
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F3217",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25qf641",
       "model": "AT25QF641",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25QF641-DA.pdf",
@@ -133235,6 +133307,35 @@
             ],
             "identification": [
               13
+            ],
+            "instructions": [
+              13,
+              14,
+              29,
+              35
+            ],
+            "ordering": [
+              70
+            ],
+            "securedOtp": [
+              62,
+              63
+            ],
+            "acLimits": [
+              64,
+              67,
+              68
+            ],
+            "statusRegisters": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              17,
+              18,
+              19,
+              20
             ]
           }
         }
@@ -133244,13 +133345,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -133259,7 +133363,112 @@
           "max": 3600
         },
         "idMatch.value": "1F3217",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 8388608,
+          "C7": 8388608
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01",
+              "31"
+            ],
+            "bitsLowFirst": [
+              [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                "SUS"
+              ]
+            ],
+            "writeTargets": {
+              "01": [
+                0,
+                1
+              ],
+              "31": [
+                1
+              ]
+            }
+          },
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "manufacturer": "ADESTO",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F3217",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "B",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 150000
+        },
+        "voltageEvidence": "Use 2.7–3.6 V per operating conditions and ordering code B. The 1.65–1.95 V label for other commands in the AC table is inconsistent; the 03h row and operating conditions agree on 50 MHz."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F3217",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -133695,7 +133904,7 @@
     {
       "key": "spi-nor-at25sf128a",
       "model": "AT25SF128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SF128A-DA.pdf",
@@ -133707,10 +133916,36 @@
               1
             ],
             "voltage": [
-              1
+              1,
+              43
             ],
             "identification": [
               15
+            ],
+            "instructions": [
+              15,
+              16,
+              21,
+              36,
+              37,
+              41
+            ],
+            "ordering": [
+              50
+            ],
+            "acLimits": [
+              46,
+              47
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              20
             ]
           }
         }
@@ -133720,13 +133955,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
@@ -133735,13 +133973,126 @@
           "max": 3600
         },
         "idMatch.value": "1F8901",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 16777216,
+          "C7": 16777216
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35",
+              "15"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01",
+              "31",
+              "11"
+            ],
+            "bitsLowFirst": [
+              [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "P_SUS",
+                "LB1",
+                "LB2",
+                "LB3",
+                "CMP",
+                "E_SUS"
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                ""
+              ]
+            ],
+            "writeTargets": {
+              "01": [
+                0
+              ],
+              "31": [
+                1
+              ],
+              "11": [
+                2
+              ]
+            }
+          },
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            20
+          ]
+        },
+        "manufacturer": "ADESTO",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F8901",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 70000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "B",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteBytesByCommand": {
+          "01": 1,
+          "31": 1,
+          "11": 1
+        },
+        "protection": "With CMP=0, BP2:BP0=000 protects none and 111 protects all independently of BP4:BP3. BP4:BP3 select the size scale and end for partial protection and are preserved. CMP inverts the range.",
+        "securityRegisterLockBits": "LB3:LB1 are one-time programmable.",
+        "operationMaxMs": {
+          "pageProgram": 2.4,
+          "writeStatus": 30,
+          "erase4KiB": 300,
+          "erase32KiB": 1600,
+          "erase64KiB": 2000,
+          "chipErase": 120000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F8901",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25qf128a",
       "model": "AT25QF128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25QF128A-DA.pdf",
@@ -133753,10 +134104,38 @@
               1
             ],
             "voltage": [
-              1
+              1,
+              43
             ],
             "identification": [
               15
+            ],
+            "instructions": [
+              15,
+              16,
+              21,
+              36,
+              37,
+              41
+            ],
+            "ordering": [
+              52
+            ],
+            "acLimits": [
+              47,
+              48,
+              49,
+              50
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              20
             ]
           }
         }
@@ -133766,13 +134145,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
@@ -133781,7 +134163,120 @@
           "max": 3600
         },
         "idMatch.value": "1F8901",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 16777216,
+          "C7": 16777216
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35",
+              "15"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01",
+              "31",
+              "11"
+            ],
+            "bitsLowFirst": [
+              [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "P_SUS",
+                "LB1",
+                "LB2",
+                "LB3",
+                "CMP",
+                "E_SUS"
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                ""
+              ]
+            ],
+            "writeTargets": {
+              "01": [
+                0
+              ],
+              "31": [
+                1
+              ],
+              "11": [
+                2
+              ]
+            }
+          },
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            20
+          ]
+        },
+        "manufacturer": "ADESTO",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F8901",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 70000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "B",
+        "operatingTemperatureMaxC": 105,
+        "statusWriteBytesByCommand": {
+          "01": 1,
+          "31": 1,
+          "11": 1
+        },
+        "protection": "With CMP=0, BP2:BP0=000 protects none and 111 protects all independently of BP4:BP3. BP4:BP3 select the size scale and end for partial protection and are preserved. CMP inverts the range.",
+        "securityRegisterLockBits": "LB3:LB1 are one-time programmable.",
+        "operationMaxMs": {
+          "pageProgram": 2.4,
+          "writeStatus": 30,
+          "erase4KiB": 300,
+          "erase32KiB": 1600,
+          "erase64KiB": 2000,
+          "chipErase": 120000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F8901",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -134277,7 +134772,7 @@
     {
       "key": "spi-nor-at25sl321",
       "model": "AT25SL321",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SL321.pdf",
@@ -134317,6 +134812,24 @@
               17,
               18,
               19
+            ],
+            "instructions": [
+              12,
+              13,
+              28,
+              34
+            ],
+            "ordering": [
+              69
+            ],
+            "securedOtp": [
+              60,
+              61
+            ],
+            "acLimits": [
+              62,
+              66,
+              67
             ]
           },
           "versionPages": [
@@ -134331,13 +134844,13 @@
         "voltageOperatingRangeMv",
         "idMatch",
         "readId.transaction",
-        "statusRegisters"
+        "statusRegisters",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host clock, transfer profile and timeout policy",
-        "package and order-code suffix",
-        "protection and irreversible lock behavior"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_NOR",
@@ -134445,18 +134958,70 @@
             18,
             19
           ]
-        }
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 4194304,
+          "C7": 4194304
+        },
+        "manufacturer": "ADESTO"
       },
-      "protocolFacts": {},
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F4216",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "E",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 80000
+        },
+        "singleByte01Clears": [
+          "QE",
+          "SRP1"
+        ],
+        "protection": "The SR1 and SR2 tables reserve bits 6:2. The CMP mention in the short-write text does not define a protection bit. No BP/CMP editing or individual sector lock instruction is inferred."
+      },
       "verification": {
         "pdfPageCountChecked": true,
         "hardwareTested": false
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "1F4216",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25ql321",
       "model": "AT25QL321",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25QL321-DA.pdf",
@@ -134472,6 +135037,33 @@
             ],
             "identification": [
               12
+            ],
+            "instructions": [
+              12,
+              13,
+              28,
+              34
+            ],
+            "ordering": [
+              69
+            ],
+            "securedOtp": [
+              60,
+              61
+            ],
+            "acLimits": [
+              62,
+              66,
+              67
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              16,
+              17,
+              18,
+              19
             ]
           }
         }
@@ -134481,12 +135073,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -134495,13 +135091,120 @@
           "max": 2000
         },
         "idMatch.value": "1F4216",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 4194304,
+          "C7": 4194304
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01",
+              "31"
+            ],
+            "bitsLowFirst": [
+              [
+                "BUSY",
+                "WEL",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "SUS"
+              ]
+            ],
+            "writeTargets": {
+              "01": [
+                0,
+                1
+              ],
+              "31": [
+                1
+              ]
+            }
+          },
+          "pages": [
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        "manufacturer": "ADESTO",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F4216",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "E",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 80000
+        },
+        "singleByte01Clears": [
+          "QE",
+          "SRP1"
+        ],
+        "protection": "The SR1 and SR2 tables reserve bits 6:2. The CMP mention in the short-write text does not define a protection bit. No BP/CMP editing or individual sector lock instruction is inferred."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "1F4216",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25sl641",
       "model": "AT25SL641",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SL641-DA.pdf",
@@ -134517,6 +135220,36 @@
             ],
             "identification": [
               14
+            ],
+            "instructions": [
+              14,
+              15,
+              30,
+              36
+            ],
+            "ordering": [
+              71
+            ],
+            "securedOtp": [
+              62,
+              63
+            ],
+            "acLimits": [
+              64,
+              67,
+              68,
+              69
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              20,
+              21
             ]
           }
         }
@@ -134526,12 +135259,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -134540,7 +135277,116 @@
           "max": 2000
         },
         "idMatch.value": "1F4317",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 8388608,
+          "C7": 8388608
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01",
+              "31"
+            ],
+            "bitsLowFirst": [
+              [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                "SUS"
+              ]
+            ],
+            "writeTargets": {
+              "01": [
+                0,
+                1
+              ],
+              "31": [
+                1
+              ]
+            }
+          },
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "manufacturer": "ADESTO",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F4317",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "E",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 150000
+        },
+        "singleByte01Clears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "1F4317",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -134581,11 +135427,33 @@
             "statusRegisters": [
               10,
               11,
+              12,
+              13,
               14,
               18,
               19,
               20,
               21
+            ],
+            "instructions": [
+              14,
+              15,
+              17,
+              30,
+              36,
+              37
+            ],
+            "ordering": [
+              71
+            ],
+            "securedOtp": [
+              63,
+              64
+            ],
+            "acLimits": [
+              65,
+              68,
+              69
             ]
           },
           "versionPages": [
@@ -134600,12 +135468,14 @@
         "voltageOperatingRangeMv",
         "idMatch",
         "readId.transaction",
-        "statusRegisters"
+        "statusRegisters",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "host clock, transfer profile and timeout policy",
-        "package and order-code suffix",
-        "protection and irreversible lock behavior"
+        "Chip erase: the SPI and QPI tables (PDF pp. 14, 17) list 60h/7Ch but sections 7.20 and 7.21 (pp. 36–37) cite C7h and 60h. Only 60h is unambiguous."
       ],
       "verifiedValues": {
         "bus": {
@@ -134714,18 +135584,70 @@
             20,
             21
           ]
-        }
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 8388608
+        },
+        "manufacturer": "ADESTO"
       },
-      "protocolFacts": {},
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F4317",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "E",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 300000
+        },
+        "singleByte01Clears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "quadEnable": "Ordering notes specify QE=1 as shipped; the register description calls 0 the default. Do not assume its current value."
+      },
       "verification": {
         "pdfPageCountChecked": true,
         "hardwareTested": false
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "1F4317",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25sl128a",
       "model": "AT25SL128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SL128A-DA.pdf",
@@ -134741,6 +135663,35 @@
             ],
             "identification": [
               14
+            ],
+            "instructions": [
+              14,
+              15,
+              30,
+              36
+            ],
+            "ordering": [
+              70
+            ],
+            "securedOtp": [
+              62,
+              63
+            ],
+            "acLimits": [
+              64,
+              67,
+              68
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              20,
+              21
             ]
           }
         }
@@ -134750,12 +135701,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
@@ -134764,13 +135719,121 @@
           "max": 2000
         },
         "idMatch.value": "1F4218",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 16777216,
+          "C7": 16777216
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01",
+              "31"
+            ],
+            "bitsLowFirst": [
+              [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                "SUS"
+              ]
+            ],
+            "writeTargets": {
+              "01": [
+                0,
+                1
+              ],
+              "31": [
+                1
+              ]
+            }
+          },
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "manufacturer": "ADESTO",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F4218",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "E",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2500,
+          "chipErase": 300000
+        },
+        "singleByte01Clears": [
+          "QE",
+          "SRP1"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "1F4218",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25ql128a",
       "model": "AT25QL128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25QL128A-DA.pdf",
@@ -134786,6 +135849,35 @@
             ],
             "identification": [
               14
+            ],
+            "instructions": [
+              14,
+              15,
+              30,
+              36
+            ],
+            "ordering": [
+              72
+            ],
+            "securedOtp": [
+              63,
+              64
+            ],
+            "acLimits": [
+              65,
+              69,
+              70
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              20,
+              21
             ]
           }
         }
@@ -134795,12 +135887,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
@@ -134809,7 +135905,116 @@
           "max": 2000
         },
         "idMatch.value": "1F4218",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 16777216,
+          "C7": 16777216
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01",
+              "31"
+            ],
+            "bitsLowFirst": [
+              [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                "SUS"
+              ]
+            ],
+            "writeTargets": {
+              "01": [
+                0,
+                1
+              ],
+              "31": [
+                1
+              ]
+            }
+          },
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "manufacturer": "ADESTO",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F4218",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "E",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 300000
+        },
+        "singleByte01Clears": [
+          "QE",
+          "SRP1"
+        ],
+        "quadEnable": "Ordering notes specify QE=1 as shipped; the register description calls 0 the default. Do not assume its current value."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "1F4218",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -387638,13 +388843,13 @@
     {
       "key": "spi-nor-at25xf641",
       "model": "AT25xF641",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SF641.pdf",
           "url": "https://datasheet4u.com/pdf/1348698/AT25SF641.pdf",
           "publisher": "Atmel/Adesto",
-          "version": "AT25SF641",
+          "version": "DS-25SF641–111E–3/2018",
           "pageCount": 78,
           "pageNumbering": {
             "references": "1-based PDF pages"
@@ -387659,15 +388864,51 @@
             "geometry.pageBytes": [
               1
             ],
-            "idMatch": [
+            "voltageOperatingRangeMv": [
               1
             ],
+            "idMatch": [
+              14,
+              15
+            ],
             "readId.transaction": [
-              1
+              14,
+              15
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              20,
+              21
+            ],
+            "instructions": [
+              14,
+              15,
+              30,
+              36
+            ],
+            "ordering": [
+              71
+            ],
+            "securedOtp": [
+              63,
+              64
+            ],
+            "acLimits": [
+              65,
+              68,
+              69
             ]
           },
-          "model": "AT25SF641",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "versionPages": [
+            1
+          ],
+          "model": "AT25SF641"
         },
         {
           "path": "datasheets/atmel-adesto/AT25QF641-DA.pdf",
@@ -387678,41 +388919,196 @@
             "geometry": [
               1
             ],
+            "voltage": [
+              1
+            ],
             "identification": [
               13
+            ],
+            "instructions": [
+              13,
+              14,
+              29,
+              35
+            ],
+            "ordering": [
+              70
+            ],
+            "securedOtp": [
+              62,
+              63
+            ],
+            "acLimits": [
+              64,
+              67,
+              68
+            ],
+            "statusRegisters": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              17,
+              18,
+              19,
+              20
             ]
           },
-          "model": "AT25QF641",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "model": "AT25QF641"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "1F3217"
+        "idMatch.value": "1F3217",
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "AT25xF641",
+          "match": "model",
+          "regtype": 2,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              "readOnlyMask": "E3",
+              "editableMask": "1C",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                "SUS"
+              ],
+              "readOnlyMask": "BF",
+              "editableMask": "40",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 8388608,
+          "C7": 8388608
+        },
+        "manufacturer": "ADESTO"
       },
       "referenceModels": [
         "AT25SF641",
         "AT25QF641"
-      ]
+      ],
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F3217",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "B",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "writeStatus": 15,
+          "erase4KiB": 400,
+          "erase32KiB": 1500,
+          "erase64KiB": 2000,
+          "chipErase": 150000
+        },
+        "voltageEvidence": "Use 2.7–3.6 V per operating conditions and ordering code B. The 1.65–1.95 V label for other commands in the AC table is inconsistent; the 03h row and operating conditions agree on 50 MHz.",
+        "variantFacts": {
+          "AT25SF641": {
+            "singleByte01Clears": [
+              "CMP",
+              "QE",
+              "SRP1"
+            ]
+          },
+          "AT25QF641": {}
+        },
+        "coverage": "Only common catalog settings apply without an exact suffix. Read QE rather than assuming the shipping state."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F3217",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-at25xl128a",
       "model": "AT25xL128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SL128A-DA.pdf",
@@ -387723,12 +389119,43 @@
             "geometry": [
               1
             ],
+            "voltage": [
+              1
+            ],
             "identification": [
               14
+            ],
+            "instructions": [
+              14,
+              15,
+              30,
+              36
+            ],
+            "ordering": [
+              70
+            ],
+            "securedOtp": [
+              62,
+              63
+            ],
+            "acLimits": [
+              64,
+              67,
+              68
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              20,
+              21
             ]
           },
-          "model": "AT25SL128A",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "model": "AT25SL128A"
         },
         {
           "path": "datasheets/atmel-adesto/AT25QL128A-DA.pdf",
@@ -387739,41 +389166,204 @@
             "geometry": [
               1
             ],
+            "voltage": [
+              1
+            ],
             "identification": [
               14
+            ],
+            "instructions": [
+              14,
+              15,
+              30,
+              36
+            ],
+            "ordering": [
+              72
+            ],
+            "securedOtp": [
+              63,
+              64
+            ],
+            "acLimits": [
+              65,
+              69,
+              70
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              20,
+              21
             ]
           },
-          "model": "AT25QL128A",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "model": "AT25QL128A"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "1F4218"
+        "idMatch.value": "1F4218",
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "AT25xL128A",
+          "match": "model",
+          "regtype": 2,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              "readOnlyMask": "E3",
+              "editableMask": "1C",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                "SUS"
+              ],
+              "readOnlyMask": "BF",
+              "editableMask": "40",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
+        },
+        "voltageMv.operatingRange": {
+          "min": 1700,
+          "max": 2000
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 16777216,
+          "C7": 16777216
+        },
+        "manufacturer": "ADESTO"
       },
       "referenceModels": [
         "AT25SL128A",
         "AT25QL128A"
-      ]
+      ],
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F4218",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 50000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "E",
+        "operatingTemperatureMaxC": 85,
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ],
+          "31": [
+            1
+          ]
+        },
+        "catalogWrite01Bytes": 2,
+        "statusRegisterLock": "SRP1:SRP0=11 permanently locks the status register. The secured OTP region has a separate LDSO lock (2Bh read, 2Fh write).",
+        "singleByte01Clears": [
+          "QE",
+          "SRP1"
+        ],
+        "variantFacts": {
+          "AT25SL128A": {
+            "operationMaxMs": {
+              "pageProgram": 5,
+              "writeStatus": 15,
+              "erase4KiB": 400,
+              "erase32KiB": 1500,
+              "erase64KiB": 2500,
+              "chipErase": 300000
+            }
+          },
+          "AT25QL128A": {
+            "operationMaxMs": {
+              "pageProgram": 5,
+              "writeStatus": 15,
+              "erase4KiB": 400,
+              "erase32KiB": 1500,
+              "erase64KiB": 2000,
+              "chipErase": 300000
+            },
+            "quadEnable": "Ordering notes specify QE=1 as shipped; the register description calls 0 the default. Do not assume its current value."
+          }
+        },
+        "coverage": "Only common catalog settings apply without an exact suffix. Read QE rather than assuming the shipping state."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F4218",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-at25xf128a",
       "model": "AT25xF128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SF128A-DA.pdf",
@@ -387784,12 +389374,40 @@
             "geometry": [
               1
             ],
+            "voltage": [
+              1,
+              43
+            ],
             "identification": [
               15
+            ],
+            "instructions": [
+              15,
+              16,
+              21,
+              36,
+              37,
+              41
+            ],
+            "ordering": [
+              50
+            ],
+            "acLimits": [
+              46,
+              47
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              20
             ]
           },
-          "model": "AT25SF128A",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "model": "AT25SF128A"
         },
         {
           "path": "datasheets/atmel-adesto/AT25QF128A-DA.pdf",
@@ -387800,36 +389418,213 @@
             "geometry": [
               1
             ],
+            "voltage": [
+              1,
+              43
+            ],
             "identification": [
               15
+            ],
+            "instructions": [
+              15,
+              16,
+              21,
+              36,
+              37,
+              41
+            ],
+            "ordering": [
+              52
+            ],
+            "acLimits": [
+              47,
+              48,
+              49,
+              50
+            ],
+            "statusRegisters": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              20
             ]
           },
-          "model": "AT25QF128A",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "model": "AT25QF128A"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "statusRegisters.layout",
+        "voltageMv.operatingRange",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "1F8901"
+        "idMatch.value": "1F8901",
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "AT25xF128A",
+          "match": "model",
+          "regtype": 4,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP0"
+              ],
+              "readOnlyMask": "E3",
+              "editableMask": "1C",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "SRP1",
+                "QE",
+                "P_SUS",
+                "LB1",
+                "LB2",
+                "LB3",
+                "CMP",
+                "E_SUS"
+              ],
+              "readOnlyMask": "87",
+              "editableMask": "40",
+              "oneTimeMask": "38"
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                ""
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "31",
+              "registers": [
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 16777216,
+          "C7": 16777216
+        },
+        "manufacturer": "ADESTO"
       },
       "referenceModels": [
         "AT25SF128A",
         "AT25QF128A"
-      ]
+      ],
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdResponseHex": "1F8901",
+        "readCommand": "03",
+        "addressBytes": 3,
+        "readDummyBytes": 0,
+        "maxRead03Hz": 70000000,
+        "pageProgramCommand": "02",
+        "voltageCode": "B",
+        "statusWriteBytesByCommand": {
+          "01": 1,
+          "31": 1,
+          "11": 1
+        },
+        "protection": "With CMP=0, BP2:BP0=000 protects none and 111 protects all independently of BP4:BP3. BP4:BP3 select the size scale and end for partial protection and are preserved. CMP inverts the range.",
+        "securityRegisterLockBits": "LB3:LB1 are one-time programmable.",
+        "operationMaxMs": {
+          "pageProgram": 2.4,
+          "writeStatus": 30,
+          "erase4KiB": 300,
+          "erase32KiB": 1600,
+          "erase64KiB": 2000,
+          "chipErase": 120000
+        },
+        "variantFacts": {
+          "AT25SF128A": {
+            "operatingTemperatureMaxC": 85
+          },
+          "AT25QF128A": {
+            "operatingTemperatureMaxC": 105
+          }
+        },
+        "coverage": "Only common catalog settings apply without an exact suffix. Read QE rather than assuming the shipping state."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F8901",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-bh25d80",
