@@ -1296,6 +1296,23 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["AT26DF321"]["idMatch"][0]["value"], "1F4700")
         self.assertEqual(self.chips["AT26DF321"]["statusRegisters"]["registers"][0]["editableMask"], "00")
 
+    def test_adesto_erase_scope_and_protection_modes(self):
+        for model in ("AT25DN256", "AT25DF256", "AT25DN512C", "AT25DF512C", "AT25XE512C",
+                      "AT25DN011", "AT25DF011", "AT25XE011"):
+            with self.subTest(model=model):
+                erase = self.reviews[model]["verifiedValues"]["eraseBytesByCommand"]
+                self.assertEqual((erase["81"], erase["52"], erase["D8"]), (256, 32768, 32768))
+                self.assertEqual(erase["62"], self.chips[model]["geometry"]["capacityBytes"])
+        for model in ("AT25DF021A", "AT25XE021A", "AT25XV021A", "AT25DF041B", "AT25XE041B", "AT25XV041B"):
+            with self.subTest(model=model):
+                self.assertEqual(self.reviews[model]["verifiedValues"]["eraseBytesByCommand"]["D8"], 65536)
+                sr1 = self.chips[model]["statusRegisters"]["registers"][0]
+                self.assertEqual(sr1["bits"][6], "SPM")
+                self.assertEqual(sr1["editableMask"], "00")
+        self.assertEqual(self.reviews["AT25DL081"]["protocolFacts"]["maxRead03Hz"], 40000000)
+        self.assertEqual(self.chips["AT25DF81A"]["statusRegisters"]["registers"],
+                         self.chips["AT25DF081A"]["statusRegisters"]["registers"])
+
     def test_macronix_status_write_constraints_and_parallel_units(self):
         for model, bit6 in (("MX25L1605", "Program/erase error"), ("MX25L3205", "Program/erase error"),
                             ("MX25L1605D", "CP"), ("MX25L1608D", "CP")):
