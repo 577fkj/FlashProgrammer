@@ -2862,6 +2862,37 @@ class DatasheetReviewChecks(unittest.TestCase):
                              status["writeCommands"] + [dict(command="01", registers=[0, 1])])
             self.assertEqual(record["documents"][1]["pages"]["combinedStatusWrite"], 25)
 
+    def test_xmc_b_series_function_register_and_address_modes(self):
+        for part, jedec, reset_us in (("H64B", "206017", 35), ("H128B", "206018", 100),
+                                     ("U64B", "205017", 100), ("U128B", "205018", 30),
+                                     ("H256B", "206019", 35), ("U256B", "207019", 35)):
+            model = "XM25Q" + part
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["idMatch"], [dict(value=jedec, mask="FFFFFF")])
+                self.assertEqual(record["documents"][0]["model"], model)
+                status, facts = chip["statusRegisters"], record["protocolFacts"]
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertEqual(status["writeCommands"], [])
+                sr, fr = status["registers"]
+                self.assertEqual((sr["readCommand"], fr["readCommand"], facts["enterQpi"]), ("05", "48", "35"))
+                self.assertEqual(sr["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "QE", "SRWD"])
+                self.assertEqual(fr["bits"][1:], ["TBS", "PSUS", "ESUS", "IRL0", "IRL1", "IRL2", "IRL3"])
+                self.assertEqual(fr["bits"][0], "" if part in ("H64B", "H128B") else "RESET# Disable")
+                self.assertEqual(facts["maxTimeUs"]["softwareResetRecovery"], reset_us)
+                if part.endswith("256B"):
+                    self.assertEqual((facts["enter4Byte"], facts["exit4Byte"]), ("B7", "29"))
+                    self.assertEqual(facts["dedicated4Byte"], dict(read="13", fastRead="0C", pageProgram="12",
+                                     eraseByBytes={"4096": "21", "32768": "5C", "65536": "DC"}))
+                else:
+                    self.assertEqual(facts["addressBytes"], 3)
+                    self.assertNotIn("dedicated4Byte", facts)
+                if part in ("U64B", "H256B", "U256B"):
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertIn("P_ERR", record["remainingFields"][0])
+                elif part == "U128B":
+                    self.assertEqual(facts["readParameters"]["extendedBitsLowFirst"][:5], [""] * 5)
+
     def test_xmc_generation_specific_status_commands(self):
         for model, commands in (("XM25QH32B", ["05", "35", "15"]),
                                  ("XM25QH64A", ["05", "09", "95"]),
