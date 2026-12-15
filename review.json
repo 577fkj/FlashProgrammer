@@ -343089,12 +343089,12 @@
     {
       "key": "parallel-am29f010a-b",
       "model": "Am29F010A/B",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/amd/AM29F010A-1096359.pdf",
           "url": "https://datasheet4u.com/pdf/1096359/AM29F010A.pdf",
-          "version": "AMD Am29F010A",
+          "version": "AMD 22181 Rev. B, Amendment 0, January 1999",
           "pageCount": 31,
           "pages": {
             "identity": [
@@ -343102,16 +343102,190 @@
             ],
             "identification": [
               9
+            ],
+            "speedGrades": 3,
+            "sectors": 8,
+            "commandsAndStatus": [
+              11,
+              13,
+              14,
+              15,
+              16
+            ],
+            "acTiming": [
+              21,
+              22,
+              26
             ]
           },
-          "identityScope": "This document covers Am29F010A, not the B member of the grouped selection."
+          "model": "Am29F010A",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "Am29F010B",
+          "path": "datasheets/amd/Am29F010B-C10.pdf",
+          "url": "https://www.eliptor.pl/pub/pdf/Amd/Am29F010B.pdf",
+          "pages": {
+            "identity": [
+              1,
+              3
+            ],
+            "speedGrades": 6,
+            "sectors": 10,
+            "identification": 11,
+            "commandsAndStatus": [
+              13,
+              15,
+              16,
+              17,
+              18
+            ],
+            "acTiming": [
+              23,
+              24,
+              28
+            ]
+          },
+          "pageCount": 33,
+          "version": "Spansion Am29F010B_00 Rev. C, Amendment 10, November 12, 2009",
+          "versionPages": [
+            1
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "This document covers Am29F010A, not the B member of the grouped selection.",
-        "catalog identity and device-specific fields"
-      ]
+      "reviewedFields": [
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "geometry.programUnitBytes",
+        "voltageOperatingVariantsMv",
+        "sectorBytesInAddressOrder",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "readId.manufacturer": "01",
+        "readId.device": "20",
+        "idMatch": [
+          {
+            "value": "010020",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "geometry.programUnitBytes": 1,
+        "voltageOperatingVariantsMv": {
+          "-45": {
+            "min": 4750,
+            "max": 5250
+          },
+          "other listed grades": {
+            "min": 4500,
+            "max": 5500
+          }
+        },
+        "sectorBytesInAddressOrder": [
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "geometry.eraseSectorBytes": 16384,
+        "manufacturer": "AMD",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 17,
+        "identificationBytes": [
+          "01",
+          "20"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": {
+          "Am29F010A": [
+            45,
+            55,
+            70,
+            90,
+            120
+          ],
+          "Am29F010B": [
+            45,
+            55,
+            70
+          ]
+        },
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "sectorEraseWindowUs": 50,
+        "writeCycleMinNsBySpeedGrade": {
+          "Am29F010A": [
+            45,
+            55,
+            70,
+            90,
+            120
+          ],
+          "Am29F010B": [
+            45,
+            55,
+            70
+          ]
+        },
+        "byteProgramMaxUs": 300,
+        "sectorEraseMaxMs": 15000,
+        "chipEraseMaxMs": 15000,
+        "timeoutFlag": "DQ5",
+        "identificationScope": "Am29F010 also returns 01h/20h. Its command table uses different unlock addresses. Identify the suffix from the package."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "010020",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "parallel-am29f016d",
@@ -384941,7 +385115,7 @@
     {
       "key": "parallel-pm29f002b",
       "model": "Pm29F002B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "Pm29F002B",
@@ -384950,7 +385124,18 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "modelAndIdentification": 7
+            "modelAndIdentification": 7,
+            "programAndPolling": [
+              5,
+              6
+            ],
+            "eraseLayout": 7,
+            "commandTable": 8,
+            "busCycles": [
+              14,
+              16
+            ],
+            "programAndEraseLimits": 18
           },
           "pageCount": 21,
           "version": "Issue Date: March, 2001 Rev:1.0",
@@ -384961,15 +385146,21 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "blockBytesInAddressOrder",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
         "documentedIdentification": {
@@ -384979,13 +385170,95 @@
         "voltageMv": {
           "min": 4500,
           "max": 5500
-        }
+        },
+        "readId.manufacturer": "9D",
+        "readId.device": "2D",
+        "idMatch": [
+          {
+            "value": "9D002D",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 4500,
+          "max": 5500
+        },
+        "geometry.programUnitBytes": 1,
+        "blockBytesInAddressOrder": [
+          16384,
+          8192,
+          8192,
+          98304,
+          131072
+        ],
+        "manufacturer": "PMC",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 18,
+        "identificationBytes": [
+          "9D",
+          "2D"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          55,
+          70,
+          90
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "writeCycleMinNsBySpeedGrade": [
+          55,
+          70,
+          90
+        ],
+        "byteProgramMaxUs": 50,
+        "chipEraseMaxMs": 100,
+        "blockEraseConfirm": "30",
+        "blockEraseMaxMs": 100,
+        "bootLockout": "A locked 16 KiB boot block is excluded from chip erase and cannot be programmed or block erased."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "9D002D",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-pm29f002t",
       "model": "Pm29F002T",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "Pm29F002T",
@@ -384994,7 +385267,18 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "modelAndIdentification": 7
+            "modelAndIdentification": 7,
+            "programAndPolling": [
+              5,
+              6
+            ],
+            "eraseLayout": 7,
+            "commandTable": 8,
+            "busCycles": [
+              14,
+              16
+            ],
+            "programAndEraseLimits": 18
           },
           "pageCount": 21,
           "version": "Issue Date: March, 2001 Rev:1.0",
@@ -385005,15 +385289,21 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "blockBytesInAddressOrder",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
         "documentedIdentification": {
@@ -385023,13 +385313,95 @@
         "voltageMv": {
           "min": 4500,
           "max": 5500
-        }
+        },
+        "readId.manufacturer": "9D",
+        "readId.device": "1D",
+        "idMatch": [
+          {
+            "value": "9D001D",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 4500,
+          "max": 5500
+        },
+        "geometry.programUnitBytes": 1,
+        "blockBytesInAddressOrder": [
+          131072,
+          98304,
+          8192,
+          8192,
+          16384
+        ],
+        "manufacturer": "PMC",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 18,
+        "identificationBytes": [
+          "9D",
+          "1D"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          55,
+          70,
+          90
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "writeCycleMinNsBySpeedGrade": [
+          55,
+          70,
+          90
+        ],
+        "byteProgramMaxUs": 50,
+        "chipEraseMaxMs": 100,
+        "blockEraseConfirm": "30",
+        "blockEraseMaxMs": 100,
+        "bootLockout": "A locked 16 KiB boot block is excluded from chip erase and cannot be programmed or block erased."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "9D001D",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-pm39lv010",
       "model": "Pm39LV010",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "Pm39LV010",
@@ -385038,7 +385410,19 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 6
+            "identification": 6,
+            "modelAndIdentification": 6,
+            "programAndPolling": [
+              5,
+              6
+            ],
+            "eraseLayout": 7,
+            "commandTable": 8,
+            "busCycles": [
+              13,
+              15
+            ],
+            "programAndEraseLimits": 18
           },
           "pageCount": 20,
           "version": "Issue Date: December, 2003 Rev:1.2",
@@ -385049,15 +385433,21 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 131072,
         "documentedIdentification": {
@@ -385067,13 +385457,89 @@
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "9D",
+        "readId.device": "1C",
+        "idMatch": [
+          {
+            "value": "9D001C",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "PMC",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 17,
+        "identificationBytes": [
+          "9D",
+          "1C"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "writeCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramMaxUs": 30,
+        "chipEraseMaxMs": 100,
+        "sectorEraseConfirm": "30",
+        "sectorEraseMaxMs": 100,
+        "blockEraseConfirm": "50",
+        "blockEraseBytes": 65536,
+        "blockEraseMaxMs": 100
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "9D001C",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-pm39lv020",
       "model": "Pm39LV020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "Pm39LV020",
@@ -385082,7 +385548,19 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 6
+            "identification": 6,
+            "modelAndIdentification": 6,
+            "programAndPolling": [
+              5,
+              6
+            ],
+            "eraseLayout": 7,
+            "commandTable": 8,
+            "busCycles": [
+              13,
+              15
+            ],
+            "programAndEraseLimits": 18
           },
           "pageCount": 20,
           "version": "Issue Date: December, 2003 Rev:1.2",
@@ -385093,15 +385571,21 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
         "documentedIdentification": {
@@ -385111,13 +385595,89 @@
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "9D",
+        "readId.device": "3D",
+        "idMatch": [
+          {
+            "value": "9D003D",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "PMC",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 18,
+        "identificationBytes": [
+          "9D",
+          "3D"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "writeCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramMaxUs": 30,
+        "chipEraseMaxMs": 100,
+        "sectorEraseConfirm": "30",
+        "sectorEraseMaxMs": 100,
+        "blockEraseConfirm": "50",
+        "blockEraseBytes": 65536,
+        "blockEraseMaxMs": 100
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "9D003D",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-pm39lv040",
       "model": "Pm39LV040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "Pm39LV040",
@@ -385126,7 +385686,19 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 6
+            "identification": 6,
+            "modelAndIdentification": 6,
+            "programAndPolling": [
+              5,
+              6
+            ],
+            "eraseLayout": 7,
+            "commandTable": 8,
+            "busCycles": [
+              13,
+              15
+            ],
+            "programAndEraseLimits": 18
           },
           "pageCount": 20,
           "version": "Issue Date: December, 2003 Rev:1.2",
@@ -385137,15 +385709,21 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 524288,
         "documentedIdentification": {
@@ -385155,13 +385733,89 @@
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "9D",
+        "readId.device": "3E",
+        "idMatch": [
+          {
+            "value": "9D003E",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "PMC",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 19,
+        "identificationBytes": [
+          "9D",
+          "3E"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "writeCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramMaxUs": 30,
+        "chipEraseMaxMs": 100,
+        "sectorEraseConfirm": "30",
+        "sectorEraseMaxMs": 100,
+        "blockEraseConfirm": "50",
+        "blockEraseBytes": 65536,
+        "blockEraseMaxMs": 100
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "9D003E",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-pm39lv512",
       "model": "Pm39LV512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "Pm39LV512",
@@ -385170,7 +385824,19 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 6
+            "identification": 6,
+            "modelAndIdentification": 6,
+            "programAndPolling": [
+              5,
+              6
+            ],
+            "eraseLayout": 7,
+            "commandTable": 8,
+            "busCycles": [
+              13,
+              15
+            ],
+            "programAndEraseLimits": 18
           },
           "pageCount": 20,
           "version": "Issue Date: December, 2003 Rev:1.2",
@@ -385181,15 +385847,21 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 65536,
         "documentedIdentification": {
@@ -385199,7 +385871,81 @@
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "9D",
+        "readId.device": "1B",
+        "idMatch": [
+          {
+            "value": "9D001B",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "PMC",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 16,
+        "identificationBytes": [
+          "9D",
+          "1B"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "writeCycleMinNsBySpeedGrade": [
+          55,
+          70
+        ],
+        "byteProgramMaxUs": 30,
+        "chipEraseMaxMs": 100,
+        "sectorEraseConfirm": "30",
+        "sectorEraseMaxMs": 100,
+        "eraseScope": "The block erase command excludes Pm39LV512 (p. 7, note 2)."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "9D001B",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -386899,7 +387645,7 @@
     {
       "key": "parallel-sst28sf040a",
       "model": "SST28SF040A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST28SF040A",
@@ -386907,10 +387653,51 @@
           "url": "https://datasheet4u.com/pdf/539960/SST28SF040A.pdf",
           "pages": {
             "geometry": 1,
-            "voltage": 1
+            "voltage": 1,
+            "identificationAndProtection": [
+              3,
+              4,
+              15
+            ],
+            "commands": 6,
+            "supply": 7,
+            "acTiming": [
+              10,
+              11
+            ],
+            "industrialRestriction": 22
           },
           "pageCount": 24,
           "version": "S71077-04-000 6/01",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Page 6 note 6 only names VF, but p. 22 excludes industrial parts. The March 2003 revision confirms this restriction for both families."
+        },
+        {
+          "model": "SST28SF040A",
+          "path": "datasheets/sst/SST28SF040A-S71077-05.pdf",
+          "url": "https://www.engrcs.com/components/EEPROM_512K.pdf",
+          "pages": {
+            "identity": 1,
+            "identificationAndProtection": [
+              3,
+              4,
+              15
+            ],
+            "commands": 6,
+            "supply": 7,
+            "acTiming": [
+              10,
+              11
+            ],
+            "industrialRestriction": [
+              6,
+              22
+            ]
+          },
+          "pageCount": 26,
+          "version": "SST S71077-05-000, March 2003",
           "versionPages": [
             1
           ]
@@ -386918,27 +387705,111 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 524288,
         "voltageMv": {
           "min": 4500,
           "max": 5500
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "04",
+        "idMatch": [
+          {
+            "value": "BF0004",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 4500,
+          "max": 5500
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 256,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 19,
+        "identificationBytes": [
+          "BF",
+          "04"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          90,
+          120
+        ],
+        "byteProgramBytes": 1,
+        "programCommand": "10",
+        "resetSequence": [
+          "FF"
+        ],
+        "sectorEraseSequence": [
+          "20",
+          "D0"
+        ],
+        "chipEraseSequence": [
+          "30",
+          "30"
+        ],
+        "byteProgramMaxUs": 40,
+        "sectorEraseMaxMs": 4,
+        "chipEraseMaxMs": 20,
+        "industrialSoftwareChipErase": false,
+        "softwareProtectionOnPowerUp": true,
+        "protectionReadPrefix": [
+          "1823",
+          "1820",
+          "1822",
+          "0418",
+          "041B",
+          "0419"
+        ],
+        "protectFinalRead": "040A",
+        "unprotectFinalRead": "041A"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "BF0004",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst29ee010",
       "model": "SST29EE010",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST29EE010",
@@ -386948,7 +387819,21 @@
             "geometry": 1,
             "voltage": 1,
             "page": 1,
-            "identification": 4
+            "identification": 4,
+            "pageWriteAndPolling": [
+              2,
+              3
+            ],
+            "rowAddress": [
+              4,
+              5
+            ],
+            "commandsAndIndustrialException": 6,
+            "supply": 7,
+            "acTiming": [
+              10,
+              11
+            ]
           },
           "pageCount": 26,
           "version": "S71061-07-000 6/01",
@@ -386960,14 +387845,19 @@
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "pageCount",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 131072,
         "documentedIdentification": {
@@ -386979,13 +387869,95 @@
         "voltageMv": {
           "min": 4500,
           "max": 5500
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "07",
+        "idMatch": [
+          {
+            "value": "BF0007",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 4500,
+          "max": 5500
+        },
+        "pageCount": 1024,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 128
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 17,
+        "identificationBytes": [
+          "BF",
+          "07"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          70,
+          90
+        ],
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "AA",
+          "55",
+          "F0"
+        ],
+        "pageLoadBytes": {
+          "min": 1,
+          "max": 128
+        },
+        "rowAddress": "A16:A7",
+        "unloadedByteValue": "FF",
+        "pageWriteMaxMs": 10,
+        "byteLoadIntervalMaxUs": 100,
+        "softwareIdAccessAndExitUs": 10,
+        "chipEraseMaxMs": 20,
+        "industrialSoftwareChipErase": false,
+        "protectedPageWritePrefix": [
+          "AA",
+          "55",
+          "A0"
+        ],
+        "softwareProtection": "Disabled as shipped. A protected page write enables SDP. AA 55 80 AA 55 20 disables SDP."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "BF0007",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst29ee020a",
       "model": "SST29EE020A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/sst/SST29EE020A-DA.pdf",
@@ -386996,13 +387968,26 @@
             "geometry": [
               1
             ],
-            "supply": [
-              8
+            "supply": 7,
+            "identification": 4,
+            "pageWriteAndPolling": [
+              2,
+              3
             ],
-            "identification": [
-              4
+            "rowAddress": [
+              4,
+              5
+            ],
+            "commandsAndIndustrialException": 6,
+            "acTiming": [
+              10,
+              11
             ]
-          }
+          },
+          "model": "SST29EE020A",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -387011,12 +387996,15 @@
         "voltageMv.operatingRange",
         "readId.manufacturer",
         "readId.device",
-        "pageCount"
+        "pageCount",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "parallel command timing and write polling",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 128,
@@ -387026,13 +388014,87 @@
         },
         "readId.manufacturer": "BF",
         "readId.device": "24",
-        "pageCount": 2048
+        "pageCount": 2048,
+        "idMatch": [
+          {
+            "value": "BF0024",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "manufacturer": "SST",
+        "bus": "PARALLEL"
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 18,
+        "identificationBytes": [
+          "BF",
+          "24"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          120,
+          150
+        ],
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "AA",
+          "55",
+          "F0"
+        ],
+        "pageLoadBytes": {
+          "min": 1,
+          "max": 128
+        },
+        "rowAddress": "A17:A7",
+        "unloadedByteValue": "FF",
+        "pageWriteMaxMs": 10,
+        "byteLoadIntervalMaxUs": 100,
+        "softwareIdAccessAndExitUs": 10,
+        "chipEraseMaxMs": 20,
+        "industrialSoftwareChipErase": false,
+        "protectedPageWritePrefix": [
+          "AA",
+          "55",
+          "A0"
+        ],
+        "softwareProtection": "The three-byte SDP sequence is the first step of each page write.",
+        "rowAddressEvidence": "Page 2 omits A17. The pin table on p. 5 specifies A17:A7, consistent with the 2048 pages on p. 1 and the address buffer on p. 4."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "BF0024",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst29le010",
       "model": "SST29LE010",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST29LE010",
@@ -387041,7 +388103,21 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 4
+            "identification": 4,
+            "pageWriteAndPolling": [
+              2,
+              3
+            ],
+            "rowAddress": [
+              4,
+              5
+            ],
+            "commandsAndIndustrialException": 6,
+            "supply": 7,
+            "acTiming": [
+              10,
+              11
+            ]
           },
           "pageCount": 26,
           "version": "S71061-07-000 6/01",
@@ -387052,15 +388128,20 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "pageCount",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 131072,
         "documentedIdentification": {
@@ -387071,13 +388152,95 @@
         "voltageMv": {
           "min": 3000,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "08",
+        "idMatch": [
+          {
+            "value": "BF0008",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "pageCount": 1024,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 128
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 17,
+        "identificationBytes": [
+          "BF",
+          "08"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          150,
+          200
+        ],
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "AA",
+          "55",
+          "F0"
+        ],
+        "pageLoadBytes": {
+          "min": 1,
+          "max": 128
+        },
+        "rowAddress": "A16:A7",
+        "unloadedByteValue": "FF",
+        "pageWriteMaxMs": 10,
+        "byteLoadIntervalMaxUs": 100,
+        "softwareIdAccessAndExitUs": 10,
+        "chipEraseMaxMs": 20,
+        "industrialSoftwareChipErase": false,
+        "protectedPageWritePrefix": [
+          "AA",
+          "55",
+          "A0"
+        ],
+        "softwareProtection": "Disabled as shipped. A protected page write enables SDP. AA 55 80 AA 55 20 disables SDP."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "BF0008",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst29le020",
       "model": "SST29LE020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/sst/SST29LE020-DA.pdf",
@@ -387088,13 +388251,26 @@
             "geometry": [
               1
             ],
-            "supply": [
-              1
+            "supply": 7,
+            "identification": 4,
+            "pageWriteAndPolling": [
+              2,
+              3
             ],
-            "identification": [
-              4
+            "rowAddress": [
+              4,
+              5
+            ],
+            "commandsAndIndustrialException": 6,
+            "acTiming": [
+              10,
+              11
             ]
-          }
+          },
+          "model": "SST29LE020",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -387103,12 +388279,15 @@
         "voltageMv.operatingRange",
         "readId.manufacturer",
         "readId.device",
-        "pageCount"
+        "pageCount",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "parallel command timing and write polling",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 128,
@@ -387118,13 +388297,87 @@
         },
         "readId.manufacturer": "BF",
         "readId.device": "12",
-        "pageCount": 2048
+        "pageCount": 2048,
+        "idMatch": [
+          {
+            "value": "BF0012",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "manufacturer": "SST",
+        "bus": "PARALLEL"
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 18,
+        "identificationBytes": [
+          "BF",
+          "12"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          200,
+          250
+        ],
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "AA",
+          "55",
+          "F0"
+        ],
+        "pageLoadBytes": {
+          "min": 1,
+          "max": 128
+        },
+        "rowAddress": "A17:A7",
+        "unloadedByteValue": "FF",
+        "pageWriteMaxMs": 10,
+        "byteLoadIntervalMaxUs": 100,
+        "softwareIdAccessAndExitUs": 10,
+        "chipEraseMaxMs": 20,
+        "industrialSoftwareChipErase": false,
+        "protectedPageWritePrefix": [
+          "AA",
+          "55",
+          "A0"
+        ],
+        "softwareProtection": "Disabled as shipped. A protected page write enables SDP. AA 55 80 AA 55 20 disables SDP.",
+        "rowAddressEvidence": "Page 2 omits A17. The pin table on p. 5 specifies A17:A7, consistent with the 2048 pages on p. 1 and the address buffer on p. 4."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "BF0012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst39sf010a",
       "model": "SST39SF010A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST39SF010A",
@@ -387133,52 +388386,38 @@
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 9
+            "identification": 9,
+            "programAndPolling": [
+              6,
+              7,
+              8
+            ],
+            "commandTable": 10,
+            "acTiming": 13,
+            "ordering": 24,
+            "speedGradeRevisions": 28
           },
           "pageCount": 29,
           "version": "DS20005022C 04/16",
           "versionPages": [
             1
           ]
-        }
-      ],
-      "reviewedFields": [
-        "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
-      ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
-      "verifiedValues": {
-        "capacityBytes": 131072,
-        "documentedIdentification": {
-          "method": "software product identification",
-          "manufacturer": "BF",
-          "device": "B5"
         },
-        "voltageMv": {
-          "min": 4500,
-          "max": 5500
-        }
-      }
-    },
-    {
-      "key": "parallel-sst39sf020a",
-      "model": "SST39SF020A",
-      "status": "fields-reviewed",
-      "documents": [
         {
-          "model": "SST39SF020A",
+          "model": "SST39SF010A",
           "path": "datasheets/sst/SST39SF020A-544980.pdf",
           "url": "https://datasheet4u.com/pdf/544980/SST39SF020A.pdf",
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 3
+            "identification": 3,
+            "programAndPolling": [
+              2,
+              3
+            ],
+            "commandTable": 7,
+            "acTiming": 9,
+            "ordering": 20
           },
           "pageCount": 22,
           "version": "S71147-02-000 5/01",
@@ -387189,41 +388428,153 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "capacityBytes": 262144,
+        "capacityBytes": 131072,
         "documentedIdentification": {
           "method": "software product identification",
           "manufacturer": "BF",
-          "device": "B6"
+          "device": "B5"
         },
         "voltageMv": {
           "min": 4500,
           "max": 5500
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "B5",
+        "idMatch": [
+          {
+            "value": "BF00B5",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 4500,
+          "max": 5500
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 17,
+        "identificationBytes": [
+          "BF",
+          "B5"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": {
+          "S71147-02-000": [
+            45,
+            70
+          ],
+          "DS20005022C": [
+            55,
+            70
+          ]
+        },
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "BF00B5",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
-      "key": "parallel-sst39sf040",
-      "model": "SST39SF040",
-      "status": "fields-reviewed",
+      "key": "parallel-sst39sf020a",
+      "model": "SST39SF020A",
+      "status": "reviewed",
       "documents": [
         {
-          "model": "SST39SF040",
-          "path": "datasheets/sst/SST39SF040-1094422.pdf",
-          "url": "https://datasheet4u.com/pdf/1094422/SST39SF040.pdf",
+          "model": "SST39SF020A",
+          "path": "datasheets/sst/SST39SF020A-544980.pdf",
+          "url": "https://datasheet4u.com/pdf/544980/SST39SF020A.pdf",
           "pages": {
             "geometry": 1,
             "voltage": 1,
-            "identification": 9
+            "identification": 3,
+            "programAndPolling": [
+              2,
+              3
+            ],
+            "commandTable": 7,
+            "acTiming": 9,
+            "ordering": 20
+          },
+          "pageCount": 22,
+          "version": "S71147-02-000 5/01",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "SST39SF020A",
+          "path": "datasheets/sst/SST39SF010A-1094420.pdf",
+          "url": "https://datasheet4u.com/pdf/1094420/SST39SF010A.pdf",
+          "pages": {
+            "geometry": 1,
+            "voltage": 1,
+            "identification": 9,
+            "programAndPolling": [
+              7,
+              8
+            ],
+            "commandTable": 10,
+            "acTiming": 13,
+            "ordering": 24,
+            "speedGradeRevisions": 28
           },
           "pageCount": 29,
           "version": "DS20005022C 04/16",
@@ -387234,15 +388585,179 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 262144,
+        "documentedIdentification": {
+          "method": "software product identification",
+          "manufacturer": "BF",
+          "device": "B6"
+        },
+        "voltageMv": {
+          "min": 4500,
+          "max": 5500
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "B6",
+        "idMatch": [
+          {
+            "value": "BF00B6",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 4500,
+          "max": 5500
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 18,
+        "identificationBytes": [
+          "BF",
+          "B6"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": {
+          "S71147-02-000": [
+            45,
+            70
+          ],
+          "DS20005022C": [
+            55,
+            70
+          ]
+        },
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "BF00B6",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
+    },
+    {
+      "key": "parallel-sst39sf040",
+      "model": "SST39SF040",
+      "status": "reviewed",
+      "documents": [
+        {
+          "model": "SST39SF040",
+          "path": "datasheets/sst/SST39SF040-1094422.pdf",
+          "url": "https://datasheet4u.com/pdf/1094422/SST39SF040.pdf",
+          "pages": {
+            "geometry": 1,
+            "voltage": 1,
+            "identification": 9,
+            "programAndPolling": [
+              6,
+              7,
+              8
+            ],
+            "commandTable": 10,
+            "acTiming": 13,
+            "ordering": 24,
+            "speedGradeRevisions": 28
+          },
+          "pageCount": 29,
+          "version": "DS20005022C 04/16",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "SST39SF040",
+          "path": "datasheets/sst/SST39SF020A-544980.pdf",
+          "url": "https://datasheet4u.com/pdf/544980/SST39SF020A.pdf",
+          "pages": {
+            "geometry": 1,
+            "voltage": 1,
+            "identification": 3,
+            "programAndPolling": [
+              2,
+              3
+            ],
+            "commandTable": 7,
+            "acTiming": 9,
+            "ordering": 20
+          },
+          "pageCount": 22,
+          "version": "S71147-02-000 5/01",
+          "versionPages": [
+            1
+          ]
+        }
       ],
+      "reviewedFields": [
+        "geometry.capacityBytes",
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 524288,
         "documentedIdentification": {
@@ -387253,13 +388768,89 @@
         "voltageMv": {
           "min": 4500,
           "max": 5500
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "B7",
+        "idMatch": [
+          {
+            "value": "BF00B7",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 4500,
+          "max": 5500
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 19,
+        "identificationBytes": [
+          "BF",
+          "B7"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": {
+          "S71147-02-000": [
+            45,
+            70
+          ],
+          "DS20005022C": [
+            55,
+            70
+          ]
+        },
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "BF00B7",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst39sf512",
       "model": "SST39SF512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/sst/SST39SF512-DA.pdf",
@@ -387273,10 +388864,19 @@
             "supply": [
               1
             ],
-            "identification": [
+            "identification": 3,
+            "programAndPolling": [
+              2,
               3
-            ]
-          }
+            ],
+            "commandTable": 7,
+            "acTiming": 9,
+            "ordering": 20
+          },
+          "model": "SST39SF512",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -387285,12 +388885,16 @@
         "readId.manufacturer",
         "readId.device",
         "geometry.programUnitBytes",
-        "geometry.eraseSectorBytes"
+        "geometry.eraseSectorBytes",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "voltageMv.operatingRange": {
@@ -387300,13 +388904,73 @@
         "readId.manufacturer": "BF",
         "readId.device": "B4",
         "geometry.programUnitBytes": 1,
-        "geometry.eraseSectorBytes": 4096
+        "geometry.eraseSectorBytes": 4096,
+        "idMatch": [
+          {
+            "value": "BF00B4",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 16,
+        "identificationBytes": [
+          "BF",
+          "B4"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 30,
+        "sectorEraseMaxMs": 10,
+        "chipEraseMaxMs": 20,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "BF00B4",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst39vf010",
       "model": "SST39VF010",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST39VF010",
@@ -387314,7 +388978,16 @@
           "url": "https://datasheet4u.com/pdf/511518/SST39VF010.pdf",
           "pages": {
             "geometry": 1,
-            "voltage": 1
+            "voltage": 1,
+            "programAndPolling": [
+              6,
+              7,
+              8
+            ],
+            "identification": 9,
+            "commandTable": 10,
+            "acTiming": 13,
+            "ordering": 24
           },
           "pageCount": 28,
           "version": "DS25023B 06/13",
@@ -387325,27 +388998,102 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 131072,
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "D5",
+        "idMatch": [
+          {
+            "value": "BF00D5",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 17,
+        "identificationBytes": [
+          "BF",
+          "D5"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "BF00D5",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst39vf020",
       "model": "SST39VF020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST39VF020",
@@ -387353,7 +389101,16 @@
           "url": "https://datasheet4u.com/pdf/511517/SST39VF020.pdf",
           "pages": {
             "geometry": 1,
-            "voltage": 1
+            "voltage": 1,
+            "programAndPolling": [
+              6,
+              7,
+              8
+            ],
+            "identification": 9,
+            "commandTable": 10,
+            "acTiming": 13,
+            "ordering": 24
           },
           "pageCount": 28,
           "version": "DS25023B 06/13",
@@ -387364,27 +389121,102 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "D6",
+        "idMatch": [
+          {
+            "value": "BF00D6",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 18,
+        "identificationBytes": [
+          "BF",
+          "D6"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "BF00D6",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst39vf040",
       "model": "SST39VF040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST39VF040",
@@ -387392,7 +389224,16 @@
           "url": "https://datasheet4u.com/pdf/511516/SST39VF040.pdf",
           "pages": {
             "geometry": 1,
-            "voltage": 1
+            "voltage": 1,
+            "programAndPolling": [
+              6,
+              7,
+              8
+            ],
+            "identification": 9,
+            "commandTable": 10,
+            "acTiming": 13,
+            "ordering": 24
           },
           "pageCount": 28,
           "version": "DS25023B 06/13",
@@ -387403,27 +389244,102 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 524288,
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "D7",
+        "idMatch": [
+          {
+            "value": "BF00D7",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 19,
+        "identificationBytes": [
+          "BF",
+          "D7"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          70
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "BF00D7",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst39vf080",
       "model": "SST39VF080",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST39VF080",
@@ -387431,7 +389347,15 @@
           "url": "https://datasheet4u.com/pdf/511512/SST39VF080.pdf",
           "pages": {
             "geometry": 1,
-            "voltage": 1
+            "voltage": 1,
+            "programAndPolling": [
+              2,
+              3
+            ],
+            "identification": 4,
+            "commandTable": 7,
+            "acTiming": 12,
+            "ordering": 24
           },
           "pageCount": 26,
           "version": "S71146-03-000 6/01",
@@ -387442,27 +389366,107 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "readId.manufacturer",
+        "readId.device",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "geometry.programUnitBytes",
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 1048576,
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "readId.manufacturer": "BF",
+        "readId.device": "D8",
+        "idMatch": [
+          {
+            "value": "BF00D8",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 20,
+        "identificationBytes": [
+          "BF",
+          "D8"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          70,
+          90
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150,
+        "blockEraseConfirm": "50",
+        "blockEraseBytes": 65536,
+        "blockEraseMaxMs": 25,
+        "cfiQueryCommand": "98"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "BF00D8",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "parallel-sst39vf512",
       "model": "SST39VF512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/sst/SST39VF512-DA.pdf",
@@ -387476,10 +389480,19 @@
             "supply": [
               1
             ],
-            "identification": [
+            "identification": 3,
+            "programAndPolling": [
+              2,
               3
-            ]
-          }
+            ],
+            "commandTable": 7,
+            "acTiming": 9,
+            "ordering": 21
+          },
+          "model": "SST39VF512",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -387488,12 +389501,16 @@
         "readId.manufacturer",
         "readId.device",
         "geometry.programUnitBytes",
-        "geometry.eraseSectorBytes"
+        "geometry.eraseSectorBytes",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "voltageMv.operatingRange": {
@@ -387503,7 +389520,68 @@
         "readId.manufacturer": "BF",
         "readId.device": "D4",
         "geometry.programUnitBytes": 1,
-        "geometry.eraseSectorBytes": 4096
+        "geometry.eraseSectorBytes": 4096,
+        "idMatch": [
+          {
+            "value": "BF00D4",
+            "mask": "FFFFFF"
+          }
+        ],
+        "voltageMv.selectedValid": true,
+        "manufacturer": "SST",
+        "bus": "PARALLEL",
+        "geometry.pageBytes": 1
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 16,
+        "identificationBytes": [
+          "BF",
+          "D4"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "autoselectCommand": "90",
+        "polling": [
+          "DQ7 data polling",
+          "DQ6 toggle"
+        ],
+        "readCycleMinNsBySpeedGrade": [
+          70,
+          90
+        ],
+        "byteProgramBytes": 1,
+        "unlockAddresses": [
+          "5555",
+          "2AAA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "resetSequence": [
+          "F0"
+        ],
+        "sectorEraseConfirm": "30",
+        "byteProgramMaxUs": 20,
+        "sectorEraseMaxMs": 25,
+        "chipEraseMaxMs": 100,
+        "softwareIdAccessAndExitNs": 150
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "BF00D4",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
