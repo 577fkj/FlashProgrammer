@@ -428,6 +428,18 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(self.chips[model]["geometry"]["pageBytes"], size)
             self.assertEqual(self.reviews[model]["verifiedValues"]["readPageBytes"], 16)
 
+    def test_st_i2c_write_boundaries_and_address_bits(self):
+        for model, page, banks in (("M24M01", 128, 1), ("M24M02", 256, 2)):
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(self.chips[model]["geometry"]["pageBytes"], page)
+            self.assertEqual(facts["pageWriteBytes"], page)
+            self.assertEqual((facts["wordAddressBits"], facts["bankAddressBits"]), (16, banks))
+        for model in ("ST24C16", "ST25C16"):
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertTrue(facts["pageWriteRequiresModeLow"])
+            self.assertEqual(facts["multibyteCrossRowMaximumMs"], 20)
+            self.assertNotIn("i2cRead", self.chips[model])
+
     def test_reviewed_identification_and_write_units(self):
         for model, identifier, capacity, page in (
             ("EN25D16", "1C3015", 2097152, 256),
