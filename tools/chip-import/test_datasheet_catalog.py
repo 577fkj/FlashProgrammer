@@ -2608,6 +2608,37 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(ambiguous["status"], "pending")
         self.assertEqual(list(ambiguous["modelVariantFacts"]), ["EN25Q80A"])
 
+    def test_pmc_lv080_and_lv016_identification_by_revision(self):
+        for number, short, device in (("080", "80", "13"), ("016", "16", "14")):
+            part = "Pm25LV" + number
+            exact = part.upper() + "B"
+            jedec = dict(command="9F", sequence="7F9D" + device)
+            signature = dict(command="AB", dummyBytes=3, sequence=device)
+            for model in (exact, part.upper() + "_", "Pm25LV" + short):
+                with self.subTest(model=model):
+                    chip, record = self.chips[model], self.reviews[model]
+                    self.assertEqual(chip["idMatch"], [dict(value=jedec["sequence"], mask="FFFFFF")])
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    facts = record["protocolFacts"]
+                    config = facts["configurationRegister"]
+                    self.assertEqual((config["subsectorCount"], config["subsectorBytes"]), (4, 1024))
+                    self.assertEqual(chip["statusRegisters"]["registers"][1]["editableMask"], "00")
+                    ids = record["verifiedValues"]["documentedIdentification"]
+                    if model == exact:
+                        self.assertEqual(ids, [jedec, signature])
+                        self.assertEqual(facts["rdidTable"]["command"], "90")
+                        self.assertIn("0000 1011b", facts["rdidTable"]["discrepancy"])
+                        self.assertEqual(facts["sectorErase"], ["D7", "20"])
+                        self.assertEqual(facts["chipErase"], ["C7", "60"])
+                    else:
+                        self.assertEqual(ids, [jedec])
+                        variants = record["modelVariantFacts"]
+                        self.assertEqual(variants[part]["facts"]["documentedIdentification"],
+                                         [jedec, dict(command="AB", dummyBytes=3, sequence="9D" + device + "7F")])
+                        self.assertEqual(variants[part + "B"]["facts"]["documentedIdentification"], [jedec, signature])
+                        self.assertEqual(facts["sectorErase"], ["D7"])
+                        self.assertEqual(facts["chipErase"], ["C7"])
+
     def test_pmc_ld_wd_identification_and_variant_limits(self):
         for model, device, block, mask in (("PM25LD256C", "2F", 32768, "0C"),
                                            ("PM25LD512C", "20", 32768, "0C"),
