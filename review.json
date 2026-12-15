@@ -128869,7 +128869,7 @@
     {
       "key": "spi-nor-at26df041",
       "model": "AT26DF041",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT26DF041",
@@ -128881,14 +128881,18 @@
           "mirror": "Internet Archive",
           "pages": [
             1,
+            3,
             4,
             5,
             6,
             7,
             8,
+            9,
             10,
             11,
-            12
+            12,
+            17,
+            20
           ]
         }
       ],
@@ -128905,16 +128909,13 @@
         "statusHardwareWritableMasks",
         "statusWriteCommands",
         "statusDensityBits5to2",
-        "clockLimitsHz"
+        "clockLimitsHz",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings",
+        "executionRequirements"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0)",
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "exact ordering suffix/package and ownership label",
-        "transfer execution, addressing and timeout policy",
-        "model-specific execution requirements"
-      ],
+      "remainingFields": [],
       "executionRequirements": {
         "action": "use model-specific program and erase commands; generic 256-byte 02 programming and generic 01 status writes are unsupported by this document",
         "pages": [
@@ -129059,7 +129060,8 @@
           "pages": [
             12
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "statusRead": {
@@ -129143,7 +129145,42 @@
             "maxHz": 33000000
           }
         ],
-        "read03MaxClockHz": 20000000
+        "read03MaxClockHz": 20000000,
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "sequentialReadBoundaryBytes": 524288,
+        "programBufferWrapBytes": 256,
+        "operationMaxUsByCommand": {
+          "02": 30,
+          "11": 5000,
+          "82": 12000,
+          "81": 8000,
+          "50": 10000,
+          "20": 12000
+        },
+        "refreshRequirement": "With 81h or 82h, rewrite every page in the affected sector at least once per 10,000 cumulative page erases in that sector.",
+        "industrialOrderCodes": {
+          "AT26DF041-MU": "8M1-A",
+          "AT26DF041-SU": "8S2"
+        },
+        "operatingTemperatureC": [
+          -40,
+          85
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F4400",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -388125,30 +388162,25 @@
           "path": "datasheets/atmel-adesto/AT25DF512C.pdf",
           "url": "https://datasheet4u.com/pdf/829674/AT25DF512C.pdf",
           "publisher": "Atmel/Adesto",
-          "version": "AT25DF512C",
+          "version": "DS-25DF512C-030E-2/2017",
           "pageCount": 42,
           "pageNumbering": {
             "references": "1-based PDF pages"
           },
           "pages": {
-            "bus": [
+            "geometry": [
               1
             ],
-            "geometry.capacityBytes": [
-              1
+            "identification": [
+              22,
+              23
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "idMatch": [
-              1
-            ],
-            "readId.transaction": [
-              1
+            "ordering": [
+              37
             ]
           },
           "model": "AT25DF512C",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "identityScope": "The listed 512-Kbit part, 256-byte page and 9Fh response match the catalog values, but the order codes identify only AT25DF512C."
         },
         {
           "path": "datasheets/atmel-adesto/AT25DF512C-DA.pdf",
@@ -388156,11 +388188,19 @@
           "version": "DS-25DF512C-030A-4/2014",
           "pageCount": 40,
           "pages": {
-            "identity": [
+            "geometry": [
               1
+            ],
+            "identification": [
+              22,
+              23
+            ],
+            "ordering": [
+              34
             ]
           },
-          "identityScope": "This document identifies AT25DF512C only. The catalog entry has no C suffix; variant equivalence is unconfirmed."
+          "identityScope": "The listed 512-Kbit part, 256-byte page and 9Fh response match the catalog values, but the order codes identify only AT25DF512C.",
+          "model": "AT25DF512C"
         }
       ],
       "reviewedFields": [
@@ -388170,11 +388210,7 @@
         "idMatch.value"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "2014 and 2017 order tables both require suffix C. A 1F6501 match alone does not establish that AT25DF512 is an official name or has the same supply, command, timing and protection requirements."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
