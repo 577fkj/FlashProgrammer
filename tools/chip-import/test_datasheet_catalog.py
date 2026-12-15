@@ -2905,6 +2905,43 @@ class DatasheetReviewChecks(unittest.TestCase):
                              status["writeCommands"] + [dict(command="01", registers=[0, 1])])
             self.assertEqual(record["documents"][1]["pages"]["combinedStatusWrite"], 25)
 
+    def test_xmc_c_die_reserved_s18_and_grade_limits(self):
+        for part in ("W16C", "W32C", "U16C", "U32C", "U32CH", "H32CH"):
+            model = "XM25Q" + part
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                sr3 = self.chips[model]["statusRegisters"]["registers"][2]
+                self.assertEqual((sr3["bits"][2], sr3["editableMask"]), ("", "00"))
+                self.assertEqual(record["verifiedValues"]["statusBitAccess"]["18"], "reserved")
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["maxTimeMs"]["sectorErase"], 700 if "16" in part else 500)
+                self.assertEqual(facts["maxTimeMs"]["pageProgram"], 3 if part.startswith("U") else 5)
+                if not part.startswith("U"):
+                    self.assertEqual(facts["maxPageProgramMsByGrade"], {"I": 3, "P": 5})
+        facts = self.reviews["XM25QW256C"]["protocolFacts"]
+        self.assertEqual((facts["enter4Byte"], facts["exit4Byte"]), ("B7", "E9"))
+        self.assertEqual(facts["dedicated4Byte"], dict(read="13", fastRead="0C", pageProgram="12",
+                                                       sectorErase="21", blockErase64K="DC"))
+
+    def test_xmc_c_ordering_prefix_does_not_override_unconfirmed_legacy_id(self):
+        for part in ("H32CH", "U32CH", "H64CH", "U64CH", "H128CH", "U128CH"):
+            model = "XM25Q" + part
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["verifiedValues"]["physicalModel"], model[:-1])
+                self.assertEqual(record["verifiedValues"]["package"], "H: SOP 208 mil, 8 leads")
+                status = self.chips[model]["statusRegisters"]
+                if part == "U128CH":
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertNotIn("idMatch", record["reviewedFields"])
+                    self.assertEqual(record["identificationDiscrepancy"]["datasheet"], "204118")
+                    self.assertEqual(self.chips[model]["idMatch"][0]["value"], "205018")
+                    self.assertEqual(status["writeCommands"], [])
+                    self.assertEqual(status["registers"][0]["bits"][5:], ["", "", ""])
+                else:
+                    self.assertEqual(record["verifiedValues"]["jedecId"], self.chips[model]["idMatch"][0]["value"])
+                    self.assertEqual([reg["readCommand"] for reg in status["registers"]], ["05", "35", "15"])
+
     def test_xmc_b_series_function_register_and_address_modes(self):
         for part, jedec, reset_us in (("H64B", "206017", 35), ("H128B", "206018", 100),
                                      ("U64B", "205017", 100), ("U128B", "205018", 30),
