@@ -84015,22 +84015,511 @@
     {
       "key": "spi-nor-le25fw206m",
       "model": "LE25FW206M",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/sanyo/LE25FW206M-T-Rev1.0.pdf",
+          "model": "LE25FW206M",
+          "url": "https://www.datasheetarchive.com/datasheet/8f0d800838793fef?term=le25fw206",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 1.0 – Mar. 24, 2004",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 20,
+          "pages": {
+            "geometryAndPackages": 1,
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              15
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              8,
+              9
+            ]
+          },
+          "printedPageCount": 18
+        }
+      ],
+      "reviewedFields": [
+        "voltageMv.operatingRange",
+        "readId.byCommand",
+        "idMatch",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "datasheet field review"
-      ]
+        "Resolve the 2 Mbit title and 256K x 8 organization on p. 1, A23:A18 ignored on p. 3 and protection ending at 3FFFFh on p. 5 against the 4 Mbit headers, read wrap at 7FFFFh on p. 4 and A18:A0 program range on p. 6.",
+        "Obtain a corrected D8h address range and the 32 versus 128 byte program timing breakpoint."
+      ],
+      "verifiedValues": {
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "readId.byCommand": {
+          "AB": {
+            "dummyBytes": 2,
+            "addressBytes": 1,
+            "firstAtA0Zero": "6242",
+            "firstAtA0One": "4262",
+            "repeats": true
+          }
+        },
+        "idMatch": [],
+        "statusBitsLowFirst": [
+          "RDY",
+          "WEN",
+          "BP0",
+          "BP1",
+          "",
+          "ERSER",
+          "",
+          "SRWP"
+        ],
+        "statusReadCommands": [
+          "05"
+        ],
+        "manufacturer": "SANYO",
+        "bus": "SPI_NOR",
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "1.0": {
+          "document": "datasheets/sanyo/LE25FW206M-T-Rev1.0.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW206M": "SOP8",
+              "LE25FW206T": "MSOP8"
+            },
+            "statusBit5": "ERSER",
+            "reservedBit6AtPowerUp": "X",
+            "sectorBytes": 65536,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 40,
+            "typProgramUsPerByte1To32": 30,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000
+            },
+            "plannedClockHz": 50000000,
+            "conflictingText": "p. 3 ignores A15 for D8h; p. 5 includes A15. Page 6 describes lengths below/above 128, but AC pp. 8–9 split at 32/33 bytes."
+          }
+        }
+      },
+      "identificationChange": {
+        "previousCatalogValue": "6226",
+        "reason": "Only ABh is documented. ReadJedecIdFrame sends 9Fh, so this entry has no automatic ID match. The manual gives device byte 42h, not 26h."
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within the 30 MHz rating. No array programming profile, host timeouts or status writes are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "operatingClockHz": 30000000,
+        "temperatureC": [
+          0,
+          70
+        ],
+        "pageProgram": "02",
+        "pageProgramBytes": [
+          1,
+          256
+        ],
+        "chipErase": "C7",
+        "sectorErase": "D8",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "powerDown": "B9",
+        "exitPowerDown": "AB",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteMaxMs": 15,
+        "reset": "FF",
+        "errorRecovery": "Bit 5 signals a time overrun. Busy does not end automatically; the manual specifies software reset.",
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144
+        ],
+        "chipEraseRequiresBpZero": true,
+        "statusWriteProtection": "SRWP=1 with WP low blocks 01h.",
+        "rewriteCycles": 100000
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      },
+      "geometryConflict": {
+        "titleBytes": 262144,
+        "readWrapBytes": 524288
+      }
     },
     {
       "key": "spi-nor-le25fw406m",
       "model": "LE25FW406M",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/sanyo/LE25FW406M-T-Rev1.1.pdf",
+          "model": "LE25FW406M",
+          "url": "https://www.datasheetarchive.com/datasheet/8f13800838763fef?term=le25fw406",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 1.1 – Feb. 24, 2004",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 19,
+          "pages": {
+            "geometryAndPackages": 1,
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              14
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              8
+            ]
+          },
+          "printedPageCount": 17
+        },
+        {
+          "path": "datasheets/sanyo/LE25FW406M-T-Rev1.9.2.pdf",
+          "model": "LE25FW406M",
+          "url": "https://www.datasheetarchive.com/datasheet/8f0e80083878bfef?term=le25fw406",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 1.9.2 – Mar. 24, 2004",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 20,
+          "pages": {
+            "geometryAndPackages": 1,
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              15
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              8,
+              9
+            ]
+          },
+          "printedPageCount": 18
+        },
+        {
+          "path": "datasheets/sanyo/LE25FW406M-T-Rev2.2.pdf",
+          "model": "LE25FW406M",
+          "url": "https://www.datasheetarchive.com/datasheet/8b050006ba7d7ff2?term=le25fw406",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 2.2 – Jun. 26, 2004",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 20,
+          "pages": {
+            "geometryAndPackages": 1,
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              15
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              8,
+              9
+            ]
+          },
+          "printedPageCount": 18
+        }
+      ],
+      "reviewedFields": [
+        "voltageMv.operatingRange",
+        "readId.byCommand",
+        "idMatch",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "datasheet field review"
-      ]
+        "Identify the revision: Rev. 1.1 uses 2 and 32 KiB erases; Rev. 1.9.2 and 2.2 only list 64 KiB sectors. Bit 5 changes from ERSER to ERROR in Rev. 2.2.",
+        "Resolve A15 and the program timing breakpoint in Rev. 1.9.2, and the 30 versus 40 us/byte typical time in Rev. 2.2."
+      ],
+      "verifiedValues": {
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "readId.byCommand": {
+          "AB": {
+            "dummyBytes": 2,
+            "addressBytes": 1,
+            "firstAtA0Zero": "6207",
+            "firstAtA0One": "0762",
+            "repeats": true
+          }
+        },
+        "idMatch": [],
+        "statusBitsLowFirst": [
+          "RDY",
+          "WEN",
+          "BP0",
+          "BP1",
+          "BP2",
+          "",
+          "",
+          "SRWP"
+        ],
+        "statusReadCommands": [
+          "05"
+        ],
+        "manufacturer": "SANYO",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "1.1": {
+          "document": "datasheets/sanyo/LE25FW406M-T-Rev1.1.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW406M": "SOP8",
+              "LE25FW406T": "MSOP8"
+            },
+            "statusBit5": "ERSER",
+            "reservedBit6AtPowerUp": "X",
+            "sectorBytes": 32768,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 40,
+            "typProgramUsPerByte1To32": 30,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000,
+              "smallSectorErase": 2000
+            },
+            "smallSectorBytes": 2048,
+            "smallSectorErase": "D7",
+            "maxSmallSectorEraseMs": 500
+          }
+        },
+        "1.9.2": {
+          "document": "datasheets/sanyo/LE25FW406M-T-Rev1.9.2.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW406M": "SOP8",
+              "LE25FW406T": "MSOP8"
+            },
+            "statusBit5": "ERSER",
+            "reservedBit6AtPowerUp": "X",
+            "sectorBytes": 65536,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 40,
+            "typProgramUsPerByte1To32": 30,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000
+            },
+            "plannedClockHz": 50000000,
+            "conflictingText": "p. 3 ignores A15 for D8h; p. 5 includes A15. Page 6 describes lengths below/above 128, but AC pp. 8–9 split at 32/33 bytes."
+          }
+        },
+        "2.2": {
+          "document": "datasheets/sanyo/LE25FW406M-T-Rev2.2.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW406M": "SOP8",
+              "LE25FW406T": "MSOP8"
+            },
+            "statusBit5": "ERROR",
+            "reservedBit6AtPowerUp": "0",
+            "sectorBytes": 65536,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 50,
+            "typProgramUsPerByte1To32": 40,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000,
+              "pageProgram": 10
+            },
+            "plannedClockHz": 50000000,
+            "conflictingText": "p. 6 gives 30 us/byte typical, pp. 1, 8–9 give 40 us/byte typical."
+          }
+        }
+      },
+      "identificationChange": {
+        "previousCatalogValue": "6207",
+        "reason": "Only ABh is documented. ReadJedecIdFrame sends 9Fh, so this entry has no automatic ID match."
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within the 30 MHz rating. No array programming profile, host timeouts or status writes are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "operatingClockHz": 30000000,
+        "temperatureC": [
+          0,
+          70
+        ],
+        "pageProgram": "02",
+        "pageProgramBytes": [
+          1,
+          256
+        ],
+        "chipErase": "C7",
+        "sectorErase": "D8",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "powerDown": "B9",
+        "exitPowerDown": "AB",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteMaxMs": 15,
+        "reset": "FF",
+        "errorRecovery": "Bit 5 signals a time overrun. Busy does not end automatically; the manual specifies software reset.",
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144,
+          524288,
+          524288,
+          524288,
+          524288
+        ],
+        "chipEraseRequiresBpZero": true,
+        "statusWriteProtection": "SRWP=1 with WP low blocks 01h.",
+        "rewriteCycles": 100000,
+        "significantAddressBits": 19
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-le25fw406am",
@@ -84045,12 +84534,184 @@
     {
       "key": "spi-nor-le25fw806m",
       "model": "LE25FW806M",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
-      "remainingFields": [
-        "datasheet field review"
-      ]
+      "status": "reviewed",
+      "documents": [
+        {
+          "path": "datasheets/sanyo/LE25FW806M-T-Rev1.0.pdf",
+          "model": "LE25FW806M",
+          "url": "https://www.datasheetarchive.com/datasheet/8b0a8006ba7abff2?term=le25fw806",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 1.0 – Aug. 5, 2004",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 18,
+          "pages": {
+            "geometryAndPackages": 1,
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              15
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              8,
+              9
+            ]
+          },
+          "printedPageCount": 18
+        }
+      ],
+      "reviewedFields": [
+        "voltageMv.operatingRange",
+        "readId.byCommand",
+        "idMatch",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "readId.byCommand": {
+          "AB": {
+            "dummyBytes": 2,
+            "addressBytes": 1,
+            "firstAtA0Zero": "6226",
+            "firstAtA0One": "2662",
+            "repeats": true
+          }
+        },
+        "idMatch": [],
+        "statusBitsLowFirst": [
+          "RDY",
+          "WEN",
+          "BP0",
+          "BP1",
+          "BP2",
+          "ERROR",
+          "",
+          "SRWP"
+        ],
+        "statusReadCommands": [
+          "05"
+        ],
+        "manufacturer": "SANYO",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "1.0": {
+          "document": "datasheets/sanyo/LE25FW806M-T-Rev1.0.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW806M": "SOP8",
+              "LE25FW806T": "MSOP8"
+            },
+            "statusBit5": "ERROR",
+            "reservedBit6AtPowerUp": "0",
+            "sectorBytes": 65536,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 50,
+            "typProgramUsPerByte1To32": 40,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 10000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 20000,
+              "pageProgram": 10
+            },
+            "plannedClockHz": 50000000
+          }
+        }
+      },
+      "identificationChange": {
+        "previousCatalogValue": "6226",
+        "reason": "Only ABh is documented. ReadJedecIdFrame sends 9Fh, so this entry has no automatic ID match."
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within the 30 MHz rating. No array programming profile, host timeouts or status writes are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "operatingClockHz": 30000000,
+        "temperatureC": [
+          0,
+          70
+        ],
+        "pageProgram": "02",
+        "pageProgramBytes": [
+          1,
+          256
+        ],
+        "chipErase": "C7",
+        "sectorErase": "D8",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "powerDown": "B9",
+        "exitPowerDown": "AB",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteMaxMs": 15,
+        "reset": "FF",
+        "errorRecovery": "Bit 5 signals a time overrun. Busy does not end automatically; the manual specifies software reset.",
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144,
+          524288,
+          1048576,
+          1048576,
+          1048576
+        ],
+        "chipEraseRequiresBpZero": true,
+        "statusWriteProtection": "SRWP=1 with WP low blocks 01h.",
+        "rewriteCycles": 10000,
+        "significantAddressBits": 20
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-eeprom-s-25a010a",
@@ -180039,46 +180700,167 @@
               1,
               4
             ],
-            "supply": [
-              1
+            "ordering": 21,
+            "supplyAndTemperature": [
+              1,
+              16
             ],
             "identification": [
               4,
               13
-            ]
+            ],
+            "commandsAndTransfer": [
+              4,
+              6,
+              11,
+              12
+            ],
+            "statusAndProtection": [
+              7,
+              8,
+              9
+            ],
+            "timing": 17
           },
           "model": "LE25W81QE",
-          "identityScope": "The QE datasheet matches the two-byte identifier and the catalog density. Other suffixes are not covered."
+          "identityScope": "QE suffix only. The text and table disagree on the device code.",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/sanyo/LE25W81QE-D-Rev0-onsemi.pdf",
+          "model": "LE25W81QE",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25w81qe-d.pdf",
+          "version": "ON Semiconductor LE25W81QE/D, February 2017, Rev. 0; onsemi cover",
+          "versionPages": [
+            2
+          ],
+          "sourceType": "manufacturer",
+          "pageCount": 22,
+          "pages": {
+            "geometry": [
+              2,
+              5
+            ],
+            "ordering": 22,
+            "supplyAndTemperature": [
+              2,
+              17
+            ],
+            "identification": [
+              5,
+              14
+            ],
+            "commandsAndTransfer": [
+              5,
+              7,
+              12,
+              13
+            ],
+            "statusAndProtection": [
+              8,
+              9,
+              10
+            ],
+            "timing": 18
+          },
+          "identityScope": "QE suffix only. The text and table disagree on the device code."
         }
       ],
       "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "idMatch.value",
-        "readId.command",
-        "bus"
+        "bus",
+        "idMatch",
+        "modelVariantFacts",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "suffix, status and timing",
-        "program and erase opcodes",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Obtain an ordering reference for unsuffixed LE25W81. Both copies list LE25W81QES00-AH-1 only.",
+        "Resolve device byte 26h in the identification description versus 27h in Table 6 and the address-one ABh command note (printed pp. 4 and 13).",
+        "Confirm geometry, supply, identification and status layout for LE25W81 independently of the QE candidate."
       ],
       "verifiedValues": {
-        "geometry.capacityBytes": 1048576,
-        "geometry.pageBytes": 256,
-        "voltageMv.operatingRange": {
-          "min": 2450,
-          "max": 3600
-        },
-        "idMatch.value": "6226",
-        "readId.command": "9F",
-        "bus": "SPI_NOR"
+        "bus": "SPI_NOR",
+        "idMatch": [],
+        "manufacturer": "SANYO"
       },
       "referenceModels": [
         "LE25W81QE"
-      ]
+      ],
+      "identificationChange": {
+        "previousCatalogValue": "6226",
+        "reason": "No confirmed unsuffixed ID. QE command notes and Table 6 disagree."
+      },
+      "hostSelectionNote": "Supply unspecified. The 468750 Hz setting is below the QE limit. Keep only the raw 05h read (QE Rev. 0, printed pp. 4 and 7), without bit labels, status writes or array timeouts. No QE-specific layout or electrical rating is verified for the unsuffixed entry.",
+      "modelVariantFacts": {
+        "LE25W81QE": {
+          "document": "datasheets/sanyo/LE25W81QE-D-Rev0-onsemi.pdf",
+          "facts": {
+            "orderCode": "LE25W81QES00-AH-1",
+            "supplyMv": [
+              2450,
+              3600
+            ],
+            "readTemperatureC": [
+              -20,
+              70
+            ],
+            "writeTemperatureC": [
+              0,
+              70
+            ],
+            "addressBytes": 3,
+            "significantAddressBits": 20,
+            "read": "03",
+            "fastRead": "0B",
+            "maxClockHz": 30000000,
+            "identificationText9F": "6226",
+            "table6Device": "27",
+            "addressOneNoteAB": "27",
+            "addressOneTextAB": "26",
+            "statusBitsLowFirst": [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWP"
+            ],
+            "pageProgram": "02",
+            "smallSectorErase": [
+              "D7",
+              "20"
+            ],
+            "smallSectorBytes": 4096,
+            "sectorErase": "D8",
+            "sectorBytes": 65536,
+            "chipErase": "C7",
+            "maxTimeMs": {
+              "writeStatus": 15,
+              "pageProgram": 1,
+              "smallSectorErase": 300,
+              "sectorErase": 400,
+              "chipErase": 3000
+            },
+            "capacityBytes": 1048576,
+            "pageBytes": 256,
+            "readId": "9F",
+            "readStatus": "05"
+          }
+        }
+      },
+      "protocolFacts": {
+        "scope": "LE25W81QE reference only. See modelVariantFacts; no exact unsuffixed ordering number or ID established."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-le25u20a",
@@ -417703,12 +418485,317 @@
     {
       "key": "spi-nor-le25fw106",
       "model": "LE25FW106",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
-      "remainingFields": [
-        "datasheet field review"
-      ]
+      "status": "reviewed",
+      "documents": [
+        {
+          "path": "datasheets/sanyo/LE25FW106M-T-Rev2.0.pdf",
+          "model": "LE25FW106M",
+          "url": "https://www.datasheetarchive.com/datasheet/8f0e00083878ffef?term=le25fw106",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 2.0 – Mar. 24, 2004",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 19,
+          "pages": {
+            "geometryAndPackages": 1,
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              14
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              8
+            ]
+          },
+          "printedPageCount": 17
+        },
+        {
+          "path": "datasheets/sanyo/LE25FW106M-T-Rev2.1.pdf",
+          "model": "LE25FW106M",
+          "url": "https://www.datasheetarchive.com/datasheet/8f0c80083879bfef?term=le25fw106",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 2.1 – May. 11, 2004",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 19,
+          "pages": {
+            "geometryAndPackages": 1,
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              14
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              8
+            ]
+          },
+          "printedPageCount": 17
+        },
+        {
+          "path": "datasheets/sanyo/LE25FW106-NA0449.pdf",
+          "model": "LE25FW106",
+          "url": "https://www.datasheetarchive.com/datasheet/f2c0800a069fbfeb?term=le25fw106",
+          "version": "SANYO NA0449, No.A0449 (Japanese), 72506SYIM, B8-8405",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "pageCount": 22,
+          "pages": {
+            "geometryAndPackages": [
+              1,
+              2
+            ],
+            "supply": [
+              1,
+              11
+            ],
+            "commandsAndAddress": [
+              4,
+              5,
+              8,
+              9
+            ],
+            "statusAndProtection": [
+              4,
+              6,
+              7
+            ],
+            "identification": [
+              4,
+              9,
+              10,
+              18
+            ],
+            "timing": 12
+          }
+        }
+      ],
+      "reviewedFields": [
+        "voltageMv.operatingRange",
+        "readId.byCommand",
+        "idMatch",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "readId.byCommand": {
+          "AB": {
+            "dummyBytes": 2,
+            "addressBytes": 1,
+            "firstAtA0Zero": "6215",
+            "firstAtA0One": "1562",
+            "repeats": true
+          }
+        },
+        "idMatch": [],
+        "statusBitsLowFirst": [
+          "RDY",
+          "WEN",
+          "BP0",
+          "BP1",
+          "",
+          "ERSER",
+          "",
+          "SRWP"
+        ],
+        "statusReadCommands": [
+          "05"
+        ],
+        "manufacturer": "Sanyo",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "2.0": {
+          "document": "datasheets/sanyo/LE25FW106M-T-Rev2.0.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW106M": "SOP8",
+              "LE25FW106T": "MSOP8"
+            },
+            "statusBit5": "ERSER",
+            "reservedBit6AtPowerUp": "X",
+            "sectorBytes": 32768,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 40,
+            "typProgramUsPerByte1To32": 30,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000,
+              "smallSectorErase": 2000
+            },
+            "smallSectorBytes": 2048,
+            "smallSectorErase": "D7",
+            "maxSmallSectorEraseMs": 500
+          }
+        },
+        "2.1": {
+          "document": "datasheets/sanyo/LE25FW106M-T-Rev2.1.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW106M": "SOP8",
+              "LE25FW106T": "MSOP8"
+            },
+            "statusBit5": "ERSER",
+            "reservedBit6AtPowerUp": "0",
+            "sectorBytes": 32768,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 40,
+            "typProgramUsPerByte1To32": 30,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000,
+              "smallSectorErase": 2000
+            },
+            "smallSectorBytes": 2048,
+            "smallSectorErase": "D7",
+            "maxSmallSectorEraseMs": 500
+          }
+        },
+        "NA0449": {
+          "document": "datasheets/sanyo/LE25FW106-NA0449.pdf",
+          "facts": {
+            "packageModels": {
+              "LE25FW106MA": "MFP8",
+              "LE25FW106T": "MSOP8"
+            },
+            "statusBit5": "ERSER",
+            "reservedBit6AtPowerUp": "0",
+            "sectorBytes": 32768,
+            "sectorErase": "D8",
+            "maxProgramUsPerByte1To32": 40,
+            "typProgramUsPerByte1To32": 30,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000,
+              "smallSectorErase": 2000
+            },
+            "smallSectorBytes": 2048,
+            "smallSectorErase": "D7",
+            "maxSmallSectorEraseMs": 500
+          }
+        }
+      },
+      "identificationChange": {
+        "previousCatalogValue": "620015",
+        "reason": "Only ABh is documented. ReadJedecIdFrame sends 9Fh, so this entry has no automatic ID match."
+      },
+      "hostSelectionNote": "2700 mV is the rated minimum. 468750 Hz is within the 30 MHz rating. No array programming profile, host timeouts or status writes are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "operatingClockHz": 30000000,
+        "temperatureC": [
+          0,
+          70
+        ],
+        "pageProgram": "02",
+        "pageProgramBytes": [
+          1,
+          256
+        ],
+        "chipErase": "C7",
+        "sectorErase": "D8",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "powerDown": "B9",
+        "exitPowerDown": "AB",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteMaxMs": 15,
+        "reset": "FF",
+        "errorRecovery": "Bit 5 signals a time overrun. Busy does not end automatically; the manual specifies software reset.",
+        "protectedUpperBytesByBp": [
+          0,
+          32768,
+          65536,
+          131072
+        ],
+        "chipEraseRequiresBpZero": true,
+        "statusWriteProtection": "SRWP=1 with WP low blocks 01h.",
+        "rewriteCycles": 100000,
+        "significantAddressBits": 17
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-le25fw203a",
