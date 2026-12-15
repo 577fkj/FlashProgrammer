@@ -707,6 +707,50 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(facts["unloadedByteValue"], "FF")
                 self.assertFalse(facts["industrialSoftwareChipErase"])
 
+    def test_macronix_gl_cfi_geometry_and_overlapping_id(self):
+        for model, capacity, exponent, regions in (
+            ("MX29GL320EH/L", 4194304, "16", 1), ("MX29GL640EB", 8388608, "17", 2),
+        ):
+            chip, facts = self.chips[model], self.reviews[model]["protocolFacts"]
+            self.assertEqual(chip["idMatch"], [dict(value="C27E1000", mask="FFFFFFFF")])
+            self.assertFalse(facts["sharedIdentification"]["unique"])
+            self.assertEqual(facts["cfi"]["sizeExponentHex"], exponent)
+            self.assertEqual(facts["cfi"]["sizeByteOffset"], "4E")
+            self.assertEqual(facts["cfi"]["sizeWordOffset"], "27")
+            self.assertEqual(len(facts["eraseRegionsLowToHigh"]), regions)
+            self.assertEqual(chip["geometry"]["capacityBytes"], capacity)
+
+    def test_macronix_gl_program_limits_and_hardware_protection(self):
+        for size in (320, 640):
+            for suffix in ("B", "T", "H/L"):
+                model = f"MX29GL{size}E{suffix}"
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                capacity = chip["geometry"]["capacityBytes"]
+                self.assertEqual(sum(r["count"] * r["bytes"] for r in facts["eraseRegionsLowToHigh"]), capacity)
+                self.assertEqual((facts["readPageBytes"], facts["writeBufferBytes"]), (16, 32))
+                for part, option in facts["byOrderingOption"].items():
+                    lock = option["wpLow"]
+                    self.assertEqual(lock["sectorCount"], 2 if suffix in ("T", "B") else 1)
+                    self.assertEqual(lock["lastByte"] - lock["firstByte"] + 1, 65536 if suffix == "H/L" else 16384)
+                    if part.endswith(("T", "H")):
+                        self.assertEqual(lock["lastByte"], capacity - 1)
+                    else:
+                        self.assertEqual(lock["firstByte"], 0)
+                limits = facts["revisionLimits"]
+                if size == 320:
+                    self.assertNotIn("maxBufferUs", limits["1.0"])
+                    self.assertEqual(limits["1.0"]["maxSectorEraseMs"], 5000)
+                    self.assertEqual(limits["1.5"]["maxSectorEraseMs"], 3500)
+                    self.assertEqual(limits["1.5"]["maxBufferUs"], 400)
+                else:
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertEqual(limits["1.9"]["maxChipEraseMs"], 150000)
+        facts = self.reviews["MX29GL128F"]["protocolFacts"]
+        self.assertEqual(facts["writeBufferBytes"], 64)
+        self.assertEqual(facts["byOrderingOption"]["MX29GL128FH"]["ioSupply"], "VCC")
+        self.assertEqual(facts["byOrderingOption"]["MX29GL128FD"]["ioSupply"], "1650 mV to VCC")
+
     def test_atmel_parallel_sector_load_and_speed_grades(self):
         for model, size, sectors in (("AT29C512", 128, 512), ("AT29C010A", 128, 1024),
                                      ("AT29C020", 256, 1024), ("AT29C040A", 256, 2048)):
