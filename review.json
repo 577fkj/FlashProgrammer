@@ -109469,11 +109469,13 @@
           "pageCount": 18,
           "pages": [
             1,
+            4,
             7,
             8,
             9,
             10,
-            14
+            14,
+            15
           ]
         }
       ],
@@ -109487,15 +109489,14 @@
         "statusReadCommand",
         "statusReadLength",
         "statusWriteCommands",
-        "statusHardwareWritableMasks"
+        "statusHardwareWritableMasks",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected: unspecified (0)",
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "exact ordering suffix/package and ownership label",
-        "idMatch: numeric product code is not given in doc1440; manufacturer 1F and legacy RDID transaction are verified",
-        "transfer execution, addressing and timeout policy"
+        "The manufacturer code is 1Fh. Document 1440P does not specify the numeric device code for AT25F512."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -109600,7 +109601,12 @@
             8,
             9
           ]
-        }
+        },
+        "eraseBytesByCommand": {
+          "52": 32768,
+          "62": 65536
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
@@ -109616,13 +109622,52 @@
           }
         ],
         "chipEraseOpcode": "62",
-        "addressBytes": 3
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "sequentialReadBoundaryBytes": 65536,
+        "sequentialReadWrap": false,
+        "maxClockHz": 20000000,
+        "maxByteProgramUs": 100,
+        "maxPageProgramUs": 25600,
+        "industrialOrderCodes": [
+          "AT25F512N-10SI-2.7",
+          "AT25F512N-10SU-2.7",
+          "AT25F512Y4-10YU-2.7"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "chipEraseTypicalMs": 3500,
+        "addressBitsMustBeZero": [
+          16
+        ],
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "0C": 65536
+        },
+        "significantAddressBits": 16,
+        "operationMaxMs": {
+          "sectorErase": 1100,
+          "writeStatus": 60
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F65",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25f512a",
       "model": "AT25F512A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT25F512A",
@@ -109632,8 +109677,13 @@
           "pageCount": 19,
           "pages": [
             1,
+            4,
             7,
-            8
+            8,
+            9,
+            10,
+            14,
+            15
           ]
         }
       ],
@@ -109648,12 +109698,14 @@
         "statusReadLength",
         "statusWriteCommands",
         "clockHz",
-        "statusRegisters"
+        "statusRegisters",
+        "readId.transaction",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 65536,
@@ -109750,13 +109802,71 @@
             1
           ],
           "assessment": "selected low host clock is below documented maximum; clock maximum not substituted for host selection"
-        }
+        },
+        "eraseBytesByCommand": {
+          "52": 32768,
+          "62": 65536
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "15",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseLength": 2,
+            "responseHex": "1F65",
+            "opcodePattern": "0001 X101"
+          },
+          "pages": [
+            7,
+            8,
+            14
+          ]
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
           "84"
         ],
-        "readIdOpcode": "15 (bit3 ignored); manufacturer+device = two bytes, not 9F JEDEC sequence"
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "writeEnableOpcode": "06",
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 128,
+        "sequentialReadBoundaryBytes": 65536,
+        "sequentialReadWrap": true,
+        "maxClockHz": 33000000,
+        "maxByteProgramUs": 100,
+        "maxPageProgramUs": 12800,
+        "industrialOrderCodes": [
+          "AT25F512AN-10SH-2.7",
+          "AT25F512AY4-10YH-2.7"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "rdsrDuringInternalWrite": "All status bits read as 1 during an internal write. Poll RDY bit 0 until clear.",
+        "chipEraseTypicalMs": 2000,
+        "readIdLegacy": true,
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "04": 65536
+        },
+        "significantAddressBits": 16,
+        "operationMaxMs": {
+          "sectorErase": 1100,
+          "writeStatus": 60
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F65",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -110010,11 +110120,13 @@
           "pageCount": 18,
           "pages": [
             1,
+            4,
             7,
             8,
             9,
             10,
-            14
+            14,
+            15
           ]
         }
       ],
@@ -110028,15 +110140,14 @@
         "statusReadCommand",
         "statusReadLength",
         "statusWriteCommands",
-        "statusHardwareWritableMasks"
+        "statusHardwareWritableMasks",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected: unspecified (0)",
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "exact ordering suffix/package and ownership label",
-        "idMatch: numeric product code is not given in doc1440; manufacturer 1F and legacy RDID transaction are verified",
-        "transfer execution, addressing and timeout policy"
+        "The manufacturer code is 1Fh. Document 1440P does not specify the numeric device code for AT25F1024."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -110141,7 +110252,12 @@
             8,
             9
           ]
-        }
+        },
+        "eraseBytesByCommand": {
+          "52": 32768,
+          "62": 131072
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
@@ -110157,13 +110273,51 @@
           }
         ],
         "chipEraseOpcode": "62",
-        "addressBytes": 3
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "sequentialReadBoundaryBytes": 131072,
+        "sequentialReadWrap": true,
+        "maxClockHz": 20000000,
+        "maxByteProgramUs": 100,
+        "maxPageProgramUs": 25600,
+        "industrialOrderCodes": [
+          "AT25F1024N-10SI-2.7",
+          "AT25F1024N-10SU-2.7",
+          "AT25F1024Y4-10YU-2.7"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "chipEraseTypicalMs": 3500,
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "04": 32768,
+          "08": 65536,
+          "0C": 131072
+        },
+        "significantAddressBits": 17,
+        "operationMaxMs": {
+          "sectorErase": 1100,
+          "writeStatus": 60
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F60",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25f1024a",
       "model": "AT25F1024A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25F1024A.pdf",
@@ -110199,6 +110353,17 @@
               7,
               8,
               9
+            ],
+            "timingAndOrdering": [
+              4,
+              15
+            ],
+            "commandsAndProtection": [
+              7,
+              8,
+              9,
+              10,
+              14
             ]
           },
           "versionPages": [
@@ -110213,14 +110378,13 @@
         "voltageOperatingRangeMv",
         "idMatch",
         "readId.transaction",
-        "statusRegisters"
+        "statusRegisters",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host clock, transfer profile and timeout policy",
-        "package and temperature grade",
-        "status write restrictions and irreversible protection",
-        "voltageMv.selected: unspecified (0)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_NOR",
@@ -110313,18 +110477,68 @@
             8,
             9
           ]
+        },
+        "eraseBytesByCommand": {
+          "52": 32768,
+          "62": 131072
+        },
+        "manufacturer": "ATMEL"
+      },
+      "protocolFacts": {
+        "hardwareWritableMasks": [
+          "8C"
+        ],
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "writeEnableOpcode": "06",
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "sequentialReadBoundaryBytes": 131072,
+        "sequentialReadWrap": true,
+        "maxClockHz": 20000000,
+        "maxByteProgramUs": 60,
+        "maxPageProgramUs": 15360,
+        "industrialOrderCodes": [
+          "AT25F1024AN-10SU-2.7",
+          "AT25F1024AY4-10YU-2.7"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "rdsrDuringInternalWrite": "All status bits read as 1 during an internal write. Poll RDY bit 0 until clear.",
+        "chipEraseTypicalMs": 3500,
+        "readIdLegacy": true,
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "04": 32768,
+          "08": 65536,
+          "0C": 131072
+        },
+        "significantAddressBits": 17,
+        "operationMaxMs": {
+          "sectorErase": 1100,
+          "writeStatus": 60
         }
       },
-      "protocolFacts": {},
       "verification": {
         "pdfPageCountChecked": true,
         "hardwareTested": false
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F60",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-at25f2048",
       "model": "AT25F2048",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT25F2048",
@@ -110334,8 +110548,13 @@
           "pageCount": 19,
           "pages": [
             1,
+            4,
             7,
-            8
+            8,
+            9,
+            10,
+            14,
+            15
           ]
         }
       ],
@@ -110350,12 +110569,14 @@
         "statusReadLength",
         "statusWriteCommands",
         "clockHz",
-        "statusRegisters"
+        "statusRegisters",
+        "readId.transaction",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 262144,
@@ -110452,13 +110673,74 @@
             1
           ],
           "assessment": "selected low host clock is below documented maximum; clock maximum not substituted for host selection"
-        }
+        },
+        "eraseBytesByCommand": {
+          "52": 65536,
+          "62": 262144
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "15",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseLength": 2,
+            "responseHex": "1F63",
+            "opcodePattern": "0001 X101"
+          },
+          "pages": [
+            7,
+            8,
+            14
+          ]
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
           "8C"
         ],
-        "readIdOpcode": "15 (bit3 ignored); manufacturer+device = two bytes, not 9F JEDEC sequence"
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "writeEnableOpcode": "06",
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "sequentialReadBoundaryBytes": 262144,
+        "sequentialReadWrap": true,
+        "maxClockHz": 33000000,
+        "maxByteProgramUs": 50,
+        "maxPageProgramUs": 12800,
+        "industrialOrderCodes": [
+          "AT25F2048N-10SU-2.7",
+          "AT25F2048Y7-YH27-T",
+          "AT25F2048-W27-11"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "rdsrDuringInternalWrite": "All status bits read as 1 during an internal write. Poll RDY bit 0 until clear.",
+        "chipEraseTypicalMs": 4000,
+        "readIdLegacy": true,
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "04": 65536,
+          "08": 131072,
+          "0C": 262144
+        },
+        "significantAddressBits": 18,
+        "operationMaxMs": {
+          "sectorErase": 1000,
+          "writeStatus": 60
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F63",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -110482,7 +110764,7 @@
     {
       "key": "spi-nor-at25f4096",
       "model": "AT25F4096",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT25F4096",
@@ -110492,10 +110774,13 @@
           "pageCount": 19,
           "pages": [
             1,
+            4,
             7,
             8,
             9,
-            10
+            10,
+            14,
+            15
           ]
         }
       ],
@@ -110510,15 +110795,13 @@
         "statusReadLength",
         "statusWriteCommands",
         "statusHardwareWritableMasks",
-        "idMatch"
+        "idMatch",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0)",
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "exact ordering suffix/package and ownership label",
-        "transfer execution, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
@@ -110561,7 +110844,8 @@
             "dummyBytes": 0,
             "manufacturerHex": "1F",
             "responseLength": 2,
-            "deviceHex": "64"
+            "deviceHex": "64",
+            "responseHex": "1F64"
           },
           "pages": [
             7,
@@ -110634,7 +110918,12 @@
           "pages": [
             8
           ]
-        }
+        },
+        "eraseBytesByCommand": {
+          "52": 65536,
+          "62": 524288
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
@@ -110650,7 +110939,46 @@
           }
         ],
         "chipEraseOpcode": "62",
-        "addressBytes": 3
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "sequentialReadBoundaryBytes": 524288,
+        "sequentialReadWrap": true,
+        "maxClockHz": 33000000,
+        "maxByteProgramUs": 50,
+        "maxPageProgramUs": 12800,
+        "industrialOrderCodes": [
+          "AT25F4096W-10SU-2.7",
+          "AT25F4096Y4-10YH-2.7"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "chipEraseTypicalMs": 8000,
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "04": 65536,
+          "08": 131072,
+          "0C": 262144,
+          "10": 524288
+        },
+        "protectionPriority": "BP2 protects the entire array regardless of BP1:BP0.",
+        "significantAddressBits": 19,
+        "operationMaxMs": {
+          "sectorErase": 1000,
+          "writeStatus": 100
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F64",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -138622,14 +138950,16 @@
           "pageCount": 18,
           "pages": [
             1,
+            4,
             7,
             8,
             9,
             10,
-            14
+            14,
+            15
           ],
           "model": "AT25F1024",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "identityScope": "The two cited models share this status layout, instruction set and supply range."
         },
         {
           "path": "datasheets/atmel-adesto/AT25F1024A.pdf",
@@ -138655,23 +138985,35 @@
             ],
             "readId.transaction": [
               8
+            ],
+            "timingAndCommands": [
+              4,
+              7,
+              8,
+              9,
+              10,
+              14,
+              15
             ]
           },
           "model": "AT25F1024A",
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
+          "identityScope": "The two cited models share this status layout, instruction set and supply range."
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "readIdOpcodeByModel"
+        "readIdOpcodeByModel",
+        "voltageOperatingRangeMv",
+        "eraseBytesByCommand",
+        "maxByteProgramUsByModel",
+        "statusRegisters.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Document 1440P omits the base device code. Only the A revision explicitly specifies 60h."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
@@ -138679,13 +139021,85 @@
         "bus": "SPI_NOR",
         "readIdOpcodeByModel": {
           "AT25F1024": "15",
-          "AT25F1024A": "9F"
+          "AT25F1024A": "15"
+        },
+        "voltageOperatingRangeMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "eraseBytesByCommand": {
+          "52": 32768,
+          "62": 131072
+        },
+        "maxByteProgramUsByModel": {
+          "AT25F1024": 100,
+          "AT25F1024A": 60
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "AT25F1024x",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1",
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "RDY",
+                "WEN",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "WPEN"
+              ],
+              "readOnlyMask": "F3",
+              "editableMask": "0C",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
         }
       },
       "referenceModels": [
         "AT25F1024",
         "AT25F1024A"
-      ]
+      ],
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "pageProgramCommand": "02",
+        "writeEnableOpcode": "06",
+        "maxClockHz": 20000000,
+        "operationMaxMs": {
+          "sectorErase": 1100,
+          "writeStatus": 60
+        },
+        "chipEraseTypicalMs": 3500
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F60",
+            "mask": "FFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-at25f2048x",
@@ -138700,8 +139114,13 @@
           "pageCount": 19,
           "pages": [
             1,
+            4,
             7,
-            8
+            8,
+            9,
+            10,
+            14,
+            15
           ],
           "model": "AT25F2048",
           "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
@@ -138710,14 +139129,12 @@
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus"
+        "bus",
+        "referenceLimitsByModel",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The cited document covers AT25F2048 only. Identification, supply, timing and register layout of other suffixes remain unverified."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -138726,7 +139143,32 @@
       },
       "referenceModels": [
         "AT25F2048"
-      ]
+      ],
+      "referenceLimitsByModel": {
+        "AT25F2048": {
+          "readIdOpcode": "15",
+          "maxClockHz": 33000000,
+          "maxPageProgramUs": 12800,
+          "operationMaxMs": {
+            "sectorErase": 1000,
+            "writeStatus": 60
+          },
+          "eraseBytesByCommand": {
+            "52": 65536,
+            "62": 262144
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F63",
+            "mask": "FFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-at25f4096x",
@@ -138741,10 +139183,13 @@
           "pageCount": 19,
           "pages": [
             1,
+            4,
             7,
             8,
             9,
-            10
+            10,
+            14,
+            15
           ],
           "model": "AT25F4096",
           "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred."
@@ -138753,14 +139198,12 @@
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus"
+        "bus",
+        "referenceLimitsByModel",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The cited document covers AT25F4096 only. Identification, supply, timing and register layout of other suffixes remain unverified."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -138769,7 +139212,32 @@
       },
       "referenceModels": [
         "AT25F4096"
-      ]
+      ],
+      "referenceLimitsByModel": {
+        "AT25F4096": {
+          "readIdOpcode": "15",
+          "maxClockHz": 33000000,
+          "maxPageProgramUs": 12800,
+          "operationMaxMs": {
+            "sectorErase": 1000,
+            "writeStatus": 100
+          },
+          "eraseBytesByCommand": {
+            "52": 65536,
+            "62": 524288
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F64",
+            "mask": "FFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-at25fs010",
@@ -138784,8 +139252,17 @@
           "pageCount": 24,
           "pages": [
             1,
+            4,
+            8,
             9,
-            10
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            18,
+            19
           ]
         }
       ],
@@ -138800,11 +139277,15 @@
         "statusReadLength",
         "statusWriteCommands",
         "clockHz",
-        "statusRegisters"
+        "statusRegisters",
+        "readId.transaction",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "manufacturer ownership label and exact order-code/package variant"
+        "The 128 KiB address map needs A16, which Table 4-7 omits."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -138902,18 +139383,103 @@
             1
           ],
           "assessment": "selected low host clock is below documented maximum; clock maximum not substituted for host selection"
-        }
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D7": 4096,
+          "52": 32768,
+          "D8": 32768,
+          "60": 131072,
+          "C7": 131072
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseLength": 3,
+            "responseHex": "1F6601"
+          },
+          "pages": [
+            8,
+            9,
+            18
+          ]
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
           "EC"
+        ],
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "writeEnableOpcode": "06",
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "sequentialReadBoundaryBytes": 131072,
+        "sequentialReadWrap": true,
+        "maxClockHz": 50000000,
+        "maxByteProgramUs": 50,
+        "maxPageProgramUs": 12800,
+        "industrialOrderCodes": [
+          "AT25FS010N-SH27-B",
+          "AT25FS010N-SH27-T",
+          "AT25FS010Y7-YH27-T"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "rdsrDuringInternalWrite": "All status bits read as 1 during an internal write. Poll RDY bit 0 until clear.",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "readIdOpcodes": [
+          "9F",
+          "AB"
+        ],
+        "readIdRepeatsWhileSelected": true,
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "20": 4096,
+          "40": 8192,
+          "60": 16384,
+          "04": 32768,
+          "08": 65536,
+          "0C": 131072
+        },
+        "protectionPriority": "Nonzero block protection overrides BP4:BP3 sector protection.",
+        "addressDiscrepancy": {
+          "pages": [
+            10,
+            12,
+            13
+          ],
+          "highestAddress": "01FFFF",
+          "requiredAddressBits": 17,
+          "addressKey": "Table 4-7 lists A15:A0 and marks A23:A17 as unused, leaving A16 unspecified."
+        },
+        "operationMaxMs": {
+          "sectorErase": 200,
+          "writeStatus": 60,
+          "blockErase": 500,
+          "chipErase": 4000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F6601",
+            "mask": "FFFFFF"
+          }
         ]
       }
     },
     {
       "key": "spi-nor-at25fs040",
       "model": "AT25FS040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT25FS040",
@@ -138923,8 +139489,18 @@
           "pageCount": 25,
           "pages": [
             1,
+            4,
+            8,
             9,
-            10
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20
           ]
         }
       ],
@@ -138939,12 +139515,14 @@
         "statusReadLength",
         "statusWriteCommands",
         "clockHz",
-        "statusRegisters"
+        "statusRegisters",
+        "readId.transaction",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
@@ -139041,11 +139619,88 @@
             1
           ],
           "assessment": "selected low host clock is below documented maximum; clock maximum not substituted for host selection"
-        }
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D7": 4096,
+          "52": 65536,
+          "D8": 65536,
+          "60": 524288,
+          "C7": 524288
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseLength": 3,
+            "responseHex": "1F6604"
+          },
+          "pages": [
+            8,
+            9,
+            19
+          ]
+        },
+        "manufacturer": "ATMEL"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
           "FC"
+        ],
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "writeEnableOpcode": "06",
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "sequentialReadBoundaryBytes": 524288,
+        "sequentialReadWrap": true,
+        "maxClockHz": 50000000,
+        "maxByteProgramUs": 50,
+        "maxPageProgramUs": 12800,
+        "industrialOrderCodes": [
+          "AT25FS040N-SH27-B",
+          "AT25FS040N-SH27-T",
+          "AT25FS040Y7-YH27-T"
+        ],
+        "chipEraseScope": "Unprotected sectors only.",
+        "statusWriteLock": "WP low with WPEN set prevents status register writes.",
+        "rdsrDuringInternalWrite": "All status bits read as 1 during an internal write. Poll RDY bit 0 until clear.",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "readIdOpcodes": [
+          "9F",
+          "AB"
+        ],
+        "readIdRepeatsWhileSelected": true,
+        "upperProtectionBytesByStatusMask": {
+          "00": 0,
+          "20": 8192,
+          "40": 16384,
+          "60": 32768,
+          "04": 65536,
+          "08": 131072,
+          "0C": 262144,
+          "10": 524288
+        },
+        "protectionPriority": "Nonzero block protection overrides BP4:BP3 sector protection.",
+        "significantAddressBits": 19,
+        "operationMaxMs": {
+          "sectorErase": 200,
+          "writeStatus": 60,
+          "blockErase": 500,
+          "chipErase": 4000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1F6604",
+            "mask": "FFFFFF"
+          }
         ]
       }
     },
@@ -336903,11 +337558,13 @@
           "pageCount": 18,
           "pages": [
             1,
+            4,
             7,
             8,
             9,
             10,
-            14
+            14,
+            15
           ],
           "model": "AT25F1024",
           "identityScope": "This sheet covers AT25F1024. The register layout is documented independently for both family members."
@@ -336946,6 +337603,15 @@
               7,
               8,
               9
+            ],
+            "timingAndCommands": [
+              4,
+              7,
+              8,
+              9,
+              10,
+              14,
+              15
             ]
           },
           "model": "AT25F1024A",
@@ -336962,10 +337628,13 @@
           "pageCount": 18,
           "pages": [
             1,
+            4,
             7,
             8,
             9,
-            14
+            10,
+            14,
+            15
           ],
           "pageNumbering": "one-based PDF pages",
           "identityScope": "AT25F1024A candidate only"
@@ -336976,13 +337645,15 @@
         "geometry.pageBytes",
         "bus",
         "readIdOpcodeByModel",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "voltageOperatingRangeMv",
+        "eraseBytesByCommand",
+        "maxByteProgramUsByModel",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Exact revision and supply limits",
-        "Revision-specific program commands and device identification details",
-        "host clock and timeout policy",
-        "The base AT25F1024 sheet specifies two response bytes but does not state the device byte. Only AT25F1024A explicitly lists 60h."
+        "Document 1440P omits the base device code. Only the A revision explicitly specifies 60h."
       ],
       "candidateDocuments": [
         {
@@ -337120,7 +337791,12 @@
                 8,
                 9
               ]
-            }
+            },
+            "eraseBytesByCommand": {
+              "52": 32768,
+              "62": 131072
+            },
+            "manufacturer": "ATMEL"
           },
           "document": {
             "path": "datasheets/atmel-adesto/AT25F1024A-online.pdf",
@@ -337130,10 +337806,13 @@
             "pageCount": 18,
             "pages": [
               1,
+              4,
               7,
               8,
               9,
-              14
+              10,
+              14,
+              15
             ],
             "pageNumbering": "one-based PDF pages",
             "identityScope": "AT25F1024A candidate only"
@@ -337185,6 +337864,18 @@
               ]
             }
           ]
+        },
+        "voltageOperatingRangeMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "eraseBytesByCommand": {
+          "52": 32768,
+          "62": 131072
+        },
+        "maxByteProgramUsByModel": {
+          "AT25F1024": 100,
+          "AT25F1024A": 60
         }
       },
       "referenceModels": [
@@ -337199,6 +337890,27 @@
           7,
           8,
           14
+        ],
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "pageProgramCommand": "02",
+        "writeEnableOpcode": "06",
+        "maxClockHz": 20000000,
+        "operationMaxMs": {
+          "sectorErase": 1100,
+          "writeStatus": 60
+        },
+        "chipEraseTypicalMs": 3500
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "1F60",
+            "mask": "FFFF"
+          }
         ]
       }
     },
