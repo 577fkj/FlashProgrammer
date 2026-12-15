@@ -2604,10 +2604,38 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(registers[1]["bits"], ["", "WEL", "WSE", "WSP", "", "Fail", "", "WIP"])
         self.assertEqual(self.reviews["EN25LF40"]["verifiedValues"]["voltageOperatingRangeMv"]["value"],
                          dict(min=2300, max=3600))
-        for model, member in (("EN25Q80(A)", "EN25Q80A"), ("Pm25LD040(C)", "Pm25LD040"),
-                              ("Pm25LD512(C)", "Pm25LD512")):
-            self.assertEqual(self.reviews[model]["status"], "pending")
-            self.assertEqual(list(self.reviews[model]["modelVariantFacts"]), [member])
+        ambiguous = self.reviews["EN25Q80(A)"]
+        self.assertEqual(ambiguous["status"], "pending")
+        self.assertEqual(list(ambiguous["modelVariantFacts"]), ["EN25Q80A"])
+
+    def test_pmc_ld_wd_identification_and_variant_limits(self):
+        for model, device, block, mask in (("PM25LD256C", "2F", 32768, "0C"),
+                                           ("PM25LD512C", "20", 32768, "0C"),
+                                           ("PM25LD010C", "21", 32768, "0C"),
+                                           ("PM25LD020C", "22", 65536, "0C"),
+                                           ("PM25LD040", "7E", 65536, "1C"),
+                                           ("PM25LD040C", "7E", 65536, "1C"),
+                                           ("PM25WD020", "32", 65536, "0C"),
+                                           ("PM25WD040", "33", 65536, "1C")):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["idMatch"], [dict(value="7F9D" + device, mask="FFFFFF")])
+                self.assertEqual(record["protocolFacts"]["blockBytes"], block)
+                registers = chip["statusRegisters"]["registers"]
+                self.assertEqual([(r["readCommand"], r["editableMask"]) for r in registers], [("05", mask)])
+                commands = {item["command"] for item in record["verifiedValues"]["documentedIdentification"]}
+                self.assertEqual(commands, {"9F", "AB", "90"} if device == "7E" else {"9F", "AB"})
+        for model in ("PM25WD020", "PM25WD040"):
+            self.assertEqual(self.chips[model]["voltageMv"]["selected"], 1800)
+            self.assertEqual(self.reviews[model]["verifiedValues"]["voltageMv"], dict(min=1650, max=1950))
+        for model, identifier in (("Pm25LD040(C)", "7F9D7E"), ("Pm25LD512(C)", "7F9D20")):
+            row = self.reviews[model]
+            self.assertEqual(row["status"], "fields-reviewed")
+            self.assertEqual(set(row["modelVariantFacts"]), {model[:-3], model[:-3] + "C"})
+            self.assertEqual(self.chips[model]["idMatch"], [dict(value=identifier, mask="FFFFFF")])
+            self.assertEqual(self.chips[model]["voltageMv"]["selected"], 2700)
+        self.assertEqual(self.reviews["Pm25LD256"]["status"], "pending")
+        self.assertNotIn("verifiedValues", self.reviews["Pm25LD256"])
 
     def test_puya_dual_io_status_and_configurable_page_size(self):
         for model, capacity, identifier in (("P25D80H", 1048576, "856014"),
