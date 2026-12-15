@@ -88378,7 +88378,7 @@
     {
       "key": "spi-eeprom-st25c16",
       "model": "ST25C16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/ST25C16.pdf",
@@ -88393,6 +88393,20 @@
             ],
             "voltage": [
               1
+            ],
+            "timingAndRead": [
+              3,
+              6,
+              9,
+              10,
+              13
+            ],
+            "protectionAndMode": [
+              2,
+              3,
+              9,
+              10,
+              11
             ]
           }
         }
@@ -88401,14 +88415,14 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "softwareWriteProtection",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "statusRegisters pending exact-revision layout review",
-        "The current SPI EEPROM status commands are inapplicable to the I2C device; bus reassignment needs the appropriate I2C protocol profile",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2048,
         "geometry.pageBytes": 16,
@@ -88416,7 +88430,53 @@
           "min": 2500,
           "max": 5500
         },
-        "bus": "I2C_EEPROM"
+        "bus": "I2C_EEPROM",
+        "softwareWriteProtection": {
+          "value": {
+            "PREPin": 1,
+            "protectionControlByteAddress": 2047,
+            "protectedAddressTop": 2047,
+            "boundaryPointerBits": [
+              7,
+              4
+            ],
+            "boundaryStepBytes": 16,
+            "protectFlagBit": 2,
+            "protectFlagEnabledValue": 0,
+            "requiredLowBitsZero": 4,
+            "PRELow": "final byte behaves as normal EEPROM data",
+            "blockSelect": "PB1:PB0 selects blocks 4 to 7, each 256 bytes",
+            "multibyteProtectionOverlapBytes": 7
+          },
+          "pages": [
+            2,
+            3,
+            11
+          ]
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A10 A9 A8 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 3,
+        "pinAddressBits": 0,
+        "sequentialReadBoundaryBytes": 2048,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 10,
+        "pageWriteRequiresModeLow": true,
+        "pin7": "MODE",
+        "multibyteMaximumBytes": 8,
+        "multibyteCrossRowMaximumMs": 20
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -197054,7 +197114,7 @@
     {
       "key": "i2c-eeprom-m24m01",
       "model": "M24M01",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24M01.pdf",
@@ -197065,23 +197125,35 @@
           "version": "STMicroelectronics, January 2003",
           "pages": {
             "geometry": [
-              1
+              1,
+              7
             ],
             "voltage": [
               1
+            ],
+            "protocolAndTiming": [
+              3,
+              4,
+              6,
+              7,
+              8,
+              10,
+              14
             ]
           }
         }
       ],
       "reviewedFields": [
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "The obtained January 2003 revision has a 128-byte page; a later exact suffix revision must be checked before applying this to an unspecified generic model",
-        "Page length belongs to the attached voltage-option revision; generic legacy page length is not qualified by this document",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "bus": "I2C_EEPROM",
@@ -197095,13 +197167,42 @@
             "max": 3600
           }
         },
-        "documentVariant.geometry.pageBytes": 128
+        "documentVariant.geometry.pageBytes": 128,
+        "geometry.pageBytes": {
+          "value": 128,
+          "pages": [
+            1,
+            7
+          ],
+          "assessment": "128-byte transfer boundary for the January 2003 V/S parts. A longer transfer may wrap within this page."
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 A16 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 16,
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "sequentialReadBoundaryBytes": 131072,
+        "ackPolling": true,
+        "pageWriteBytes": 128,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 10,
+        "wpHighProtectedBytes": 131072,
+        "variantScope": "January 2003 M24M01-V/S. No supply selected for the unsuffixed catalog entry."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24m02",
       "model": "M24M02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24M02.pdf",
@@ -197115,26 +197216,68 @@
           "pages": {
             "geometry": [
               1,
-              2
+              2,
+              12
             ],
             "voltage": [
-              1
+              1,
+              20
+            ],
+            "protocolAndTiming": [
+              4,
+              9,
+              10,
+              12,
+              14,
+              16,
+              23,
+              24
             ]
           }
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "geometry.pageBytes"
+        "geometry.pageBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
-        "bus": "I2C_EEPROM"
+        "bus": "I2C_EEPROM",
+        "documentVariant.voltageMv.operatingRanges": {
+          "R": {
+            "min": 1800,
+            "max": 5500
+          }
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 A17 A16 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 16,
+        "bankAddressBits": 2,
+        "pinAddressBits": 1,
+        "sequentialReadBoundaryBytes": 262144,
+        "ackPolling": true,
+        "pageWriteBytes": 256,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 10,
+        "wpHighProtectedBytes": 262144,
+        "addressScope": "Main array only. The separately addressed identification page on D variants is excluded."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -264188,7 +264331,7 @@
     {
       "key": "i2c-eeprom-m24c01",
       "model": "M24C01",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24C01.pdf",
@@ -264202,32 +264345,88 @@
           "pages": {
             "geometry": [
               1,
-              2
+              2,
+              12
             ],
             "voltage": [
-              1
+              1,
+              18
+            ],
+            "protocolAndTiming": [
+              4,
+              9,
+              10,
+              12,
+              13,
+              15,
+              23,
+              24
             ]
           }
         }
       ],
       "reviewedFields": [
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "Page length belongs to the attached voltage-option revision; generic legacy page length is not qualified by this document",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
         "bus": "I2C_EEPROM",
-        "documentVariant.geometry.pageBytes": 16
+        "documentVariant.geometry.pageBytes": 16,
+        "documentVariant.voltageMv.operatingRanges": {
+          "W": {
+            "min": 2500,
+            "max": 5500
+          },
+          "R": {
+            "min": 1800,
+            "max": 5500
+          }
+        },
+        "geometry.pageBytes": {
+          "value": 8,
+          "pages": [
+            1,
+            12
+          ],
+          "assessment": "Conservative transfer boundary within the 16-byte physical page."
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 7,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "sequentialReadBoundaryBytes": 128,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "wpHighProtectedBytes": 128,
+        "fixedLowChipEnablePackages": [
+          "DFN5"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-st24c01",
       "model": "ST24C01",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/ST24C01-515913.pdf",
@@ -264254,6 +264453,13 @@
               3,
               8,
               9
+            ],
+            "timingAndRead": [
+              3,
+              6,
+              9,
+              10,
+              11
             ]
           },
           "version": "November 1997",
@@ -264268,12 +264474,13 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "i2cAddressing",
-        "writeRequirements"
+        "writeRequirements",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "MODE pin setup for host writes"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "I2C_EEPROM",
         "geometry.capacityBytes": 128,
@@ -264296,17 +264503,36 @@
           "writeCycleMaximumMs": 10,
           "multibyteCrossRowMaximumMs": 20,
           "acknowledgePolling": true
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "pageWriteRequiresModeLow": true,
-        "wordAddressBytes": 1
+        "wordAddressBytes": 1,
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBits": 7,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "sequentialReadBoundaryBytes": 128,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 10,
+        "pin7": "MODE",
+        "multibyteMaximumBytes": 4,
+        "multibyteCrossRowMaximumMs": 20
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24c02",
       "model": "M24C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24C02.pdf",
@@ -264320,32 +264546,97 @@
           "pages": {
             "geometry": [
               1,
-              2
+              2,
+              12
             ],
             "voltage": [
-              1
+              1,
+              18
+            ],
+            "protocolAndTiming": [
+              4,
+              9,
+              10,
+              12,
+              13,
+              15,
+              23,
+              24
             ]
           }
         }
       ],
       "reviewedFields": [
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "Page length belongs to the attached voltage-option revision; generic legacy page length is not qualified by this document",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "bus": "I2C_EEPROM",
-        "documentVariant.geometry.pageBytes": 16
+        "documentVariant.geometry.pageBytes": 16,
+        "documentVariant.voltageMv.operatingRanges": {
+          "W": {
+            "min": 2500,
+            "max": 5500
+          },
+          "R": {
+            "min": 1800,
+            "max": 5500
+          },
+          "F": {
+            "min": 1700,
+            "max": 5500
+          }
+        },
+        "geometry.pageBytes": {
+          "value": 8,
+          "pages": [
+            1,
+            12
+          ],
+          "assessment": "Conservative transfer boundary within the 16-byte physical page."
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "sequentialReadBoundaryBytes": 256,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "wpHighProtectedBytes": 256,
+        "fWriteMinMvByMinTempC": {
+          "-40": 1700,
+          "-20": 1650,
+          "0": 1600
+        },
+        "fixedLowChipEnablePackages": [
+          "DFN5"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-st24c02",
       "model": "ST24C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/ST24C02-501078.pdf",
@@ -264372,6 +264663,13 @@
               3,
               8,
               9
+            ],
+            "timingAndRead": [
+              3,
+              6,
+              9,
+              10,
+              11
             ]
           },
           "version": "November 1997",
@@ -264386,12 +264684,13 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "i2cAddressing",
-        "writeRequirements"
+        "writeRequirements",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeout policy",
-        "MODE pin setup for host writes"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "I2C_EEPROM",
         "geometry.capacityBytes": 256,
@@ -264414,17 +264713,36 @@
           "writeCycleMaximumMs": 10,
           "multibyteCrossRowMaximumMs": 20,
           "acknowledgePolling": true
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "pageWriteRequiresModeLow": true,
-        "wordAddressBytes": 1
+        "wordAddressBytes": 1,
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBits": 8,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "sequentialReadBoundaryBytes": 256,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 10,
+        "pin7": "MODE",
+        "multibyteMaximumBytes": 4,
+        "multibyteCrossRowMaximumMs": 20
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24c04",
       "model": "M24C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24C04.pdf",
@@ -264438,32 +264756,89 @@
           "pages": {
             "geometry": [
               1,
-              2
+              2,
+              12
             ],
             "voltage": [
-              1
+              1,
+              18
+            ],
+            "protocolAndTiming": [
+              4,
+              9,
+              10,
+              12,
+              13,
+              15,
+              23,
+              24
             ]
           }
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "geometry.pageBytes"
+        "geometry.pageBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 512,
         "geometry.pageBytes": 16,
-        "bus": "I2C_EEPROM"
+        "bus": "I2C_EEPROM",
+        "documentVariant.voltageMv.operatingRanges": {
+          "W": {
+            "min": 2500,
+            "max": 5500
+          },
+          "R": {
+            "min": 1800,
+            "max": 5500
+          },
+          "F": {
+            "min": 1700,
+            "max": 5500
+          }
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 A8 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "sequentialReadBoundaryBytes": 512,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "wpHighProtectedBytes": 512,
+        "fWriteMinMvByMinTempC": {
+          "-40": 1700,
+          "-20": 1650,
+          "0": 1600
+        },
+        "fixedLowChipEnablePackages": [
+          "DFN5"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-st24c04",
       "model": "ST24C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "bitsavers_sgsdataBooonicsEEPROMMemoryProductsDatabook2ndEd_33233330",
@@ -264495,14 +264870,13 @@
         "geometry.pageBytes",
         "i2cAddressing",
         "programmingRequirements",
-        "softwareWriteProtection"
+        "softwareWriteProtection",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected",
-        "full package/temperature/process ordering variant",
-        "host transfer profile, addressing and timeout policy",
-        "execution: Pin7 is MODE on the C version, not generic write protect. Establish MODE low before page writes; PRE and the last-byte protection pointer need dedicated handling."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -264563,7 +264937,7 @@
           "value": {
             "baseAddress7Bit": 80,
             "wordAddressBytes": 1,
-            "wordAddressBits": 9,
+            "wordAddressBits": 8,
             "bankAddressBits": 1,
             "pinAddressBits": 2,
             "deviceSelectBits": "1010 E2 E1 A8 R/W"
@@ -264611,7 +264985,8 @@
             568,
             569
           ]
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
@@ -264624,13 +264999,31 @@
           567,
           569,
           571
-        ]
+        ],
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 A8 R/W",
+        "wordAddressBits": 8,
+        "bankAddressBits": 1,
+        "sequentialReadBoundaryBytes": 512,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 10,
+        "pageWriteRequiresModeLow": true,
+        "pin7": "MODE",
+        "multibyteMaximumBytes": 4,
+        "multibyteCrossRowMaximumMs": 20
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24c08",
       "model": "M24C08",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24C08.pdf",
@@ -264644,32 +265037,90 @@
           "pages": {
             "geometry": [
               1,
-              2
+              2,
+              12
             ],
             "voltage": [
-              1
+              1,
+              18
+            ],
+            "protocolAndTiming": [
+              4,
+              9,
+              10,
+              12,
+              13,
+              15,
+              23,
+              24
             ]
           }
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "geometry.pageBytes"
+        "geometry.pageBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1024,
         "geometry.pageBytes": 16,
-        "bus": "I2C_EEPROM"
+        "bus": "I2C_EEPROM",
+        "documentVariant.voltageMv.operatingRanges": {
+          "W": {
+            "min": 2500,
+            "max": 5500
+          },
+          "R": {
+            "min": 1800,
+            "max": 5500
+          },
+          "F": {
+            "min": 1700,
+            "max": 5500
+          }
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 A9 A8 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 2,
+        "pinAddressBits": 1,
+        "sequentialReadBoundaryBytes": 1024,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "wpHighProtectedBytes": 1024,
+        "fWriteMinMvByMinTempC": {
+          "-40": 1700,
+          "-20": 1650,
+          "0": 1600
+        },
+        "fixedLowChipEnablePackages": [
+          "DFN5",
+          "WLCSP"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-st24c08",
       "model": "ST24C08",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "bitsavers_sgsdataBooonicsEEPROMMemoryProductsDatabook2ndEd_33233330",
@@ -264701,14 +265152,13 @@
         "geometry.pageBytes",
         "i2cAddressing",
         "programmingRequirements",
-        "softwareWriteProtection"
+        "softwareWriteProtection",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected",
-        "full package/temperature/process ordering variant",
-        "host transfer profile, addressing and timeout policy",
-        "execution: Pin7 is MODE on the C version, not generic write protect. Establish MODE low before page writes; PRE and the last-byte protection pointer need dedicated handling."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -264769,7 +265219,7 @@
           "value": {
             "baseAddress7Bit": 80,
             "wordAddressBytes": 1,
-            "wordAddressBits": 10,
+            "wordAddressBits": 8,
             "bankAddressBits": 2,
             "pinAddressBits": 1,
             "deviceSelectBits": "1010 E A9 A8 R/W"
@@ -264817,7 +265267,8 @@
             584,
             585
           ]
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
@@ -264830,13 +265281,31 @@
           583,
           585,
           587
-        ]
+        ],
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E A9 A8 R/W",
+        "wordAddressBits": 8,
+        "bankAddressBits": 2,
+        "sequentialReadBoundaryBytes": 1024,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 10,
+        "pageWriteRequiresModeLow": true,
+        "pin7": "MODE",
+        "multibyteMaximumBytes": 8,
+        "multibyteCrossRowMaximumMs": 20
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24c16",
       "model": "M24C16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24C16.pdf",
@@ -264850,32 +265319,86 @@
           "pages": {
             "geometry": [
               1,
-              2
+              2,
+              10
             ],
             "voltage": [
-              1
+              1,
+              16
+            ],
+            "protocolAndTiming": [
+              4,
+              7,
+              8,
+              10,
+              11,
+              13,
+              21,
+              22
             ]
           }
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "geometry.pageBytes"
+        "geometry.pageBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2048,
         "geometry.pageBytes": 16,
-        "bus": "I2C_EEPROM"
+        "bus": "I2C_EEPROM",
+        "documentVariant.voltageMv.operatingRanges": {
+          "W": {
+            "min": 2500,
+            "max": 5500
+          },
+          "R": {
+            "min": 1800,
+            "max": 5500
+          },
+          "F": {
+            "min": 1700,
+            "max": 5500
+          }
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A10 A9 A8 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 3,
+        "pinAddressBits": 0,
+        "sequentialReadBoundaryBytes": 2048,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "wpHighProtectedBytes": 2048,
+        "fWriteMinMvByMinTempC": {
+          "-40": 1700,
+          "-20": 1650,
+          "0": 1600
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-st24c16",
       "model": "ST24C16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/ST25C16.pdf",
@@ -264890,6 +265413,20 @@
             ],
             "voltage": [
               1
+            ],
+            "timingAndRead": [
+              3,
+              6,
+              9,
+              10,
+              13
+            ],
+            "protectionAndMode": [
+              2,
+              3,
+              9,
+              10,
+              11
             ]
           }
         }
@@ -264897,11 +265434,15 @@
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "softwareWriteProtection",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2048,
         "geometry.pageBytes": 16,
@@ -264910,13 +265451,59 @@
           "min": 4500,
           "max": 5500
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "softwareWriteProtection": {
+          "value": {
+            "PREPin": 1,
+            "protectionControlByteAddress": 2047,
+            "protectedAddressTop": 2047,
+            "boundaryPointerBits": [
+              7,
+              4
+            ],
+            "boundaryStepBytes": 16,
+            "protectFlagBit": 2,
+            "protectFlagEnabledValue": 0,
+            "requiredLowBitsZero": 4,
+            "PRELow": "final byte behaves as normal EEPROM data",
+            "blockSelect": "PB1:PB0 selects blocks 4 to 7, each 256 bytes",
+            "multibyteProtectionOverlapBytes": 7
+          },
+          "pages": [
+            2,
+            3,
+            11
+          ]
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A10 A9 A8 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 3,
+        "pinAddressBits": 0,
+        "sequentialReadBoundaryBytes": 2048,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 10,
+        "pageWriteRequiresModeLow": true,
+        "pin7": "MODE",
+        "multibyteMaximumBytes": 8,
+        "multibyteCrossRowMaximumMs": 20
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24c32",
       "model": "M24C32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2608804",
@@ -264933,6 +265520,7 @@
             9,
             10,
             11,
+            13,
             15,
             18,
             24
@@ -264962,14 +265550,13 @@
         "writeUnitBytes",
         "geometry.pageBytes",
         "i2cAddressing",
-        "programmingRequirements"
+        "programmingRequirements",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected",
-        "full package/temperature/process ordering variant",
-        "host transfer profile, addressing and timeout policy",
-        "execution: Unsuffixed supply range is 4.5-5.5V. Preserve the two-byte word address and three external chip-enable address bits. Allow 10ms write time unless process letter B is established."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -265060,7 +265647,8 @@
             11,
             18
           ]
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "wordAddressBytes": 2,
@@ -265076,7 +265664,26 @@
           9,
           10,
           11
-        ]
+        ],
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBits": 12,
+        "bankAddressBits": 0,
+        "sequentialReadBoundaryBytes": 4096,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 10,
+        "wpHighProtectedBytes": 4096,
+        "writeCycleMaxMsByProcess": {
+          "B": 5,
+          "N": 10
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
@@ -265092,7 +265699,7 @@
     {
       "key": "i2c-eeprom-m24c64",
       "model": "M24C64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2608804",
@@ -265109,6 +265716,7 @@
             9,
             10,
             11,
+            13,
             15,
             18,
             24
@@ -265138,14 +265746,13 @@
         "writeUnitBytes",
         "geometry.pageBytes",
         "i2cAddressing",
-        "programmingRequirements"
+        "programmingRequirements",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected",
-        "full package/temperature/process ordering variant",
-        "host transfer profile, addressing and timeout policy",
-        "execution: Unsuffixed supply range is 4.5-5.5V. Preserve the two-byte word address and three external chip-enable address bits. Allow 10ms write time unless process letter B is established."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -265236,7 +265843,8 @@
             11,
             18
           ]
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "wordAddressBytes": 2,
@@ -265252,7 +265860,26 @@
           9,
           10,
           11
-        ]
+        ],
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBits": 13,
+        "bankAddressBits": 0,
+        "sequentialReadBoundaryBytes": 8192,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 10,
+        "wpHighProtectedBytes": 8192,
+        "writeCycleMaxMsByProcess": {
+          "B": 5,
+          "N": 10
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
@@ -265268,7 +265895,7 @@
     {
       "key": "i2c-eeprom-m24128",
       "model": "M24128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2717578",
@@ -265298,14 +265925,13 @@
         "writeUnitBytes",
         "geometry.pageBytes",
         "i2cAddressing",
-        "programmingRequirements"
+        "programmingRequirements",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected",
-        "full package/temperature/process ordering variant",
-        "host transfer profile, addressing and timeout policy",
-        "execution: Exact M24128 has no chip-enable inputs. M24128-BW/BR documents describe a different three-chip-enable variant and must not supply its address configuration."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -265394,7 +266020,8 @@
             7,
             10
           ]
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "wordAddressBytes": 2,
@@ -265410,13 +266037,29 @@
           7,
           8,
           10
-        ]
+        ],
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 0 0 0 R/W",
+        "wordAddressBits": 14,
+        "bankAddressBits": 0,
+        "sequentialReadBoundaryBytes": 16384,
+        "ackPolling": true,
+        "pageWriteBytes": 64,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 10,
+        "wpHighProtectedBytes": 16384,
+        "variantScope": "Unsuffixed M24128 with fixed device address. M24128-BW/BR have different address pins."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24256",
       "model": "M24256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M24256.pdf",
@@ -265430,32 +266073,82 @@
           "pages": {
             "geometry": [
               1,
-              2
+              2,
+              12
             ],
             "voltage": [
-              1
+              1,
+              20
+            ],
+            "protocolAndTiming": [
+              4,
+              9,
+              10,
+              12,
+              14,
+              16,
+              25,
+              26
             ]
           }
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "geometry.pageBytes"
+        "geometry.pageBytes",
+        "documentVariant.voltageMv.operatingRanges",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact voltage option is unspecified; model-specific ranges are recorded separately",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 32768,
         "geometry.pageBytes": 64,
-        "bus": "I2C_EEPROM"
+        "bus": "I2C_EEPROM",
+        "documentVariant.voltageMv.operatingRanges": {
+          "W": {
+            "min": 2500,
+            "max": 5500
+          },
+          "R": {
+            "min": 1800,
+            "max": 5500
+          },
+          "F": {
+            "min": 1700,
+            "max": 5500
+          }
+        },
+        "manufacturer": "ST"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 15,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "sequentialReadBoundaryBytes": 32768,
+        "ackPolling": true,
+        "pageWriteBytes": 64,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "wpHighProtectedBytes": 32768,
+        "addressScope": "Main array only. The separately addressed identification page on D variants is excluded."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-m24512",
       "model": "M24512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "bitsavers_sgsdataBooonicsEEPROMMemoryProductsDatabook2ndEd_33233330",
@@ -265465,11 +266158,14 @@
           "version": "EEPROM Memory Products Databook 2nd Edition, April 1999; individual specifications February/March 1999; M24512 Product Preview, February 1999",
           "pages": [
             98,
+            99,
             100,
             102,
             103,
+            104,
             105,
             106,
+            107,
             110
           ]
         }
@@ -265483,15 +266179,13 @@
         "writeUnitBytes",
         "geometry.pageBytes",
         "i2cAddressing",
-        "programmingRequirements"
+        "programmingRequirements",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "write-cycle timeout: not assigned from product preview",
-        "clockHz: host operating point not selected",
-        "full package/temperature/process ordering variant",
-        "host transfer profile, addressing and timeout policy",
-        "execution: Unsuffixed M24512 4.5-5.5V is explicit in the February1999 product preview. The February2005 standalone PDF lists only -W/-R variants and cannot replace that supply range."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -265577,7 +266271,8 @@
             105,
             106
           ]
-        }
+        },
+        "manufacturer": "ST"
       },
       "protocolFacts": {
         "wordAddressBytes": 2,
@@ -265591,7 +266286,24 @@
           103,
           105,
           106
-        ]
+        ],
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 E2 E1 E0 R/W",
+        "wordAddressBits": 16,
+        "bankAddressBits": 0,
+        "sequentialReadBoundaryBytes": 65536,
+        "ackPolling": true,
+        "pageWriteBytes": 128,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 10,
+        "wpHighProtectedBytes": 65536,
+        "documentStage": "Product preview",
+        "variantScope": "Unsuffixed 4.5–5.5 V part in the February 1999 preview. The 1.8–3.6 V R option is limited to 100 kHz."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
