@@ -152147,7 +152147,12 @@
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT25DQ161.pdf",
-          "details": "8671B–DFLASH–3/12. PDF pages 1, 39, 40, 43, 44, 49. Operating supply variants (mV): [{\"min\": 2700, \"max\": 3600}]. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingVariantsMv, voltageMv.selected, bus, idMatch, statusBitsLowFirst, statusReadCommand, statusReadLength, statusWriteCommands, clockHz, statusRegisters."
+          "details": "8671B–DFLASH–3/12. PDF pages 1, 8, 9, 13, 14, 20, 28, 29, 32, 34, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 56, 57, 60. Operating supply variants (mV): [{\"min\": 2700, \"max\": 3600}]. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingVariantsMv, voltageMv.selected, bus, idMatch, statusBitsLowFirst, statusReadCommand, statusReadLength, statusWriteCommands, clockHz, statusRegisters."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://ww1.microchip.com/downloads/archive/SC124101.pdf",
+          "details": "Atmel PCN SC124101, pp. 1–2. The industrial series transferred to Adesto with its ordering codes unchanged."
         }
       ]
     },
@@ -152222,7 +152227,7 @@
     },
     {
       "key": "spi-nor-at25sf321",
-      "manufacturer": "Atmel",
+      "manufacturer": "Adesto",
       "model": "AT25SF321",
       "bus": "SPI_NOR",
       "idMatch": [
@@ -152240,10 +152245,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "AT25SF321",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -152252,25 +152257,46 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "RDY/BSY",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "E3",
+            "editableMask": "1C",
             "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS"
+            ],
+            "readOnlyMask": "87",
+            "editableMask": "40",
+            "oneTimeMask": "38"
           }
         ],
         "writeCommands": [
           {
             "command": "01",
             "registers": [
-              0
+              0,
+              1
             ]
           }
         ],
@@ -152280,7 +152306,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.datasheetarchive.com/datasheet/AT25SF321-MHD-T/Adesto-Technologies",
-          "details": "AT25SF321. PDF pages: {\"geometry\": [1], \"voltage\": [1], \"identification\": [30]}."
+          "details": "AT25SF321. PDF pages: {\"geometry\": [1], \"voltage\": [1], \"identification\": [30, 31], \"commands\": [7, 8, 15, 16, 17], \"timingAndOrdering\": [37, 38, 39, 42, 47], \"protectionAndStatus\": [14, 21, 22, 23, 26, 27, 28, 29]}."
         }
       ]
     },
