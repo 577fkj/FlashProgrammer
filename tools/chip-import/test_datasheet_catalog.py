@@ -610,7 +610,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
     def test_amd_byte_programming_and_speed_grades(self):
-        for model in ("Am29F002(N)BB", "Am29F002(N)BT", "Am29F010", "Am29F016D", "Am29F040",
+        for model in ("Am29F002(N)BB", "Am29F002(N)BT", "Am29F010", "Am29F010A/B", "Am29F016D", "Am29F040",
                       "Am29F040B", "Am29F080", "Am29F080B", "Am29LV001BB", "Am29LV001BT",
                       "Am29LV002BB", "Am29LV002BT", "Am29LV004BB", "Am29LV004BT", "Am29LV008BB",
                       "Am29LV008BT", "Am29LV040B", "Am29LV081B"):
@@ -627,8 +627,44 @@ class DatasheetReviewChecks(unittest.TestCase):
                     bottom = self.reviews[model[:-1] + "B"]["verifiedValues"]
                     self.assertEqual(values["sectorBytesInAddressOrder"], bottom["sectorBytesInAddressOrder"][::-1])
         self.assertEqual(self.reviews["Am29F010"]["protocolFacts"]["resetSequence"], ["AA", "55", "F0"])
+        ab = self.reviews["Am29F010A/B"]
+        self.assertEqual({d["model"] for d in ab["documents"]}, {"Am29F010A", "Am29F010B"})
+        self.assertEqual(ab["protocolFacts"]["unlockAddresses"], ["555", "2AA"])
+        self.assertEqual(self.reviews["Am29F010"]["protocolFacts"]["unlockAddresses"], ["5555", "2AAA"])
         self.assertEqual(self.reviews["Am29LV081B"]["protocolFacts"]["unlockAddresses"], ["XXX", "XXX"])
         self.assertEqual(self.reviews["Am29F040"]["protocolFacts"]["sectorEraseWindowUs"], 80)
+
+    def test_pmc_and_sst_parallel_program_and_erase_units(self):
+        for model in ("Pm29F002B", "Pm29F002T", "Pm39LV512", "Pm39LV010", "Pm39LV020", "Pm39LV040",
+                      "SST28SF040A", "SST39SF512", "SST39SF010A", "SST39SF020A", "SST39SF040",
+                      "SST39VF512", "SST39VF010", "SST39VF020", "SST39VF040", "SST39VF080"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                values, facts = record["verifiedValues"], record["protocolFacts"]
+                self.assertEqual(chip["idMatch"][0]["value"], "00".join(facts["identificationBytes"]))
+                self.assertEqual(chip["geometry"]["pageBytes"], 1)
+                self.assertEqual(chip["geometry"]["capacityBytes"], 1 << facts["addressBits"])
+                if model.startswith("Pm29"):
+                    sizes = [16384, 8192, 8192, 98304, 131072]
+                    self.assertEqual(values["blockBytesInAddressOrder"], sizes if model.endswith("B") else sizes[::-1])
+                else:
+                    self.assertEqual(values["geometry.eraseSectorBytes"], 256 if model == "SST28SF040A" else 4096)
+                block = model in ("Pm39LV010", "Pm39LV020", "Pm39LV040", "SST39VF080")
+                self.assertEqual(facts.get("blockEraseBytes"), 65536 if block else None)
+        self.assertFalse(self.reviews["SST28SF040A"]["protocolFacts"]["industrialSoftwareChipErase"])
+        self.assertEqual(self.reviews["SST39SF512"]["protocolFacts"]["byteProgramMaxUs"], 30)
+        self.assertEqual(self.reviews["SST39VF512"]["protocolFacts"]["readCycleMinNsBySpeedGrade"], [70, 90])
+
+    def test_sst29_parallel_page_write_behavior(self):
+        for model in ("SST29EE010", "SST29LE010", "SST29EE020A", "SST29LE020"):
+            with self.subTest(model=model):
+                geom, record = self.chips[model]["geometry"], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(geom["pageBytes"], 128)
+                self.assertEqual(geom["capacityBytes"], 128 * record["verifiedValues"]["pageCount"])
+                self.assertEqual(facts["rowAddress"], "A17:A7" if "020" in model else "A16:A7")
+                self.assertEqual(facts["unloadedByteValue"], "FF")
+                self.assertFalse(facts["industrialSoftwareChipErase"])
 
     def test_parallel_ids_and_boot_sector_ordering(self):
         self.assertEqual(self.reviews["AT29C512"]["verifiedValues"]["idMatch"]["value"][0]["value"], "1F005D")
