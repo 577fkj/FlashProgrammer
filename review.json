@@ -192332,7 +192332,7 @@
     {
       "key": "spi-nor-xm25qh128c",
       "model": "XM25QH128C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QH128C",
@@ -192350,7 +192350,44 @@
             },
             "statusReadCommands": 23,
             "statusWriteCommands": 23,
-            "combinedStatusWrite": 31
+            "combinedStatusWrite": 31,
+            "ordering": 7,
+            "spiModes": 11,
+            "commands": [
+              23,
+              24,
+              25
+            ],
+            "read": [
+              32,
+              33
+            ],
+            "programErase": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "securityRegisters": [
+              77,
+              78,
+              79
+            ],
+            "qpiAndReset": [
+              83,
+              84
+            ],
+            "acLimits": [
+              93,
+              94,
+              95,
+              96
+            ],
+            "dummyControl": 19
           },
           "pageCount": 104,
           "version": "Rev.2.2, Issue Date: 2025/11/19",
@@ -192364,13 +192401,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16777216,
         "pageBytes": 256,
@@ -192462,7 +192502,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -192477,8 +192517,132 @@
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QH128C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "U3",
+            "W",
+            "X"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2017",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 100000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "204018",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qh256b",
@@ -192801,7 +192965,7 @@
     {
       "key": "spi-nor-xm25qw16c",
       "model": "XM25QW16C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QW16C",
@@ -192819,7 +192983,43 @@
             },
             "statusReadCommands": 20,
             "statusWriteCommands": 20,
-            "combinedStatusWrite": 30
+            "combinedStatusWrite": 30,
+            "ordering": 5,
+            "spiModes": 9,
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "securityRegisters": [
+              76,
+              77,
+              78
+            ],
+            "qpiAndReset": [
+              82,
+              83
+            ],
+            "acLimits": [
+              92,
+              93,
+              94,
+              95
+            ]
           },
           "pageCount": 103,
           "version": "Rev. 1.9, Issue Date: 2024/04/28",
@@ -192833,14 +193033,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "SR3 bit2: figure contains overlapping WPS and reserved labels; write access requires explicit confirmation",
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 2097152,
         "pageBytes": 256,
@@ -192873,7 +193075,7 @@
           [
             "",
             "",
-            "WPS",
+            "",
             "",
             "",
             "DRV0",
@@ -192932,7 +193134,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -192941,19 +193143,149 @@
           "15": "read-only",
           "16": "reserved",
           "17": "reserved",
-          "18": "writable",
+          "18": "reserved",
           "19": "reserved",
           "20": "reserved",
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QW16C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "J",
+            "W",
+            "U",
+            "U2"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "10",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "G",
+          "qOptionListedFixed": false,
+          "uidAndSpecialCodes": "Optional trailing UID and special-request codes. Only G/Q are listed as QE codes in the ordering table."
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 2097152,
+        "geometry.pageBytes": 256
+      },
+      "sr3DiagramNote": "The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2014",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 108000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 5,
+          "sectorErase": 700,
+          "blockErase32K": 1400,
+          "blockErase64K": 1800,
+          "chipErase": 30000
+        },
+        "maxPageProgramMsByGrade": {
+          "I": 3,
+          "P": 5
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "204215",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qw32c",
       "model": "XM25QW32C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QW32C",
@@ -192971,7 +193303,43 @@
             },
             "statusReadCommands": 20,
             "statusWriteCommands": 20,
-            "combinedStatusWrite": 28
+            "combinedStatusWrite": 28,
+            "ordering": 5,
+            "spiModes": 9,
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              30,
+              31
+            ],
+            "programErase": [
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "securityRegisters": [
+              75,
+              76,
+              77
+            ],
+            "qpiAndReset": [
+              81,
+              82
+            ],
+            "acLimits": [
+              91,
+              92,
+              93,
+              94
+            ]
           },
           "pageCount": 102,
           "version": "Rev.2.2, Issue Date: 2025/07/09",
@@ -192985,14 +193353,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "SR3 bit2: figure contains overlapping WPS and reserved labels; write access requires explicit confirmation",
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "pageBytes": 256,
@@ -193025,7 +193395,7 @@
           [
             "",
             "",
-            "WPS",
+            "",
             "",
             "",
             "DRV0",
@@ -193084,7 +193454,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -193093,19 +193463,148 @@
           "15": "read-only",
           "16": "reserved",
           "17": "reserved",
-          "18": "writable",
+          "18": "reserved",
           "19": "reserved",
           "20": "reserved",
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QW32C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "J",
+            "W",
+            "U2"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "10",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "G",
+          "qOptionListedFixed": true,
+          "uidAndSpecialCodes": "Optional trailing UID and special-request codes. Only G/Q are listed as QE codes in the ordering table."
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256
+      },
+      "sr3DiagramNote": "The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2015",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 108000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 5,
+          "sectorErase": 500,
+          "blockErase32K": 1400,
+          "blockErase64K": 1800,
+          "chipErase": 60000
+        },
+        "maxPageProgramMsByGrade": {
+          "I": 3,
+          "P": 5
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "204216",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qw64c",
       "model": "XM25QW64C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QW64C",
@@ -193123,7 +193622,43 @@
             },
             "statusReadCommands": 22,
             "statusWriteCommands": 22,
-            "combinedStatusWrite": 30
+            "combinedStatusWrite": 30,
+            "ordering": 6,
+            "spiModes": 10,
+            "commands": [
+              22,
+              23,
+              24
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "securityRegisters": [
+              75,
+              76,
+              77
+            ],
+            "qpiAndReset": [
+              81,
+              82
+            ],
+            "acLimits": [
+              91,
+              92,
+              93,
+              94
+            ],
+            "dummyControl": 18
           },
           "pageCount": 100,
           "version": "Rev.1.9, Issue Date: 2024/02/19",
@@ -193137,13 +193672,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 8388608,
         "pageBytes": 256,
@@ -193235,7 +193773,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -193250,13 +193788,136 @@
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QW64C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "W",
+            "V"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "S",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2016",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 50000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "204217",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qw128c",
       "model": "XM25QW128C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QW128C",
@@ -193274,7 +193935,44 @@
             },
             "statusReadCommands": 22,
             "statusWriteCommands": 22,
-            "combinedStatusWrite": 30
+            "combinedStatusWrite": 30,
+            "ordering": 6,
+            "spiModes": 10,
+            "commands": [
+              22,
+              23,
+              24
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "securityRegisters": [
+              76,
+              77,
+              78
+            ],
+            "qpiAndReset": [
+              82,
+              83
+            ],
+            "acLimits": [
+              92,
+              93,
+              94,
+              95
+            ],
+            "dummyControl": 18
           },
           "pageCount": 103,
           "version": "Rev.2.2, Issue Date: 2025/11/19",
@@ -193288,13 +193986,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16777216,
         "pageBytes": 256,
@@ -193386,7 +194087,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -193401,13 +194102,137 @@
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QW128C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "U3",
+            "W",
+            "X"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2017",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 100000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "204218",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qw256c",
       "model": "XM25QW256C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QW256C",
@@ -193425,7 +194250,49 @@
             },
             "statusReadCommands": 26,
             "statusWriteCommands": 26,
-            "combinedStatusWrite": 38
+            "combinedStatusWrite": 38,
+            "ordering": 7,
+            "spiModes": 13,
+            "commands": [
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "read": [
+              42,
+              43
+            ],
+            "programErase": [
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ],
+            "securityRegisters": [
+              97,
+              98,
+              99
+            ],
+            "qpiAndReset": [
+              102,
+              103
+            ],
+            "acLimits": [
+              112,
+              113,
+              114,
+              115
+            ],
+            "dummyControl": 21
           },
           "pageCount": 122,
           "version": "Rev.2.1, Issue Date: 2024/02/19",
@@ -193439,13 +194306,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 33554432,
         "pageBytes": 256,
@@ -193537,7 +194407,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -193552,8 +194422,151 @@
           "21": "writable",
           "22": "writable",
           "23": "writable"
-        }
-      }
+        },
+        "physicalModel": "XM25QW256C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "K",
+            "W",
+            "X",
+            "V3"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "S",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 33554432,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": [
+          3,
+          4
+        ],
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2018",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 200000
+        },
+        "enter4Byte": "B7",
+        "exit4Byte": "E9",
+        "currentAddressMode": "ADS",
+        "powerUpAddressMode": "ADP",
+        "extendedAddressRegister": {
+          "read": "C8",
+          "write": "C5"
+        },
+        "dedicated4Byte": {
+          "read": "13",
+          "fastRead": "0C",
+          "pageProgram": "12",
+          "sectorErase": "21",
+          "blockErase64K": "DC"
+        },
+        "blockErase32KAddress": "52h uses the active address width."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "204219",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu41b",
@@ -193844,7 +194857,7 @@
     {
       "key": "spi-nor-xm25qu16c",
       "model": "XM25QU16C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QU16C",
@@ -193862,7 +194875,43 @@
             },
             "statusReadCommands": 20,
             "statusWriteCommands": 20,
-            "combinedStatusWrite": 28
+            "combinedStatusWrite": 28,
+            "ordering": 5,
+            "spiModes": 9,
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              29,
+              30
+            ],
+            "programErase": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49
+            ],
+            "securityRegisters": [
+              74,
+              75,
+              76
+            ],
+            "qpiAndReset": [
+              80,
+              81
+            ],
+            "acLimits": [
+              90,
+              91,
+              92,
+              93
+            ]
           },
           "pageCount": 101,
           "version": "Rev. 1.9, Issue Date: 2024/04/28",
@@ -193876,14 +194925,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "SR3 bit2: figure contains overlapping WPS and reserved labels; write access requires explicit confirmation",
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 2097152,
         "pageBytes": 256,
@@ -193916,7 +194968,7 @@
           [
             "",
             "",
-            "WPS",
+            "",
             "",
             "",
             "DRV0",
@@ -193975,7 +195027,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -193984,19 +195036,146 @@
           "15": "read-only",
           "16": "reserved",
           "17": "reserved",
-          "18": "writable",
+          "18": "reserved",
           "19": "reserved",
           "20": "reserved",
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QU16C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "J",
+            "W",
+            "U",
+            "U2"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "10",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "G",
+          "qOptionListedFixed": false,
+          "uidAndSpecialCodes": "Optional trailing UID and special-request codes. Only G/Q are listed as QE codes in the ordering table."
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 2097152,
+        "geometry.pageBytes": 256
+      },
+      "sr3DiagramNote": "The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2014",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 108000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 700,
+          "blockErase32K": 1400,
+          "blockErase64K": 1800,
+          "chipErase": 30000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "205015",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu32c",
       "model": "XM25QU32C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QU32C",
@@ -194014,7 +195193,43 @@
             },
             "statusReadCommands": 20,
             "statusWriteCommands": 20,
-            "combinedStatusWrite": 28
+            "combinedStatusWrite": 28,
+            "ordering": 5,
+            "spiModes": 9,
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              29,
+              30
+            ],
+            "programErase": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49
+            ],
+            "securityRegisters": [
+              74,
+              75,
+              76
+            ],
+            "qpiAndReset": [
+              80,
+              81
+            ],
+            "acLimits": [
+              90,
+              91,
+              92,
+              93
+            ]
           },
           "pageCount": 101,
           "version": "Rev.2.2, Issue Date: 2025/07/09",
@@ -194028,14 +195243,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "SR3 bit2: figure contains overlapping WPS and reserved labels; write access requires explicit confirmation",
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "pageBytes": 256,
@@ -194068,7 +195286,7 @@
           [
             "",
             "",
-            "WPS",
+            "",
             "",
             "",
             "DRV0",
@@ -194127,7 +195345,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -194136,14 +195354,140 @@
           "15": "read-only",
           "16": "reserved",
           "17": "reserved",
-          "18": "writable",
+          "18": "reserved",
           "19": "reserved",
           "20": "reserved",
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QU32C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "J",
+            "W",
+            "U2"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "10",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "G",
+          "qOptionListedFixed": true,
+          "uidAndSpecialCodes": "Optional trailing UID and special-request codes. Only G/Q are listed as QE codes in the ordering table."
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256
+      },
+      "sr3DiagramNote": "The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2015",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 108000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 500,
+          "blockErase32K": 1400,
+          "blockErase64K": 1800,
+          "chipErase": 60000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "205016",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu64a",
@@ -194425,7 +195769,7 @@
     {
       "key": "spi-nor-xm25qu64c",
       "model": "XM25QU64C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QU64C",
@@ -194443,7 +195787,44 @@
             },
             "statusReadCommands": 22,
             "statusWriteCommands": 22,
-            "combinedStatusWrite": 30
+            "combinedStatusWrite": 30,
+            "ordering": 6,
+            "spiModes": 10,
+            "commands": [
+              22,
+              23,
+              24
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "securityRegisters": [
+              77,
+              78,
+              79
+            ],
+            "qpiAndReset": [
+              82,
+              83
+            ],
+            "acLimits": [
+              92,
+              93,
+              94,
+              95
+            ],
+            "dummyControl": 18
           },
           "pageCount": 102,
           "version": "Rev.1.9, Issue Date: 2025/05/27",
@@ -194457,13 +195838,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 8388608,
         "pageBytes": 256,
@@ -194555,7 +195940,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -194570,8 +195955,132 @@
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QU64C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "W",
+            "V"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "S",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2016",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 50000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "204117",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu128b",
@@ -194821,7 +196330,7 @@
     {
       "key": "spi-nor-xm25qu128c",
       "model": "XM25QU128C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QU128C",
@@ -194839,7 +196348,44 @@
             },
             "statusReadCommands": 22,
             "statusWriteCommands": 22,
-            "combinedStatusWrite": 30
+            "combinedStatusWrite": 30,
+            "ordering": 6,
+            "spiModes": 10,
+            "commands": [
+              22,
+              23,
+              24
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "securityRegisters": [
+              76,
+              77,
+              78
+            ],
+            "qpiAndReset": [
+              82,
+              83
+            ],
+            "acLimits": [
+              92,
+              93,
+              94,
+              95
+            ],
+            "dummyControl": 18
           },
           "pageCount": 103,
           "version": "Rev.2.2, Issue Date: 2025/07/09",
@@ -194853,13 +196399,17 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeout policy",
-        "full ordering-code options and feature access outside listed status registers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 16777216,
         "pageBytes": 256,
@@ -194951,7 +196501,7 @@
           "6": "writable",
           "7": "writable",
           "8": "writable",
-          "9": "writable",
+          "9": "option-dependent",
           "10": "reserved",
           "11": "otp",
           "12": "otp",
@@ -194966,8 +196516,133 @@
           "21": "writable",
           "22": "writable",
           "23": "writable"
+        },
+        "physicalModel": "XM25QU128C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "U3",
+            "W",
+            "X"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2017",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 100000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "204118",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu256b",
@@ -292447,132 +294122,1320 @@
     {
       "key": "spi-nor-xm25qh32ch",
       "model": "XM25QH32CH",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QH32C",
           "path": "datasheets/xmc/XM25QH32C_Ver2.2.pdf",
           "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QH32C_Ver2.2.pdf",
-          "version": "XM25QH32C_Ver2.2",
+          "pages": {
+            "geometry": 4,
+            "voltage": 4,
+            "page": 4,
+            "jedec": 19,
+            "status": {
+              "SR1": 13,
+              "SR2": 15,
+              "SR3": 16
+            },
+            "statusReadCommands": 20,
+            "statusWriteCommands": 20,
+            "combinedStatusWrite": 28,
+            "ordering": 5,
+            "spiModes": 9,
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              29,
+              30
+            ],
+            "programErase": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49
+            ],
+            "securityRegisters": [
+              74,
+              75,
+              76
+            ],
+            "qpiAndReset": [
+              80,
+              81
+            ],
+            "acLimits": [
+              90,
+              91,
+              92,
+              93
+            ]
+          },
           "pageCount": 101,
-          "pages": [
+          "version": "Rev.2.2, Issue Date: 2025/07/09",
+          "versionPages": [
             1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
-        },
-        {
-          "model": "XM25QH32D",
-          "path": "datasheets/xmc/XM25QH32D_Ver1.6.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-06/XM25QH32D_Ver1.6.pdf",
-          "version": "XM25QH32D_Ver1.6",
-          "pageCount": 96,
-          "pages": [
-            2
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "orderingPrefix",
+        "package",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "orderingOptions",
+        "quadEnableAccess",
+        "idMatch",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "sr3DiagramNote": "The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions.",
+      "verifiedValues": {
+        "capacityBytes": 4194304,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "jedecId": "204016",
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "TB",
+            "SEC",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          },
+          {
+            "command": "15",
+            "registerIndex": 2
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ]
+          },
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "option-dependent",
+          "10": "reserved",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only",
+          "16": "reserved",
+          "17": "reserved",
+          "18": "reserved",
+          "19": "reserved",
+          "20": "reserved",
+          "21": "writable",
+          "22": "writable",
+          "23": "writable"
+        },
+        "physicalModel": "XM25QH32C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "J",
+            "W",
+            "U2"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "10",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "G",
+          "qOptionListedFixed": true,
+          "uidAndSpecialCodes": "Optional trailing UID and special-request codes. Only G/Q are listed as QE codes in the ordering table."
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256,
+        "orderingPrefix": "XM25QH32CH",
+        "package": "H: SOP 208 mil, 8 leads"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2015",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 108000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 5,
+          "sectorErase": 500,
+          "blockErase32K": 1400,
+          "blockErase64K": 1800,
+          "chipErase": 60000
+        },
+        "maxPageProgramMsByGrade": {
+          "I": 3,
+          "P": 5
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "204016",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu32ch",
       "model": "XM25QU32CH",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QU32C",
           "path": "datasheets/xmc/XM25QU32C_Ver2.2.pdf",
           "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QU32C_Ver2.2.pdf",
-          "version": "XM25QU32C_Ver2.2",
+          "pages": {
+            "geometry": 4,
+            "voltage": 4,
+            "page": 4,
+            "jedec": 19,
+            "status": {
+              "SR1": 13,
+              "SR2": 15,
+              "SR3": 16
+            },
+            "statusReadCommands": 20,
+            "statusWriteCommands": 20,
+            "combinedStatusWrite": 28,
+            "ordering": 5,
+            "spiModes": 9,
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              29,
+              30
+            ],
+            "programErase": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49
+            ],
+            "securityRegisters": [
+              74,
+              75,
+              76
+            ],
+            "qpiAndReset": [
+              80,
+              81
+            ],
+            "acLimits": [
+              90,
+              91,
+              92,
+              93
+            ]
+          },
           "pageCount": 101,
-          "pages": [
+          "version": "Rev.2.2, Issue Date: 2025/07/09",
+          "versionPages": [
             1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "orderingPrefix",
+        "package",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "orderingOptions",
+        "quadEnableAccess",
+        "idMatch",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "sr3DiagramNote": "The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions.",
+      "verifiedValues": {
+        "capacityBytes": 4194304,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 1650,
+          "max": 1950
+        },
+        "jedecId": "205016",
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "TB",
+            "SEC",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          },
+          {
+            "command": "15",
+            "registerIndex": 2
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ]
+          },
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "option-dependent",
+          "10": "reserved",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only",
+          "16": "reserved",
+          "17": "reserved",
+          "18": "reserved",
+          "19": "reserved",
+          "20": "reserved",
+          "21": "writable",
+          "22": "writable",
+          "23": "writable"
+        },
+        "physicalModel": "XM25QU32C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "J",
+            "W",
+            "U2"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "10",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "G",
+          "qOptionListedFixed": true,
+          "uidAndSpecialCodes": "Optional trailing UID and special-request codes. Only G/Q are listed as QE codes in the ordering table."
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256,
+        "orderingPrefix": "XM25QU32CH",
+        "package": "H: SOP 208 mil, 8 leads"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2015",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 108000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 500,
+          "blockErase32K": 1400,
+          "blockErase64K": 1800,
+          "chipErase": 60000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "205016",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qh128ch",
       "model": "XM25QH128CH",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QH128C",
           "path": "datasheets/xmc/XM25QH128C_Ver2.2.pdf",
           "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QH128C_Ver2.2.pdf",
-          "version": "XM25QH128C_Ver2.2",
+          "pages": {
+            "geometry": 5,
+            "voltage": 5,
+            "page": 5,
+            "jedec": 22,
+            "status": {
+              "SR1": 15,
+              "SR2": 17,
+              "SR3": 18
+            },
+            "statusReadCommands": 23,
+            "statusWriteCommands": 23,
+            "combinedStatusWrite": 31,
+            "ordering": 7,
+            "spiModes": 11,
+            "commands": [
+              23,
+              24,
+              25
+            ],
+            "read": [
+              32,
+              33
+            ],
+            "programErase": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "securityRegisters": [
+              77,
+              78,
+              79
+            ],
+            "qpiAndReset": [
+              83,
+              84
+            ],
+            "acLimits": [
+              93,
+              94,
+              95,
+              96
+            ],
+            "dummyControl": 19
+          },
           "pageCount": 104,
-          "pages": [
+          "version": "Rev.2.2, Issue Date: 2025/11/19",
+          "versionPages": [
             1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
-        },
-        {
-          "model": "XM25QH128D",
-          "path": "datasheets/xmc/XM25QH128D_Ver1.4.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-06/XM25QH128D_Ver1.4.pdf",
-          "version": "XM25QH128D_Ver1.4",
-          "pageCount": 98,
-          "pages": [
-            2
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "orderingPrefix",
+        "package",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "orderingOptions",
+        "quadEnableAccess",
+        "idMatch",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 16777216,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "jedecId": "204018",
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "TB",
+            "SEC",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS"
+          ],
+          [
+            "DC0",
+            "DC1",
+            "",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          },
+          {
+            "command": "15",
+            "registerIndex": 2
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ]
+          },
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "option-dependent",
+          "10": "reserved",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only",
+          "16": "writable",
+          "17": "writable",
+          "18": "reserved",
+          "19": "reserved",
+          "20": "reserved",
+          "21": "writable",
+          "22": "writable",
+          "23": "writable"
+        },
+        "physicalModel": "XM25QH128C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "U3",
+            "W",
+            "X"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256,
+        "orderingPrefix": "XM25QH128CH",
+        "package": "H: SOP 208 mil, 8 leads",
+        "voltageMv.selectedValid": true
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2017",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 100000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "204018",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu128ch",
       "model": "XM25QU128CH",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
           "model": "XM25QU128C",
           "path": "datasheets/xmc/XM25QU128C_Ver2.2.pdf",
           "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QU128C_Ver2.2.pdf",
-          "version": "XM25QU128C_Ver2.2",
+          "pages": {
+            "geometry": 4,
+            "voltage": 4,
+            "page": 4,
+            "jedec": 21,
+            "status": {
+              "SR1": 14,
+              "SR2": 16,
+              "SR3": 17
+            },
+            "statusReadCommands": 22,
+            "statusWriteCommands": 22,
+            "combinedStatusWrite": 30,
+            "ordering": 6,
+            "spiModes": 10,
+            "commands": [
+              22,
+              23,
+              24
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "securityRegisters": [
+              76,
+              77,
+              78
+            ],
+            "qpiAndReset": [
+              82,
+              83
+            ],
+            "acLimits": [
+              92,
+              93,
+              94,
+              95
+            ],
+            "dummyControl": 18
+          },
           "pageCount": 103,
-          "pages": [
+          "version": "Rev.2.2, Issue Date: 2025/07/09",
+          "versionPages": [
             1
+          ]
+        },
+        {
+          "model": "XM25QU128B",
+          "path": "datasheets/xmc/XM25QU128B.pdf",
+          "url": "https://www.xmcwh.com/uploads/504/XM25QU128B.pdf",
+          "pages": {
+            "status": [
+              27,
+              28,
+              29
+            ],
+            "commands": [
+              36,
+              37,
+              38
+            ],
+            "identification": 77
+          },
+          "pageCount": 117,
+          "version": "Rev.0.6, 2020-05-27",
+          "versionPages": [
+            2,
+            117
           ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "identityScope": "Comparison only. The different B die has the legacy ID but is not evidence for a C-die order number."
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "orderingPrefix",
+        "package",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "orderingOptions",
+        "quadEnableAccess",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+        "The order prefix fits the C die and H package but the catalog 205018 conflicts with the 204118 on p. 21. Need a manufacturer reference for the legacy 205018 label before using this match for an H-package C part."
+      ],
+      "verifiedValues": {
+        "capacityBytes": 16777216,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 1650,
+          "max": 1950
+        },
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "TB",
+            "SEC",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS"
+          ],
+          [
+            "DC0",
+            "DC1",
+            "",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          },
+          {
+            "command": "15",
+            "registerIndex": 2
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ]
+          },
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "option-dependent",
+          "10": "reserved",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only",
+          "16": "writable",
+          "17": "writable",
+          "18": "reserved",
+          "19": "reserved",
+          "20": "reserved",
+          "21": "writable",
+          "22": "writable",
+          "23": "writable"
+        },
+        "physicalModel": "XM25QU128C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "U3",
+            "W",
+            "X"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "Q",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256,
+        "orderingPrefix": "XM25QU128CH",
+        "package": "H: SOP 208 mil, 8 leads"
+      },
+      "identificationDiscrepancy": {
+        "catalog": "205018",
+        "orderPrefix": "XM25QU128CH",
+        "datasheet": "204118"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2017",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 100000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "205018",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications. The legacy ID is also documented for XM25QU128B. Only the common 05h read is exposed, with no writes. Bits 5–7 of the first register differ between the C ordering prefix and the B device, so the host leaves them unlabeled."
     },
     {
       "key": "spi-nor-xm25qh80ch",
@@ -318963,67 +321826,642 @@
     {
       "key": "spi-nor-xm25qh64ch",
       "model": "XM25QH64CH",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QH64C",
           "path": "datasheets/xmc/XM25QH64C_Ver1.9.pdf",
           "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QH64C_Ver1.9.pdf",
-          "version": "XM25QH64C_Ver1.9",
+          "pages": {
+            "geometry": 4,
+            "voltage": 4,
+            "page": 4,
+            "jedec": 21,
+            "status": {
+              "SR1": 14,
+              "SR2": 16,
+              "SR3": 17
+            },
+            "statusReadCommands": 22,
+            "statusWriteCommands": 22,
+            "combinedStatusWrite": 30,
+            "ordering": 6,
+            "spiModes": 10,
+            "commands": [
+              22,
+              23,
+              24
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "securityRegisters": [
+              76,
+              77,
+              78
+            ],
+            "qpiAndReset": [
+              82,
+              83
+            ],
+            "acLimits": [
+              92,
+              93,
+              94,
+              95
+            ],
+            "dummyControl": 18
+          },
           "pageCount": 101,
-          "pages": [
+          "version": "Rev.1.9, Issue Date: 2024/02/19",
+          "versionPages": [
             1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
-        },
-        {
-          "model": "XM25QH64D",
-          "path": "datasheets/xmc/XM25QH64D_Ver1.4.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-06/XM25QH64D_Ver1.4.pdf",
-          "version": "XM25QH64D_Ver1.4",
-          "pageCount": 97,
-          "pages": [
-            2
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "orderingPrefix",
+        "package",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "orderingOptions",
+        "quadEnableAccess",
+        "idMatch",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 8388608,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "jedecId": "204017",
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "TB",
+            "SEC",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS"
+          ],
+          [
+            "DC0",
+            "DC1",
+            "",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          },
+          {
+            "command": "15",
+            "registerIndex": 2
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ]
+          },
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "option-dependent",
+          "10": "reserved",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only",
+          "16": "writable",
+          "17": "writable",
+          "18": "reserved",
+          "19": "reserved",
+          "20": "reserved",
+          "21": "writable",
+          "22": "writable",
+          "23": "writable"
+        },
+        "physicalModel": "XM25QH64C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "W",
+            "V"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "S",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256,
+        "orderingPrefix": "XM25QH64CH",
+        "package": "H: SOP 208 mil, 8 leads"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2016",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 50000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "204017",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-xm25qu64ch",
       "model": "XM25QU64CH",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
           "model": "XM25QU64C",
           "path": "datasheets/xmc/XM25QU64C_Ver1.9.pdf",
           "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QU64C_Ver1.9.pdf",
-          "version": "XM25QU64C_Ver1.9",
+          "pages": {
+            "geometry": 4,
+            "voltage": 4,
+            "page": 4,
+            "jedec": 21,
+            "status": {
+              "SR1": 14,
+              "SR2": 16,
+              "SR3": 17
+            },
+            "statusReadCommands": 22,
+            "statusWriteCommands": 22,
+            "combinedStatusWrite": 30,
+            "ordering": 6,
+            "spiModes": 10,
+            "commands": [
+              22,
+              23,
+              24
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "programErase": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "securityRegisters": [
+              77,
+              78,
+              79
+            ],
+            "qpiAndReset": [
+              82,
+              83
+            ],
+            "acLimits": [
+              92,
+              93,
+              94,
+              95
+            ],
+            "dummyControl": 18
+          },
           "pageCount": 102,
-          "pages": [
+          "version": "Rev.1.9, Issue Date: 2025/05/27",
+          "versionPages": [
             1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "orderingPrefix",
+        "package",
+        "voltageMv.selectedValid",
+        "physicalModel",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "statusRegisters",
+        "orderingOptions",
+        "quadEnableAccess",
+        "idMatch",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 8388608,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 1650,
+          "max": 1950
+        },
+        "jedecId": "204117",
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "TB",
+            "SEC",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS"
+          ],
+          [
+            "DC0",
+            "DC1",
+            "",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          },
+          {
+            "command": "15",
+            "registerIndex": 2
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ]
+          },
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "option-dependent",
+          "10": "reserved",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only",
+          "16": "writable",
+          "17": "writable",
+          "18": "reserved",
+          "19": "reserved",
+          "20": "reserved",
+          "21": "writable",
+          "22": "writable",
+          "23": "writable"
+        },
+        "physicalModel": "XM25QU64C",
+        "orderingOptions": {
+          "version": "C",
+          "packageCodes": [
+            "H",
+            "R",
+            "W",
+            "V"
+          ],
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ],
+            "P": [
+              -40,
+              105
+            ]
+          },
+          "packingCodes": [
+            "U",
+            "T",
+            "R"
+          ],
+          "speedCode": "08",
+          "driveStrengthPercent": {
+            "F": 100,
+            "S": 75,
+            "H": 50,
+            "Q": 25
+          },
+          "defaultDrive": "S",
+          "qeDefaultByOption": {
+            "G": 0,
+            "Q": 1
+          },
+          "defaultOption": "Q",
+          "qOptionListedFixed": true
+        },
+        "quadEnableAccess": "G starts at 0, Q starts at 1. The ordering table specifies fixed QE=1 for Q. QE cannot be changed in QPI. The catalog does not specify a QE option and keeps S9 read-only.",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256,
+        "orderingPrefix": "XM25QU64CH",
+        "package": "H: SOP 208 mil, 8 leads"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "legacyId90": "2016",
+        "uniqueIdRead": "4B",
+        "sfdp": "5A",
+        "securityRegisters": {
+          "count": 3,
+          "bytesEach": 256,
+          "read": "48",
+          "program": "42",
+          "erase": "44",
+          "permanentLocks": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ]
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "resetSequence": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "whileWriting": 28,
+          "otherwise": 0.3
+        },
+        "maxNormalReadHz": 66000000,
+        "maxFastReadHz": 133000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 400,
+          "blockErase32K": 900,
+          "blockErase64K": 1800,
+          "chipErase": 50000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "204117",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "Supply and clock values of zero specify no preset. A nonzero clock is within the 03h limit. The entry defines no host timeouts or array programming profile. AC limits are device specifications."
     },
     {
       "key": "spi-nor-w25q16jl",
@@ -410556,7 +413994,6 @@
         "voltageOperatingRangeMv"
       ],
       "remainingFields": [
-        "SR3 bit2: figure contains overlapping WPS and reserved labels; write access requires explicit confirmation",
         "statusBitsLowFirst common value",
         "statusWriteCommands common value",
         "statusBitAccess common value",
@@ -410591,7 +414028,7 @@
             [
               "",
               "",
-              "WPS",
+              "",
               "",
               "",
               "DRV0",
@@ -410701,7 +414138,7 @@
             "15": "read-only",
             "16": "reserved",
             "17": "reserved",
-            "18": "writable",
+            "18": "reserved",
             "19": "reserved",
             "20": "reserved",
             "21": "writable",
@@ -410758,7 +414195,8 @@
             "registerIndex": 2
           }
         ]
-      }
+      },
+      "sr3DiagramNote": "XM25QH16C: The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions."
     },
     {
       "key": "spi-nor-xm25qh32c-xm25qh32d",
@@ -410820,7 +414258,6 @@
         "voltageOperatingRangeMv"
       ],
       "remainingFields": [
-        "SR3 bit2: figure contains overlapping WPS and reserved labels; write access requires explicit confirmation",
         "statusBitsLowFirst common value",
         "statusWriteCommands common value",
         "statusBitAccess common value",
@@ -410855,7 +414292,7 @@
             [
               "",
               "",
-              "WPS",
+              "",
               "",
               "",
               "DRV0",
@@ -410965,7 +414402,7 @@
             "15": "read-only",
             "16": "reserved",
             "17": "reserved",
-            "18": "writable",
+            "18": "reserved",
             "19": "reserved",
             "20": "reserved",
             "21": "writable",
@@ -411022,7 +414459,8 @@
             "registerIndex": 2
           }
         ]
-      }
+      },
+      "sr3DiagramNote": "XM25QH32C: The visible SR3 diagram on p. 16 marks S18 (R) with a leader to Reserved. The covered WPS text extracted beneath that box has no corresponding function in the register descriptions."
     },
     {
       "key": "spi-nor-xm25qh64c-xm25qh64d",
