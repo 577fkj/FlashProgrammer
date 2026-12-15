@@ -1268,6 +1268,13 @@ class DatasheetReviewChecks(unittest.TestCase):
         status = self.chips["AT26DF041"]["statusRegisters"]
         self.assertEqual(status["registers"][0]["bits"], ["RDY/BUSY", "", "DENSITY0", "DENSITY1", "DENSITY2", "DENSITY3", "", ""])
         self.assertEqual(status["writeCommands"], [])
+        self.assertEqual(self.chips["AT26DF041"]["manufacturer"], "ATMEL")
+        facts = self.reviews["AT26DF041"]["protocolFacts"]
+        self.assertEqual([(p["opcode"], p["dataBytes"]) for p in facts["programCommands"]],
+                         [("02", 1), ("11", 256), ("82", 256)])
+        self.assertEqual(facts["operationMaxUsByCommand"],
+                         {"02": 30, "11": 5000, "82": 12000, "81": 8000, "50": 10000, "20": 12000})
+        self.assertEqual(self.reviews["AT25DF512"]["status"], "fields-reviewed")
         status = self.chips["AT25DF161"]["statusRegisters"]
         self.assertEqual([(r["readCommand"], r["readLength"], r["readByteIndex"]) for r in status["registers"]],
                          [("05", 2, 0), ("05", 2, 1)])
