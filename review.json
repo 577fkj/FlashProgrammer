@@ -337382,12 +337382,45 @@
           "pageCount": 65,
           "pages": [
             1,
+            8,
+            9,
+            13,
+            14,
+            20,
+            28,
+            29,
+            32,
+            34,
             39,
             40,
+            41,
+            42,
             43,
             44,
-            49
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            56,
+            57,
+            60
           ]
+        },
+        {
+          "path": "datasheets/atmel-adesto/Atmel-SC124101.pdf",
+          "url": "https://ww1.microchip.com/downloads/archive/SC124101.pdf",
+          "version": "Atmel PCN SC124101, 2012-10-12",
+          "pageCount": 2,
+          "pages": {
+            "affectedRootParts": [
+              1
+            ],
+            "orderingCodes": [
+              2
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -337402,11 +337435,15 @@
         "statusReadLength",
         "statusWriteCommands",
         "clockHz",
-        "statusRegisters"
+        "statusRegisters",
+        "readId.transaction",
+        "eraseBytesByCommand",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "manufacturer ownership label and exact order-code/package variant",
-        "configuration register (3F/3E), including QE, is not represented or audited in the listed status bytes"
+        "Section 11.5 specifies tWRCR for nonvolatile configuration writes, but the timing table gives no maximum for that operation."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -337535,14 +337572,129 @@
             1
           ],
           "assessment": "selected low host clock is below documented maximum; clock maximum not substituted for host selection"
-        }
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseHex": "1F86000100",
+            "responseLength": 5
+          },
+          "pages": [
+            49,
+            50
+          ]
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 2097152,
+          "C7": 2097152
+        },
+        "manufacturer": "Atmel"
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
           "80",
           "18"
         ],
-        "writeStatusSemantics": "Bits 5:2 in byte-1 write data invoke global protect/unprotect actions; SWP read bits are not ordinary writable BP bits. Keep editing disabled unless those command semantics are handled."
+        "writeStatusSemantics": "Bits 5:2 in byte-1 write data invoke global protect/unprotect actions; SWP read bits are not ordinary writable BP bits. Keep editing disabled unless those command semantics are handled.",
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnableCommand": "06",
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "maxRead03Hz": 40000000,
+        "industrialOrderCodes": [
+          "AT25DQ161-MH-Y",
+          "AT25DQ161-MH-T",
+          "AT25DQ161-SSH-B",
+          "AT25DQ161-SSH-T",
+          "AT25DQ161-SH-B",
+          "AT25DQ161-SH-T"
+        ],
+        "read03Limits": {
+          "commandTableHz": 40000000,
+          "acTableHz": 50000000,
+          "pages": [
+            8,
+            56
+          ]
+        },
+        "operationMaxMs": {
+          "pageProgram": 3,
+          "erase4KiB": 200,
+          "erase32KiB": 600,
+          "erase64KiB": 950,
+          "chipErase": 28000
+        },
+        "statusWriteTimeNs": 200,
+        "powerUpProgramEraseDelayMs": 10,
+        "configurationRegister": {
+          "readCommand": "3F",
+          "writeCommand": "3E",
+          "dataBytes": 1,
+          "qeBit": 7,
+          "hardwareWritableMask": "80",
+          "nonvolatile": true,
+          "factoryValue": "00",
+          "quadEnableDisables": [
+            "WP",
+            "HOLD"
+          ],
+          "writeEnableRequired": true,
+          "pages": [
+            45,
+            46,
+            47
+          ]
+        },
+        "statusReadAboveFclk": {
+          "condition": "above fCLK = 85MHz",
+          "invalidInitialBytes": 2,
+          "validByteIndexes": [
+            2,
+            3
+          ],
+          "configurationInvalidInitialBytes": 1,
+          "pages": [
+            39,
+            45,
+            56
+          ]
+        },
+        "sectorLockdown": {
+          "lock": "33",
+          "freeze": "34",
+          "read": "35",
+          "requiresSLEForLockAndFreeze": true,
+          "permanent": true
+        },
+        "sectorProtectionCommands": {
+          "protect": "36",
+          "unprotect": "39",
+          "read": "3C"
+        },
+        "otpSecurityRegister": {
+          "program": "9B",
+          "read": "77",
+          "oneTimeProgrammable": true
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "1F8600",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -337917,7 +338069,7 @@
     {
       "key": "spi-nor-at25sf321",
       "model": "AT25SF321",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT25SF321-DA.pdf",
@@ -337932,7 +338084,32 @@
               1
             ],
             "identification": [
-              30
+              30,
+              31
+            ],
+            "commands": [
+              7,
+              8,
+              15,
+              16,
+              17
+            ],
+            "timingAndOrdering": [
+              37,
+              38,
+              39,
+              42,
+              47
+            ],
+            "protectionAndStatus": [
+              14,
+              21,
+              22,
+              23,
+              26,
+              27,
+              28,
+              29
             ]
           }
         }
@@ -337942,12 +338119,17 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "readId.transaction",
+        "eraseBytesByCommand",
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "status registers, protection and erase commands",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -337956,7 +338138,148 @@
           "max": 3600
         },
         "idMatch.value": "1F8701",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseHex": "1F8701",
+            "responseLength": 3
+          },
+          "pages": [
+            30,
+            31
+          ]
+        },
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536,
+          "60": 4194304,
+          "C7": 4194304
+        },
+        "statusRegisters": {
+          "value": {
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readLength": 1,
+            "writeCommands": [
+              "01"
+            ],
+            "bitsLowFirst": [
+              [
+                "RDY/BSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "",
+                "LB1",
+                "LB2",
+                "LB3",
+                "CMP",
+                "SUS"
+              ]
+            ],
+            "writeByteCounts": {
+              "01": [
+                1,
+                2
+              ]
+            },
+            "volatileWriteEnable": "50"
+          },
+          "pages": [
+            7,
+            21,
+            22,
+            23,
+            26,
+            27,
+            28,
+            29
+          ]
+        },
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F8701",
+              "mask": "FFFFFF"
+            }
+          ],
+          "pages": [
+            30,
+            31
+          ]
+        },
+        "manufacturer": "Adesto",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "readDummyBytes": 0,
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnableCommand": "06",
+        "pageProgramCommand": "02",
+        "programBufferWrapBytes": 256,
+        "maxRead03Hz": 50000000,
+        "industrialOrderCodes": [
+          "AT25SF321-SSHD-B",
+          "AT25SF321-SSHD-T",
+          "AT25SF321-SHD-B",
+          "AT25SF321-SHD-T",
+          "AT25SF321-MHD-T",
+          "AT25SF321-DWF"
+        ],
+        "operationMaxMs": {
+          "pageProgram": 5,
+          "erase4KiB": 300,
+          "erase32KiB": 1300,
+          "erase64KiB": 3000,
+          "chipErase": 60000,
+          "writeStatus": 15
+        },
+        "limitsByMinSupplyMv": {
+          "2500": {
+            "pageProgramMaxMs": 5,
+            "fastReadMaxHz": 70000000
+          },
+          "2700": {
+            "pageProgramMaxMs": 3,
+            "fastReadMaxHz": 85000000
+          }
+        },
+        "statusWriteByteCounts": {
+          "01": [
+            1,
+            2
+          ]
+        },
+        "securityRegisterLockBits": "LB3:LB1 permanently lock the corresponding security pages.",
+        "statusRegisterProtection": "SRP1:SRP0 = 10 locks status writes until the next power cycle; 11 locks them permanently.",
+        "sharedId": "AT25SF321 and AT25SF321B share 1F8701. The base device writes one or two bytes with 01h; the B revision has separate byte writes."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2500,
+        "idMatch": [
+          {
+            "value": "1F8701",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
