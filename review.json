@@ -165316,7 +165316,7 @@
     {
       "key": "spi-nor-w25q32jv-xm",
       "model": "W25Q32JV-xM",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q32JV-DTR-1330824.pdf",
@@ -165337,6 +165337,23 @@
             "ordering": [
               98,
               99
+            ],
+            "voltage": [
+              83
+            ],
+            "spiCommands": [
+              23,
+              24
+            ],
+            "statusVerification": [
+              13,
+              16,
+              17,
+              32
+            ],
+            "acLimits": [
+              87,
+              88
             ]
           },
           "identityScope": "W25Q32JV-IM option only: the M annotation and complete 9F response distinguish this entry from the EF40 series. No package or temperature code inferred."
@@ -165347,14 +165364,15 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact order code, package and speed grade",
-        "status registers, erase and transfer profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -165363,7 +165381,118 @@
           "max": 3600
         },
         "idMatch.value": "EF7016",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 50000,
+          "60": 50000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF7016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -165571,7 +165700,7 @@
     {
       "key": "spi-nor-w25q32jw",
       "model": "W25Q32JW",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q32JW.pdf",
@@ -165587,7 +165716,8 @@
               5
             ],
             "voltage": [
-              5
+              5,
+              85
             ],
             "id": [
               24
@@ -165596,6 +165726,20 @@
               15,
               18,
               19
+            ],
+            "spiCommands": [
+              25,
+              26
+            ],
+            "statusVerification": [
+              15,
+              18,
+              19,
+              34
+            ],
+            "acLimits": [
+              90,
+              91
             ]
           }
         }
@@ -165605,12 +165749,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Generic model represented by its existing IM JEDEC ID; exact DTR document covers this ID variant",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -165620,13 +165766,124 @@
         },
         "idMatch.value": "EF8016",
         "readId.method": "9Fh, manufacturer followed by device ID",
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 30,
+        "pageProgramMaxMs": 5.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 50000,
+          "60": 50000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "EF8016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-w25q64jv-xm",
       "model": "W25Q64JV-xM",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spi-nor/W25Q64JV_RevK_3-10-21.pdf",
@@ -165652,19 +165909,55 @@
               17
             ]
           }
+        },
+        {
+          "path": "datasheets/winbond/W25Q64JV-DTR-RevJ.pdf",
+          "url": "https://s3.amazonaws.com/snapeda/datasheet/W25Q64JVXGIM_TR_Winbond.pdf",
+          "version": [
+            "J"
+          ],
+          "pageCount": 102,
+          "pages": {
+            "geometry": [
+              5
+            ],
+            "voltage": [
+              5,
+              86
+            ],
+            "id": [
+              24
+            ],
+            "spiCommands": [
+              25,
+              26
+            ],
+            "statusVerification": [
+              15,
+              18,
+              19,
+              35
+            ],
+            "acLimits": [
+              90,
+              91
+            ]
+          },
+          "title": "W25Q64JV-DTR Publication Release Date: March 27, 2018 Revision J 3V 64M-BIT SERIAL FLASH MEMORY WITH DUAL/QUAD SPI & QPI & DTR For Industrial & Industrial Plus Grade"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "Exact DTR/IM status/instruction revision not obtained; standard revision confirms IM identification only",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -165673,7 +165966,118 @@
           "max": 3600
         },
         "idMatch.value": "EF7017",
-        "readId.method": "9Fh, manufacturer followed by device ID"
+        "readId.method": "9Fh, manufacturer followed by device ID",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 100000,
+          "60": 100000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF7017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -166032,7 +166436,7 @@
     {
       "key": "spi-nor-w25q64jw",
       "model": "W25Q64JW",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q64JW.pdf",
@@ -166048,7 +166452,8 @@
               6
             ],
             "voltage": [
-              6
+              6,
+              92
             ],
             "id": [
               27
@@ -166057,6 +166462,20 @@
               18,
               21,
               22
+            ],
+            "spiCommands": [
+              28,
+              29
+            ],
+            "statusVerification": [
+              18,
+              21,
+              22,
+              38
+            ],
+            "acLimits": [
+              97,
+              98
             ]
           }
         }
@@ -166066,12 +166485,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Generic model represented by its existing IM JEDEC ID; exact DTR document covers this ID variant",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -166081,7 +166502,118 @@
         },
         "idMatch.value": "EF8017",
         "readId.method": "9Fh, manufacturer followed by device ID",
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 100000,
+          "60": 100000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "EF8017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -166566,7 +167098,7 @@
     {
       "key": "spi-nor-w25q128jw-xm",
       "model": "W25Q128JW-xM",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q128JW.pdf",
@@ -166582,34 +167114,198 @@
               5
             ],
             "voltage": [
-              5
+              5,
+              60
             ],
             "id": [
               22
             ]
           }
+        },
+        {
+          "path": "datasheets/winbond/W25Q128JW-DTR-1615930.pdf",
+          "url": "https://datasheet4u.com/pdf/1615930/W25Q128JW-DTR.pdf",
+          "pageCount": 99,
+          "title": "W25Q128JW_DTR Publication Release Date: May 28, 2026 - Revision G 1.8V 128M-BIT SERIAL FLASH MEMORY WITH DUAL/QUAD SPI & QPI & DTR For Industrial & Industrial Plus Grade",
+          "pages": {
+            "geometry": [
+              2,
+              51
+            ],
+            "voltage": [
+              2,
+              83
+            ],
+            "id": [
+              22,
+              68
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              29,
+              30,
+              31,
+              32
+            ],
+            "spiCommands": [
+              23,
+              24
+            ],
+            "statusVerification": [
+              13,
+              16,
+              17,
+              32
+            ],
+            "acLimits": [
+              88,
+              89
+            ]
+          },
+          "version": "May 28, 2026, Revision G",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact DTR/IM status-register revision not obtained; the standard revision ID table confirms IM identification only",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
         "voltageMv.operatingRange": {
-          "min": 1650,
+          "min": 1700,
           "max": 1950
         },
         "idMatch.value": "EF8018",
         "readId.method": "9Fh, manufacturer followed by device ID",
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 200000,
+          "60": 200000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "EF8018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -167434,6 +168130,23 @@
             ],
             "ordering": [
               111
+            ],
+            "voltage": [
+              100
+            ],
+            "spiCommands": [
+              22,
+              23
+            ],
+            "statusVerification": [
+              12,
+              14,
+              15,
+              34
+            ],
+            "acLimits": [
+              104,
+              105
             ]
           },
           "identityScope": "W25Q512JV-IM option only: the M annotation and complete 9F response distinguish this entry from the EF40 series. No package or temperature code inferred."
@@ -167444,13 +168157,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact order code, package and speed grade",
-        "status registers, erase and transfer profile",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "S10 definition differs between Figure 4b and the security register text."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -167460,7 +168176,126 @@
           "max": 3600
         },
         "idMatch.value": "EF7020",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "TB",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "ADS",
+                "ADP",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.5,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 1000000,
+          "60": 1000000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "fourByteAddressCommands": {
+          "read": "13",
+          "pageProgram": "12",
+          "erase4KiB": "21",
+          "erase64KiB": "DC",
+          "enter": "B7",
+          "exit": "E9"
+        },
+        "s10": "Figure 4b marks S10 reserved. The security register description assigns S10 to the one-time SFDP lock. S10 is read-only in the catalog."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF7020",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -167648,7 +168483,8 @@
               2
             ],
             "voltage": [
-              2
+              2,
+              72
             ],
             "id": [
               20
@@ -167658,6 +168494,20 @@
               14,
               15,
               21
+            ],
+            "spiCommands": [
+              21,
+              22
+            ],
+            "statusVerification": [
+              11,
+              14,
+              15,
+              28
+            ],
+            "acLimits": [
+              76,
+              77
             ]
           }
         }
@@ -167670,12 +168520,13 @@
         "idMatch",
         "readId.transaction",
         "statusRegisterInstructions",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "stacked-die status transaction execution and target-state preservation",
-        "configuration registers outside the declared status bytes",
-        "host operating clock and timeout policy"
+        "Per-die state preservation for concurrent status writes."
       ],
       "verifiedValues": {
         "bus": {
@@ -167824,7 +168675,8 @@
             15,
             21
           ]
-        }
+        },
+        "manufacturer": "WINBOND"
       },
       "protocolFacts": {
         "readIdMethod": "JEDEC Read ID, opcode 9F",
@@ -167832,7 +168684,59 @@
           3,
           4
         ],
-        "pageProgramOpcode": "02"
+        "pageProgramOpcode": "02",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.5,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 1000000,
+          "60": 1000000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "fourByteAddressCommands": {
+          "read": "13",
+          "pageProgram": "12",
+          "erase4KiB": "21",
+          "erase64KiB": "DC",
+          "enter": "B7",
+          "exit": "E9"
+        },
+        "dieCount": 2,
+        "statusAccess": "05h/35h/15h follow the previously addressed die. Both dies accept 01h/31h/11h concurrently."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF4021",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -167854,7 +168758,8 @@
               6
             ],
             "voltage": [
-              6
+              6,
+              101
             ],
             "id": [
               24,
@@ -167863,6 +168768,20 @@
             "statusRegisters": [
               18,
               19
+            ],
+            "spiCommands": [
+              26,
+              27
+            ],
+            "statusVerification": [
+              16,
+              18,
+              19,
+              37
+            ],
+            "acLimits": [
+              105,
+              106
             ]
           }
         }
@@ -167872,12 +168791,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "SR2 bit2: diagram marks reserved but lock-bit prose mentions SFDP Lock. The proposed layout preserves this bit read-only.",
-        "clockHz host policy"
+        "S10 definition differs between Figure 4b and the security register text.",
+        "Per-die state preservation for concurrent status writes."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
@@ -167887,7 +168810,114 @@
           "max": 3600
         },
         "idMatch.value": "EF7021",
-        "readId.method": "9Fh JEDEC ID, explicit IM ordering option"
+        "readId.method": "9Fh JEDEC ID, explicit IM ordering option",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "TB",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "ADS",
+                "ADP",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": []
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.5,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 1000000,
+          "60": 1000000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "fourByteAddressCommands": {
+          "read": "13",
+          "pageProgram": "12",
+          "erase4KiB": "21",
+          "erase64KiB": "DC",
+          "enter": "B7",
+          "exit": "E9"
+        },
+        "dieCount": 2,
+        "statusAccess": "05h/35h/15h follow the previously addressed die. Both dies accept 01h/31h/11h concurrently.",
+        "s10": "Figure 4b marks S10 reserved. The security register description assigns S10 to the one-time SFDP lock. S10 is read-only in the catalog."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF7021",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -292079,7 +293109,8 @@
               5
             ],
             "voltage": [
-              5
+              5,
+              60
             ],
             "id": [
               22
@@ -292125,7 +293156,7 @@
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
         "voltageMv.operatingRange": {
-          "min": 1650,
+          "min": 1700,
           "max": 1950
         },
         "idMatch.value": "EF6018",
@@ -367783,6 +368814,9 @@
             ],
             "id": [
               24
+            ],
+            "voltage": [
+              80
             ]
           },
           "model": "W25Q128FW",
@@ -367803,6 +368837,9 @@
             ],
             "id": [
               22
+            ],
+            "voltage": [
+              60
             ]
           },
           "model": "W25Q128JW",
@@ -367813,10 +368850,12 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "memberProtocols",
+        "voltageMv.selectedValid"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
+        "Physical revision and status register profile",
         "programming and identification commands by revision",
         "host clock and timeout policy"
       ],
@@ -367824,17 +368863,32 @@
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "EF6018"
+        "idMatch.value": "EF6018",
+        "voltageMv.selectedValid": true
       },
       "referenceModels": [
         "W25Q128FW",
         "W25Q128JW"
-      ]
+      ],
+      "memberProtocols": {
+        "W25Q128FW": {
+          "operatingVoltageMv": {
+            "min": 1650,
+            "max": 1950
+          }
+        },
+        "W25Q128JW": {
+          "operatingVoltageMv": {
+            "min": 1700,
+            "max": 1950
+          }
+        }
+      }
     },
     {
       "key": "spi-nor-w25q128-jw-dtr",
       "model": "W25Q128.JW.DTR",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q128JW-DTR-1615930.pdf",
@@ -367847,7 +368901,8 @@
               51
             ],
             "voltage": [
-              2
+              2,
+              83
             ],
             "id": [
               22,
@@ -367864,6 +368919,20 @@
               30,
               31,
               32
+            ],
+            "spiCommands": [
+              23,
+              24
+            ],
+            "statusVerification": [
+              13,
+              16,
+              17,
+              32
+            ],
+            "acLimits": [
+              88,
+              89
             ]
           },
           "version": "May 28, 2026, Revision G",
@@ -367877,11 +368946,14 @@
         "geometry.pageBytes",
         "idMatch.value",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeouts"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
@@ -367891,17 +368963,11 @@
           "max": 1950
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q128.JW.DTR",
-          "match": "model",
-          "regtype": 3,
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -367911,17 +368977,12 @@
                 "TB",
                 "SEC",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
+              ]
             },
             {
               "index": 1,
               "name": "SR2",
               "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "SRL",
                 "QE",
@@ -367931,17 +368992,12 @@
                 "LB3 (OTP)",
                 "CMP",
                 "SUS"
-              ],
-              "editableMask": "40",
-              "oneTimeMask": "38",
-              "readOnlyMask": "87"
+              ]
             },
             {
               "index": 2,
               "name": "SR3",
               "readCommand": "15",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "",
                 "",
@@ -367951,10 +369007,7 @@
                 "DRV0",
                 "DRV1",
                 "HOLD/RST"
-              ],
-              "editableMask": "00",
-              "oneTimeMask": "00",
-              "readOnlyMask": "FF"
+              ]
             }
           ],
           "writeCommands": [
@@ -367971,9 +369024,55 @@
                 2
               ]
             }
-          ],
-          "protocol": "catalog-status-v1"
-        }
+          ]
+        },
+        "manufacturer": "Winbond",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 200000,
+          "60": 200000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "EF8018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -368724,6 +369823,23 @@
             ],
             "ordering": [
               111
+            ],
+            "voltage": [
+              100
+            ],
+            "spiCommands": [
+              22,
+              23
+            ],
+            "statusVerification": [
+              12,
+              14,
+              15,
+              34
+            ],
+            "acLimits": [
+              104,
+              105
             ]
           },
           "identityScope": "W25Q512JV-IM option only: the M annotation and complete 9F response distinguish this entry from the EF40 series. No package or temperature code inferred."
@@ -368734,12 +369850,16 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact order code, package and speed grade",
-        "status registers, erase and transfer profile",
-        "host clock and timeout policy"
+        "S10 definition differs between Figure 4b and the security register text."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -368749,7 +369869,126 @@
           "max": 3600
         },
         "idMatch.value": "EF7020",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "TB",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "ADS",
+                "ADP",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "Winbond",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.5,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 1000000,
+          "60": 1000000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "fourByteAddressCommands": {
+          "read": "13",
+          "pageProgram": "12",
+          "erase4KiB": "21",
+          "erase64KiB": "DC",
+          "enter": "B7",
+          "exit": "E9"
+        },
+        "s10": "Figure 4b marks S10 reserved. The security register description assigns S10 to the one-time SFDP lock. S10 is read-only in the catalog."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "EF7020",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -369152,7 +370391,7 @@
     {
       "key": "spi-nor-w25q32jv-m",
       "model": "W25Q32JV_M",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q32JV-DTR-1330824.pdf",
@@ -369173,6 +370412,23 @@
             "ordering": [
               98,
               99
+            ],
+            "voltage": [
+              83
+            ],
+            "spiCommands": [
+              23,
+              24
+            ],
+            "statusVerification": [
+              13,
+              16,
+              17,
+              32
+            ],
+            "acLimits": [
+              87,
+              88
             ]
           },
           "identityScope": "W25Q32JV-IM option only: the M annotation and complete 9F response distinguish this entry from the EF40 series. No package or temperature code inferred."
@@ -369183,13 +370439,15 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact order code, package and speed grade",
-        "status registers, erase and transfer profile",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -369198,7 +370456,118 @@
           "max": 3600
         },
         "idMatch.value": "EF7016",
-        "readId.command": "9F"
+        "readId.command": "9F",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "Winbond",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 50000,
+          "60": 50000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "EF7016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -369379,7 +370748,7 @@
     {
       "key": "spi-nor-w25q32jw-q",
       "model": "W25Q32JW...Q",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q32JWSSIQ.pdf",
@@ -369391,7 +370760,8 @@
               5
             ],
             "voltage": [
-              5
+              5,
+              58
             ],
             "id": [
               21
@@ -369404,6 +370774,20 @@
               25,
               26,
               27
+            ],
+            "spiCommands": [
+              22,
+              23
+            ],
+            "statusVerification": [
+              13,
+              16,
+              17,
+              27
+            ],
+            "acLimits": [
+              63,
+              64
             ]
           },
           "version": "April 26, 2018, Revision D",
@@ -369418,11 +370802,14 @@
         "idMatch.value",
         "voltageMv.operatingRange",
         "quadEnableFixed",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeouts"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -369433,17 +370820,11 @@
         },
         "quadEnableFixed": 1,
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q32JW...Q",
-          "match": "model",
-          "regtype": 3,
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -369453,17 +370834,12 @@
                 "TB",
                 "SEC",
                 "SRP"
-              ],
-              "editableMask": "1C",
-              "oneTimeMask": "00",
-              "readOnlyMask": "E3"
+              ]
             },
             {
               "index": 1,
               "name": "SR2",
               "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "SRL",
                 "QE (fixed 1)",
@@ -369473,17 +370849,12 @@
                 "LB3 (OTP)",
                 "CMP",
                 "SUS"
-              ],
-              "editableMask": "40",
-              "oneTimeMask": "38",
-              "readOnlyMask": "87"
+              ]
             },
             {
               "index": 2,
               "name": "SR3",
               "readCommand": "15",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "",
                 "",
@@ -369493,10 +370864,7 @@
                 "DRV0",
                 "DRV1",
                 ""
-              ],
-              "editableMask": "00",
-              "oneTimeMask": "00",
-              "readOnlyMask": "FF"
+              ]
             }
           ],
           "writeCommands": [
@@ -369513,9 +370881,55 @@
                 2
               ]
             }
-          ],
-          "protocol": "catalog-status-v1"
-        }
+          ]
+        },
+        "manufacturer": "Winbond",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 30,
+        "pageProgramMaxMs": 5.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 50000,
+          "60": 50000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1700,
+        "idMatch": [
+          {
+            "value": "EF6016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -370362,7 +371776,7 @@
     {
       "key": "spi-nor-w25q64jv-m",
       "model": "W25Q64JV-.M",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spi-nor/W25Q64JV_RevK_3-10-21.pdf",
@@ -370388,18 +371802,55 @@
               17
             ]
           }
+        },
+        {
+          "path": "datasheets/winbond/W25Q64JV-DTR-RevJ.pdf",
+          "url": "https://s3.amazonaws.com/snapeda/datasheet/W25Q64JVXGIM_TR_Winbond.pdf",
+          "version": [
+            "J"
+          ],
+          "pageCount": 102,
+          "pages": {
+            "geometry": [
+              5
+            ],
+            "voltage": [
+              5,
+              86
+            ],
+            "id": [
+              24
+            ],
+            "spiCommands": [
+              25,
+              26
+            ],
+            "statusVerification": [
+              15,
+              18,
+              19,
+              35
+            ],
+            "acLimits": [
+              90,
+              91
+            ]
+          },
+          "title": "W25Q64JV-DTR Publication Release Date: March 27, 2018 Revision J 3V 64M-BIT SERIAL FLASH MEMORY WITH DUAL/QUAD SPI & QPI & DTR For Industrial & Industrial Plus Grade"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Exact DTR/IM status/instruction revision not obtained; standard revision confirms IM identification only",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -370409,7 +371860,118 @@
         },
         "idMatch.value": "EF7017",
         "readId.method": "9Fh, manufacturer followed by device ID",
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            },
+            {
+              "command": "11",
+              "registers": [
+                2
+              ]
+            }
+          ]
+        },
+        "manufacturer": "Winbond",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 100000,
+          "60": 100000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "EF7017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -370762,6 +372324,23 @@
               24,
               78,
               79
+            ],
+            "voltage": [
+              65
+            ],
+            "spiCommands": [
+              18,
+              19
+            ],
+            "statusVerification": [
+              11,
+              13,
+              14,
+              24
+            ],
+            "acLimits": [
+              70,
+              71
             ]
           },
           "pageNumbering": "one-based PDF pages"
@@ -370773,12 +372352,15 @@
         "readId",
         "statusRegisters",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "physical package and complete ordering option",
-        "host clock and timeout policy",
-        "hardware operation",
         "unlisted M/QE=0 variant and register-3 HOLD/RST write permission",
         "host support for option-specific status writes"
       ],
@@ -370920,9 +372502,106 @@
             78
           ]
         },
-        "idMatch.value": "EF4014"
+        "idMatch.value": "EF4014",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "LB0",
+                "LB1",
+                "LB2",
+                "LB3",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": []
+        },
+        "manufacturer": "Winbond",
+        "bus": "SPI_NOR"
       },
-      "variantScope": "Industrial Plus -JQ options only"
+      "variantScope": "Industrial Plus -JQ options only",
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 66000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 2.0,
+        "eraseMaxMs": {
+          "20": 240,
+          "52": 800,
+          "D8": 1200,
+          "C7": 10000,
+          "60": 10000
+        },
+        "statusWrite01hDataBytes": [
+          1
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "read03hClockHzFourByteAligned": 84000000,
+        "addressBytes": 3
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "EF4014",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-w25q80bw",
@@ -380171,7 +381850,7 @@
     {
       "key": "spi-nor-w25q256jw-1-8v",
       "model": "W25Q256JW_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/winbond/W25Q256JWFIQ.pdf",
@@ -380187,7 +381866,8 @@
               6
             ],
             "voltage": [
-              6
+              6,
+              79
             ],
             "id": [
               26
@@ -380200,6 +381880,22 @@
               33,
               34,
               35
+            ],
+            "spiCommands": [
+              27,
+              28
+            ],
+            "statusVerification": [
+              16,
+              19,
+              20,
+              35
+            ],
+            "acLimits": [
+              84,
+              85,
+              86,
+              87
             ]
           }
         }
@@ -380211,13 +381907,14 @@
         "idMatch.value",
         "readId.method",
         "identity",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "host operating clock, transfer profile and timeouts",
-        "4-byte addressing and extended-address-register host policy",
-        "voltageMv.selected host operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
         "geometry.pageBytes": 256,
@@ -380232,17 +381929,11 @@
           "catalogAnnotation": "1.8V"
         },
         "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q256JW_1.8V",
-          "match": "model",
-          "regtype": 3,
           "registers": [
             {
               "index": 0,
               "name": "SR1",
               "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "BUSY",
                 "WEL",
@@ -380252,17 +381943,12 @@
                 "BP3",
                 "TB",
                 "SRP"
-              ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
-              "oneTimeMask": "00"
+              ]
             },
             {
               "index": 1,
               "name": "SR2",
               "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "SRL",
                 "QE",
@@ -380272,17 +381958,12 @@
                 "LB3 (OTP)",
                 "CMP",
                 "SUS"
-              ],
-              "readOnlyMask": "87",
-              "editableMask": "40",
-              "oneTimeMask": "38"
+              ]
             },
             {
               "index": 2,
               "name": "SR3",
               "readCommand": "15",
-              "readLength": 1,
-              "readByteIndex": 0,
               "bits": [
                 "ADS",
                 "ADP",
@@ -380292,10 +381973,7 @@
                 "DRV0",
                 "DRV1",
                 ""
-              ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -380312,9 +381990,62 @@
                 2
               ]
             }
-          ],
-          "protocol": "catalog-status-v1"
+          ]
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 30,
+        "pageProgramMaxMs": 5.0,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 400000,
+          "60": 400000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "fourByteAddressCommands": {
+          "read": "13",
+          "pageProgram": "12",
+          "erase4KiB": "21",
+          "erase64KiB": "DC",
+          "enter": "B7",
+          "exit": "E9"
         }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF6019",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -380492,7 +382223,8 @@
               6
             ],
             "voltage": [
-              6
+              6,
+              101
             ],
             "id": [
               24,
@@ -380501,6 +382233,20 @@
             "statusRegisters": [
               18,
               19
+            ],
+            "spiCommands": [
+              26,
+              27
+            ],
+            "statusVerification": [
+              16,
+              18,
+              19,
+              37
+            ],
+            "acLimits": [
+              105,
+              106
             ]
           }
         }
@@ -380510,12 +382256,16 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected is unspecified; datasheet confirms operating range only",
-        "SR2 bit2: diagram marks reserved but lock-bit prose mentions SFDP Lock. The proposed layout preserves this bit read-only.",
-        "clockHz host policy"
+        "S10 definition differs between Figure 4b and the security register text.",
+        "Per-die state preservation for concurrent status writes."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
@@ -380525,7 +382275,114 @@
           "max": 3600
         },
         "idMatch.value": "EF7021",
-        "readId.method": "9Fh JEDEC ID, explicit IM ordering option"
+        "readId.method": "9Fh JEDEC ID, explicit IM ordering option",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "TB",
+                "SRP"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "bits": [
+                "SRL",
+                "QE",
+                "",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "SR3",
+              "readCommand": "15",
+              "bits": [
+                "ADS",
+                "ADP",
+                "WPS",
+                "",
+                "",
+                "DRV0",
+                "DRV1",
+                "HOLD/RST"
+              ]
+            }
+          ],
+          "writeCommands": []
+        },
+        "manufacturer": "WINBOND",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readDataCommand": "03",
+        "pageProgramCommand": "02",
+        "eraseCommands": [
+          "20",
+          "52",
+          "D8",
+          "C7",
+          "60"
+        ],
+        "read03hClockHzFullRange": 50000000,
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 3.5,
+        "eraseMaxMs": {
+          "20": 400,
+          "52": 1600,
+          "D8": 2000,
+          "C7": 1000000,
+          "60": 1000000
+        },
+        "statusWrite01hDataBytes": [
+          1,
+          2
+        ],
+        "statusWriteCommands": [
+          "01",
+          "31",
+          "11"
+        ],
+        "fourByteAddressCommands": {
+          "read": "13",
+          "pageProgram": "12",
+          "erase4KiB": "21",
+          "erase64KiB": "DC",
+          "enter": "B7",
+          "exit": "E9"
+        },
+        "dieCount": 2,
+        "statusAccess": "05h/35h/15h follow the previously addressed die. Both dies accept 01h/31h/11h concurrently.",
+        "s10": "Figure 4b marks S10 reserved. The security register description assigns S10 to the one-time SFDP lock. S10 is read-only in the catalog."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF7021",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
