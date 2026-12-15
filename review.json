@@ -124591,8 +124591,54 @@
     {
       "key": "spi-nand-fm25s01",
       "model": "FM25S01",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "FM25S01",
+          "path": "datasheets/fudan/FM25S01.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25S01_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              16
+            ],
+            "statusRegisters": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              18
+            ],
+            "commandsAndAddressing": [
+              16,
+              19,
+              20,
+              21,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "badBlocksAndEcc": [
+              34,
+              35
+            ],
+            "timing": [
+              39,
+              40
+            ]
+          },
+          "pageCount": 46,
+          "version": "V1.0, 2019-04",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124611,15 +124657,22 @@
         "geometry.capacityBytes",
         "voltageMv.operatingRange",
         "maxClockHz",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "voltageMv.selected is unspecified; selection table confirms operating range only",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "SPI_NAND",
         "geometry.capacityBytes": 134217728,
@@ -124628,14 +124681,227 @@
           "max": 3600
         },
         "maxClockHz": 104000000,
-        "eccTableEntry": "1bit"
+        "eccTableEntry": "1bit",
+        "idMatch.value": "A1A1",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "SRP1",
+                "WPE",
+                "TB",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "SRP0"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "",
+                "",
+                "",
+                "",
+                "ECC_E",
+                "PR_L",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 128,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 1024,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 1004
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 1,
+          "statusFeatureAddress": "C0",
+          "statusMask": "30",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "00": "no errors",
+            "01": "corrected 1 bit",
+            "10": "uncorrected, at least 2 bits",
+            "11": "reserved"
+          },
+          "ratedSegmentBytes": 512
+        },
+        "nandOob.layout": "Four 16-byte metadata groups at 800h-83Fh. Internal ECC uses 840h-87Fh for parity when enabled.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A1A1",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "dummy",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 104000000,
+        "blockEraseMaxMs": 10,
+        "driverStrength": {
+          "address": "D0",
+          "mask": "60",
+          "bits": [
+            "DRS0",
+            "DRS1"
+          ],
+          "percentByCode": [
+            100,
+            75,
+            50,
+            25
+          ],
+          "source": "Section 8.4.1 on p. 15 identifies both bits; the summary on p. 18 repeats DRS1."
+        },
+        "maxClockHzByOpcode": {
+          "BB": 40000000,
+          "EB": 40000000
+        },
+        "pageReadMaxUs": {
+          "eccEnabled": 100,
+          "eccDisabled": 25
+        },
+        "pageProgramMaxUs": 900,
+        "resetMaxUs": {
+          "idle": 5,
+          "read": 5,
+          "program": 10,
+          "erase": 500
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "A1A1",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-fm25s01a",
       "model": "FM25S01A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "FM25S01A",
+          "path": "datasheets/fudan/FM25S01A.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25S01A_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              16
+            ],
+            "statusRegisters": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              18
+            ],
+            "commandsAndAddressing": [
+              16,
+              19,
+              20,
+              21,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "badBlocksAndEcc": [
+              34,
+              35
+            ],
+            "timing": [
+              38,
+              39
+            ]
+          },
+          "pageCount": 45,
+          "version": "V1.3, 2023-10",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124654,15 +124920,22 @@
         "geometry.capacityBytes",
         "voltageMv.operatingRange",
         "maxClockHz",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "voltageMv.selected is unspecified; selection table confirms operating range only",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "SPI_NAND",
         "geometry.capacityBytes": 134217728,
@@ -124671,14 +124944,228 @@
           "max": 3600
         },
         "maxClockHz": 104000000,
-        "eccTableEntry": "1bit"
+        "eccTableEntry": "1bit",
+        "idMatch.value": "A1E4",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "SRP1",
+                "WPE",
+                "TB",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "SRP0"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "",
+                "",
+                "",
+                "",
+                "ECC_E",
+                "PR_L",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 64,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 1024,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 1004
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 1,
+          "statusFeatureAddress": "C0",
+          "statusMask": "30",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "00": "no errors",
+            "01": "corrected 1 bit",
+            "10": "uncorrected, at least 2 bits",
+            "11": "reserved"
+          },
+          "ratedSegmentBytes": 512
+        },
+        "nandOob.layout": "Four 16-byte metadata groups at 800h-83Fh. ECC parity is outside the accessible spare area.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A1E4",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "dummy",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 104000000,
+        "blockEraseMaxMs": 10,
+        "driverStrength": {
+          "address": "D0",
+          "mask": "60",
+          "bits": [
+            "DRS0",
+            "DRS1"
+          ],
+          "percentByCode": [
+            100,
+            75,
+            50,
+            25
+          ],
+          "source": "Section 8.4.1 on p. 15 identifies both bits; the summary on p. 18 repeats DRS1."
+        },
+        "maxClockHzByOpcode": {
+          "BB": 40000000,
+          "EB": 40000000
+        },
+        "pageReadMaxUs": {
+          "eccEnabled": 100,
+          "eccDisabled": 25
+        },
+        "pageProgramMaxUs": 900,
+        "resetMaxUs": {
+          "idle": 5,
+          "read": 5,
+          "program": 10,
+          "erase": 500
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "A1E4",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-fm25g01b",
       "model": "FM25G01B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "FM25G01B",
+          "path": "datasheets/fudan/FM25G01B.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25G01B_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              11,
+              18
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              31
+            ],
+            "commandsAndAddressing": [
+              11,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "badBlocksAndEcc": [
+              33,
+              34
+            ],
+            "timing": [
+              37,
+              38
+            ]
+          },
+          "pageCount": 45,
+          "version": "V1.1, 2024-08",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124697,15 +125184,22 @@
         "geometry.capacityBytes",
         "voltageMv.operatingRange",
         "maxClockHz",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "voltageMv.selected is unspecified; selection table confirms operating range only",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "SPI_NAND",
         "geometry.capacityBytes": 134217728,
@@ -124714,14 +125208,211 @@
           "max": 3600
         },
         "maxClockHz": 108000000,
-        "eccTableEntry": "8bit"
+        "eccTableEntry": "8bit",
+        "idMatch.value": "A1D1",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "",
+                "CMP",
+                "INV",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "BRWD"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "QE",
+                "",
+                "",
+                "",
+                "ECC_EN",
+                "WPS",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "ECCS2",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 128,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 1024,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 1003,
+          "readWithEccDisabled": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": false,
+          "correctableBits": 8,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "corrected 1 to 3 bits",
+            "010": "corrected 4 bits",
+            "011": "corrected 5 bits",
+            "100": "corrected 6 bits",
+            "101": "corrected 7 bits",
+            "110": "corrected 8 bits",
+            "111": "internal error"
+          },
+          "ratedSegmentBytes": 528
+        },
+        "nandOob.layout": "Four 16-byte metadata groups at 800h-83Fh. Internal ECC uses 840h-87Fh for parity when enabled.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A1D1",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "wrap mode",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 108000000,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 450,
+          "eccDisabled": 140
+        },
+        "pageProgramMaxUs": {
+          "eccEnabled": 800,
+          "eccDisabled": 700
+        },
+        "resetMaxUs": 500
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "A1D1",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-fm25g02",
       "model": "FM25G02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "FM25G02",
+          "path": "datasheets/fudan/FM25G02.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25G02_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              11,
+              12
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              30
+            ],
+            "commandsAndAddressing": [
+              11,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "badBlocksAndEcc": [
+              32,
+              33
+            ],
+            "timing": [
+              35,
+              36
+            ]
+          },
+          "pageCount": 44,
+          "version": "V0.4, 2018-07",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124740,15 +125431,22 @@
         "geometry.capacityBytes",
         "voltageMv.operatingRange",
         "maxClockHz",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "voltageMv.selected is unspecified; selection table confirms operating range only",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "SPI_NAND",
         "geometry.capacityBytes": 268435456,
@@ -124757,14 +125455,210 @@
           "max": 3600
         },
         "maxClockHz": 108000000,
-        "eccTableEntry": "4bit"
+        "eccTableEntry": "4bit",
+        "idMatch.value": "A1F2",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "",
+                "CMP",
+                "INV",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "BRWD"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "WPS",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "ECCS2",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 64,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 2007,
+          "readWithEccDisabled": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "90",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 4,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "corrected 1 bit",
+            "010": "corrected 2 bits",
+            "011": "corrected 3 bits",
+            "100": "corrected 4 bits",
+            "101": "reserved",
+            "110": "reserved",
+            "111": "internal error"
+          },
+          "ratedSegmentBytes": 520
+        },
+        "nandOob.layout": "Four 16-byte groups at 800h-83Fh, each with 8 bytes of metadata and 8 bytes of ECC.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A1F2",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "wrap mode",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 108000000,
+        "blockEraseMaxMs": 16,
+        "pageReadMaxUs": 450,
+        "pageProgramMaxUs": 1000,
+        "resetMaxUs": 500,
+        "eccFeature": {
+          "readCommand": "0F90",
+          "writeCommand": "1F90",
+          "mask": "10"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "A1F2",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-fm25g02b",
       "model": "FM25G02B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "FM25G02B",
+          "path": "datasheets/fudan/FM25G02B.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25G02B_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              11,
+              18
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              31
+            ],
+            "commandsAndAddressing": [
+              11,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "badBlocksAndEcc": [
+              33,
+              34
+            ],
+            "timing": [
+              37,
+              38
+            ]
+          },
+          "pageCount": 45,
+          "version": "V1.1, 2024-08",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124783,15 +125677,22 @@
         "geometry.capacityBytes",
         "voltageMv.operatingRange",
         "maxClockHz",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "voltageMv.selected is unspecified; selection table confirms operating range only",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "SPI_NAND",
         "geometry.capacityBytes": 268435456,
@@ -124800,7 +125701,157 @@
           "max": 3600
         },
         "maxClockHz": 108000000,
-        "eccTableEntry": "8bit"
+        "eccTableEntry": "8bit",
+        "idMatch.value": "A1D2",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "",
+                "CMP",
+                "INV",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "BRWD"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "QE",
+                "",
+                "",
+                "",
+                "ECC_EN",
+                "WPS",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "ECCS2",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 128,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 2007,
+          "readWithEccDisabled": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": false,
+          "correctableBits": 8,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "corrected 1 to 3 bits",
+            "010": "corrected 4 bits",
+            "011": "corrected 5 bits",
+            "100": "corrected 6 bits",
+            "101": "corrected 7 bits",
+            "110": "corrected 8 bits",
+            "111": "internal error"
+          },
+          "ratedSegmentBytes": 528
+        },
+        "nandOob.layout": "Four 16-byte metadata groups at 800h-83Fh. Internal ECC uses 840h-87Fh for parity when enabled.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A1D2",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "wrap mode",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 108000000,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 450,
+          "eccDisabled": 140
+        },
+        "pageProgramMaxUs": {
+          "eccEnabled": 800,
+          "eccDisabled": 700
+        },
+        "resetMaxUs": 500
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "A1D2",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -124808,6 +125859,58 @@
       "model": "FM25G02C",
       "status": "fields-reviewed",
       "documents": [
+        {
+          "model": "FM25G02C",
+          "path": "datasheets/fudan/FM25G02C.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25G02C_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              11,
+              18
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              29
+            ],
+            "commandsAndAddressing": [
+              11,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "badBlocksAndEcc": [
+              31,
+              32
+            ],
+            "timing": [
+              35,
+              36
+            ],
+            "eccProtectionLength": [
+              3,
+              32,
+              38,
+              42
+            ]
+          },
+          "pageCount": 43,
+          "version": "V1.0, 2024-09",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124826,14 +125929,23 @@
         "geometry.capacityBytes",
         "voltageMv.operatingRange",
         "maxClockHz",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "voltageMv.selected is unspecified; selection table confirms operating range only",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
+        "ECC protection length per segment: V1.0 p. 3 specifies 528 bytes and p. 32 Table 12 marks 512 main plus 16 spare bytes as protected. The ordering code on p. 38 specifies 520 bytes. Manufacturer clarification is required."
       ],
       "verifiedValues": {
         "bus": "SPI_NAND",
@@ -124843,14 +125955,215 @@
           "max": 3600
         },
         "maxClockHz": 88000000,
-        "eccTableEntry": "4bit"
+        "eccTableEntry": "4bit",
+        "idMatch.value": "A192",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "",
+                "CMP",
+                "INV",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "BRWD"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "WPS",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "ECCS2",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 64,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 2007,
+          "readWithEccDisabled": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "90",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 4,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "corrected 1 bit",
+            "010": "corrected 2 bits",
+            "011": "corrected 3 bits",
+            "100": "corrected 4 bits",
+            "101": "reserved",
+            "110": "reserved",
+            "111": "internal error"
+          }
+        },
+        "nandOob.layout": "Table 12 lists four 16-byte metadata groups at 800h-83Fh.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "sourceAttempts": [
+        {
+          "url": "https://eng.fmsh.com/nvm/FM25G02C_ds_eng.pdf",
+          "result": "The V1.0 revision history on p. 42 provides no correction for the two lengths. The selection table gives only the correction strength."
+        }
+      ],
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A192",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "wrap mode",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 88000000,
+        "blockEraseMaxMs": 16,
+        "pageReadMaxUs": 450,
+        "pageProgramMaxUs": 1400,
+        "resetMaxUs": 500,
+        "eccFeature": {
+          "readCommand": "0F90",
+          "writeCommand": "1F90",
+          "mask": "10"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "A192",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-fm25lg01b",
       "model": "FM25LG01B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "FM25LG01B",
+          "path": "datasheets/fudan/FM25LG01B.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25LG01B_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              11,
+              18
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              31
+            ],
+            "commandsAndAddressing": [
+              11,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "badBlocksAndEcc": [
+              33,
+              34
+            ],
+            "timing": [
+              37,
+              38
+            ]
+          },
+          "pageCount": 44,
+          "version": "V1.0, 2024-08",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124870,14 +126183,22 @@
         "voltageMv.operatingRange",
         "maxClockHz",
         "voltageMv.selectedValid",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "SPI_NAND",
         "geometry.capacityBytes": 134217728,
@@ -124887,14 +126208,211 @@
         },
         "maxClockHz": 88000000,
         "voltageMv.selectedValid": true,
-        "eccTableEntry": "8bit"
+        "eccTableEntry": "8bit",
+        "idMatch.value": "A1B1",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "",
+                "CMP",
+                "INV",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "BRWD"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "QE",
+                "",
+                "",
+                "",
+                "ECC_EN",
+                "WPS",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "ECCS2",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 128,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 1024,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 1003,
+          "readWithEccDisabled": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": false,
+          "correctableBits": 8,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "corrected 1 to 3 bits",
+            "010": "corrected 4 bits",
+            "011": "corrected 5 bits",
+            "100": "corrected 6 bits",
+            "101": "corrected 7 bits",
+            "110": "corrected 8 bits",
+            "111": "internal error"
+          },
+          "ratedSegmentBytes": 528
+        },
+        "nandOob.layout": "Four 16-byte metadata groups at 800h-83Fh. Internal ECC uses 840h-87Fh for parity when enabled.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A1B1",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "wrap mode",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 88000000,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 450,
+          "eccDisabled": 140
+        },
+        "pageProgramMaxUs": {
+          "eccEnabled": 800,
+          "eccDisabled": 700
+        },
+        "resetMaxUs": 500
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "A1B1",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-fm25lg02b",
       "model": "FM25LG02B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "FM25LG02B",
+          "path": "datasheets/fudan/FM25LG02B.pdf",
+          "url": "https://eng.fmsh.com/nvm/FM25LG02B_ds_eng.pdf",
+          "pages": {
+            "geometryAndSupply": [
+              3
+            ],
+            "readId": [
+              11,
+              18
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              31
+            ],
+            "commandsAndAddressing": [
+              11,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "badBlocksAndEcc": [
+              33,
+              34
+            ],
+            "timing": [
+              37,
+              38
+            ]
+          },
+          "pageCount": 44,
+          "version": "V1.0, 2024-08",
+          "versionPages": [
+            1
+          ]
+        },
         {
           "path": "datasheets/fudan/FMSH-SPI-NAND-web-table.pdf",
           "url": "https://www.fm-chips.com/spi-nand-flash.html",
@@ -124914,14 +126432,22 @@
         "voltageMv.operatingRange",
         "maxClockHz",
         "voltageMv.selectedValid",
-        "eccTableEntry"
+        "eccTableEntry",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "manufacturer",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "device ID, read-ID transaction and page size",
-        "status registers, commands and addressing",
-        "host clock and timeout policy",
-        "ECC codeword size and behavior, spare area, erase blocks and bad-block markers"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": "SPI_NAND",
         "geometry.capacityBytes": 268435456,
@@ -124931,7 +126457,157 @@
         },
         "maxClockHz": 88000000,
         "voltageMv.selectedValid": true,
-        "eccTableEntry": "8bit"
+        "eccTableEntry": "8bit",
+        "idMatch.value": "A1B2",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "Protection",
+              "readCommand": "0FA0",
+              "bits": [
+                "",
+                "CMP",
+                "INV",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "BRWD"
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Feature",
+              "readCommand": "0FB0",
+              "bits": [
+                "QE",
+                "",
+                "",
+                "",
+                "ECC_EN",
+                "WPS",
+                "OTP_EN",
+                "OTP_PRT"
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Status",
+              "readCommand": "0FC0",
+              "bits": [
+                "OIP",
+                "WEL",
+                "E_FAIL",
+                "P_FAIL",
+                "ECCS0",
+                "ECCS1",
+                "ECCS2",
+                ""
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "1FA0",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "1FB0",
+              "registers": [
+                1
+              ]
+            }
+          ]
+        },
+        "nandGeometry.oobBytes": 128,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocks": 2007,
+          "readWithEccDisabled": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": false,
+          "correctableBits": 8,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "corrected 1 to 3 bits",
+            "010": "corrected 4 bits",
+            "011": "corrected 5 bits",
+            "100": "corrected 6 bits",
+            "101": "corrected 7 bits",
+            "110": "corrected 8 bits",
+            "111": "internal error"
+          },
+          "ratedSegmentBytes": 528
+        },
+        "nandOob.layout": "Four 16-byte metadata groups at 800h-83Fh. Internal ECC uses 840h-87Fh for parity when enabled.",
+        "manufacturer": "FMSH",
+        "geometry.pageBytes": 2048
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "A1B2",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "columnHighNibble": "wrap mode",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "maxClockHz": 88000000,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 450,
+          "eccDisabled": 140
+        },
+        "pageProgramMaxUs": {
+          "eccEnabled": 800,
+          "eccDisabled": 700
+        },
+        "resetMaxUs": 500
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "A1B2",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
