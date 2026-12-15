@@ -1441,6 +1441,57 @@ class DatasheetReviewChecks(unittest.TestCase):
                     self.assertEqual(facts["maxTimeMs"]["pageProgram"], 2.5)
                     self.assertEqual(facts["read03Hz"], 30000000)
 
+    def test_sanyo_fw_early_ab_only_devices_and_revision_changes(self):
+        for model, code, flag in (("LE25FW106", "15", "ERSER"), ("LE25FW206M", "42", "ERSER"),
+                                  ("LE25FW406M", "07", ""), ("LE25FW806M", "26", "ERROR")):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["idMatch"], [])
+                self.assertEqual(record["verifiedValues"]["readId.byCommand"], {
+                    "AB": dict(dummyBytes=2, addressBytes=1, firstAtA0Zero="62" + code,
+                               firstAtA0One=code + "62", repeats=True)})
+                status = chip["statusRegisters"]
+                self.assertEqual(status["writeCommands"], [])
+                self.assertEqual(status["registers"][0]["editableMask"], "00")
+                self.assertEqual(status["registers"][0]["bits"][5], flag)
+                self.assertEqual(record["protocolFacts"]["reset"], "FF")
+        fw206 = self.reviews["LE25FW206M"]
+        self.assertEqual(fw206["identificationChange"]["previousCatalogValue"], "6226")
+        self.assertNotIn("geometry.capacityBytes", fw206["reviewedFields"])
+        self.assertEqual(fw206["geometryConflict"], dict(titleBytes=262144, readWrapBytes=524288))
+        self.assertEqual(fw206["status"], "fields-reviewed")
+        fw406 = self.reviews["LE25FW406M"]
+        self.assertEqual(fw406["status"], "fields-reviewed")
+        variants = fw406["modelVariantFacts"]
+        self.assertEqual(variants["1.1"]["facts"]["smallSectorBytes"], 2048)
+        self.assertEqual(variants["1.1"]["facts"]["sectorBytes"], 32768)
+        for rev, flag in (("1.9.2", "ERSER"), ("2.2", "ERROR")):
+            facts = variants[rev]["facts"]
+            self.assertEqual(facts["sectorBytes"], 65536)
+            self.assertNotIn("smallSectorErase", facts)
+            self.assertEqual(facts["statusBit5"], flag)
+        fw806 = self.reviews["LE25FW806M"]["modelVariantFacts"]["1.0"]["facts"]
+        self.assertEqual(fw806["maxChipEraseMs"], 10000)
+        self.assertEqual(fw806["typicalErrorThresholdMs"]["chipErase"], 20000)
+
+    def test_sanyo_w81_qe_conflicting_id_is_not_a_catalog_match(self):
+        record = self.reviews["LE25W81"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(self.chips["LE25W81"]["idMatch"], [])
+        status = self.chips["LE25W81"]["statusRegisters"]
+        self.assertEqual((status["source"], status["protocol"]), ("Datasheet", "datasheet-only"))
+        self.assertEqual(status["writeCommands"], [])
+        register, = status["registers"]
+        self.assertEqual((register["readCommand"], register["bits"]), ("05", [""] * 8))
+        self.assertEqual((register["readOnlyMask"], register["editableMask"]), ("FF", "00"))
+        for field in ("geometry.capacityBytes", "geometry.pageBytes", "voltageMv.operatingRange", "readId.command"):
+            self.assertNotIn(field, record["verifiedValues"])
+        facts = record["modelVariantFacts"]["LE25W81QE"]["facts"]
+        self.assertEqual((facts["capacityBytes"], facts["pageBytes"], facts["readStatus"]), (1048576, 256, "05"))
+        self.assertEqual((facts["identificationText9F"], facts["table6Device"]), ("6226", "27"))
+        self.assertEqual((facts["addressOneNoteAB"], facts["addressOneTextAB"]), ("27", "26"))
+        self.assertEqual([doc["pages"]["identification"] for doc in record["documents"]], [[4, 13], [5, 14]])
+
     def test_sanyo_fw_page_rewrite_and_small_sector_limits(self):
         for model, response, chip_ms in (("LE25FW203A", "621600", 3000), ("LE25FW403A", "621100", 5000)):
             with self.subTest(model=model):
