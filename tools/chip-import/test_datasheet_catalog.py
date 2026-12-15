@@ -609,6 +609,47 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_fmsh_nand_features_geometry_and_timing(self):
+        for model, ident, blocks, spare, strength, enabled, address, segment, program_us in (
+            ("FM25S01", "A1A1", 1024, 128, 1, True, "B0", 512, 900),
+            ("FM25S01A", "A1E4", 1024, 64, 1, True, "B0", 512, 900),
+            ("FM25G01B", "A1D1", 1024, 128, 8, False, "B0", 528, 800),
+            ("FM25G02", "A1F2", 2048, 64, 4, True, "90", 520, 1000),
+            ("FM25G02B", "A1D2", 2048, 128, 8, False, "B0", 528, 800),
+            ("FM25G02C", "A192", 2048, 64, 4, True, "90", None, 1400),
+            ("FM25LG01B", "A1B1", 1024, 128, 8, False, "B0", 528, 800),
+            ("FM25LG02B", "A1B2", 2048, 128, 8, False, "B0", 528, 800),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                values, facts = record["verifiedValues"], record["protocolFacts"]
+                self.assertEqual(record["documents"][0]["url"], f"https://eng.fmsh.com/nvm/{model}_ds_eng.pdf")
+                self.assertEqual(record["status"], "reviewed" if segment else "fields-reviewed")
+                self.assertEqual(chip["idMatch"], [dict(value=ident, mask="FFFF")])
+                self.assertEqual(facts["readId"], dict(opcode="9F", addressBytes=0, dummyBytes=1,
+                                                       responseHex=ident, responseLength=2))
+                self.assertEqual(chip["geometry"], dict(capacityBytes=blocks * 131072, pageBytes=2048))
+                self.assertEqual((values["nandGeometry.blocksPerDevice"], values["nandGeometry.oobBytes"]),
+                                 (blocks, spare))
+                self.assertEqual(values["nandBadBlockMark"]["pageIndices"], [0, 1] if strength == 1 else [0])
+                status = chip["statusRegisters"]
+                self.assertEqual(status["source"], "Datasheet")
+                self.assertEqual([w["command"] for w in status["writeCommands"]], ["1FA0", "1FB0"])
+                protection, feature, state = status["registers"]
+                self.assertEqual(protection["bits"][6], "BP3" if strength == 1 else "")
+                self.assertEqual(state["bits"][6], "" if strength == 1 else "ECCS2")
+                self.assertEqual(feature["bits"][4], {1: "ECC_E", 4: "", 8: "ECC_EN"}[strength])
+                ecc = values["nandEcc.status"]
+                self.assertEqual((ecc["correctableBits"], ecc["defaultEnabled"], ecc["enabledFeatureAddress"],
+                                  ecc.get("ratedSegmentBytes")), (strength, enabled, address, segment))
+                if address == "90":
+                    self.assertEqual(facts["eccFeature"]["readCommand"], "0F90")
+                timing = facts["pageProgramMaxUs"]
+                self.assertEqual(timing, dict(eccEnabled=program_us, eccDisabled=700) if strength == 8 else program_us)
+        conflict = self.reviews["FM25G02C"]["remainingFields"][0]
+        for length in ("520", "528"):
+            self.assertIn(length, conflict)
+
     def test_amd_byte_programming_and_speed_grades(self):
         for model in ("Am29F002(N)BB", "Am29F002(N)BT", "Am29F010", "Am29F010A/B", "Am29F016D", "Am29F040",
                       "Am29F040B", "Am29F080", "Am29F080B", "Am29LV001BB", "Am29LV001BT",

@@ -4,6 +4,15 @@ using FlashProgrammer.Core.Programmers;
 
 namespace FlashProgrammer.SelfTest;
 
+internal static class SpiNandTestChip
+{
+    private const string Key = "winbond-w25n01gvzeig";
+
+    public static ChipEntry Get(ChipCatalog catalog) => catalog.Chips.Single(chip => chip.Key == Key);
+    public static JsonNode Get(JsonObject root)
+        => root["chips"]!.AsArray().Single(chip => chip!["key"]!.GetValue<string>() == Key)!;
+}
+
 internal static class SpiNandReadChecks
 {
     public static async Task RunAsync()
@@ -14,7 +23,7 @@ internal static class SpiNandReadChecks
         {
             string path = Path.Combine(directory, "chips.json");
             ChipCatalog catalog = Load(path);
-            ChipEntry chip = catalog.Chips.Single(entry => entry.Bus == "SPI_NAND");
+            ChipEntry chip = SpiNandTestChip.Get(catalog);
             SpiNandReadProfile profile = SpiNandReadProfile.FromCatalog(catalog, chip);
             Check(profile.CapacityBytes == 128L << 20 && profile.PageBytes == 2048 && profile.ClockIndex == 6 &&
                 profile.ActualClockHz == 937500 && profile.Protocol.PageReadTimeoutMs == 100,
@@ -36,15 +45,15 @@ internal static class SpiNandReadChecks
     {
         foreach (Action<JsonObject> mutate in new Action<JsonObject>[]
         {
-            root => { Nand(root)["idMatch"]![0]!["mask"] = "FFFF00"; Nand(root)["idMatch"]![0]!["value"] = "EFAA00"; },
-            root => Nand(root)["idMatch"]![0]!["value"] = "EFAA22",
+            root => { SpiNandTestChip.Get(root)["idMatch"]![0]!["mask"] = "FFFF00"; SpiNandTestChip.Get(root)["idMatch"]![0]!["value"] = "EFAA00"; },
+            root => SpiNandTestChip.Get(root)["idMatch"]![0]!["value"] = "EFAA22",
             root => Parameters(root)["rowAddressBytes"] = 2,
             root => Parameters(root)["readCacheOpcode"] = "0B",
         })
         {
             ChipCatalog changed = Load(path, mutate);
             Expect<NotSupportedException>(() => SpiNandReadProfile.FromCatalog(changed,
-                changed.Chips.Single(chip => chip.Bus == "SPI_NAND")));
+                SpiNandTestChip.Get(changed)));
         }
         ChipCatalog noDummy = Load(path, root =>
         {
@@ -53,17 +62,17 @@ internal static class SpiNandReadChecks
             readId["dummyBytes"] = 0;
         });
         Expect<NotSupportedException>(() => SpiNandReadProfile.FromCatalog(noDummy,
-            noDummy.Chips.Single(chip => chip.Bus == "SPI_NAND")));
+            SpiNandTestChip.Get(noDummy)));
         ChipCatalog wrongGeometry = Load(path, root =>
         {
-            Nand(root)["geometry"]!["capacityBytes"] = 64L << 20;
-            Nand(root)["geometry"]!["blocksPerDie"] = 512;
+            SpiNandTestChip.Get(root)["geometry"]!["capacityBytes"] = 64L << 20;
+            SpiNandTestChip.Get(root)["geometry"]!["blocksPerDie"] = 512;
         });
         Expect<NotSupportedException>(() => SpiNandReadProfile.FromCatalog(wrongGeometry,
-            wrongGeometry.Chips.Single(chip => chip.Bus == "SPI_NAND")));
+            SpiNandTestChip.Get(wrongGeometry)));
         ChipCatalog snapshot = Load(path);
         File.Delete(path);
-        _ = SpiNandReadProfile.FromCatalog(snapshot, snapshot.Chips.Single(chip => chip.Bus == "SPI_NAND"));
+        _ = SpiNandReadProfile.FromCatalog(snapshot, SpiNandTestChip.Get(snapshot));
     }
 
     private static async Task CheckFramingAndPagesAsync(SpiNandReadProfile profile)
@@ -165,8 +174,8 @@ internal static class SpiNandReadChecks
         SpiNandReadException io = await ExpectAsync<SpiNandReadException>(() =>
             SpiNandReader.ReadMainAsync(profile, 0, 4096, partial, nativeFailure));
         Check(io.BytesWritten == 2048 && io.FailingPage == 1 && partial.Length == 2048, "transfer failure retains the completed prefix");
-        ChipCatalog quick = Load(path, root => Nand(root)["timeoutsMs"]!["pageRead"] = 2);
-        SpiNandReadProfile quickProfile = SpiNandReadProfile.FromCatalog(quick, quick.Chips.Single(chip => chip.Bus == "SPI_NAND"));
+        ChipCatalog quick = Load(path, root => SpiNandTestChip.Get(root)["timeoutsMs"]!["pageRead"] = 2);
+        SpiNandReadProfile quickProfile = SpiNandReadProfile.FromCatalog(quick, SpiNandTestChip.Get(quick));
         var busy = new Simulation { StuckBusyAfterPage = true };
         using var blank = new MemoryStream();
         SpiNandReadException timeout = await ExpectAsync<SpiNandReadException>(() =>
@@ -205,7 +214,6 @@ internal static class SpiNandReadChecks
         return ChipCatalog.Load(path);
     }
 
-    private static JsonNode Nand(JsonObject root) => root["chips"]!.AsArray().Single(chip => chip!["bus"]!.GetValue<string>() == "SPI_NAND")!;
     private static JsonNode Parameters(JsonObject root) => root["protocolProfiles"]!["nand-111-buffer"]!["parameters"]!;
     private static byte[] Expected(long address, int count) => Enumerable.Range(0, count).Select(i => DataByte(address + i)).ToArray();
     private static byte DataByte(long address) => (byte)((address / 2048 * 7 + address % 2048) & 255);

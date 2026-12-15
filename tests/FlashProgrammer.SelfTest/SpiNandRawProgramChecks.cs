@@ -12,7 +12,7 @@ internal static class SpiNandRawProgramChecks
     public static async Task RunAsync()
     {
         ChipCatalog catalog = ChipCatalog.Load(Path.Combine(AppContext.BaseDirectory, "chips.json"));
-        ChipEntry chip = catalog.Chips.Single(item => item.Bus == "SPI_NAND");
+        ChipEntry chip = SpiNandTestChip.Get(catalog);
         SpiNandProgramProfile profile = SpiNandProgramProfile.FromCatalog(catalog, chip);
 
         var sim = new RawNandFake();

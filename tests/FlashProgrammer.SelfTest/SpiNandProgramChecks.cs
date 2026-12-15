@@ -19,18 +19,18 @@ internal static class SpiNandProgramChecks
             string path = Path.Combine(directory, "chips.json");
             ChipCatalog catalog = Load(path);
             SpiNandProgramProfile profile = Profile(catalog);
-            Expect<ArgumentException>(() => SpiNandProgramProfile.FromCatalog(Load(path), catalog.Chips.Single(c => c.Bus == "SPI_NAND")));
+            Expect<ArgumentException>(() => SpiNandProgramProfile.FromCatalog(Load(path), SpiNandTestChip.Get(catalog)));
             foreach (Action<JsonObject> mutate in new Action<JsonObject>[]
             {
-                root => Nand(root)["nand"]!.AsObject().Remove("programming"),
-                root => Nand(root)["nand"]!["badBlocks"]!["lut"]!["dummyBytes"] = 0,
-                root => Nand(root)["nand"]!["ecc"]!["strengthBits"] = 4,
-                root => Nand(root)["idMatch"]![0]!["value"] = "EFAA22"
+                root => SpiNandTestChip.Get(root)["nand"]!.AsObject().Remove("programming"),
+                root => SpiNandTestChip.Get(root)["nand"]!["badBlocks"]!["lut"]!["dummyBytes"] = 0,
+                root => SpiNandTestChip.Get(root)["nand"]!["ecc"]!["strengthBits"] = 4,
+                root => SpiNandTestChip.Get(root)["idMatch"]![0]!["value"] = "EFAA22"
             }) Expect<NotSupportedException>(() => Profile(Load(path, mutate)));
             Expect<InvalidDataException>(() => Load(path, root =>
-                Nand(root)["nand"]!["badBlocks"]!["markers"]![1]!["length"] = 1));
+                SpiNandTestChip.Get(root)["nand"]!["badBlocks"]!["markers"]![1]!["length"] = 1));
             Expect<InvalidDataException>(() => Load(path, root =>
-                Nand(root)["nand"]!["programming"]!["lutUnusedEntry"] = "FFFFFFFF"));
+                SpiNandTestChip.Get(root)["nand"]!["programming"]!["lutUnusedEntry"] = "FFFFFFFF"));
 
             await CheckMapAndPlansAsync(profile, path);
             await CheckProgramEraseAndReadChecksAsync(profile);
@@ -229,7 +229,7 @@ internal static class SpiNandProgramChecks
         Expect<InvalidOperationException>(() => SpiNandOperationPlan.CreateErase(profile, loaded, "other", Target, 0, profile.BlockBytes, true));
         Expect<InvalidOperationException>(() => SpiNandOperationPlan.CreateErase(profile, loaded, Binding, "other", 0, profile.BlockBytes, true));
         Expect<InvalidOperationException>(() => SpiNandOperationPlan.CreateErase(Profile(Load(path, root =>
-            Nand(root)["clockHz"] = 2_000_000)), loaded, Binding, Target, 0, profile.BlockBytes, true));
+            SpiNandTestChip.Get(root)["clockHz"] = 2_000_000)), loaded, Binding, Target, 0, profile.BlockBytes, true));
         Expect<InvalidOperationException>(() => SpiNandOperationPlan.CreateErase(profile, loaded, Binding, Target, profile.BlockBytes, profile.BlockBytes, true));
         Expect<InvalidOperationException>(() => SpiNandOperationPlan.CreateErase(profile, loaded, Binding, Target, 0, profile.BlockBytes, false));
         Expect<ArgumentOutOfRangeException>(() => SpiNandOperationPlan.CreateErase(profile, loaded, Binding, Target, 2048, profile.BlockBytes, true));
@@ -328,7 +328,7 @@ internal static class SpiNandProgramChecks
             await ExpectAsync<InvalidOperationException>(() => SpiNandProgrammer.ProgramAsync(plan, image, 0, Binding, Target, sim));
             Check(sim.Calls.Count == calls, "a failed plan cannot repeat its destructive operation");
         }
-        SpiNandProgramProfile fastTimeout = Profile(Load(path, root => Nand(root)["geometry"]!["eraseTypes"]![0]!["timeoutMs"] = 2));
+        SpiNandProgramProfile fastTimeout = Profile(Load(path, root => SpiNandTestChip.Get(root)["geometry"]!["eraseTypes"]![0]!["timeoutMs"] = 2));
         var busy = new Simulation();
         SpiNandBadBlockMap busyMap = await CaptureAsync(fastTimeout, busy);
         busy.Fault = "busy";
@@ -354,9 +354,8 @@ internal static class SpiNandProgramChecks
         => SpiNandProgrammer.CaptureBadBlockMapAsync(profile, Binding, Target, true, sim);
     private static string Digest(byte[] data) => Convert.ToHexString(SHA256.HashData(data));
     private static int Row(byte[] output) => output[1] << 16 | output[2] << 8 | output[3];
-    private static JsonNode Nand(JsonObject root) => root["chips"]!.AsArray().Single(chip => chip!["bus"]!.GetValue<string>() == "SPI_NAND")!;
     private static SpiNandProgramProfile Profile(ChipCatalog catalog)
-        => SpiNandProgramProfile.FromCatalog(catalog, catalog.Chips.Single(chip => chip.Bus == "SPI_NAND"));
+        => SpiNandProgramProfile.FromCatalog(catalog, SpiNandTestChip.Get(catalog));
     private static ChipCatalog Load(string path, Action<JsonObject>? mutate = null)
     {
         JsonObject root = JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "chips.json")))!.AsObject();
