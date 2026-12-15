@@ -192133,7 +192133,7 @@
     {
       "key": "spi-nor-xm25qh64a",
       "model": "XM25QH64A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "qh64a",
@@ -192144,19 +192144,106 @@
           "revision": "Rev. J",
           "issueDate": "2018-08-06",
           "pageCount": 75,
+          "pages": {
+            "overview": 1,
+            "organization": [
+              6,
+              7
+            ],
+            "addressRange": 11,
+            "instructionSet": [
+              14,
+              15,
+              16
+            ],
+            "status": [
+              23,
+              24,
+              26,
+              28,
+              29,
+              39
+            ],
+            "program": [
+              40,
+              41
+            ],
+            "suspendResume": [
+              43,
+              44
+            ],
+            "erase": [
+              47,
+              48,
+              49,
+              50
+            ],
+            "otp": 56,
+            "sfdp": 58,
+            "uniqueId": 64,
+            "timing": [
+              67,
+              68
+            ],
+            "ordering": 74
+          },
+          "pageNumbering": "one-based PDF pages",
+          "model": "XM25QH64A",
+          "version": "Rev. J, Issue Date: 2018/08/06",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "XM25QH64A",
+          "path": "datasheets/xmc/Unique-ID.pdf",
+          "url": "https://www.xmcwh.com/uploads/511/Unique%20ID.pdf",
           "pages": [
-            1,
-            14,
-            15,
-            16,
-            23,
-            24,
-            26,
-            28,
-            29,
-            39
+            1
           ],
-          "pageNumbering": "one-based PDF pages"
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2017/03/30",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Unique ID"
+        },
+        {
+          "model": "XM25QH64A",
+          "path": "datasheets/xmc/Quad-Mode-Default-Setting.pdf",
+          "url": "https://www.xmcwh.com/uploads/509/Quad%20Mode%20Default%20Setting.pdf",
+          "pages": [
+            1
+          ],
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2018/08/09",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Quad mode default setting"
+        },
+        {
+          "model": "XM25QH64A",
+          "path": "datasheets/xmc/Sector-Disturb.pdf",
+          "url": "https://www.xmcwh.com/uploads/431/Sector%20Disturb.pdf",
+          "pages": [
+            1
+          ],
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2018/08/09",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Sector cycling disturbance"
         }
       ],
       "reviewedFields": [
@@ -192171,15 +192258,16 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "uniqueId",
+        "quadRead",
+        "sectorCyclingAdvisory",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "host support for mode-specific status writes",
-        "physical package selection",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "minimumProgramBytes": {
           "value": 1,
@@ -192447,14 +192535,22 @@
         "geometry.capacityBytes": {
           "value": 8388608,
           "pages": [
-            1
-          ]
+            1,
+            6,
+            7,
+            11
+          ],
+          "document": "qh64a"
         },
         "geometry.pageBytes": {
           "value": 256,
           "pages": [
-            1
-          ]
+            1,
+            6,
+            7,
+            11
+          ],
+          "document": "qh64a"
         },
         "voltageOperatingRangeMv": {
           "value": {
@@ -192465,7 +192561,158 @@
             1
           ]
         },
-        "idMatch.value": "207017"
+        "idMatch.value": "207017",
+        "uniqueId": {
+          "document": "datasheets/xmc/Unique-ID.pdf",
+          "pages": [
+            1
+          ],
+          "value": {
+            "command": "5A",
+            "addressHex": "000080",
+            "dummyBytes": 1,
+            "dataBytes": 12
+          }
+        },
+        "quadRead": {
+          "document": "datasheets/xmc/Quad-Mode-Default-Setting.pdf",
+          "pages": [
+            1
+          ],
+          "value": {
+            "command": "EB",
+            "hasQeBit": false
+          }
+        },
+        "sectorCyclingAdvisory": {
+          "document": "datasheets/xmc/Sector-Disturb.pdf",
+          "pages": [
+            1
+          ],
+          "value": "Over 300,000 aggregate sector cycles within a block may disturb other sectors. XMC recommends separate blocks for frequently and rarely cycled sectors. This is not a per-sector endurance rating."
+        },
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR"
+      },
+      "documentDiscrepancies": [
+        {
+          "document": "qh64a",
+          "pages": [
+            15,
+            49,
+            50
+          ],
+          "text": "Table 5D lists an address and data for C7h/60h. The dedicated SPI sequence requires CS# high immediately after bit 8 and Figure 31 shows only eight clocks. No address or data follows the opcode."
+        }
+      ],
+      "hostSelectionNote": "The 468750 Hz preset is below the normal read limit. Supply and package are unspecified. No array profile or operation timeouts are assigned. Mode-specific register writes remain disabled.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "lastAddress": "7FFFFF",
+        "pageCount": 32768,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "dualIoRead": "BB",
+        "dualIoDummyCycles": 4,
+        "quadIoRead": "EB",
+        "hasQeBit": false,
+        "quadIoDummyClocksBySr3Bits5To4": {
+          "00": 6,
+          "01": 4,
+          "10": 8,
+          "11": 10
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "chipEraseAddressBytes": 0,
+        "chipEraseRequires": "BP3:0 and EBL all clear",
+        "suspend": "B0",
+        "resume": "30",
+        "chipEraseSuspend": false,
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "uniqueIdRead": "5A",
+        "uniqueIdAddress": "000080",
+        "uniqueIdDummyBytes": 1,
+        "uniqueIdBits": 96,
+        "sfdp": "5A",
+        "otp": {
+          "address": "7FF000",
+          "bytes": 512,
+          "enter": "3A",
+          "exit": "04"
+        },
+        "resetOpcodes": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "duringWrite": 28,
+          "otherwise": 0
+        },
+        "maxNormalReadHz": 50000000,
+        "maxFastReadHz": 104000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 700,
+          "blockErase32K": 1000,
+          "blockErase64K": 2000,
+          "chipErase": 100000
+        },
+        "orderingOptions": {
+          "packages": {
+            "H": "SOP 208 mil 8L",
+            "W": "WSON 5x6 8L",
+            "B": "TFBGA 6x8 24 ball"
+          },
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "greenCode": "G",
+          "packingCodes": [
+            "T",
+            "R"
+          ],
+          "specialOption": "UID suffix starting at 01"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "207017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -192699,7 +192946,7 @@
     {
       "key": "spi-nor-xm25qh128a",
       "model": "XM25QH128A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "qh128a",
@@ -192710,19 +192957,106 @@
           "revision": "Rev. H",
           "issueDate": "2018-08-06",
           "pageCount": 78,
+          "pages": {
+            "overview": 1,
+            "organization": [
+              6,
+              7
+            ],
+            "addressRange": 14,
+            "instructionSet": [
+              17,
+              18,
+              19
+            ],
+            "status": [
+              26,
+              27,
+              29,
+              31,
+              32,
+              42
+            ],
+            "program": [
+              43,
+              44
+            ],
+            "suspendResume": [
+              46,
+              47
+            ],
+            "erase": [
+              50,
+              51,
+              52,
+              53
+            ],
+            "otp": 59,
+            "sfdp": 61,
+            "uniqueId": 67,
+            "timing": [
+              70,
+              71
+            ],
+            "ordering": 77
+          },
+          "pageNumbering": "one-based PDF pages",
+          "model": "XM25QH128A",
+          "version": "Rev. H, Issue Date: 2018/08/06",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "XM25QH128A",
+          "path": "datasheets/xmc/Unique-ID.pdf",
+          "url": "https://www.xmcwh.com/uploads/511/Unique%20ID.pdf",
           "pages": [
-            1,
-            17,
-            18,
-            19,
-            26,
-            27,
-            29,
-            31,
-            32,
-            42
+            1
           ],
-          "pageNumbering": "one-based PDF pages"
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2017/03/30",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Unique ID"
+        },
+        {
+          "model": "XM25QH128A",
+          "path": "datasheets/xmc/Quad-Mode-Default-Setting.pdf",
+          "url": "https://www.xmcwh.com/uploads/509/Quad%20Mode%20Default%20Setting.pdf",
+          "pages": [
+            1
+          ],
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2018/08/09",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Quad mode default setting"
+        },
+        {
+          "model": "XM25QH128A",
+          "path": "datasheets/xmc/Sector-Disturb.pdf",
+          "url": "https://www.xmcwh.com/uploads/431/Sector%20Disturb.pdf",
+          "pages": [
+            1
+          ],
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2018/08/09",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Sector cycling disturbance"
         }
       ],
       "reviewedFields": [
@@ -192737,15 +193071,16 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
-        "idMatch.value"
+        "idMatch.value",
+        "uniqueId",
+        "quadRead",
+        "sectorCyclingAdvisory",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "selected supply operating point",
-        "host clock, transfer and timeout policy",
-        "host support for mode-specific status writes",
-        "physical package selection",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "minimumProgramBytes": {
           "value": 1,
@@ -193013,14 +193348,22 @@
         "geometry.capacityBytes": {
           "value": 16777216,
           "pages": [
-            1
-          ]
+            1,
+            6,
+            7,
+            14
+          ],
+          "document": "qh128a"
         },
         "geometry.pageBytes": {
           "value": 256,
           "pages": [
-            1
-          ]
+            1,
+            6,
+            7,
+            14
+          ],
+          "document": "qh128a"
         },
         "voltageOperatingRangeMv": {
           "value": {
@@ -193031,7 +193374,184 @@
             1
           ]
         },
-        "idMatch.value": "207018"
+        "idMatch.value": "207018",
+        "uniqueId": {
+          "document": "datasheets/xmc/Unique-ID.pdf",
+          "pages": [
+            1
+          ],
+          "value": {
+            "command": "5A",
+            "addressHex": "000080",
+            "dummyBytes": 1,
+            "dataBytes": 12
+          }
+        },
+        "quadRead": {
+          "document": "datasheets/xmc/Quad-Mode-Default-Setting.pdf",
+          "pages": [
+            1
+          ],
+          "value": {
+            "command": "EB",
+            "hasQeBit": false
+          }
+        },
+        "sectorCyclingAdvisory": {
+          "document": "datasheets/xmc/Sector-Disturb.pdf",
+          "pages": [
+            1
+          ],
+          "value": "Over 300,000 aggregate sector cycles within a block may disturb other sectors. XMC recommends separate blocks for frequently and rarely cycled sectors. This is not a per-sector endurance rating."
+        },
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR"
+      },
+      "documentDiscrepancies": [
+        {
+          "document": "qh128a",
+          "pages": [
+            18,
+            52,
+            53
+          ],
+          "text": "Table 5D lists an address and data for C7h/60h. The dedicated SPI sequence requires CS# high immediately after bit 8 and Figure 31 shows only eight clocks. No address or data follows the opcode."
+        },
+        {
+          "document": "qh128a",
+          "pages": [
+            1,
+            6,
+            7,
+            14
+          ],
+          "text": "The cover says 65,535 pages. The organization table gives 65,536 pages, consistent with the inclusive 000000h–FFFFFFh range and 16,777,216 / 256."
+        }
+      ],
+      "hostSelectionNote": "The 468750 Hz preset is below the normal read limit. Supply and package are unspecified. No array profile or operation timeouts are assigned. Mode-specific register writes remain disabled.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "lastAddress": "FFFFFF",
+        "pageCount": 65536,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "dualOutput": "3B",
+        "quadOutput": "6B",
+        "dualIoRead": "BB",
+        "dualIoDummyCycles": 4,
+        "quadIoRead": "EB",
+        "hasQeBit": false,
+        "quadIoDummyClocksBySr3Bits5To4": {
+          "00": 6,
+          "01": 4,
+          "10": 8,
+          "11": 10
+        },
+        "enterQpi": "38",
+        "exitQpi": "FF",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusWriteEnable": "50",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockErase32K": "52",
+        "blockErase64K": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "chipEraseAddressBytes": 0,
+        "chipEraseRequires": "BP3:0 and EBL all clear",
+        "suspend": "B0",
+        "resume": "30",
+        "chipEraseSuspend": false,
+        "powerDown": "B9",
+        "releasePowerDown": "AB",
+        "jedecIdCommand": "9F",
+        "uniqueIdRead": "5A",
+        "uniqueIdAddress": "000080",
+        "uniqueIdDummyBytes": 1,
+        "uniqueIdBits": 96,
+        "sfdp": "5A",
+        "otp": {
+          "address": "FFF000",
+          "bytes": 512,
+          "enter": "3A",
+          "exit": "04"
+        },
+        "resetOpcodes": [
+          "66",
+          "99"
+        ],
+        "resetLatencyUs": {
+          "duringWrite": 28,
+          "otherwise": 0
+        },
+        "maxNormalReadHz": 50000000,
+        "maxFastReadHz": 104000000,
+        "maxTimeMs": {
+          "writeStatus": 50,
+          "pageProgram": 3,
+          "sectorErase": 700,
+          "blockErase32K": 1000,
+          "blockErase64K": 2000,
+          "chipErase": 200000
+        },
+        "orderingOptions": {
+          "packages": {
+            "H": "SOP 208 mil 8L",
+            "W": "WSON 5x6 8L",
+            "B": "TFBGA 6x8 24 ball"
+          },
+          "temperatureC": {
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "greenCode": "G",
+          "packingCodes": [
+            "T",
+            "R"
+          ],
+          "specialOption": "UID suffix starting at 01"
+        },
+        "quadIoClockByVcc": [
+          {
+            "rangeMv": [
+              2700,
+              3000
+            ],
+            "maxHz": 80000000
+          },
+          {
+            "rangeMv": [
+              3000,
+              3600
+            ],
+            "maxHz": 104000000
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "207018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -196780,28 +197300,103 @@
     {
       "key": "spi-nor-xm25qu64a",
       "model": "XM25QU64A",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "XM25QU64C",
-          "path": "datasheets/xmc/XM25QU64C_Ver1.9.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QU64C_Ver1.9.pdf",
-          "version": "XM25QU64C_Ver1.9",
-          "pageCount": 102,
+          "model": "XM25QU64A",
+          "path": "datasheets/xmc/Unique-ID.pdf",
+          "url": "https://www.xmcwh.com/uploads/511/Unique%20ID.pdf",
           "pages": [
             1
           ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2017/03/30",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Unique ID"
+        },
+        {
+          "model": "XM25QU64A",
+          "path": "datasheets/xmc/Quad-Mode-Default-Setting.pdf",
+          "url": "https://www.xmcwh.com/uploads/509/Quad%20Mode%20Default%20Setting.pdf",
+          "pages": [
+            1
+          ],
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2018/08/09",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Quad mode default setting"
+        },
+        {
+          "model": "XM25QU64A",
+          "path": "datasheets/xmc/Sector-Disturb.pdf",
+          "url": "https://www.xmcwh.com/uploads/431/Sector%20Disturb.pdf",
+          "pages": [
+            1
+          ],
+          "pageCount": 2,
+          "version": "Rev. A, Issue Date: 2018/08/09",
+          "versionPages": [
+            1,
+            2
+          ],
+          "documentType": "application note",
+          "publisher": "XMC",
+          "title": "Sector cycling disturbance"
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "uniqueId",
+        "quadRead",
+        "sectorCyclingAdvisory"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
+        "XM25QU64A device datasheet, operating range and selected supply, package options and timing limits",
+        "JEDEC ID, capacity, page size, addressing, program and erase commands",
+        "Status register layout and writes beyond the documented absence of QE. The imported default mapping is not manufacturer evidence."
+      ],
+      "verifiedValues": {
+        "uniqueId": {
+          "document": "datasheets/xmc/Unique-ID.pdf",
+          "pages": [
+            1
+          ],
+          "value": {
+            "command": "5A",
+            "addressHex": "000080",
+            "dummyBytes": 1,
+            "dataBytes": 12
+          }
+        },
+        "quadRead": {
+          "document": "datasheets/xmc/Quad-Mode-Default-Setting.pdf",
+          "pages": [
+            1
+          ],
+          "value": {
+            "command": "EB",
+            "hasQeBit": false
+          }
+        },
+        "sectorCyclingAdvisory": {
+          "document": "datasheets/xmc/Sector-Disturb.pdf",
+          "pages": [
+            1
+          ],
+          "value": "Over 300,000 aggregate sector cycles within a block may disturb other sectors. XMC recommends separate blocks for frequently and rarely cycled sectors. This is not a per-sector endurance rating."
+        }
+      },
+      "sourceAttempts": [
+        "XMC application notes identify XM25QU64A directly. The XM25QU64C manual is for another revision and cannot confirm the catalog ID 203817 or 1.8 V setting. Excluded: https://www.xmcwh.com/uploads/2026-11-12/XM25QU64C_Ver1.9.pdf"
       ]
     },
     {
