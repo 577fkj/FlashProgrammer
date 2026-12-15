@@ -196280,7 +196280,7 @@
     {
       "key": "i2c-eeprom-at24rf08c",
       "model": "AT24RF08C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24RF08C",
@@ -196289,7 +196289,13 @@
           "version": "1072E–09/99",
           "pageCount": 21,
           "pages": [
-            1
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            18
           ]
         }
       ],
@@ -196297,14 +196303,13 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1024,
@@ -196336,9 +196341,31 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 1 B2 B1 R/W",
+        "bankAddressBits": 2,
+        "pinAddressBits": 0,
+        "maxClockHz": 100000,
+        "wordAddressFormat": "B0 P2 P1 P0 A3 A2 A1 A0",
+        "readControlByte": "1010 1 X X 1",
+        "sequentialReadBoundaryBytes": 128,
+        "writeCycleMaxMs": 10,
+        "pageWriteBytes": 16,
+        "wpHighProtectedBytes": 1024,
+        "accessProtectionAddress7Bit": 92,
+        "serialRestrictions": "PROT low resets the port. B2 and B1 are latched on writes only. Reads wrap within each 128-byte block. RF activity and block permissions can restrict serial access.",
+        "baseAddress7Bit": 84
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c01-no-addr",
@@ -196743,7 +196770,7 @@
     {
       "key": "i2c-eeprom-pcf8582a",
       "model": "PCF8582A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Philips-1990-Memories",
@@ -196754,7 +196781,9 @@
           "pages": [
             166,
             168,
+            169,
             170,
+            171,
             173,
             174,
             175
@@ -196770,14 +196799,13 @@
         "maximumWriteTransferBytes",
         "deviceAddress",
         "geometry.pageBytes",
-        "programmingRequirements"
+        "programmingRequirements",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not assigned",
-        "full package/temperature ordering variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: PCF8582A programming requires the external PTC clock or RC timing circuit. Read is available without the programming clock. Maximum two data bytes per write; generic 24C programming assumptions are insufficient."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -196870,7 +196898,8 @@
             174,
             175
           ]
-        }
+        },
+        "manufacturer": "Philips"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
@@ -196878,13 +196907,31 @@
         "readDataOrder": "MSB first",
         "acknowledgePolling": true,
         "writeInitiation": "STOP condition",
-        "maximumWriteTransferBytes": 2
+        "maximumWriteTransferBytes": 2,
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "documentStage": "Development data",
+        "protocolDiagramWriteTimeMs": {
+          "oneByte": 30,
+          "twoBytes": 60
+        },
+        "programTiming": "PTC requires a programming clock or RC network. Diagram times are approximate.",
+        "baseAddress7Bit": 80
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-pcf8582c",
       "model": "PCF8582C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Philips-1990-Memories",
@@ -196895,6 +196942,7 @@
           "pages": [
             176,
             178,
+            179,
             180,
             181,
             183,
@@ -196911,17 +196959,14 @@
         "writeUnitBytes",
         "maximumWriteTransferBytes",
         "deviceAddress",
-        "programmingRequirements"
+        "programmingRequirements",
+        "manufacturer",
+        "geometry.pageBytes",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not assigned",
-        "full package/temperature ordering variant",
-        "voltageMv.selected: unspecified (0), retained",
-        "geometry.pageBytes=8: 1989 unsuffixed PCF8582C document permits maximum two write bytes; later PCF8582C-2 identity not assigned",
-        "write-cycle timing: PDFp180 describes 30/60ms while PDFp186-187 specify internal 5-25ms; timing not normalized",
-        "transfer profile, addressing and timeout policy",
-        "execution: The 1989 unsuffixed PCF8582C specification permits at most two data bytes per write. Do not apply an eight-byte page from PCF8582C-2 without exact identity. TEST pin7 must be VDD or open for internal timing."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -196991,7 +197036,15 @@
             186,
             187
           ]
-        }
+        },
+        "geometry.pageBytes": {
+          "value": 2,
+          "pages": [
+            180
+          ],
+          "assessment": "Maximum data bytes in one transaction for the unsuffixed PCF8582C, not an eight-byte page."
+        },
+        "manufacturer": "Philips"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
@@ -196999,13 +197052,31 @@
         "readDataOrder": "MSB first",
         "acknowledgePolling": true,
         "writeInitiation": "STOP condition",
-        "maximumWriteTransferBytes": 2
+        "maximumWriteTransferBytes": 2,
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "documentStage": "Development data",
+        "protocolDiagramWriteTimeMs": {
+          "oneByte": 30,
+          "twoBytes": 60
+        },
+        "programTiming": "The internal oscillator specification on page 187 gives 5 to 25 ms per erase/write cycle. Figure 3(a) on page 180 gives longer one- and two-byte times. No fixed timeout assigned.",
+        "baseAddress7Bit": 80
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-pca9500",
       "model": "PCA9500",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "PCA9500-digikey",
@@ -197018,7 +197089,9 @@
             4,
             7,
             8,
-            13
+            13,
+            14,
+            15
           ]
         }
       ],
@@ -197030,15 +197103,13 @@
         "writeUnitBytes",
         "geometry.pageBytes",
         "absoluteMaximumSupplyMv",
-        "memoryReadTermination"
+        "memoryReadTermination",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not assigned",
-        "full package/temperature ordering variant",
-        "voltageMv.selected: unspecified (0), retained",
-        "transfer profile, addressing and timeout policy",
-        "execution: Supply must be 2.5-3.6V. The 5V tolerance applies to I/O pins. EEPROM reads terminate after the eighth data bit without a ninth clock; verify backend compatibility before enabling reads/writes."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -197094,7 +197165,8 @@
           "pages": [
             8
           ]
-        }
+        },
+        "manufacturer": "Philips"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
@@ -197108,7 +197180,23 @@
           4,
           7,
           8
-        ]
+        ],
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "maxClockHz": 400000,
+        "wpHighProtectedBytes": 256,
+        "pageWriteBytes": 4,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 256,
+        "readTermination": "STOP after the eighth data bit without a ninth clock cycle.",
+        "baseAddress7Bit": 80
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -197635,8 +197723,14 @@
           "pageCount": 895,
           "pages": [
             110,
+            111,
+            113,
             114,
-            117
+            115,
+            116,
+            117,
+            118,
+            119
           ]
         }
       ],
@@ -197648,14 +197742,14 @@
         "writeUnitBytes",
         "geometry.pageBytes",
         "voltageOrderingVariantsMv",
-        "i2cAddressFormat"
+        "i2cAddressFormat",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: X24C01 uses direct memory addressing; generic 24C01 device-select and word-address transactions are incompatible."
+        "The first byte is the complete seven-bit memory address and R/W. The host has no direct-address transfer profile."
       ],
       "verifiedValues": {
         "bus": {
@@ -197722,10 +197816,27 @@
           "pages": [
             114
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
-        "i2cControlByte": "(wordAddress << 1) | readWriteBit"
+        "i2cControlByte": "(wordAddress << 1) | readWriteBit",
+        "wordAddressBytes": 0,
+        "wordAddressBits": 0,
+        "controlByteBits": "A6 A5 A4 A3 A2 A1 A0 R/W",
+        "bankAddressBits": 0,
+        "pinAddressBits": 0,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 128,
+        "pageWriteBytes": 4,
+        "controlByteAddressBits": 7
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -197741,9 +197852,17 @@
           "pageCount": 1068,
           "pages": [
             159,
+            160,
+            162,
             163,
+            164,
+            165,
+            166,
             167,
-            169
+            168,
+            169,
+            170,
+            171
           ]
         }
       ],
@@ -197756,14 +197875,14 @@
         "geometry.pageBytes",
         "i2cWriteProtectRegister",
         "voltageOrderingVariantsMv",
-        "i2cAddressFormat"
+        "i2cAddressFormat",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: Use one word-address byte with upper array address bits in the slave byte, and the address-specific WEL sequence before writing."
+        "PDF pages 167–168 place WPR at 800h, beyond the 11-bit address range ending at 7FFh on pages 163 and 166. No register access can be inferred."
       ],
       "verifiedValues": {
         "bus": {
@@ -197829,7 +197948,8 @@
           },
           "pages": [
             167
-          ]
+          ],
+          "assessment": "Printed register address is outside the documented array address space. Not a validated write target."
         },
         "voltageOrderingVariantsMv": {
           "value": {
@@ -197867,7 +197987,8 @@
           "pages": [
             163
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "catalogWriteBoundary": {
@@ -197876,13 +197997,38 @@
           "validConservativeBoundary": true
         },
         "wordAddressBytes": 1,
-        "upperAddressBitsInSlaveAddress": 3
+        "upperAddressBitsInSlaveAddress": 3,
+        "wordAddressBits": 8,
+        "controlByteBits": "1 S2 S1 S0 A10 A9 A8 R/W",
+        "bankAddressBits": 3,
+        "pinAddressBits": 3,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 2048,
+        "pageWriteBytes": 32,
+        "invertedSelectPins": [
+          "S1"
+        ],
+        "writeEnableLatchRequired": true,
+        "blockProtection": [
+          "none",
+          "upper quarter",
+          "upper half",
+          "full array"
+        ],
+        "writeProtectScope": "WP high with WPEN set locks the nonvolatile register bits. Array protection follows BP1:BP0."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-x24325",
       "model": "X24325",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-DataBookOCR",
@@ -197892,9 +198038,17 @@
           "pageCount": 1068,
           "pages": [
             173,
+            174,
+            176,
             177,
+            178,
+            179,
+            180,
             181,
-            183
+            182,
+            183,
+            184,
+            185
           ]
         }
       ],
@@ -197907,15 +198061,13 @@
         "geometry.pageBytes",
         "i2cWriteProtectRegister",
         "voltageOrderingVariantsMv",
-        "i2cAddressFormat"
+        "i2cAddressFormat",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: Use one word-address byte with upper array address bits in the slave byte, and the address-specific WEL sequence before writing."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -198018,17 +198170,44 @@
           "pages": [
             177
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
-        "upperAddressBitsInSlaveAddress": 4
+        "upperAddressBitsInSlaveAddress": 4,
+        "wordAddressBits": 8,
+        "controlByteBits": "S2 S1 S0 A11 A10 A9 A8 R/W",
+        "bankAddressBits": 4,
+        "pinAddressBits": 3,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 4096,
+        "pageWriteBytes": 32,
+        "invertedSelectPins": [
+          "S0",
+          "S2"
+        ],
+        "writeEnableLatchRequired": true,
+        "blockProtection": [
+          "none",
+          "upper quarter",
+          "upper half",
+          "full array"
+        ],
+        "writeProtectScope": "WP high with WPEN set locks the nonvolatile register bits. Array protection follows BP1:BP0."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-x24645",
       "model": "X24645",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-DataBookOCR",
@@ -198038,9 +198217,17 @@
           "pageCount": 1068,
           "pages": [
             187,
+            188,
+            190,
             191,
+            192,
+            193,
+            194,
             195,
-            197
+            196,
+            197,
+            198,
+            199
           ]
         }
       ],
@@ -198053,15 +198240,13 @@
         "geometry.pageBytes",
         "i2cWriteProtectRegister",
         "voltageOrderingVariantsMv",
-        "i2cAddressFormat"
+        "i2cAddressFormat",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: Use one word-address byte with upper array address bits in the slave byte, and the address-specific WEL sequence before writing."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -198163,11 +198348,37 @@
           "pages": [
             191
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
-        "upperAddressBitsInSlaveAddress": 5
+        "upperAddressBitsInSlaveAddress": 5,
+        "wordAddressBits": 8,
+        "controlByteBits": "S2 S1 A12 A11 A10 A9 A8 R/W",
+        "bankAddressBits": 5,
+        "pinAddressBits": 2,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 8192,
+        "pageWriteBytes": 32,
+        "invertedSelectPins": [
+          "S2"
+        ],
+        "writeEnableLatchRequired": true,
+        "blockProtection": [
+          "none",
+          "upper quarter",
+          "upper half",
+          "full array"
+        ],
+        "writeProtectScope": "WP high with WPEN set locks the nonvolatile register bits. Array protection follows BP1:BP0."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -266541,8 +266752,14 @@
           "pageCount": 895,
           "pages": [
             110,
+            111,
+            113,
             114,
-            117
+            115,
+            116,
+            117,
+            118,
+            119
           ]
         }
       ],
@@ -266555,13 +266772,14 @@
         "writeUnitBytes",
         "geometry.pageBytes",
         "voltageOrderingVariantsMv",
-        "i2cAddressFormat"
+        "i2cAddressFormat",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy",
-        "execution: X24C01 uses direct memory addressing; generic 24C01 device-select and word-address transactions are incompatible."
+        "The first byte is the complete seven-bit memory address and R/W. The host has no direct-address transfer profile."
       ],
       "verifiedValues": {
         "bus": {
@@ -266635,16 +266853,33 @@
           "pages": [
             114
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
-        "i2cControlByte": "(wordAddress << 1) | readWriteBit"
+        "i2cControlByte": "(wordAddress << 1) | readWriteBit",
+        "wordAddressBytes": 0,
+        "wordAddressBits": 0,
+        "controlByteBits": "A6 A5 A4 A3 A2 A1 A0 R/W",
+        "bankAddressBits": 0,
+        "pinAddressBits": 0,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 128,
+        "pageWriteBytes": 4,
+        "controlByteAddressBits": 7
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-x24c02",
       "model": "X24C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-1992DataBookOCR",
@@ -266654,7 +266889,15 @@
           "pageCount": 895,
           "pages": [
             142,
-            150
+            143,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152
           ]
         }
       ],
@@ -266666,13 +266909,13 @@
         "physicalPageBytes",
         "writeUnitBytes",
         "geometry.pageBytes",
-        "voltageOrderingVariantsMv"
+        "voltageOrderingVariantsMv",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -266743,17 +266986,34 @@
           "pages": [
             150
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
-        "upperAddressBitsInSlaveAddress": 0
+        "upperAddressBitsInSlaveAddress": 0,
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 256,
+        "pageWriteBytes": 4,
+        "wpHighProtectedBytes": 256,
+        "baseAddress7Bit": 80
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-x24c04",
       "model": "X24C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-1992DataBookOCR",
@@ -266763,7 +267023,15 @@
           "pageCount": 895,
           "pages": [
             166,
-            174
+            167,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176
           ]
         }
       ],
@@ -266775,13 +267043,13 @@
         "physicalPageBytes",
         "writeUnitBytes",
         "geometry.pageBytes",
-        "voltageOrderingVariantsMv"
+        "voltageOrderingVariantsMv",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -266852,17 +267120,37 @@
           "pages": [
             174
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
-        "upperAddressBitsInSlaveAddress": 1
+        "upperAddressBitsInSlaveAddress": 1,
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 A2 A1 A8 R/W",
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 512,
+        "pageWriteBytes": 16,
+        "pinsTiedLow": [
+          "TEST",
+          "A0"
+        ],
+        "baseAddress7Bit": 80
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-x24c08",
       "model": "X24C08",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-1992DataBookOCR",
@@ -266872,7 +267160,15 @@
           "pageCount": 895,
           "pages": [
             190,
-            198
+            191,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199,
+            200
           ]
         }
       ],
@@ -266884,13 +267180,13 @@
         "physicalPageBytes",
         "writeUnitBytes",
         "geometry.pageBytes",
-        "voltageOrderingVariantsMv"
+        "voltageOrderingVariantsMv",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -266961,17 +267257,38 @@
           "pages": [
             198
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
-        "upperAddressBitsInSlaveAddress": 2
+        "upperAddressBitsInSlaveAddress": 2,
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 A2 A9 A8 R/W",
+        "bankAddressBits": 2,
+        "pinAddressBits": 1,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 1024,
+        "pageWriteBytes": 16,
+        "pinsTiedLow": [
+          "TEST",
+          "A0",
+          "A1"
+        ],
+        "baseAddress7Bit": 80
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-x24c16",
       "model": "X24C16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "Xicor-1992DataBookOCR",
@@ -266981,7 +267298,15 @@
           "pageCount": 895,
           "pages": [
             202,
-            210
+            203,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212
           ]
         }
       ],
@@ -266993,13 +267318,13 @@
         "physicalPageBytes",
         "writeUnitBytes",
         "geometry.pageBytes",
-        "voltageOrderingVariantsMv"
+        "voltageOrderingVariantsMv",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: host operating point not selected or detailed timing not reviewed",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "I2C_EEPROM",
@@ -267070,11 +267395,33 @@
           "pages": [
             210
           ]
-        }
+        },
+        "manufacturer": "XICOR"
       },
       "protocolFacts": {
         "wordAddressBytes": 1,
-        "upperAddressBitsInSlaveAddress": 3
+        "upperAddressBitsInSlaveAddress": 3,
+        "wordAddressBits": 8,
+        "controlByteBits": "1010 A10 A9 A8 R/W",
+        "bankAddressBits": 3,
+        "pinAddressBits": 0,
+        "maxClockHz": 100000,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 2048,
+        "pageWriteBytes": 16,
+        "pinsTiedLow": [
+          "TEST",
+          "A0",
+          "A1",
+          "A2"
+        ],
+        "baseAddress7Bit": 80
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
