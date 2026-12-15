@@ -562,6 +562,27 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_amd_byte_programming_and_speed_grades(self):
+        for model in ("Am29F002(N)BB", "Am29F002(N)BT", "Am29F010", "Am29F016D", "Am29F040",
+                      "Am29F040B", "Am29F080", "Am29F080B", "Am29LV001BB", "Am29LV001BT",
+                      "Am29LV002BB", "Am29LV002BT", "Am29LV004BB", "Am29LV004BT", "Am29LV008BB",
+                      "Am29LV008BT", "Am29LV040B", "Am29LV081B"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                values, facts = record["verifiedValues"], record["protocolFacts"]
+                self.assertEqual(chip["geometry"]["pageBytes"], 1)
+                self.assertEqual(sum(values["sectorBytesInAddressOrder"]), 1 << facts["addressBits"])
+                self.assertEqual(chip["idMatch"][0]["value"], "0100" + values["readId.device"])
+                for limits in values.get("voltageOperatingVariantsMv", {}).values():
+                    self.assertLessEqual(limits["min"], chip["voltageMv"]["selected"])
+                    self.assertLessEqual(chip["voltageMv"]["selected"], limits["max"])
+                if model.endswith("BT"):
+                    bottom = self.reviews[model[:-1] + "B"]["verifiedValues"]
+                    self.assertEqual(values["sectorBytesInAddressOrder"], bottom["sectorBytesInAddressOrder"][::-1])
+        self.assertEqual(self.reviews["Am29F010"]["protocolFacts"]["resetSequence"], ["AA", "55", "F0"])
+        self.assertEqual(self.reviews["Am29LV081B"]["protocolFacts"]["unlockAddresses"], ["XXX", "XXX"])
+        self.assertEqual(self.reviews["Am29F040"]["protocolFacts"]["sectorEraseWindowUs"], 80)
+
     def test_parallel_ids_and_boot_sector_ordering(self):
         self.assertEqual(self.reviews["AT29C512"]["verifiedValues"]["idMatch"]["value"][0]["value"], "1F005D")
         values = self.reviews["A29002T"]["verifiedValues"]
