@@ -198442,7 +198442,7 @@
     {
       "key": "i2c-spd-at34c02",
       "model": "AT34C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT34C02-0958Q.pdf",
@@ -198455,6 +198455,16 @@
             ],
             "supply": [
               1
+            ],
+            "protocol": [
+              5,
+              9,
+              10,
+              11,
+              12
+            ],
+            "manufacturer": [
+              21
             ]
           }
         }
@@ -198464,13 +198474,15 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "writeCycleMaxMs",
-        "permanentProtectionFirstBytes"
+        "permanentProtectionFirstBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "features.i2c.protection"
       ],
-      "remainingFields": [
-        "addressing and write protection commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 16,
@@ -198479,13 +198491,53 @@
           "max": 5500
         },
         "writeCycleMaxMs": 5,
-        "permanentProtectionFirstBytes": 128
+        "permanentProtectionFirstBytes": 128,
+        "manufacturer": "ATMEL",
+        "bus": "I2C_SPD",
+        "features.i2c.protection": null
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "pinAddressBits": 3,
+        "bankAddressBits": 0,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "writeCycleMaxMs": 5,
+        "reversibleProtection": false,
+        "permanentProtection": true,
+        "wpHighProtectedBytes": 256,
+        "softwareProtectionBytes": 128,
+        "sequentialReadBoundaryBytes": 256,
+        "maxClockHz": 400000,
+        "maxClockHzAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000
+          },
+          {
+            "supplyMv": [
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000
+          }
+        ],
+        "softwareWriteProtectDeviceCode": "0110",
+        "softwareWriteProtectRange": "00h-7Fh",
+        "protectionNote": "This part has no software clear command. The 0110 device code programs permanent protection if the address pins match and WP is low."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-spd-at34c04",
       "model": "AT34C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT34C04-DS20006416A.pdf",
@@ -198530,6 +198582,17 @@
             "writeCompletion": [
               18,
               19
+            ],
+            "manufacturer": [
+              1,
+              31
+            ],
+            "protocol": [
+              6,
+              16,
+              21,
+              23,
+              24
             ]
           },
           "variantScope": "SPD EEPROM with reversible software protection and separate Set Page Address commands. ACK and NK variants are listed separately."
@@ -198546,14 +198609,14 @@
         "maxClockHzBySupply",
         "writeCompletion",
         "voltageOperatingRangeMv",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "features.i2c.protection"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution",
-        "selected supply operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 512,
@@ -198702,14 +198765,55 @@
             1,
             15
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "features.i2c.protection": "spd-reversible"
       },
-      "documentVariantScope": "SPD EEPROM with reversible software protection and separate Set Page Address commands. ACK and NK variants are listed separately."
+      "documentVariantScope": "SPD EEPROM with reversible software protection and separate Set Page Address commands. ACK and NK variants are listed separately. Legacy Atmel family, Microchip DS20006416A.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "pinAddressBits": 3,
+        "bankAddressBits": 0,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "writeCycleMaxMs": 5,
+        "reversibleProtection": true,
+        "permanentProtection": false,
+        "pageSelectBytes": 256,
+        "powerOnPage": 0,
+        "softwareProtectionBlockBytes": 128,
+        "softwareProtectionBlocks": 4,
+        "pageSelectCommands8Bit": [
+          "6C",
+          "6E"
+        ],
+        "readPageCommand8Bit": "6D",
+        "minClockHz": 10000,
+        "maxClockHz": 1000000,
+        "sequentialReadBoundaryBytes": 256,
+        "clearHighVoltagePin": "A0",
+        "highVoltageMv": {
+          "min": 7000,
+          "max": 10000,
+          "minAboveVcc": 4800
+        },
+        "timingScope": "The cover and AC table specify different voltage thresholds for fast operation. See maxClockHzBySupply.",
+        "clearCommand8Bit": "66",
+        "clearPayloadBytes": 2,
+        "clearScope": "Reversible protection only"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-spd-m34e02",
       "model": "M34E02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M34E02-668630.pdf",
@@ -198736,6 +198840,18 @@
               1,
               6,
               8
+            ],
+            "manufacturer": [
+              23
+            ],
+            "protocol": [
+              5,
+              6,
+              8,
+              9,
+              10,
+              12,
+              17
             ]
           }
         }
@@ -198747,13 +198863,14 @@
         "bus",
         "i2cAddressing",
         "protection",
-        "clockHz.maximum"
+        "clockHz.maximum",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "features.i2c.protection"
       ],
-      "remainingFields": [
-        "package, release and host protection policy",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 16,
@@ -198773,13 +198890,50 @@
           "reversible": true,
           "permanent": true
         },
-        "clockHz.maximum": 100000
+        "clockHz.maximum": 100000,
+        "manufacturer": "ST",
+        "features.i2c.protection": "spd-reversible"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "pinAddressBits": 3,
+        "bankAddressBits": 0,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "writeCycleMaxMs": 10,
+        "reversibleProtection": true,
+        "permanentProtection": true,
+        "wpHighProtectedBytes": 256,
+        "softwareProtectionBytes": 128,
+        "sequentialReadBoundaryBytes": 256,
+        "maxClockHz": 100000,
+        "clearHighVoltagePin": "E0",
+        "clearPinLevels": {
+          "E2": "VSS",
+          "E1": "VCC",
+          "E0": "VHV"
+        },
+        "highVoltageMv": {
+          "min": 7000,
+          "max": 10000,
+          "minAboveVcc": 4800
+        },
+        "clearCommand8Bit": "66",
+        "clearPayloadBytes": 2,
+        "clearScope": "Reversible protection only"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-spd-m34e04",
       "model": "M34E04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st/M34E04-DocID023348.pdf",
@@ -198795,6 +198949,22 @@
             ],
             "write": [
               1
+            ],
+            "manufacturer": [
+              32
+            ],
+            "protocol": [
+              6,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              25,
+              26
             ]
           }
         }
@@ -198805,13 +198975,15 @@
         "voltageMv.operatingRange",
         "writeCycleMaxMs",
         "spdBankBytes",
-        "writeProtectionBlockBytes"
+        "writeProtectionBlockBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings",
+        "features.i2c.protection"
       ],
-      "remainingFields": [
-        "bank switching, write protection and host timing",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 512,
         "geometry.pageBytes": 16,
@@ -198821,7 +198993,60 @@
         },
         "writeCycleMaxMs": 5,
         "spdBankBytes": 256,
-        "writeProtectionBlockBytes": 128
+        "writeProtectionBlockBytes": 128,
+        "manufacturer": "ST",
+        "bus": "I2C_SPD",
+        "features.i2c.protection": "spd-reversible"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "pinAddressBits": 3,
+        "bankAddressBits": 0,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "writeCycleMaxMs": 5,
+        "reversibleProtection": true,
+        "permanentProtection": false,
+        "pageSelectBytes": 256,
+        "powerOnPage": 0,
+        "softwareProtectionBlockBytes": 128,
+        "softwareProtectionBlocks": 4,
+        "pageSelectCommands8Bit": [
+          "6C",
+          "6E"
+        ],
+        "readPageCommand8Bit": "6D",
+        "minClockHz": 10000,
+        "maxClockHz": 1000000,
+        "clearHighVoltagePin": "SA0",
+        "highVoltageMv": {
+          "min": 7000,
+          "max": 10000,
+          "minAboveVcc": 4800
+        },
+        "maxClockHzBySupply": [
+          {
+            "minMv": 1700,
+            "maxMvExclusive": 2200,
+            "maxClockHz": 100000
+          },
+          {
+            "minMv": 2200,
+            "maxMv": 3600,
+            "maxClockHz": 1000000
+          }
+        ],
+        "readBoundaryNote": "The page selector controls a 256-byte window. Reselect the page at each window boundary.",
+        "clearCommand8Bit": "66",
+        "clearPayloadBytes": 2,
+        "clearScope": "Reversible protection only"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
