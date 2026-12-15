@@ -2852,10 +2852,37 @@ class DatasheetReviewChecks(unittest.TestCase):
                 register = self.chips[model]["statusRegisters"]["registers"][0]
                 self.assertEqual(register["bits"][5:], ["TB", "" if ident.endswith("16") else "BP3", "SRWD"])
                 self.assertEqual(register["editableMask"], mask)
-        for model, code in (("M25P20-old", "11"), ("M25P40-old", "12")):
-            signature = self.reviews[model]["verifiedValues"]["electronicSignature"]
-            self.assertEqual((signature["command"], signature["dummyBytes"], signature["value"]), ("AB", 3, code))
-            self.assertEqual(self.chips[model]["idMatch"][0]["value"], "0000" + code)
+
+    def test_m25p_legacy_signatures_are_not_jedec_ids(self):
+        for model, code, page in (("M25P05", "10", 128), ("ST25P05", "10", 128),
+                                  ("M25P10", "10", 128), ("ST25P10", "10", 128),
+                                  ("M25P20-old", "11", 256), ("M25P40-old", "12", 256)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["verifiedValues"]["electronicSignature"],
+                                 dict(command="AB", dummyBytes=3, value=code))
+                self.assertEqual(chip["geometry"]["pageBytes"], page)
+                self.assertEqual(chip["idMatch"], [])
+                self.assertNotIn("readIdCommand", record["protocolFacts"])
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+                self.assertEqual(chip["statusRegisters"]["registers"][0]["editableMask"], "00")
+        for density, ident in (("05", "202010"), ("10", "202011")):
+            for model in (f"M25P{density}A", f"M25P{density}-A", f"ST25P{density}A"):
+                chip = self.chips[model]
+                self.assertEqual(chip["idMatch"], [dict(value=ident, mask="FFFFFF")])
+                self.assertEqual(chip["geometry"]["pageBytes"], 256)
+                self.assertEqual(chip["statusRegisters"]["registers"][0]["editableMask"], "0C")
+
+    def test_m25p128_package_marking_and_process_timing(self):
+        marked = self.reviews["M25P128_ST25P28V6G"]
+        marking = marked["verifiedValues"]["packageMarking"]
+        self.assertEqual((marking["value"], marking["processNm"], marking["stLogo"]), ("25P28V6G", 65, False))
+        limits = self.reviews["M25P128"]["protocolFacts"]["timingLimits"]
+        self.assertEqual(limits["65nm"], marked["protocolFacts"]["timingLimits"])
+        self.assertEqual(limits["65nmNumonyxRev6"]["writeStatusAsPrinted"], "15 s")
+        self.assertEqual(limits["65nm"]["writeStatusMaxMs"], 15)
+        self.assertEqual(limits["130nm"]["writeStatusMaxMs"], 15)
+        self.assertEqual((limits["65nm"]["pageProgramMaxMs"], limits["130nm"]["pageProgramMaxMs"]), (5, 7))
 
     def test_m35080_temperature_and_eon_family_references(self):
         for suffix in ("3", "6", "3-6"):
