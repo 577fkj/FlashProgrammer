@@ -189042,40 +189042,230 @@
     {
       "key": "spi-nor-xm25qh64b",
       "model": "XM25QH64B",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
-          "model": "XM25QH64C",
-          "path": "datasheets/xmc/XM25QH64C_Ver1.9.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QH64C_Ver1.9.pdf",
-          "version": "XM25QH64C_Ver1.9",
-          "pageCount": 101,
-          "pages": [
-            1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
-        },
-        {
-          "model": "XM25QH64D",
-          "path": "datasheets/xmc/XM25QH64D_Ver1.4.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-06/XM25QH64D_Ver1.4.pdf",
-          "version": "XM25QH64D_Ver1.4",
-          "pageCount": 97,
-          "pages": [
-            2
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "model": "XM25QH64B",
+          "path": "datasheets/xmc/XM25QH64B.pdf",
+          "url": "https://www.xmcwh.com/uploads/440/XM25QH64B.pdf",
+          "pages": {
+            "modelAndGeometry": [
+              1,
+              2,
+              3
+            ],
+            "statusProtection": [
+              26,
+              27,
+              28
+            ],
+            "function": 29,
+            "parameters": [
+              30,
+              31,
+              32
+            ],
+            "commands": [
+              33,
+              34
+            ],
+            "normalRead": 35,
+            "pageProgram": 49,
+            "registerOperations": [
+              59,
+              60,
+              61,
+              62
+            ],
+            "identification": [
+              70,
+              72,
+              73
+            ],
+            "operatingRange": 92,
+            "ac": [
+              95,
+              96
+            ],
+            "powerUp": 99,
+            "programErase": 100,
+            "ordering": 105
+          },
+          "pageCount": 106,
+          "version": "Rev.0.4, 2020-05-27",
+          "versionPages": [
+            2,
+            106
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "physicalModel",
+        "jedecId",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "idMatch",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "physicalModel": "XM25QH64B",
+        "jedecId": "206017",
+        "voltageOperatingRangeMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ],
+          [
+            "",
+            "TBS",
+            "PSUS",
+            "ESUS",
+            "IRL0",
+            "IRL1",
+            "IRL2",
+            "IRL3"
+          ]
+        ],
+        "statusReadCommands": [
+          "05",
+          "48"
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "42",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "sr": "WIP read-only; WEL by 06/04; nonvolatile BP3:0, QE and SRWD. Q ordering option fixes QE=1. Active WP# low with SRWD=1 inhibits WRSR.",
+          "frOtpMask": "F2",
+          "fr": "PSUS/ESUS read-only. TBS selects bottom irreversibly; IRL0..3 lock information rows irreversibly. Bit 0 reserved.",
+          "host": "Replaces the generic one-byte template. No host writes to SR or FR; 35 enters QPI and does not read SR2."
+        },
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "jedec": {
+          "command": "9F",
+          "dummyBytes": 0,
+          "bytes": "206017"
+        },
+        "shortDeviceId": {
+          "commands": [
+            "AB",
+            "90"
+          ],
+          "device": "16"
+        },
+        "read": "03",
+        "readDummyBytes": 0,
+        "pageProgram": "02",
+        "maxProgramBytes": 256,
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pollStatus": "05",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "eraseByBytes": {
+          "4096": [
+            "20",
+            "D7"
+          ],
+          "32768": [
+            "52"
+          ],
+          "65536": [
+            "D8"
+          ]
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "protection": {
+          "blockBytes": 65536,
+          "allProtectedFromBp": 8,
+          "chipEraseRequiresBpZero": true
+        },
+        "enterQpi": "35",
+        "exitQpi": "F5",
+        "softwareReset": [
+          "66",
+          "99"
+        ],
+        "maxNormalReadHz": 50000000,
+        "maxDtrHz": 66000000,
+        "fastReadLimitMHzByMinimumMv": {
+          "2300": 104,
+          "2700": 133
+        },
+        "powerUpReadDelayMinMs": 1,
+        "powerUpWriteDelayMaxMs": 10,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 800,
+          "erase4KiB": 300000,
+          "erase32KiB": 500000,
+          "erase64KiB": 1000000,
+          "chipErase": 45000000,
+          "softwareResetRecovery": 35
+        },
+        "addressBytes": 3,
+        "readParameters": {
+          "volatileWrite": [
+            "C0"
+          ],
+          "driverMask": "E0",
+          "latencyMask": "18",
+          "wrapMask": "07"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "206017",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-xm25qh128a",
@@ -189418,40 +189608,231 @@
     {
       "key": "spi-nor-xm25qh128b",
       "model": "XM25QH128B",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
-          "model": "XM25QH128C",
-          "path": "datasheets/xmc/XM25QH128C_Ver2.2.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QH128C_Ver2.2.pdf",
-          "version": "XM25QH128C_Ver2.2",
-          "pageCount": 104,
-          "pages": [
-            1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
-        },
-        {
-          "model": "XM25QH128D",
-          "path": "datasheets/xmc/XM25QH128D_Ver1.4.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-06/XM25QH128D_Ver1.4.pdf",
-          "version": "XM25QH128D_Ver1.4",
-          "pageCount": 98,
-          "pages": [
-            2
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "model": "XM25QH128B",
+          "path": "datasheets/xmc/XM25QH128B.pdf",
+          "url": "https://www.xmcwh.com/uploads/201/XM25QH128B.pdf",
+          "pages": {
+            "modelAndGeometry": [
+              1,
+              2,
+              3
+            ],
+            "statusProtection": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "function": 28,
+            "parameters": [
+              29,
+              30,
+              31
+            ],
+            "commands": [
+              32,
+              33
+            ],
+            "normalRead": 34,
+            "pageProgram": 48,
+            "registerOperations": [
+              58,
+              59,
+              60,
+              61
+            ],
+            "identification": [
+              69,
+              71,
+              72
+            ],
+            "operatingRange": 91,
+            "ac": [
+              94,
+              95
+            ],
+            "powerUp": 98,
+            "programErase": 99,
+            "ordering": 104
+          },
+          "pageCount": 105,
+          "version": "Rev.0.4, 2020-05-27",
+          "versionPages": [
+            2,
+            105
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "physicalModel",
+        "jedecId",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "idMatch",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "physicalModel": "XM25QH128B",
+        "jedecId": "206018",
+        "voltageOperatingRangeMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ],
+          [
+            "",
+            "TBS",
+            "PSUS",
+            "ESUS",
+            "IRL0",
+            "IRL1",
+            "IRL2",
+            "IRL3"
+          ]
+        ],
+        "statusReadCommands": [
+          "05",
+          "48"
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "42",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "sr": "WIP read-only; WEL by 06/04; nonvolatile BP3:0, QE and SRWD. Q ordering option fixes QE=1. Active WP# low with SRWD=1 inhibits WRSR.",
+          "frOtpMask": "F2",
+          "fr": "PSUS/ESUS read-only. TBS selects bottom irreversibly; IRL0..3 lock information rows irreversibly. Bit 0 reserved.",
+          "host": "Replaces the generic one-byte template. No host writes to SR or FR; 35 enters QPI and does not read SR2."
+        },
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "jedec": {
+          "command": "9F",
+          "dummyBytes": 0,
+          "bytes": "206018"
+        },
+        "shortDeviceId": {
+          "commands": [
+            "AB",
+            "90"
+          ],
+          "device": "17"
+        },
+        "read": "03",
+        "readDummyBytes": 0,
+        "pageProgram": "02",
+        "maxProgramBytes": 256,
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pollStatus": "05",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "eraseByBytes": {
+          "4096": [
+            "20",
+            "D7"
+          ],
+          "32768": [
+            "52"
+          ],
+          "65536": [
+            "D8"
+          ]
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "protection": {
+          "blockBytes": 65536,
+          "allProtectedFromBp": 9,
+          "chipEraseRequiresBpZero": true
+        },
+        "enterQpi": "35",
+        "exitQpi": "F5",
+        "softwareReset": [
+          "66",
+          "99"
+        ],
+        "maxNormalReadHz": 50000000,
+        "maxDtrHz": 66000000,
+        "fastReadLimitMHzByMinimumMv": {
+          "2300": 104,
+          "2700": 133
+        },
+        "powerUpReadDelayMinMs": 1,
+        "powerUpWriteDelayMaxMs": 10,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 800,
+          "erase4KiB": 300000,
+          "erase32KiB": 500000,
+          "erase64KiB": 1000000,
+          "chipErase": 90000000,
+          "softwareResetRecovery": 100
+        },
+        "addressBytes": 3,
+        "readParameters": {
+          "volatileWrite": [
+            "C0"
+          ],
+          "driverMask": "E0",
+          "latencyMask": "18",
+          "wrapMask": "07"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "206018",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-xm25qh128c",
@@ -189607,40 +189988,320 @@
     {
       "key": "spi-nor-xm25qh256b",
       "model": "XM25QH256B",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "XM25QH256C",
-          "path": "datasheets/xmc/XM25QH256C_Ver2.1.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QH256C_Ver2.1.pdf",
-          "version": "XM25QH256C_Ver2.1",
-          "pageCount": 122,
-          "pages": [
-            1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
-        },
-        {
-          "model": "XM25QH256D",
-          "path": "datasheets/xmc/XM25QH256D_Ver1.6.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-06/XM25QH256D_Ver1.6.pdf",
-          "version": "XM25QH256D_Ver1.6",
-          "pageCount": 117,
-          "pages": [
-            2
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "model": "XM25QH256B",
+          "path": "datasheets/xmc/XM25QH(QU)256B_Ver.G.pdf",
+          "url": "https://www.xmcwh.com/uploads/424/XM25QH%28QU%29256B_Ver.G.pdf",
+          "pages": {
+            "modelAndGeometry": [
+              1,
+              2,
+              3
+            ],
+            "statusProtection": [
+              14,
+              15,
+              16,
+              17
+            ],
+            "function": 18,
+            "parameters": [
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "commands": [
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ],
+            "normalRead": 47,
+            "pageProgram": 72,
+            "registerOperations": [
+              85,
+              86,
+              87,
+              88
+            ],
+            "identification": [
+              101,
+              103,
+              104
+            ],
+            "operatingRange": 158,
+            "ac": [
+              161,
+              162
+            ],
+            "powerUp": 165,
+            "programErase": 166,
+            "ordering": [
+              169,
+              170
+            ],
+            "advancedProtection": [
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "addressMode": [
+              38,
+              39,
+              40,
+              45,
+              46,
+              47,
+              92,
+              138,
+              139
+            ],
+            "clearErrors": 100
+          },
+          "pageCount": 171,
+          "version": "Rev.G, 2020-03-25",
+          "versionPages": [
+            2,
+            171
+          ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "physicalModel",
+        "jedecId",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "idMatch",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+        "Extended read parameters 81h, pp. 22–23: Table 6.13 names EB2 P_ERR and EB3 E_ERR but reverses the operation descriptions relative to the individual bit definitions. Need a corrected table or erratum. No error decoding enabled."
+      ],
+      "verifiedValues": {
+        "physicalModel": "XM25QH256B",
+        "jedecId": "206019",
+        "voltageOperatingRangeMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ],
+          [
+            "RESET# Disable",
+            "TBS",
+            "PSUS",
+            "ESUS",
+            "IRL0",
+            "IRL1",
+            "IRL2",
+            "IRL3"
+          ]
+        ],
+        "statusReadCommands": [
+          "05",
+          "48"
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "42",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "sr": "WIP read-only; WEL by 06/04; nonvolatile BP3:0, QE and SRWD. Q ordering option fixes QE=1. Active WP# low with SRWD=1 inhibits WRSR.",
+          "frOtpMask": "F3",
+          "fr": "PSUS/ESUS read-only. TBS selects bottom irreversibly; IRL0..3 lock information rows irreversibly. Dedicated RESET# disable depends on package and is irreversible.",
+          "host": "Replaces the generic one-byte template. No host writes to SR or FR; 35 enters QPI and does not read SR2."
+        },
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 33554432,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "jedec": {
+          "command": "9F",
+          "dummyBytes": 0,
+          "bytes": "206019"
+        },
+        "shortDeviceId": {
+          "commands": [
+            "AB",
+            "90"
+          ],
+          "device": "18"
+        },
+        "read": "03",
+        "readDummyBytes": 0,
+        "pageProgram": "02",
+        "maxProgramBytes": 256,
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pollStatus": "05",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "eraseByBytes": {
+          "4096": [
+            "20",
+            "D7"
+          ],
+          "32768": [
+            "52"
+          ],
+          "65536": [
+            "D8"
+          ]
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "protection": {
+          "blockBytes": 65536,
+          "allProtectedFromBp": 10,
+          "chipEraseRequiresBpZero": true,
+          "additionalControls": [
+            "ASP",
+            "DYB",
+            "PPB"
+          ]
+        },
+        "enterQpi": "35",
+        "exitQpi": "F5",
+        "softwareReset": [
+          "66",
+          "99"
+        ],
+        "maxNormalReadHz": 80000000,
+        "maxDtrHz": 80000000,
+        "fastReadLimitMHzByMinimumMv": {
+          "2300": 133,
+          "2700": 166
+        },
+        "powerUpReadDelayMinMs": 1,
+        "powerUpWriteDelayMaxMs": 10,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 800,
+          "erase4KiB": 300000,
+          "erase32KiB": 500000,
+          "erase64KiB": 1000000,
+          "chipErase": 180000000,
+          "softwareResetRecovery": 35
+        },
+        "addressBytesByExtadd": {
+          "0": 3,
+          "1": 4
+        },
+        "bankRegister": {
+          "read": [
+            "16",
+            "C8"
+          ],
+          "volatileWrite": [
+            "17",
+            "C5"
+          ],
+          "nonvolatileWrite": "18",
+          "extaddMask": "80"
+        },
+        "enter4Byte": "B7",
+        "exit4Byte": "29",
+        "dedicated4Byte": {
+          "read": "13",
+          "fastRead": "0C",
+          "pageProgram": "12",
+          "eraseByBytes": {
+            "4096": "21",
+            "32768": "5C",
+            "65536": "DC"
+          }
+        },
+        "maxMode3Hz": 133000000,
+        "maxThreeByteFastReadHz": 104000000,
+        "readParameters": {
+          "read": "61",
+          "volatileWrite": [
+            "C0",
+            "63"
+          ],
+          "nonvolatileWrite": "65",
+          "extendedRead": "81",
+          "extendedVolatileWrite": "83",
+          "extendedNonvolatileWrite": "85",
+          "extendedBitsLowFirst": [
+            "WIP",
+            "PROT_E",
+            "P_ERR",
+            "E_ERR",
+            "",
+            "ODS0",
+            "ODS1",
+            "ODS2"
+          ],
+          "clearErrors": "82"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "206019",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-xm25qw16c",
@@ -191019,29 +191680,252 @@
     {
       "key": "spi-nor-xm25qu64b",
       "model": "XM25QU64B",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "XM25QU64C",
-          "path": "datasheets/xmc/XM25QU64C_Ver1.9.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QU64C_Ver1.9.pdf",
-          "version": "XM25QU64C_Ver1.9",
-          "pageCount": 102,
-          "pages": [
-            1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "model": "XM25QU64B",
+          "path": "datasheets/xmc/XM25QU64B.pdf",
+          "url": "https://www.xmcwh.com/uploads/512/XM25QU64B.pdf",
+          "pages": {
+            "modelAndGeometry": [
+              1,
+              2,
+              3
+            ],
+            "statusProtection": [
+              27,
+              28,
+              29
+            ],
+            "function": 30,
+            "parameters": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "commands": [
+              37,
+              38,
+              39
+            ],
+            "normalRead": 40,
+            "pageProgram": 54,
+            "registerOperations": [
+              64,
+              65,
+              66,
+              67
+            ],
+            "identification": [
+              79,
+              81,
+              82
+            ],
+            "operatingRange": 105,
+            "ac": [
+              108,
+              109
+            ],
+            "powerUp": 112,
+            "programErase": 113,
+            "ordering": 119,
+            "clearErrors": 78
+          },
+          "pageCount": 120,
+          "version": "Rev.0.6, 2020-05-27",
+          "versionPages": [
+            2,
+            120
+          ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "physicalModel",
+        "jedecId",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+        "Extended read parameters 81h, pp. 33–34: Table 6.13 names EB2 P_ERR and EB3 E_ERR but reverses the operation descriptions relative to the individual bit definitions. Need a corrected table or erratum. No error decoding enabled."
+      ],
+      "verifiedValues": {
+        "physicalModel": "XM25QU64B",
+        "jedecId": "205017",
+        "voltageOperatingRangeMv": {
+          "min": 1650,
+          "max": 1950
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ],
+          [
+            "RESET# Disable",
+            "TBS",
+            "PSUS",
+            "ESUS",
+            "IRL0",
+            "IRL1",
+            "IRL2",
+            "IRL3"
+          ]
+        ],
+        "statusReadCommands": [
+          "05",
+          "48"
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "42",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "sr": "WIP read-only; WEL by 06/04; nonvolatile BP3:0, QE and SRWD. Q ordering option fixes QE=1. Active WP# low with SRWD=1 inhibits WRSR.",
+          "frOtpMask": "F3",
+          "fr": "PSUS/ESUS read-only. TBS selects bottom irreversibly; IRL0..3 lock information rows irreversibly. Dedicated RESET# disable depends on package and is irreversible.",
+          "host": "Replaces the generic one-byte template. No host writes to SR or FR; 35 enters QPI and does not read SR2."
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "jedec": {
+          "command": "9F",
+          "dummyBytes": 0,
+          "bytes": "205017"
+        },
+        "shortDeviceId": {
+          "commands": [
+            "AB",
+            "90"
+          ],
+          "device": "16"
+        },
+        "read": "03",
+        "readDummyBytes": 0,
+        "pageProgram": "02",
+        "maxProgramBytes": 256,
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pollStatus": "05",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "eraseByBytes": {
+          "4096": [
+            "20",
+            "D7"
+          ],
+          "32768": [
+            "52"
+          ],
+          "65536": [
+            "D8"
+          ]
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "protection": {
+          "blockBytes": 65536,
+          "allProtectedFromBp": 8,
+          "chipEraseRequiresBpZero": true
+        },
+        "enterQpi": "35",
+        "exitQpi": "F5",
+        "softwareReset": [
+          "66",
+          "99"
+        ],
+        "maxNormalReadHz": 50000000,
+        "maxDtrHz": 66000000,
+        "fastReadLimitMHzByMinimumMv": {
+          "1650": 133
+        },
+        "powerUpReadDelayMinMs": 1,
+        "powerUpWriteDelayMaxMs": 10,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 800,
+          "erase4KiB": 300000,
+          "erase32KiB": 500000,
+          "erase64KiB": 1000000,
+          "chipErase": 45000000,
+          "softwareResetRecovery": 100
+        },
+        "addressBytes": 3,
+        "readParameters": {
+          "read": "61",
+          "volatileWrite": [
+            "C0",
+            "63"
+          ],
+          "nonvolatileWrite": "65",
+          "extendedRead": "81",
+          "extendedVolatileWrite": "83",
+          "extendedNonvolatileWrite": "85",
+          "extendedBitsLowFirst": [
+            "WIP",
+            "PROT_E",
+            "P_ERR",
+            "E_ERR",
+            "",
+            "ODS0",
+            "ODS1",
+            "ODS2"
+          ],
+          "clearErrors": "82"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "205017",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-xm25qu64c",
@@ -191197,29 +192081,247 @@
     {
       "key": "spi-nor-xm25qu128b",
       "model": "XM25QU128B",
-      "status": "pending",
+      "status": "reviewed",
       "documents": [
         {
-          "model": "XM25QU128C",
-          "path": "datasheets/xmc/XM25QU128C_Ver2.2.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QU128C_Ver2.2.pdf",
-          "version": "XM25QU128C_Ver2.2",
-          "pageCount": 103,
-          "pages": [
-            1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "model": "XM25QU128B",
+          "path": "datasheets/xmc/XM25QU128B.pdf",
+          "url": "https://www.xmcwh.com/uploads/504/XM25QU128B.pdf",
+          "pages": {
+            "modelAndGeometry": [
+              1,
+              2,
+              3
+            ],
+            "statusProtection": [
+              27,
+              28,
+              29
+            ],
+            "function": 30,
+            "parameters": [
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "commands": [
+              36,
+              37,
+              38
+            ],
+            "normalRead": 39,
+            "pageProgram": 53,
+            "registerOperations": [
+              63,
+              64,
+              65,
+              66
+            ],
+            "identification": [
+              77,
+              79,
+              80
+            ],
+            "operatingRange": 103,
+            "ac": [
+              106,
+              107
+            ],
+            "powerUp": 110,
+            "programErase": 111,
+            "ordering": 116
+          },
+          "pageCount": 117,
+          "version": "Rev.0.6, 2020-05-27",
+          "versionPages": [
+            2,
+            117
+          ]
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "reviewedFields": [
+        "physicalModel",
+        "jedecId",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "physicalModel": "XM25QU128B",
+        "jedecId": "205018",
+        "voltageOperatingRangeMv": {
+          "min": 1650,
+          "max": 1950
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ],
+          [
+            "RESET# Disable",
+            "TBS",
+            "PSUS",
+            "ESUS",
+            "IRL0",
+            "IRL1",
+            "IRL2",
+            "IRL3"
+          ]
+        ],
+        "statusReadCommands": [
+          "05",
+          "48"
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "42",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "sr": "WIP read-only; WEL by 06/04; nonvolatile BP3:0, QE and SRWD. Q ordering option fixes QE=1. Active WP# low with SRWD=1 inhibits WRSR.",
+          "frOtpMask": "F3",
+          "fr": "PSUS/ESUS read-only. TBS selects bottom irreversibly; IRL0..3 lock information rows irreversibly. Dedicated RESET# disable depends on package and is irreversible.",
+          "host": "Replaces the generic one-byte template. No host writes to SR or FR; 35 enters QPI and does not read SR2."
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 16777216,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "jedec": {
+          "command": "9F",
+          "dummyBytes": 0,
+          "bytes": "205018"
+        },
+        "shortDeviceId": {
+          "commands": [
+            "AB",
+            "90"
+          ],
+          "device": "17"
+        },
+        "read": "03",
+        "readDummyBytes": 0,
+        "pageProgram": "02",
+        "maxProgramBytes": 256,
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pollStatus": "05",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "eraseByBytes": {
+          "4096": [
+            "20",
+            "D7"
+          ],
+          "32768": [
+            "52"
+          ],
+          "65536": [
+            "D8"
+          ]
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "protection": {
+          "blockBytes": 65536,
+          "allProtectedFromBp": 9,
+          "chipEraseRequiresBpZero": true
+        },
+        "enterQpi": "35",
+        "exitQpi": "F5",
+        "softwareReset": [
+          "66",
+          "99"
+        ],
+        "maxNormalReadHz": 50000000,
+        "maxDtrHz": 66000000,
+        "fastReadLimitMHzByMinimumMv": {
+          "1650": 133
+        },
+        "powerUpReadDelayMinMs": 1,
+        "powerUpWriteDelayMaxMs": 10,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 800,
+          "erase4KiB": 300000,
+          "erase32KiB": 500000,
+          "erase64KiB": 1000000,
+          "chipErase": 90000000,
+          "softwareResetRecovery": 30
+        },
+        "addressBytes": 3,
+        "readParameters": {
+          "read": "61",
+          "volatileWrite": [
+            "C0",
+            "63"
+          ],
+          "nonvolatileWrite": "65",
+          "extendedRead": "81",
+          "extendedVolatileWrite": "83",
+          "extendedNonvolatileWrite": "85",
+          "extendedBitsLowFirst": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "ODS0",
+            "ODS1",
+            "ODS2"
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "205018",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-xm25qu128c",
@@ -191375,40 +192477,321 @@
     {
       "key": "spi-nor-xm25qu256b",
       "model": "XM25QU256B",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "XM25QU256C",
-          "path": "datasheets/xmc/XM25QU256C_Ver2.1.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-12/XM25QU256C_Ver2.1.pdf",
-          "version": "XM25QU256C_Ver2.1",
-          "pageCount": 121,
-          "pages": [
-            1
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
-        },
-        {
-          "model": "XM25QU256D",
-          "path": "datasheets/xmc/XM25QU256D_Ver1.5.pdf",
-          "url": "https://www.xmcwh.com/uploads/2026-11-06/XM25QU256D_Ver1.5.pdf",
-          "version": "XM25QU256D_Ver1.5",
-          "pageCount": 131,
-          "pages": [
-            2
-          ],
-          "identityScope": "Different model suffix or base designation; not used to establish this catalog record."
+          "model": "XM25QU256B",
+          "path": "datasheets/xmc/XM25QH(QU)256B_Ver.G.pdf",
+          "url": "https://www.xmcwh.com/uploads/424/XM25QH%28QU%29256B_Ver.G.pdf",
+          "pages": {
+            "modelAndGeometry": [
+              1,
+              2,
+              3
+            ],
+            "statusProtection": [
+              14,
+              15,
+              16,
+              17
+            ],
+            "function": 18,
+            "parameters": [
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "commands": [
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ],
+            "normalRead": 47,
+            "pageProgram": 72,
+            "registerOperations": [
+              85,
+              86,
+              87,
+              88
+            ],
+            "identification": [
+              101,
+              103,
+              104
+            ],
+            "operatingRange": 158,
+            "ac": [
+              161,
+              162
+            ],
+            "powerUp": 165,
+            "programErase": 166,
+            "ordering": [
+              169,
+              170
+            ],
+            "advancedProtection": [
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "addressMode": [
+              38,
+              39,
+              40,
+              45,
+              46,
+              47,
+              92,
+              138,
+              139
+            ],
+            "clearErrors": 100
+          },
+          "pageCount": 171,
+          "version": "Rev.G, 2020-03-25",
+          "versionPages": [
+            2,
+            171
+          ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "physicalModel",
+        "jedecId",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+        "Extended read parameters 81h, pp. 22–23: Table 6.13 names EB2 P_ERR and EB3 E_ERR but reverses the operation descriptions relative to the individual bit definitions. Need a corrected table or erratum. No error decoding enabled."
+      ],
+      "verifiedValues": {
+        "physicalModel": "XM25QU256B",
+        "jedecId": "207019",
+        "voltageOperatingRangeMv": {
+          "min": 1650,
+          "max": 1950
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ],
+          [
+            "RESET# Disable",
+            "TBS",
+            "PSUS",
+            "ESUS",
+            "IRL0",
+            "IRL1",
+            "IRL2",
+            "IRL3"
+          ]
+        ],
+        "statusReadCommands": [
+          "05",
+          "48"
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "42",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "statusBitAccess": {
+          "sr": "WIP read-only; WEL by 06/04; nonvolatile BP3:0, QE and SRWD. Q ordering option fixes QE=1. Active WP# low with SRWD=1 inhibits WRSR.",
+          "frOtpMask": "F3",
+          "fr": "PSUS/ESUS read-only. TBS selects bottom irreversibly; IRL0..3 lock information rows irreversibly. Dedicated RESET# disable depends on package and is irreversible.",
+          "host": "Replaces the generic one-byte template. No host writes to SR or FR; 35 enters QPI and does not read SR2."
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 33554432,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "jedec": {
+          "command": "9F",
+          "dummyBytes": 0,
+          "bytes": "207019"
+        },
+        "shortDeviceId": {
+          "commands": [
+            "AB",
+            "90"
+          ],
+          "device": "18"
+        },
+        "read": "03",
+        "readDummyBytes": 0,
+        "pageProgram": "02",
+        "maxProgramBytes": 256,
+        "pageWrap": true,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pollStatus": "05",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "eraseByBytes": {
+          "4096": [
+            "20",
+            "D7"
+          ],
+          "32768": [
+            "52"
+          ],
+          "65536": [
+            "D8"
+          ]
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "protection": {
+          "blockBytes": 65536,
+          "allProtectedFromBp": 10,
+          "chipEraseRequiresBpZero": true,
+          "additionalControls": [
+            "ASP",
+            "DYB",
+            "PPB"
+          ]
+        },
+        "enterQpi": "35",
+        "exitQpi": "F5",
+        "softwareReset": [
+          "66",
+          "99"
+        ],
+        "maxNormalReadHz": 80000000,
+        "maxDtrHz": 80000000,
+        "fastReadLimitMHzByMinimumMv": {
+          "1650": 133
+        },
+        "powerUpReadDelayMinMs": 1,
+        "powerUpWriteDelayMaxMs": 10,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 800,
+          "erase4KiB": 300000,
+          "erase32KiB": 500000,
+          "erase64KiB": 1000000,
+          "chipErase": 180000000,
+          "softwareResetRecovery": 35
+        },
+        "addressBytesByExtadd": {
+          "0": 3,
+          "1": 4
+        },
+        "bankRegister": {
+          "read": [
+            "16",
+            "C8"
+          ],
+          "volatileWrite": [
+            "17",
+            "C5"
+          ],
+          "nonvolatileWrite": "18",
+          "extaddMask": "80"
+        },
+        "enter4Byte": "B7",
+        "exit4Byte": "29",
+        "dedicated4Byte": {
+          "read": "13",
+          "fastRead": "0C",
+          "pageProgram": "12",
+          "eraseByBytes": {
+            "4096": "21",
+            "32768": "5C",
+            "65536": "DC"
+          }
+        },
+        "maxMode3Hz": 133000000,
+        "maxThreeByteFastReadHz": 104000000,
+        "readParameters": {
+          "read": "61",
+          "volatileWrite": [
+            "C0",
+            "63"
+          ],
+          "nonvolatileWrite": "65",
+          "extendedRead": "81",
+          "extendedVolatileWrite": "83",
+          "extendedNonvolatileWrite": "85",
+          "extendedBitsLowFirst": [
+            "WIP",
+            "PROT_E",
+            "P_ERR",
+            "E_ERR",
+            "",
+            "ODS0",
+            "ODS1",
+            "ODS2"
+          ],
+          "clearErrors": "82"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "207019",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-xt25f01b",
