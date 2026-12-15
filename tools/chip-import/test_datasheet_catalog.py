@@ -1294,6 +1294,24 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["AT25DF641"]["protocolFacts"]["maxRead03Hz"], 45000000)
         self.assertEqual(self.reviews["AT26F004"]["protocolFacts"]["operationMaxMs"]["erase4KiB"], 350)
 
+    def test_atmel_legacy_addressing_protection_and_erase(self):
+        legacy = self.reviews["AT25F512"]["protocolFacts"]
+        self.assertEqual(legacy["addressBitsMustBeZero"], [16])
+        self.assertFalse(legacy["sequentialReadWrap"])
+        self.assertEqual(self.chips["AT25F512A"]["geometry"]["pageBytes"], 128)
+        self.assertEqual(self.reviews["AT25F1024x"]["verifiedValues"]["readIdOpcodeByModel"],
+                         {"AT25F1024": "15", "AT25F1024A": "15"})
+        self.assertEqual(self.chips["AT25F1024x"]["statusRegisters"]["registers"],
+                         self.chips["AT25F1024A"]["statusRegisters"]["registers"])
+        register = self.chips["AT25F4096"]["statusRegisters"]["registers"][0]
+        self.assertEqual((register["bits"][4], register["editableMask"], register["readOnlyMask"]),
+                         ("BP2", "1C", "E3"))
+        for model, block in (("AT25FS010", 32768), ("AT25FS040", 65536)):
+            values = self.reviews[model]["verifiedValues"]
+            self.assertEqual(values["readId.transaction"]["value"]["opcode"], "9F")
+            erase = values["eraseBytesByCommand"]
+            self.assertEqual([erase[op] for op in ("20", "D7", "52", "D8")], [4096, 4096, block, block])
+
     def test_adesto_status_sequences_and_revision_specific_limits(self):
         for model in ("AT25DN256", "AT25DF256", "AT25DN512C", "AT25DF512C", "AT25DN011", "AT25DF011",
                       "AT25XE011", "AT25XV021A", "AT25DF041B", "AT25XE041B"):

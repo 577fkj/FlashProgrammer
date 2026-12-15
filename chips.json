@@ -51102,7 +51102,7 @@
         {
           "kind": "datasheet",
           "location": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc1440.pdf",
-          "details": "1440P-SEEPR-6/04. PDF pages by field: {\"geometry.capacityBytes\": [1, 10], \"geometry.pageBytes\": [1, 10], \"voltageOperatingVariantsMv\": [1], \"bus\": [1], \"readId.transaction\": [7, 8, 14], \"statusBitsLowFirst\": [7, 8, 9], \"statusReadCommand\": [7], \"statusReadLength\": [7], \"statusWriteCommands\": [7, 8, 9], \"statusHardwareWritableMasks\": [7, 8, 9]}."
+          "details": "1440P-SEEPR-6/04. PDF pages 1, 4, 7, 8, 9, 10, 14, 15. RDID uses 15h with opcode bit 3 ignored."
         }
       ]
     },
@@ -51166,7 +51166,7 @@
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT25F512A.pdf",
-          "details": "3345G–FLASH–8/09. PDF pages 1, 7, 8. Operating supply variants (mV): [{\"min\": 2700, \"max\": 3600}]. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingVariantsMv, bus, idMatch, statusBitsLowFirst, statusReadCommand, statusReadLength, statusWriteCommands, clockHz, statusRegisters."
+          "details": "3345G–FLASH–8/09. PDF pages 1, 4, 7, 8, 9, 10, 14, 15. RDID uses 15h with opcode bit 3 ignored."
         }
       ]
     },
@@ -51299,7 +51299,7 @@
         {
           "kind": "datasheet",
           "location": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc1440.pdf",
-          "details": "1440P-SEEPR-6/04. PDF pages by field: {\"geometry.capacityBytes\": [1, 10], \"geometry.pageBytes\": [1, 10], \"voltageOperatingVariantsMv\": [1], \"bus\": [1], \"readId.transaction\": [7, 8, 14], \"statusBitsLowFirst\": [7, 8, 9], \"statusReadCommand\": [7], \"statusReadLength\": [7], \"statusWriteCommands\": [7, 8, 9], \"statusHardwareWritableMasks\": [7, 8, 9]}."
+          "details": "1440P-SEEPR-6/04. PDF pages 1, 4, 7, 8, 9, 10, 14, 15. RDID uses 15h with opcode bit 3 ignored."
         }
       ]
     },
@@ -51363,7 +51363,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/616740/AT25F1024A.pdf",
-          "details": "AT25F1024A 3346C–SEEPR–7/04. RDID 0001 X101 (15h) returns 1F 60 with no intervening byte (pp. 7–8, 14). The status byte and write protection are defined on pp. 7–9."
+          "details": "3346C–SEEPR–7/04. PDF pages 1, 4, 7, 8, 9, 10, 14, 15. RDID uses 15h with opcode bit 3 ignored."
         }
       ]
     },
@@ -51427,7 +51427,7 @@
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT25F2048.pdf",
-          "details": "2455I–SFLSH–5/07. PDF pages 1, 7, 8. Operating supply variants (mV): [{\"min\": 2700, \"max\": 3600}]. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingVariantsMv, bus, idMatch, statusBitsLowFirst, statusReadCommand, statusReadLength, statusWriteCommands, clockHz, statusRegisters."
+          "details": "2455I–SFLSH–5/07. PDF pages 1, 4, 7, 8, 9, 10, 14, 15. RDID uses 15h with opcode bit 3 ignored."
         }
       ]
     },
@@ -51530,8 +51530,8 @@
               "",
               "WPEN"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "E3",
+            "editableMask": "1C",
             "oneTimeMask": "00"
           }
         ],
@@ -51548,7 +51548,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet.octopart.com/AT25F4096W-10SU-2.7-Atmel-datasheet-39730.pdf",
-          "details": "2454G-SFLSH-5/06. PDF pages by field: {\"geometry.capacityBytes\": [1, 9, 10], \"geometry.pageBytes\": [1, 9, 10], \"voltageOperatingVariantsMv\": [1], \"bus\": [1], \"readId.transaction\": [7, 8], \"statusBitsLowFirst\": [7, 8, 9], \"statusReadCommand\": [7], \"statusReadLength\": [7], \"statusWriteCommands\": [7, 8, 9], \"statusHardwareWritableMasks\": [7, 8, 9], \"idMatch\": [8]}."
+          "details": "2454G-SFLSH-5/06. PDF pages 1, 4, 7, 8, 9, 10, 14, 15. RDID uses 15h with opcode bit 3 ignored."
         }
       ]
     },
@@ -66147,10 +66147,11 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
+        "source": "Datasheet",
+        "model": "AT25F1024x",
+        "match": "model",
         "regtype": 1,
+        "protocol": "catalog-status-v1",
         "registers": [
           {
             "index": 0,
@@ -66159,14 +66160,14 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
-              "WEL",
+              "RDY",
+              "WEN",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "",
+              "",
+              "",
+              "WPEN"
             ],
             "readOnlyMask": "F3",
             "editableMask": "0C",
@@ -66180,19 +66181,18 @@
               0
             ]
           }
-        ],
-        "protocol": "catalog-status-v1"
+        ]
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc1440.pdf",
-          "details": "AT25F1024x. PDF pages: [1, 7, 8, 9, 10, 14]."
+          "details": "AT25F1024x. PDF pages: [1, 4, 7, 8, 9, 10, 14, 15]."
         },
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/616740/AT25F1024A.pdf",
-          "details": "AT25F1024x. PDF pages: {\"bus\": [1], \"geometry.capacityBytes\": [1], \"geometry.pageBytes\": [1], \"idMatch\": [8], \"readId.transaction\": [8]}."
+          "details": "AT25F1024x. PDF pages: {\"bus\": [1], \"geometry.capacityBytes\": [1], \"geometry.pageBytes\": [1], \"idMatch\": [8], \"readId.transaction\": [8], \"timingAndCommands\": [4, 7, 8, 9, 10, 14, 15]}."
         }
       ]
     },
@@ -66256,7 +66256,7 @@
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT25F2048.pdf",
-          "details": "AT25F2048x. PDF pages: [1, 7, 8]."
+          "details": "AT25F2048x. PDF pages: [1, 4, 7, 8, 9, 10, 14, 15]."
         }
       ]
     },
@@ -66320,7 +66320,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet.octopart.com/AT25F4096W-10SU-2.7-Atmel-datasheet-39730.pdf",
-          "details": "AT25F4096x. PDF pages: [1, 7, 8, 9, 10]."
+          "details": "AT25F4096x. PDF pages: [1, 4, 7, 8, 9, 10, 14, 15]."
         }
       ]
     },
@@ -66384,7 +66384,7 @@
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT25FS010.pdf",
-          "details": "5167E–SFLSH–5/09. PDF pages 1, 9, 10. Operating supply variants (mV): [{\"min\": 2700, \"max\": 3600}]. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingVariantsMv, bus, idMatch, statusBitsLowFirst, statusReadCommand, statusReadLength, statusWriteCommands, clockHz, statusRegisters."
+          "details": "5167E–SFLSH–5/09. PDF pages 1, 4, 8, 9, 10, 11, 12, 13, 15, 16, 18, 19. RDID uses 9Fh or ABh."
         }
       ]
     },
@@ -66448,7 +66448,7 @@
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT25FS040.pdf",
-          "details": "5107E–SFLSH–8/07. PDF pages 1, 9, 10. Operating supply variants (mV): [{\"min\": 2700, \"max\": 3600}]. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingVariantsMv, bus, idMatch, statusBitsLowFirst, statusReadCommand, statusReadLength, statusWriteCommands, clockHz, statusRegisters."
+          "details": "5107E–SFLSH–8/07. PDF pages 1, 4, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 20. RDID uses 9Fh or ABh."
         }
       ]
     },
@@ -152211,7 +152211,7 @@
         {
           "kind": "datasheet",
           "location": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc1440.pdf",
-          "details": "AT25F1024(A). PDF pages: [1, 7, 8, 9, 10, 14]."
+          "details": "AT25F1024(A). PDF pages: [1, 4, 7, 8, 9, 10, 14, 15]."
         },
         {
           "kind": "datasheet",
