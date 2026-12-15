@@ -1284,12 +1284,19 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model in ("AT25DF256", "AT25DF512C", "AT25DF011", "AT25XE011"):
             limits = self.reviews[model]["verifiedValues"]["voltageByTemperature"]["value"]
             self.assertEqual([(x["minC"], x["minMv"]) for x in limits], [(-40, 1700), (-10, 1650)])
-        for model in ("AT25SF081", "AT25SF161"):
+        for model in ("AT25SF041", "AT25SF081", "AT25SF161"):
             status = self.chips[model]["statusRegisters"]
             self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35"])
             self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
             self.assertEqual(status["registers"][0]["bits"][5:7], ["TB", "SEC"])
-        for model in ("AT25SF321B", "AT25SF641B"):
+        for model in ("AT25SF041B", "AT25SF081B"):
+            status = self.chips[model]["statusRegisters"]
+            self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0]), dict(command="31", registers=[1])])
+            self.assertEqual(status["registers"][0]["bits"][5:7], ["BP3", "BP4"])
+            self.assertEqual(status["registers"][1]["bits"][2::5], ["P_SUS", "E_SUS"])
+            self.assertEqual(self.reviews[model]["protocolFacts"]["minSupplyMvByVoltageCode"], {"B": 2700, "D": 2500})
+        self.assertEqual(self.chips["AT25SF041x"]["statusRegisters"]["writeCommands"], [])
+        for model in ("AT25SF161B", "AT25SF321B", "AT25SF641B", "AT25QF641B"):
             status = self.chips[model]["statusRegisters"]
             self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "15"])
             self.assertEqual([w["command"] for w in status["writeCommands"]], ["01", "31", "11"])
