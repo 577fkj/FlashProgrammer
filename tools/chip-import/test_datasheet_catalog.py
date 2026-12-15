@@ -2608,6 +2608,48 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(ambiguous["status"], "pending")
         self.assertEqual(list(ambiguous["modelVariantFacts"]), ["EN25Q80A"])
 
+    def test_pmc_small_lv_identification_and_protection_by_revision(self):
+        groups = (
+            ("7B", 65536, ("PM25LV512", "PM25LV512A", "PM25LV512_", "Pm25LV512(A)")),
+            ("7C", 131072, ("PM25LV010", "PM25LV010A", "PM25LV010_", "Pm25LV10")),
+            ("7D", 262144, ("PM25LV020", "PM25LV020_", "Pm25LV20")),
+            ("7E", 524288, ("PM25LV040", "PM25LV040_", "Pm25LV40")),
+        )
+        for device, size, names in groups:
+            signature = dict(command="AB", dummyBytes=3, sequence="9D" + device + "7F")
+            jedec = dict(command="9F", sequence="7F9D" + device)
+            for model in names:
+                with self.subTest(model=model):
+                    chip, record = self.chips[model], self.reviews[model]
+                    facts, values = record["protocolFacts"], record["verifiedValues"]
+                    self.assertEqual(chip["geometry"], dict(capacityBytes=size, pageBytes=256))
+                    self.assertEqual(facts["blockBytes"], 32768 if size <= 131072 else 65536)
+                    self.assertEqual(facts["sectorBytes"], 4096)
+                    common_jedec = device in ("7D", "7E") or model == "PM25LV010A"
+                    self.assertEqual(chip["idMatch"], [dict(value=jedec["sequence"], mask="FFFFFF")]
+                                     if common_jedec else [])
+                    self.assertEqual(values["documentedIdentification"],
+                                     [jedec, signature] if common_jedec else [signature])
+                    status = chip["statusRegisters"]
+                    self.assertEqual([reg["readCommand"] for reg in status["registers"]],
+                                     ["05", "A1"] if common_jedec else ["05"])
+                    if model in ("PM25LV512", "PM25LV512A", "PM25LV010A", "PM25LV020"):
+                        self.assertEqual(record["status"], "reviewed")
+                        self.assertEqual(status["registers"][0]["editableMask"], "0C")
+                    else:
+                        self.assertEqual(record["status"], "fields-reviewed")
+                        self.assertEqual(status["writeCommands"], [])
+                        self.assertTrue(all(reg["editableMask"] == "00" for reg in status["registers"]))
+        variants = self.reviews["PM25LV010"]["modelVariantFacts"]
+        early, late = (variants["Pm25LV010-" + rev]["facts"] for rev in ("1.4", "1.2"))
+        self.assertEqual([item["command"] for item in early["documentedIdentification"]], ["AB"])
+        self.assertEqual(late["documentedIdentification"][0], dict(command="9F", sequence="7F9D7C"))
+        self.assertEqual((early["maxNormalReadHz"], late["maxNormalReadHz"]), (20000000, 33000000))
+        self.assertEqual((early["statusBitsLowFirst"][7], late["statusBitsLowFirst"][7]), ("WPEN", "SRWD"))
+        self.assertNotIn("configurationRegister", early)
+        self.assertEqual(late["configurationRegister"]["read"], "A1")
+        self.assertIn("03FFFFh", self.reviews["PM25LV040"]["remainingFields"][0])
+
     def test_pmc_lv080_and_lv016_identification_by_revision(self):
         for number, short, device in (("080", "80", "13"), ("016", "16", "14")):
             part = "Pm25LV" + number
