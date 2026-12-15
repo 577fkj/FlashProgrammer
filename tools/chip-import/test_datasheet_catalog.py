@@ -2637,6 +2637,21 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["Pm25LD256"]["status"], "pending")
         self.assertNotIn("verifiedValues", self.reviews["Pm25LD256"])
 
+    def test_pmc_lq_separates_candidate_ids_from_confirmed_registers(self):
+        for model, candidate in (("Pm25LQ020", "9D1142"), ("Pm25LQ040", "9D1243"), ("Pm25LQ080", "7F9D44")):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertNotIn("idMatch", record["reviewedFields"])
+                self.assertNotIn("jedecId", record["verifiedValues"])
+                self.assertEqual(record["candidateModelFacts"][model + "C"]["facts"]["inferred9F"], candidate)
+                status = self.chips[model]["statusRegisters"]
+                self.assertEqual(status["registers"][0]["bits"][5:7], ["BP3", "QE"])
+                self.assertEqual(status["writeCommands"], [])
+        limits = self.reviews["Pm25LQ080"]["protocolFacts"]["maxTimeUsByHeaderRevision"]
+        self.assertEqual((limits["0.4.4"]["pageProgram"], limits["0.5"]["pageProgram"]), (700, 1000))
+        self.assertEqual(self.reviews["Pm25LQ016"]["status"], "pending")
+
     def test_puya_dual_io_status_and_configurable_page_size(self):
         for model, capacity, identifier in (("P25D80H", 1048576, "856014"),
                                              ("P25D16H", 2097152, "856015")):
