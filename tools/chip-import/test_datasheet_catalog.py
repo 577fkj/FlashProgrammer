@@ -3052,7 +3052,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                                  ("XM25QH80B", ["05", "35", "15"])):
             chip, record = self.chips[model], self.reviews[model]
             status = chip["statusRegisters"]
-            self.assertEqual(record["status"], "reviewed" if model.endswith("B") else "fields-reviewed")
+            self.assertEqual(record["status"], "reviewed")
             self.assertEqual(status["protocol"], "datasheet-only")
             self.assertEqual(status["writeCommands"], [])
             self.assertEqual([r["readCommand"] for r in status["registers"]], commands)
@@ -3061,6 +3061,12 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model in ("XM25QH64A", "XM25QH128A"):
             self.assertEqual(self.chips[model]["statusRegisters"]["registers"][0]["bits"][6], "EBL")
             self.assertEqual(self.chips[model]["statusRegisters"]["registers"][1]["bits"][0], "WIP")
+            record = self.reviews[model]
+            facts = record["protocolFacts"]
+            self.assertEqual(facts["pageCount"], 65536 if model.endswith("128A") else 32768)
+            self.assertEqual(facts["chipEraseAddressBytes"], 0)
+            self.assertEqual((facts["suspend"], facts["resume"], facts["chipEraseSuspend"]), ("B0", "30", False))
+            self.assertEqual(facts["uniqueIdBits"], 96)
         record = self.reviews["XM25QH32B"]
         self.assertEqual(self.chips["XM25QH32B"]["idMatch"], [dict(value="204016", mask="FFFFFF")])
         self.assertIn(dict(command="9F", mode="QPI", responseHex="206016"),
@@ -3072,6 +3078,23 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"], 1048576)
         self.assertEqual(record["verifiedValues"]["jedecId"], "204014")
         self.assertEqual(self.reviews["XM25QU128C/XM25QU128D"]["status"], "pending")
+
+    def test_xmc_a_series_application_notes_do_not_verify_qu64a_array(self):
+        for model in ("XM25QH64A", "XM25QH128A", "XM25QU64A"):
+            record = self.reviews[model]
+            values = record["verifiedValues"]
+            self.assertEqual(values["uniqueId"]["value"],
+                             dict(command="5A", addressHex="000080", dummyBytes=1, dataBytes=12))
+            self.assertEqual(values["quadRead"]["value"], dict(command="EB", hasQeBit=False))
+            notes = [doc for doc in record["documents"] if doc.get("documentType") == "application note"]
+            self.assertEqual([doc["model"] for doc in notes], [model] * 3)
+            self.assertTrue(all(doc["url"].startswith("https://www.xmcwh.com/uploads/") for doc in notes))
+        record = self.reviews["XM25QU64A"]
+        values = record["verifiedValues"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertNotIn("protocolFacts", record)
+        self.assertNotIn("idMatch", values)
+        self.assertNotIn("geometry.capacityBytes", values)
 
     def test_sst_suffix_facts_remain_candidates(self):
         record = self.reviews["SST25LF080(A)"]
