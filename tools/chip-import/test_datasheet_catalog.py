@@ -1424,9 +1424,60 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(status["registers"][0]["bits"], ["RDY", "WEN", "", "", "", "", "", ""])
                 self.assertEqual(status["writeCommands"], [])
                 self.assertEqual(status["registers"][0]["editableMask"], "00")
-        self.assertEqual(self.chips["LE25FU106B"]["idMatch"][0]["value"], "62001D")
-        self.assertEqual(self.reviews["LE25FU106B"]["verifiedValues"]["readId.byCommand"]["9F"]["response"], "621D")
+        for base, code in (("LE25FU106B", "1D"), ("LE25FU206", "44"), ("LE25FU406B", "1E")):
+            for model in (base, base + "MA"):
+                with self.subTest(model=model):
+                    record = self.reviews[model]
+                    self.assertEqual(record["status"], "reviewed")
+                    self.assertTrue(all(base + "MA" in doc["packageModels"] for doc in record["documents"]))
+                    ids = record["verifiedValues"]["readId.byCommand"]
+                    self.assertEqual(ids["9F"], {"response": "62" + code, "repeats": True})
+                    self.assertEqual(ids["AB"], dict(dummyBytes=2, addressBytes=1, firstAtA0Zero="62" + code,
+                                                    firstAtA0One=code + "62", repeats=True))
+                    self.assertEqual(self.chips[model]["idMatch"], [dict(value="62" + code + "62", mask="FFFFFF")])
+                    facts = record["protocolFacts"]
+                    self.assertEqual(facts["sectorBytes"], 32768 if base == "LE25FU106B" else 65536)
+                    self.assertEqual(facts["smallSectorErase"], ["D7"])
+                    self.assertEqual(facts["maxTimeMs"]["pageProgram"], 2.5)
+                    self.assertEqual(facts["read03Hz"], 30000000)
+
+    def test_sanyo_fw_page_rewrite_and_small_sector_limits(self):
+        for model, response, chip_ms in (("LE25FW203A", "621600", 3000), ("LE25FW403A", "621100", 5000)):
+            with self.subTest(model=model):
+                self.assertEqual(self.chips[model]["idMatch"], [dict(value=response, mask="FFFFFF")])
+                facts = self.reviews[model]["protocolFacts"]
+                self.assertEqual((facts["pageErase"], facts["pageProgram"], facts["pageWrite"]), ("DB", "02", "0A"))
+                self.assertTrue(facts["pageWritePreservesUnloadedBytes"])
+                self.assertEqual(facts["wpLowProtectedBottomBytes"], 65536)
+                self.assertEqual(facts["maxTimeMs"]["chipErase"], chip_ms)
+                self.assertEqual(facts["rewriteTiming"], [
+                    dict(upToCycles=10000, maxPageEraseMs=20, maxPageWriteMs=22.5),
+                    dict(upToCycles=100000, maxPageEraseMs=300, maxPageWriteMs=300)])
+        for model, response, size, codes in (("LE25FW418A", "621062", 4096, ["D7"]),
+                                              ("LE25FW806", "622662", 4096, ["D7", "20"]),
+                                              ("LE25FW808", "622062", 8192, ["D7"])):
+            with self.subTest(model=model):
+                facts = self.reviews[model]["protocolFacts"]
+                self.assertEqual(self.chips[model]["idMatch"], [dict(value=response, mask="FFFFFF")])
+                self.assertEqual((facts["smallSectorBytes"], facts["smallSectorErase"]), (size, codes))
+        self.assertEqual(self.reviews["LE25FW806"]["protocolFacts"]["read03Hz"], 30000000)
+        fw808 = self.reviews["LE25FW808"]
+        self.assertEqual(fw808["status"], "fields-reviewed")
+        times = fw808["protocolFacts"]["pageProgramTimeMsByTable"]
+        self.assertEqual((times["summary"]["max"], times["ac"]["max"]), (0.5, 0.8))
+
+    def test_sanyo_s161_four_byte_cycle_and_low_power_program(self):
+        record = self.reviews["LE25S161"]
+        self.assertEqual(record["status"], "reviewed")
+        self.assertEqual({doc["version"][-1] for doc in record["documents"]}, {"2", "3"})
+        self.assertEqual(record["verifiedValues"]["readId.byCommand"]["9F"]["response"], "62161500")
+        self.assertEqual(self.chips["LE25S161"]["idMatch"], [dict(value="621615", mask="FFFFFF")])
         self.assertEqual(self.chips["LE25S161"]["statusRegisters"]["registers"][0]["bits"][6], "SUS")
+        facts = record["protocolFacts"]
+        self.assertEqual((facts["read03Hz"], facts["dualReadHz"], facts["read0BHz"]), (33330000, 50000000, 70000000))
+        self.assertEqual(facts["maxTimeMs"], dict(pageProgram=0.7, lowPowerPageProgram=1.2, writeStatus=8,
+                                                   smallSectorErase=120, sectorErase=150, chipErase=2400))
+        self.assertEqual(facts["protectionEdgeByTb"], ["top", "bottom"])
 
     def test_st93c46_st93c56_and_st93c66_organization_specific_write_units(self):
         for family, capacity, organizations in (
