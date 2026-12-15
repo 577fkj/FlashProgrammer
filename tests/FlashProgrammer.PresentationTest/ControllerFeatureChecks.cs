@@ -101,8 +101,11 @@ internal static class ControllerFeatureChecks
         }
         check(Throws<NotSupportedException>(() => I2cEepromReadProfile.FromCatalog(catalog, eeprom, deviceAddress7Bit: 0x00)) &&
             Throws<NotSupportedException>(() => I2cEepromReadProfile.FromCatalog(catalog, eeprom, deviceAddress7Bit: 0x78)), "configured address rejects reserved bus addresses");
-        ChipEntry spd = catalog.SelectableChips.First(c => c.Model == "AT34C02");
+        ChipEntry permanent = catalog.SelectableChips.First(c => c.Model == "AT34C02");
+        ChipEntry spd = catalog.SelectableChips.First(c => c.Model == "AT34C04");
         int before = i2c.Writes.Count;
+        check(await ThrowsAsync<NotSupportedException>(() => I2cSpdProtection.ClearAsync(permanent, true, i2c)) &&
+            i2c.Writes.Count == before, "AT34C02 must never receive a protection command");
         check(await ThrowsAsync<InvalidOperationException>(() => I2cSpdProtection.ClearAsync(spd, false, i2c)) && i2c.Writes.Count == before, "SPD requires adapter voltage confirmation before transfer");
         await I2cSpdProtection.ClearAsync(spd, true, i2c);
         check(i2c.Writes.Last() is { Address: 0x33, Payload: [0xFF, 0xFF] }, "SPD uses Neo clear-protection address and payload");

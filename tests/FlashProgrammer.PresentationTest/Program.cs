@@ -267,6 +267,9 @@ internal static class Program
                 Find<CheckBox>(window, "I2cByteReadWrite").IsChecked = true;
                 Call(window, "SelectChip", catalog.SelectableChips.First(c => c.Model == "AT34C02"));
                 await Idle(window);
+                Check(!Find<Button>(window, "I2cProtectionButton").IsVisible, "permanent SPD protection has no clear action");
+                Call(window, "SelectChip", catalog.SelectableChips.First(c => c.Model == "AT34C04"));
+                await Idle(window);
                 Check(Find<Button>(window, "I2cProtectionButton").IsVisible && !Find<CheckBox>(window, "I2cByteReadWrite").IsVisible && deviceAddress.Text == "A0" && addressBits[6].IsChecked == false,
                     "SPD protection and address state switch with chip metadata");
                 Call(window, "SelectChip", catalog.SelectableChips.First(c => c.I2cOptions?.Address == true && c.I2cEepromProtocol?.PinAddressBits == 3));

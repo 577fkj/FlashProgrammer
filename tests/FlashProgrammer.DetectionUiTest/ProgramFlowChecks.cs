@@ -106,6 +106,8 @@ internal static partial class Program
         Call("SelectChip", readOnlyNor);
         Visible("NorFlowBlankItem", "NorFlowVerifyItem");
         Call("SelectChip", catalog.SelectableChips.First(chip => chip.Model == "AT34C02"));
+        Check(Item("NorFlowUnlockItem").Visibility != Visibility.Visible, "permanent SPD protection cannot be cleared");
+        Call("SelectChip", catalog.SelectableChips.First(chip => chip.Model == "AT34C04"));
         Visible("NorFlowUnlockItem");
         Call("SelectChip", catalog.SelectableChips.First(chip => chip.Model == "ATmega328P" && chip.AvrOptions is not null));
         Visible("NorFlowEraseItem", "NorFlowBlankItem", "NorFlowWriteItem", "NorFlowVerifyItem");
@@ -277,7 +279,7 @@ internal static partial class Program
             Check(backend.Transfers == transfers, "an empty workflow performs no transactions");
         }
         finally { main.Documents.Remove(tab); tab.Document.Discard(); tab.Dispose(); }
-        Call("SelectChip", catalog.SelectableChips.First(chip => chip.Model == "AT34C02"));
+        Call("SelectChip", catalog.SelectableChips.First(chip => chip.Model == "AT34C04"));
         backend.Kind = "I2C SPD";
         Options("NorFlowUnlockItem");
         Field(main, "_messageBoxOverride").SetValue(main,

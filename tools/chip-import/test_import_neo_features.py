@@ -33,9 +33,15 @@ class NeoFeatureTests(unittest.TestCase):
                 continue
             if f.get("protection"):
                 self.assertEqual(chip["bus"], "I2C_SPD")
-                self.assertIn(chip["model"], ("AT34C02", "AT34C04", "M34E02", "M34E04"))
+                self.assertIn(chip["model"], ("AT34C04", "M34E02", "M34E04"))
             if f["byteReadWrite"]:
                 self.assertTrue("profile" in chip or "i2cRead" in chip)
+
+    def test_permanent_spd_protection_is_not_imported_as_reversible(self):
+        chip = copy.deepcopy(next(c for c in self.chips if c["model"] == "AT34C02"))
+        chip["features"] = {"i2c": {"protection": "spd-reversible"}}
+        apply([chip])
+        self.assertNotIn("features", chip)
 
     def test_datasheet_avr_options_are_retained(self):
         chip = copy.deepcopy(next(c for c in self.chips if c["model"] == "ATmega328P"))

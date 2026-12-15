@@ -28,7 +28,7 @@ public partial class MainWindow
         Show(I2cByteReadWrite, chip?.I2cOptions?.ByteReadWrite == true && AdvancedOptionsCheck.IsChecked == true);
         Show(AdvancedOptionsCheck, chip?.I2cOptions?.Address == true || chip?.I2cOptions?.ByteReadWrite == true);
         Show(I2cAddressPanel, chip?.I2cOptions?.Address == true && AdvancedOptionsCheck.IsChecked == true);
-        Show(I2cProtectionButton, chip?.I2cOptions?.Protection is not null);
+        Show(I2cProtectionButton, chip?.CanClearSpdProtection == true);
         Show(ControllerRegionPanel, ControllerRegion.Items.Count > 0);
         Show(AvrClockPanel, chip?.AvrOptions is { ClockHz.Count: > 0 });
         Show(ControllerConfigButton, chip?.AvrOptions is { Registers.Count: > 0 } || chip?.McuOptions is { ConfigBytes: > 0 });

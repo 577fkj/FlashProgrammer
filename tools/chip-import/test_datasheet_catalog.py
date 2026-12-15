@@ -1777,6 +1777,24 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(transaction["responseLength"], 6)
         self.assertEqual(transaction["configurationByMode"], dict(extendedSpi="00", octalDdr="04"))
 
+    def test_spd_permanent_protection_and_clear_commands(self):
+        for model, manufacturer, reversible in (("AT34C02", "ATMEL", False), ("AT34C04", "ATMEL", True),
+                                                ("M34E02", "ST", True), ("M34E04", "ST", True)):
+            chip = self.chips[model]
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(chip["manufacturer"], manufacturer)
+            self.assertEqual(facts["reversibleProtection"], reversible)
+            self.assertEqual(facts["permanentProtection"], model.endswith("02"))
+            if reversible:
+                self.assertEqual(chip["features"]["i2c"]["protection"], "spd-reversible")
+                self.assertEqual(facts["clearCommand8Bit"], "66")
+            else:
+                self.assertNotIn("features", chip)
+                self.assertNotIn("clearCommand8Bit", facts)
+                self.assertEqual(facts["softwareProtectionBytes"], 128)
+        self.assertEqual(self.reviews["M34E02"]["protocolFacts"]["clearPinLevels"],
+                         dict(E2="VSS", E1="VCC", E0="VHV"))
+
     def test_seiko_bank_bits_page_limits_and_spd(self):
         for model, bank, clock in (("S-24C02D", 0, 1000000), ("S-24C04D", 1, 1000000),
                                    ("S-24C08C", 2, 400000), ("S-24C16C", 3, 400000),
@@ -1826,7 +1844,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
                 self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=page))
-                self.assertEqual(record["status"], "fields-reviewed" if model == "AT34C04" else "reviewed")
+                self.assertEqual(record["status"], "reviewed")
                 self.assertNotIn("profile", chip)
                 self.assertNotIn("i2cRead", chip)
         for model in ("AT24C02D", "AT34C04"):

@@ -12,6 +12,12 @@ public sealed record McuChipOptions(string Strategy, int CodeBytes, int PageByte
 public sealed partial class ChipEntry
 {
     public I2cChipOptions? I2cOptions { get; private set; }
+    public bool CanClearSpdProtection => Bus == "I2C_SPD" && I2cOptions?.Protection == "spd-reversible" &&
+        SupportsReversibleSpdProtection(Model);
+
+    // AT34C02 uses the same device code to set permanent protection (Atmel 0958Q, p. 10).
+    internal static bool SupportsReversibleSpdProtection(string? model) => model is "AT34C04" or "M34E02" or "M34E04";
+
     public AvrChipOptions? AvrOptions { get; private set; }
     public McuChipOptions? McuOptions { get; private set; }
 

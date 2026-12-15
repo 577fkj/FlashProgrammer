@@ -8,8 +8,7 @@ public static class I2cSpdProtection
         CancellationToken token = default)
     {
         ArgumentNullException.ThrowIfNull(chip); ArgumentNullException.ThrowIfNull(bus);
-        if (chip.Bus != "I2C_SPD" || chip.I2cOptions?.Protection != "spd-reversible" ||
-            chip.Model is not ("AT34C02" or "AT34C04" or "M34E02" or "M34E04"))
+        if (!chip.CanClearSpdProtection)
             throw new NotSupportedException("Reversible SPD protection is not configured for this chip.");
         if (!adapterVoltageConfirmed) throw new InvalidOperationException("The external SPD adapter voltage must be confirmed.");
         if (!bus.CanDebugI2c) throw new NotSupportedException("I2C transfers are unavailable.");

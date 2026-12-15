@@ -22,7 +22,7 @@ internal static partial class CatalogValidator
             if (i.TryGetProperty("protection", out JsonElement p))
             {
                 Is(p, path, "spd-reversible");
-                Need(bus == "I2C_SPD" && chip.GetProperty("model").GetString() is "AT34C02" or "AT34C04" or "M34E02" or "M34E04", path, "unsupported SPD protection target");
+                Need(bus == "I2C_SPD" && ChipEntry.SupportsReversibleSpdProtection(chip.GetProperty("model").GetString()), path, "unsupported SPD protection target");
             }
         }
         if (f.TryGetProperty("avr", out JsonElement a))

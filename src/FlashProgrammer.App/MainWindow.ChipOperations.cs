@@ -45,8 +45,7 @@ public partial class MainWindow
                     protect = unlock;
                     break;
                 case "I2C SPD":
-                    unlock = chip.I2cOptions?.Protection == "spd-reversible" &&
-                        chip.Model is "AT34C02" or "AT34C04" or "M34E02" or "M34E04";
+                    unlock = chip.CanClearSpdProtection;
                     break;
                 case "AVR":
                     read = write = erase = chip.AvrOptions is { EepromBytes: > 0 };

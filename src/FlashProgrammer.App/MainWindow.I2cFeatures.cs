@@ -41,10 +41,16 @@ public partial class MainWindow
 
     private async Task<bool> I2cProtectionAsync()
     {
-        if (ChipList.SelectedItem is not ChipEntry { I2cOptions.Protection: "spd-reversible" } chip ||
+        if (ChipList.SelectedItem is not ChipEntry { CanClearSpdProtection: true } chip ||
             !I2cProtectionButton.IsEnabled || !CanStartProgrammerOperation(chip.TypeName, requiredFunction: ProgrammerFunctions.I2c)) return false;
         Guid session = _programmers.Current!.SessionId;
-        if (ShowOperationMessage("外置 SPD 适配器须将 A0 接至 8–10 V，并按适配器要求设置 SW1。\n编程器不提供此电压。确认接线与电压已设置？",
+        string pins = chip.Model switch
+        {
+            "M34E02" => "E2 接地，E1 接 VCC，E0 接高压。接线错误可能导致永久写保护。",
+            "M34E04" => "SA0 接高压。",
+            _ => "A0 接高压。"
+        };
+        if (ShowOperationMessage($"{pins}\n外置 SPD 适配器须提供 8–10 V，且至少高于 VCC 4.8 V。\n确认接线、电压和 SW1 设置正确？",
             "解除可恢复写保护", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return false;
         return await ExecuteAsync("解除 SPD 写保护…", async token =>
         {
