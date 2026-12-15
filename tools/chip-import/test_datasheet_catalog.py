@@ -830,6 +830,37 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "09"])
         self.assertEqual(status["registers"][1]["editableMask"], "00")
 
+    def test_amic_boot_sectors_and_continuation_byte(self):
+        for density, bottom, top in (("05", "10", "20"), ("10", "11", "21"), ("20", "12", "22"),
+                                     ("40", "13", "13"), ("16", "15", "25")):
+            family = f"A25L{density}P"
+            for suffix, end, code in (("T", "top", top), ("U", "bottom", bottom)):
+                model = family + suffix
+                with self.subTest(model=model):
+                    ident = dict(value="7F3720" + code, mask="FFFFFFFF")
+                    self.assertEqual(self.chips[model]["idMatch"], [ident])
+                    self.assertIn(ident, self.chips[family]["idMatch"])
+                    facts = self.reviews[model]["protocolFacts"]
+                    self.assertEqual(facts["bootEnd"], end)
+                    self.assertEqual(facts["sectorEraseCommand"], "D8")
+                    sectors = facts["uniform64KiBSectors"] * 64 + sum(facts["bootSectorSizesKiBFromArrayEdge"])
+                    self.assertEqual(sectors * 1024, self.chips[model]["geometry"]["capacityBytes"])
+        self.assertEqual([x["value"] for x in self.chips["A25L80P"]["idMatch"]], ["7F372014", "7F370213"])
+        for suffix in ("T", "U"):
+            self.assertEqual(self.reviews["A25L80P" + suffix]["status"], "pending")
+
+    def test_amic_uniform_erase_and_status_variants(self):
+        sr = self.chips["A25L040"]["statusRegisters"]["registers"][0]
+        self.assertEqual(sr["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "", "", "SRWD"])
+        self.assertEqual(sr["editableMask"], "1C")
+        for model in ("A25L032", "A25LQ16", "A25LQ32A", "A25LQ64"):
+            erase = self.reviews[model]["verifiedValues"]["eraseBytesByCommand"]
+            self.assertEqual(erase["52"], 32768 if model == "A25LQ64" else 65536)
+        model = "A25LQ032/A25LQ32A"
+        bits = self.reviews[model]["modelVariantFields"]["statusBitsLowFirstByModel"]
+        self.assertEqual((bits["A25LQ032"][1][7], bits["A25LQ32A"][1][7]), ("", "SUS"))
+        self.assertEqual(self.chips[model]["statusRegisters"]["writeCommands"], [])
+
     def test_sqi_only_status_and_revision_specific_registers(self):
         for model in ("SST26VF016", "SST26VF032", "SST26WF032"):
             with self.subTest(model=model):
