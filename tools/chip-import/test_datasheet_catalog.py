@@ -2938,6 +2938,20 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(h256["byModel"]["XM25QH256D"]["dedicatedBlockErase32K"], "5C")
         self.assertNotIn("blockErase32K", h256["dedicated4Byte"])
 
+    def test_xmc_qu_and_lu_share_id_but_not_security_area_or_erase_reset_time(self):
+        model = "XM25QU64C/XM25LU64C"
+        record = self.reviews[model]
+        self.assertEqual(record["verifiedValues"]["voltageOperatingRangeMv"], dict(min=1650, max=1950))
+        facts = record["protocolFacts"]
+        qu, lu = (facts["byModel"][part] for part in model.split("/"))
+        self.assertEqual(qu["jedecId"], lu["jedecId"])
+        self.assertEqual((qu["uniqueIdBits"], lu["uniqueIdBits"]), (64, 128))
+        self.assertEqual((qu["securityRegisters"]["bytesEach"], lu["securityRegisters"]["bytesEach"]), (256, 1024))
+        self.assertEqual(lu["resetLatencyUs"]["whileErasing"], 1500)
+        self.assertNotIn("resetLatencyUs", facts)
+        self.assertEqual(facts["maxTimeMs"]["sectorErase"], 400)
+        self.assertEqual(lu["maxTimeMs"]["sectorErase"], 300)
+
     def test_xmc_c_die_reserved_s18_and_grade_limits(self):
         for part in ("W16C", "W32C", "U16C", "U32C", "U32CH", "H32CH"):
             model = "XM25Q" + part
@@ -3006,14 +3020,39 @@ class DatasheetReviewChecks(unittest.TestCase):
                 elif part == "U128B":
                     self.assertEqual(facts["readParameters"]["extendedBitsLowFirst"][:5], [""] * 5)
 
+    def test_xmc_small_b_parts_use_their_own_spi_table_and_revision_history(self):
+        for part in ("H10B", "H20B", "H40B", "H80B", "U41B", "U80B"):
+            model = "XM25Q" + part
+            with self.subTest(model=model):
+                status = self.chips[model]["statusRegisters"]
+                record = self.reviews[model]
+                verified = record["verifiedValues"]
+                sr2 = status["registers"][1]
+                self.assertEqual((sr2["bits"][0], sr2["bits"][2]), ("", ""))
+                self.assertIn(dict(command="01", registers=[0, 1, 2]), verified["statusWriteCommands"])
+                if part.startswith("U"):
+                    self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
+                    self.assertEqual([op["command"] for op in verified["qpiAdditionalStatusWriteCommands"]],
+                                     ["31", "11"])
+                    self.assertEqual(record["protocolFacts"]["maxLowPowerFastReadHz"], 80000000)
+                else:
+                    self.assertEqual(status["writeCommands"], [])
+                    self.assertEqual(record["protocolFacts"]["maxQuadIoHzHfmOff"],
+                                     60000000 if part == "H80B" else 80000000)
+                    if part in ("H40B", "H80B"):
+                        self.assertEqual(record["documents"][0]["pages"]["srp1Removal"], 62)
+                    else:
+                        self.assertEqual(record["status"], "fields-reviewed")
+                        self.assertIn("SR2[0]", record["remainingFields"][0])
+
     def test_xmc_generation_specific_status_commands(self):
         for model, commands in (("XM25QH32B", ["05", "35", "15"]),
                                  ("XM25QH64A", ["05", "09", "95"]),
                                  ("XM25QH128A", ["05", "09", "95"]),
-                                 ("XM25QH80B", ["05"])):
+                                 ("XM25QH80B", ["05", "35", "15"])):
             chip, record = self.chips[model], self.reviews[model]
             status = chip["statusRegisters"]
-            self.assertEqual(record["status"], "fields-reviewed")
+            self.assertEqual(record["status"], "reviewed" if model.endswith("B") else "fields-reviewed")
             self.assertEqual(status["protocol"], "datasheet-only")
             self.assertEqual(status["writeCommands"], [])
             self.assertEqual([r["readCommand"] for r in status["registers"]], commands)
@@ -3026,7 +3065,12 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["XM25QH32B"]["idMatch"], [dict(value="204016", mask="FFFFFF")])
         self.assertIn(dict(command="9F", mode="QPI", responseHex="206016"),
                       record["verifiedValues"]["idResponses"]["value"])
-        self.assertNotIn("geometry.capacityBytes", self.reviews["XM25QH80B"]["reviewedFields"])
+        self.assertEqual(record["protocolFacts"]["maxTimeMs"]["blockErase64K"], 2500)
+        self.assertEqual(record["protocolFacts"]["eraseTimeByWearMs"]["below50000Cycles"]["sectorErase"], 700)
+        record = self.reviews["XM25QH80B"]
+        self.assertEqual(record["documents"][0]["path"], "datasheets/xmc/XM25QH80B_Ver.H.pdf")
+        self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"], 1048576)
+        self.assertEqual(record["verifiedValues"]["jedecId"], "204014")
         self.assertEqual(self.reviews["XM25QU128C/XM25QU128D"]["status"], "pending")
 
     def test_sst_suffix_facts_remain_candidates(self):
