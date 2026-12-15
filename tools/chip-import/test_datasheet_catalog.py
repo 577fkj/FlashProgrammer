@@ -1803,6 +1803,38 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual([reg["readCommand"] for reg in status["registers"]], ["0FA0"])
         self.assertEqual(status["writeCommands"], [dict(command="1FA0", registers=[0])])
 
+    def test_gigadevice_nand_cache_addressing_and_ecc_by_revision(self):
+        for model in ("GD5F1GQ4UAY", "GD5F2GQ4UAY", "GD5F2GQ4RBxx",
+                      *(f"GD5F1GQ4{prefix}Exx{suffix}" for prefix in "UR" for suffix in "GH"),
+                      *(f"GD5F{density}GQ4{prefix}FxxG" for density in (1, 2) for prefix in "UR")):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts, values = record["protocolFacts"], record["verifiedValues"]
+                self.assertEqual(record["status"], "reviewed" if model == "GD5F2GQ4UAY" else "fields-reviewed")
+                normal, fast = facts["cacheRead"]["03"], facts["cacheRead"]["0B"]
+                self.assertEqual(fast["dummyBytesAfterColumn"], 1)
+                if "FxxG" in model:
+                    self.assertEqual(normal, dict(dummyBytesBeforeColumn=1, dummyBytesAfterColumn=0,
+                                                  requiredZeroColumnMask="0001"))
+                    self.assertEqual(fast["dummyBytesBeforeColumn"], 1)
+                    self.assertEqual(values["statusRegisters"]["value"]["registers"][3]["bits"][5:7],
+                                     ["DS_IO[0]", "DS_IO[1]"])
+                    self.assertIn("4-bit", " ".join(record["remainingFields"]))
+                else:
+                    self.assertEqual(normal, dict(dummyBytesBeforeColumn=0, dummyBytesAfterColumn=1))
+                    if not model.endswith("UAY"):
+                        ecc = values["nandEcc.status"]["value"]
+                        self.assertEqual(ecc["extendedFeatureAddress"], "F0")
+                        self.assertIn("<4", ecc["codes"]["0100"])
+                if model == "GD5F1GQ4UAY":
+                    early, later = record["documentVariantFacts"]
+                    self.assertEqual((early["commandNoteDeviceIdHex"], early["readIdTableHex"]), ("10", "C8F1"))
+                    self.assertEqual((early["oobBytes"], later["oobBytes"]), (128, 64))
+                    self.assertNotIn("pageReadMaxUs", facts)
+                else:
+                    self.assertEqual(facts["pageReadMaxUs"], 120 if model.endswith("UAY") else 80)
+                    self.assertEqual((facts["pageProgramMaxUs"], facts["blockEraseMaxMs"]), (700, 5))
+
     def test_gigadevice_nor_exact_status_layouts(self):
         for model in (
             "GD25Q10", "GD25Q20", "GD25Q40", "GD25Q512", "GD25Q80B", "GD25Q16B",
