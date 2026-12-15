@@ -938,6 +938,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             with self.subTest(model=model):
                 self.assertEqual(self.chips[model]["geometry"]["pageBytes"], 4)
         self.assertEqual(self.reviews["X24C01"]["protocolFacts"]["i2cControlByte"], "(wordAddress << 1) | readWriteBit")
+        self.assertEqual(self.reviews["X24165"]["status"], "fields-reviewed")
         for model in ("X24165", "X24325", "X24645"):
             with self.subTest(model=model):
                 self.assertNotIn("i2cRead", self.chips[model])
@@ -1197,8 +1198,11 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model, page in (("HT93LC66@8", 1), ("HT93LC66@16", 2)):
             with self.subTest(model=model):
                 self.assertEqual(self.chips[model]["geometry"]["pageBytes"], page)
-        self.assertEqual(self.chips["PCF8582C"]["geometry"]["pageBytes"], 8)
+        self.assertEqual(self.chips["PCF8582C"]["geometry"]["pageBytes"], 2)
         self.assertEqual(self.reviews["PCF8582C"]["verifiedValues"]["maximumWriteTransferBytes"]["value"], 2)
+        rf = self.reviews["AT24RF08C"]["protocolFacts"]
+        self.assertEqual((rf["baseAddress7Bit"], rf["sequentialReadBoundaryBytes"], rf["maxClockHz"]), (0x54, 128, 100000))
+        self.assertNotIn("i2cRead", self.chips["AT24RF08C"])
         self.assertNotIn("i2cRead", self.chips["PCA9500"])
         self.assertEqual(self.reviews["PCA9500"]["verifiedValues"]["voltageWriteOperatingRangeMv"]["value"], dict(min=2500, max=3600))
 
