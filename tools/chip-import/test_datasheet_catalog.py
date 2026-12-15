@@ -1777,6 +1777,25 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(transaction["responseLength"], 6)
         self.assertEqual(transaction["configurationByMode"], dict(extendedSpi="00", octalDdr="04"))
 
+    def test_seiko_bank_bits_page_limits_and_spd(self):
+        for model, bank, clock in (("S-24C02D", 0, 1000000), ("S-24C04D", 1, 1000000),
+                                   ("S-24C08C", 2, 400000), ("S-24C16C", 3, 400000),
+                                   ("S-24C128C", 0, 400000), ("S-24C256C", 0, 1000000),
+                                   ("S-24CM01C", 1, 1000000)):
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual((facts["bankAddressBits"], facts["maxClockHz"]), (bank, clock))
+            self.assertEqual(facts["wpHighProtectedBytes"], self.chips[model]["geometry"]["capacityBytes"])
+        self.assertEqual(self.reviews["S-24CM01C"]["protocolFacts"]["pageWriteBytes"], 256)
+        for model in ("S-34C02B", "S-34C04A"):
+            chip = self.chips[model]
+            self.assertEqual(chip["bus"], "I2C_SPD")
+            self.assertNotIn("features", chip)
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(facts["sequentialReadBoundaryBytes"], 256)
+            self.assertEqual(facts["pageWriteBytes"], 16)
+        commands = self.reviews["S-34C04A"]["protocolFacts"]["commandBytes"]
+        self.assertEqual((commands["SPA0"], commands["SPA1"], commands["RPA"]), ("6C", "6E", "6D"))
+
     def test_at24c_address_pins_write_protection_and_timing(self):
         for density in (32, 64):
             for suffix in ("", "A", "B"):
