@@ -2607,22 +2607,56 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(modes["pageSizeBit"][mode], bit)
             self.assertEqual(modes["configure" + mode.title() + "Hex"], "3D2A80A6" if bit else "3D2A80A7")
 
-    def test_rohm_process_variants_remain_separate_candidates(self):
-        for model, variants in (("BR25L640", ["BR25L640-W"]),
-                                 ("BR24L01", ["BR24L01A-W"])):
+    def test_rohm_spi_page_address_and_protection_by_density(self):
+        for families, density, bits, page in (
+            ("HL", "010", 7, 16), ("HL", "020", 8, 16), ("HL", "040", 9, 16),
+            ("HL", "080", 10, 32), ("HL", "160", 11, 32), ("HLS", "320", 12, 32),
+            ("LS", "640", 13, 32), ("S", "128", 14, 64), ("S", "256", 15, 64),
+            ("G", "512", 16, 128), ("G", "1M", 17, 256),
+        ):
+            for family in families:
+                model = "BR25" + family + density
+                with self.subTest(model=model):
+                    chip, record = self.chips[model], self.reviews[model]
+                    self.assertEqual(record["status"], "reviewed")
+                    self.assertEqual(chip["geometry"], dict(capacityBytes=1 << bits, pageBytes=page))
+                    self.assertNotIn("profile", chip)
+                    values = record["verifiedValues"]
+                    self.assertEqual(set(values["physicalPageBytesByModel"].values()), {page})
+                    addr = values["memoryAddressing"]
+                    self.assertEqual(addr["significantAddressBits"], bits)
+                    self.assertEqual(addr["addressBytes"], 1 if bits <= 9 else 2 if bits <= 16 else 3)
+                    self.assertEqual(addr.get("opcodeBitForA8"), 3 if bits == 9 else None)
+                    if bits == 9:
+                        self.assertEqual((addr["readWhenA8Set"], addr["writeWhenA8Set"]), ("0B", "0A"))
+                    self.assertEqual(chip["statusRegisters"]["registers"][0]["bits"],
+                                     ["R/B", "WEN", "BP0", "BP1", "", "", "", "" if bits <= 9 else "WPEN"])
+                    self.assertEqual(record["protocolFacts"]["statusFixedOneMask"], "F0" if bits <= 9 else "00")
+
+    def test_rohm_ordering_options_and_short_form_limits(self):
+        options = self.reviews["BR25H010"]["verifiedValues"]["limitsByOrderingOption"]
+        self.assertEqual({k: (v["clockStepsMvHz"][-1][1], v["maxWriteCycleMs"]) for k, v in options.items()},
+                         {"BR25H010-W": (5000000, 5), "BR25H010-2C": (10000000, 4),
+                          "BR25H010xxx-5AC": (20000000, 3.5)})
+        self.assertNotIn("lockableIdPage", options["BR25H010-2C"])
+        self.assertEqual(options["BR25H010xxx-5AC"]["lockableIdPage"]["factoryPrefixHex"], "2F0007")
+        options = self.reviews["BR25S128"]["verifiedValues"]["limitsByOrderingOption"]
+        self.assertEqual(options["BR25S128-W"]["clockStepsMvHz"][-1], [4500, 20000000])
+        self.assertEqual(options["BR25S128GUZ-W"]["clockStepsMvHz"][-1], [2500, 10000000])
+        for model in ("BR25010", "BR25320", "BR95010", "BR95160"):
             record = self.reviews[model]
-            self.assertEqual(record["status"], "pending")
-            self.assertFalse(record["reviewedFields"])
-            self.assertEqual(list(record["candidateModelFacts"]), variants)
-            self.assertTrue(record["documents"])
-        record = self.reviews["BR25H010"]
-        self.assertEqual(record["status"], "fields-reviewed")
-        self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"], 128)
-        self.assertNotIn("geometry.pageBytes", record["reviewedFields"])
-        self.assertEqual(list(record["candidateModelFacts"]), ["BR25H010-2C", "BR25H010-W"])
-        facts = record["candidateModelFacts"]["BR25H010-2C"]
-        self.assertEqual(facts["facts"]["capacityBytes"], 128)
-        self.assertEqual(facts["familyFacts"]["facts"]["minimumWriteBytes"], 1)
+            self.assertEqual(record["status"], "fields-reviewed")
+            self.assertNotIn("geometry.pageBytes", record["reviewedFields"])
+            limits = record["verifiedValues"]
+            if model.startswith("BR95"):
+                self.assertEqual(limits["maxWriteCycleMs"], 10)
+            else:
+                self.assertEqual([v["maxWriteCycleMs"] for v in limits["maxWriteCycleMsBySupply"]], [20, 10, 5])
+        record = self.reviews["BR24L01"]
+        self.assertEqual(record["status"], "pending")
+        self.assertFalse(record["reviewedFields"])
+        self.assertEqual(list(record["candidateModelFacts"]), ["BR24L01A-W"])
+        self.assertTrue(record["documents"])
 
     def test_intel_serial_status_and_parallel_member_facts(self):
         for density, identifier in ((160, "898911"), (320, "898912"), (640, "898913")):
