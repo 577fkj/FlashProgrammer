@@ -707,6 +707,38 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(facts["unloadedByteValue"], "FF")
                 self.assertFalse(facts["industrialSoftwareChipErase"])
 
+    def test_macronix_parallel_boot_order_and_voltage_grades(self):
+        for family, bottom, scope in (
+            ("MX29F001", [8, 4, 4, 8, 8, 32, 64], "chip"),
+            ("MX29F002(N)", [16, 8, 8, 32, 64, 64, 64], "sector"),
+            ("MX29F022(N)", [16, 8, 8, 32, 64, 64, 64], "chip"),
+        ):
+            for end in ("B", "T"):
+                model = family + end
+                chip, facts = self.chips[model], self.reviews[model]["protocolFacts"]
+                sizes = [n * 1024 for n in bottom]
+                self.assertEqual(facts["sectorBytesLowToHigh"], sizes if end == "B" else sizes[::-1])
+                self.assertEqual(chip["voltageMv"]["selected"], 5000)
+                self.assertEqual(facts["protection"]["scope"], scope)
+                self.assertEqual(facts["protection"]["unprotectScope"], "chip")
+                if "(N)" in family:
+                    self.assertFalse(facts["resetPinByModel"][model.replace("(N)", "N")])
+                for rev in facts["revisionDetails"].values():
+                    if "55" in rev["byGrade"]:
+                        self.assertEqual(rev["byGrade"]["55"]["supplyMv"], [4750, 5250])
+                if family == "MX29F022(N)":
+                    old, new = (facts["revisionDetails"][key] for key in ("0.6", "1.1"))
+                    self.assertNotIn("55", old["byGrade"])
+                    self.assertNotIn("byteProgramMaxUs", old)
+                    self.assertEqual((old["nextEraseAddressWithinUs"], old["tBalMinUs"]), (30000, 80))
+                    self.assertEqual((new["nextEraseAddressWithinUs"], new["tBalMinUs"]), (30, 100))
+        f = self.reviews["MX29F040"]["protocolFacts"]["revisionDetails"]["1.6"]
+        lv = self.reviews["MX29LV040"]["protocolFacts"]["revisionDetails"]["1.3"]
+        self.assertEqual(f["byGrade"]["55"]["supplyMv"], [4500, 5500])
+        self.assertEqual(lv["byGrade"]["55R"]["supplyMv"], [3135, 3465])
+        self.assertEqual(self.chips["MX29LV040"]["voltageMv"]["selected"], 3300)
+        self.assertEqual((f["sectorEraseMaxMs"], lv["sectorEraseMaxMs"]), (10400, 15000))
+
     def test_macronix_gl_cfi_geometry_and_overlapping_id(self):
         for model, capacity, exponent, regions in (
             ("MX29GL320EH/L", 4194304, "16", 1), ("MX29GL640EB", 8388608, "17", 2),
