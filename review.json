@@ -109522,7 +109522,7 @@
     {
       "key": "spi-nor-at25f512",
       "model": "AT25F512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT25F512-1024",
@@ -109540,6 +109540,17 @@
             14,
             15
           ]
+        },
+        {
+          "path": "datasheets/atmel-adesto/Atmel-AT25F512-PCN-20040812.pdf",
+          "url": "https://web.archive.org/web/20201023235925id_/http://www.baite.com.hk/uploadFiles/service/SB_serial_mod_PCN_25F512.pdf",
+          "version": "Atmel, Modification of PCN AT25F512 (SC040401A), 2004-08-12",
+          "pageCount": 1,
+          "pages": {
+            "revisionChange": [
+              1
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -109556,11 +109567,10 @@
         "eraseBytesByCommand",
         "manufacturer",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "idMatch"
       ],
-      "remainingFields": [
-        "The manufacturer code is 1Fh. Document 1440P does not specify the numeric device code for AT25F512."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 65536,
@@ -109601,13 +109611,20 @@
             "dummyBytes": 0,
             "manufacturerHex": "1F",
             "responseLength": 2,
-            "deviceHex": null
+            "deviceHex": "60",
+            "responseHex": "1F60"
           },
           "pages": [
             7,
             8,
             14
-          ]
+          ],
+          "deviceCodeSource": {
+            "document": "datasheets/atmel-adesto/Atmel-AT25F512-PCN-20040812.pdf",
+            "pages": [
+              1
+            ]
+          }
         },
         "statusBitsLowFirst": {
           "value": [
@@ -109669,7 +109686,20 @@
           "52": 32768,
           "62": 65536
         },
-        "manufacturer": "ATMEL"
+        "manufacturer": "ATMEL",
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F60",
+              "mask": "FFFF"
+            }
+          ],
+          "pages": [
+            1,
+            8
+          ],
+          "assessment": "Manufacturer byte from 1440P p. 8, device byte from the August 2004 Atmel PCN update p. 1."
+        }
       },
       "protocolFacts": {
         "hardwareWritableMasks": [
@@ -109714,14 +109744,15 @@
         "operationMaxMs": {
           "sectorErase": 1100,
           "writeStatus": 60
-        }
+        },
+        "sharedId": "AT25F1024 and AT25F1024A also use 1F60. The two-byte response alone does not determine capacity."
       },
       "selectionSettings": {
         "clockHz": 468750,
         "supplyMv": 0,
         "idMatch": [
           {
-            "value": "1F65",
+            "value": "1F60",
             "mask": "FFFF"
           }
         ]
@@ -109748,6 +109779,17 @@
             14,
             15
           ]
+        },
+        {
+          "path": "datasheets/atmel-adesto/Atmel-AT25F512-PCN-20040812.pdf",
+          "url": "https://web.archive.org/web/20201023235925id_/http://www.baite.com.hk/uploadFiles/service/SB_serial_mod_PCN_25F512.pdf",
+          "version": "Atmel, Modification of PCN AT25F512 (SC040401A), 2004-08-12",
+          "pageCount": 1,
+          "pages": {
+            "revisionChange": [
+              1
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -110191,6 +110233,24 @@
             14,
             15
           ]
+        },
+        {
+          "path": "datasheets/atmel-adesto/Intel-31244-273603-006.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Intel%20PDFs/31244.pdf",
+          "version": "Intel 31244 Developer’s Manual, 273603-006, April 2004",
+          "pageCount": 252,
+          "pages": {
+            "referencedDatasheet": [
+              15
+            ],
+            "serialMemory": [
+              32
+            ],
+            "readId": [
+              42
+            ]
+          },
+          "identityScope": "Supplemental controller documentation for the unsuffixed AT25F1024. It is not an Atmel device specification."
         }
       ],
       "reviewedFields": [
@@ -110210,7 +110270,7 @@
         "selectionSettings"
       ],
       "remainingFields": [
-        "The manufacturer code is 1Fh. Document 1440P does not specify the numeric device code for AT25F1024."
+        "Atmel 1440P does not state the numeric device code for AT25F1024. The Intel controller example corroborates 60h, but this ID also matches AT25F512."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -110364,6 +110424,18 @@
         "operationMaxMs": {
           "sectorErase": 1100,
           "writeStatus": 60
+        },
+        "controllerExample": {
+          "document": "datasheets/atmel-adesto/Intel-31244-273603-006.pdf",
+          "pages": [
+            15,
+            32,
+            42
+          ],
+          "model": "AT25F1024",
+          "opcode": "15",
+          "responseHex": "1F60",
+          "capacityBytes": 131072
         }
       },
       "selectionSettings": {
@@ -139315,6 +139387,24 @@
           },
           "model": "AT25F1024A",
           "identityScope": "The two cited models share this status layout, instruction set and supply range."
+        },
+        {
+          "path": "datasheets/atmel-adesto/Intel-31244-273603-006.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Intel%20PDFs/31244.pdf",
+          "version": "Intel 31244 Developer’s Manual, 273603-006, April 2004",
+          "pageCount": 252,
+          "pages": {
+            "referencedDatasheet": [
+              15
+            ],
+            "serialMemory": [
+              32
+            ],
+            "readId": [
+              42
+            ]
+          },
+          "identityScope": "Supplemental controller documentation for the unsuffixed AT25F1024. It is not an Atmel device specification."
         }
       ],
       "reviewedFields": [
@@ -139330,7 +139420,7 @@
         "selectionSettings"
       ],
       "remainingFields": [
-        "Document 1440P omits the base device code. Only the A revision explicitly specifies 60h."
+        "Atmel 1440P does not state the numeric device code for AT25F1024. The Intel controller example corroborates 60h, but this ID also matches AT25F512."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
@@ -139405,7 +139495,19 @@
           "sectorErase": 1100,
           "writeStatus": 60
         },
-        "chipEraseTypicalMs": 3500
+        "chipEraseTypicalMs": 3500,
+        "controllerExample": {
+          "document": "datasheets/atmel-adesto/Intel-31244-273603-006.pdf",
+          "pages": [
+            15,
+            32,
+            42
+          ],
+          "model": "AT25F1024",
+          "opcode": "15",
+          "responseHex": "1F60",
+          "capacityBytes": 131072
+        }
       },
       "selectionSettings": {
         "clockHz": 468750,
@@ -338193,6 +338295,24 @@
           ],
           "pageNumbering": "one-based PDF pages",
           "identityScope": "AT25F1024A candidate only"
+        },
+        {
+          "path": "datasheets/atmel-adesto/Intel-31244-273603-006.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Intel%20PDFs/31244.pdf",
+          "version": "Intel 31244 Developer’s Manual, 273603-006, April 2004",
+          "pageCount": 252,
+          "pages": {
+            "referencedDatasheet": [
+              15
+            ],
+            "serialMemory": [
+              32
+            ],
+            "readId": [
+              42
+            ]
+          },
+          "identityScope": "Supplemental controller documentation for the unsuffixed AT25F1024. It is not an Atmel device specification."
         }
       ],
       "reviewedFields": [
@@ -338208,7 +338328,7 @@
         "selectionSettings"
       ],
       "remainingFields": [
-        "Document 1440P omits the base device code. Only the A revision explicitly specifies 60h."
+        "Atmel 1440P does not state the numeric device code for AT25F1024. The Intel controller example corroborates 60h, but this ID also matches AT25F512."
       ],
       "candidateDocuments": [
         {
@@ -338456,7 +338576,19 @@
           "sectorErase": 1100,
           "writeStatus": 60
         },
-        "chipEraseTypicalMs": 3500
+        "chipEraseTypicalMs": 3500,
+        "controllerExample": {
+          "document": "datasheets/atmel-adesto/Intel-31244-273603-006.pdf",
+          "pages": [
+            15,
+            32,
+            42
+          ],
+          "model": "AT25F1024",
+          "opcode": "15",
+          "responseHex": "1F60",
+          "capacityBytes": 131072
+        }
       },
       "selectionSettings": {
         "clockHz": 468750,
