@@ -1285,6 +1285,10 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(match, [{"value": "1F4502", "mask": "FFFFFF"}])
         self.assertEqual(match, self.chips["AT25DL081"]["idMatch"])
         self.assertNotEqual(match, self.chips["AT26DF081"]["idMatch"])
+        for model, response in (("AT25DF081", "1F450200"), ("AT25DL081", "1F45020100")):
+            transaction = self.reviews[model]["verifiedValues"]["readId.transaction"]["value"]
+            self.assertEqual(transaction["responseHex"], response)
+            self.assertEqual(transaction["responseLength"], 4 + transaction["ediLength"])
         for model in ("AT26DF161", "AT26DF321"):
             facts = self.reviews[model]["protocolFacts"]
             self.assertEqual(facts["chipEraseRestriction"]["avoidOpcodes"], ["60", "C7"])
@@ -1293,6 +1297,24 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["AT25F512B"]["verifiedValues"]["eraseBytesByCommand"]["D8"], 32768)
         self.assertEqual(self.reviews["AT25DF641"]["protocolFacts"]["maxRead03Hz"], 45000000)
         self.assertEqual(self.reviews["AT26F004"]["protocolFacts"]["operationMaxMs"]["erase4KiB"], 350)
+
+    def test_atmel_similar_names_do_not_establish_identity(self):
+        for model, candidate in (("AT25DF041", "AT25DF041A"), ("AT26DF081", "AT26DF081A"),
+                                 ("AT26DF321A", "AT26DF321"), ("AT25SF321A", "AT25SF321"),
+                                 ("AT25F2048A", "AT25F2048"), ("AT25F4096A", "AT25F4096"),
+                                 ("AT25F004", "AT26F004"), ("AT26DL81", "AT25DL081"),
+                                 ("AT25XFF81A", "AT25FF081A")):
+            with self.subTest(model=model):
+                review = self.reviews[model]
+                self.assertEqual(review["status"], "pending")
+                self.assertEqual(review["reviewedFields"], [])
+                self.assertIn(candidate, review["candidateModelFacts"])
+                for name, evidence in review["candidateModelFacts"].items():
+                    self.assertFalse(evidence["appliedToCatalog"])
+                    self.assertEqual(evidence["facts"]["readId"]["responseBytes"],
+                                     self.chips[name]["idMatch"][0]["value"])
+        for model in ("AT26DL81", "AT25XFF81A"):
+            self.assertEqual(self.chips[model]["geometry"]["capacityBytes"], 0)
 
     def test_atmel_legacy_addressing_protection_and_erase(self):
         legacy = self.reviews["AT25F512"]["protocolFacts"]
