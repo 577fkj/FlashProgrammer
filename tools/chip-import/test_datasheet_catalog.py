@@ -1320,7 +1320,15 @@ class DatasheetReviewChecks(unittest.TestCase):
         legacy = self.reviews["AT25F512"]["protocolFacts"]
         self.assertEqual(legacy["addressBitsMustBeZero"], [16])
         self.assertFalse(legacy["sequentialReadWrap"])
-        self.assertEqual(self.chips["AT25F512A"]["geometry"]["pageBytes"], 128)
+        for model, identifier, page in (("AT25F512", "1F60", 256), ("AT25F512A", "1F65", 128)):
+            chip = self.chips[model]
+            self.assertEqual(chip["geometry"]["pageBytes"], page)
+            self.assertEqual(chip["idMatch"], [{"value": identifier, "mask": "FFFF"}])
+            read = self.reviews[model]["verifiedValues"]["readId.transaction"]["value"]
+            self.assertEqual((read["opcode"], read["responseHex"]), ("15", identifier))
+        self.assertEqual(self.chips["AT25F512"]["idMatch"], self.chips["AT25F1024"]["idMatch"])
+        self.assertNotEqual(self.chips["AT25F512"]["geometry"]["capacityBytes"],
+                            self.chips["AT25F1024"]["geometry"]["capacityBytes"])
         self.assertEqual(self.reviews["AT25F1024x"]["verifiedValues"]["readIdOpcodeByModel"],
                          {"AT25F1024": "15", "AT25F1024A": "15"})
         self.assertEqual(self.chips["AT25F1024x"]["statusRegisters"]["registers"],
