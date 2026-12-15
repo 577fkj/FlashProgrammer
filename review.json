@@ -21059,40 +21059,63 @@
     {
       "key": "spi-nor-pm25lv512",
       "model": "PM25LV512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "Pm25LV512",
           "path": "datasheets/pmc/PM25LV512-525262.pdf",
           "url": "https://datasheet4u.com/pdf/525262/PM25LV512.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "status": 8,
-            "commands": 7,
-            "identification": 7
+            "geometryAndOrdering": [
+              1,
+              3
+            ],
+            "commandsAndIdentification": 7,
+            "statusAndProtection": [
+              8,
+              9
+            ],
+            "readProgramErase": [
+              10,
+              11
+            ],
+            "acLimits": 14
           },
           "pageCount": 24,
           "version": "Issue Date: February, 2004, Rev: 1.4",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Programmable Microelectronics Corp."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 65536,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
         "documentedIdentification": [
           {
             "command": "AB",
@@ -21100,17 +21123,20 @@
             "sequence": "9D7B7F"
           }
         ],
-        "pageBytes": 256,
-        "statusBitAccess": {
-          "0": "read-only",
-          "1": "read-only",
-          "2": "writable",
-          "3": "writable",
-          "4": "reserved",
-          "5": "reserved",
-          "6": "reserved",
-          "7": "writable"
-        },
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          }
+        ],
         "statusBitsLowFirst": [
           [
             "RDY",
@@ -21123,6 +21149,239 @@
             "WPEN"
           ]
         ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "reserved",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable"
+        },
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "Pm25LV512-1.4": {
+          "document": "datasheets/pmc/PM25LV512-525262.pdf",
+          "model": "Pm25LV512",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512-25SCE",
+              "Pm25LV512-25SC",
+              "Pm25LV512-25QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 20000000,
+            "maxFastReadHz": 25000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "WPEN"
+            ],
+            "typicalEraseMs": 40
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Only BP1:0 are editable. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 256,
+        "maxNormalReadHz": 20000000,
+        "maxFastReadHz": 25000000,
+        "protectedUpperBytesByBp": [
+          0,
+          0,
+          0,
+          65536
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "identificationScope": "ABh requires three dummy bytes. No common 9Fh response is documented for this selection."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
+    },
+    {
+      "key": "spi-nor-pm25lv512a",
+      "model": "PM25LV512A",
+      "status": "reviewed",
+      "documents": [
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV512A",
+          "publisher": "Chingis Technology Corporation",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV512A",
+          "path": "datasheets/pmc/Pm25LV512A-914582.pdf",
+          "url": "https://datasheet4u.com/pdf/914582/Pm25LV512A.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          },
+          "pageCount": 36,
+          "version": "Issue Date: Feb., 2009, Rev: 3.5",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Chingis Technology Corporation"
+        }
+      ],
+      "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "unsupportedIdentificationCommands",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 65536,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7B7F"
+          }
+        ],
         "statusReadCommands": [
           {
             "command": "05",
@@ -21137,72 +21396,6 @@
             ]
           }
         ],
-        "voltageMv": {
-          "min": 2700,
-          "max": 3600
-        }
-      }
-    },
-    {
-      "key": "spi-nor-pm25lv512a",
-      "model": "PM25LV512A",
-      "status": "fields-reviewed",
-      "documents": [
-        {
-          "model": "Pm25LV512A",
-          "path": "datasheets/pmc/Pm25LV512A-914582.pdf",
-          "url": "https://datasheet4u.com/pdf/914582/Pm25LV512A.pdf",
-          "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "status": 8,
-            "commands": 10,
-            "identification": 11,
-            "configurationScope": [
-              1,
-              6,
-              7
-            ]
-          },
-          "pageCount": 36,
-          "version": "Issue Date: Feb., 2009, Rev: 3.5",
-          "versionPages": [
-            1
-          ]
-        }
-      ],
-      "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
-      ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "catalog ID match and identification-command mapping"
-      ],
-      "verifiedValues": {
-        "capacityBytes": 65536,
-        "documentedIdentification": [
-          {
-            "command": "AB",
-            "dummyBytes": 3,
-            "sequence": "9D7B7F"
-          }
-        ],
-        "pageBytes": 256,
-        "statusBitAccess": {
-          "0": "read-only",
-          "1": "read-only",
-          "2": "writable",
-          "3": "writable",
-          "4": "writable",
-          "5": "reserved",
-          "6": "reserved",
-          "7": "writable"
-        },
         "statusBitsLowFirst": [
           [
             "WIP",
@@ -21215,27 +21408,172 @@
             "SRWD"
           ]
         ],
-        "statusReadCommands": [
-          {
-            "command": "05",
-            "registerIndex": 0
-          }
-        ],
-        "statusWriteCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable"
+        },
         "unsupportedIdentificationCommands": [
           "9F"
         ],
-        "voltageMv": {
-          "min": 2700,
-          "max": 3600
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "Pm25LV512A-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV512A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512A-100SCE",
+              "Pm25LV512A-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV512A-3.5": {
+          "document": "datasheets/pmc/Pm25LV512A-914582.pdf",
+          "model": "Pm25LV512A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512A-100SCE",
+              "Pm25LV512A-100KCE",
+              "Pm25LV512A-100DCE",
+              "Pm25LV512A-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
         }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Only BP1:0 are editable. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 256,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 100000000,
+        "protectedUpperBytesByBp": [
+          0,
+          0,
+          0,
+          65536
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "identificationScope": "ABh requires three dummy bytes. No common 9Fh response is documented for this selection."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
@@ -21245,191 +21583,420 @@
       "documents": [
         {
           "model": "Pm25LV010",
+          "path": "datasheets/pmc/PM25LV512-525262.pdf",
+          "url": "https://datasheet4u.com/pdf/525262/PM25LV512.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3
+            ],
+            "commandsAndIdentification": 7,
+            "statusAndProtection": [
+              8,
+              9
+            ],
+            "readProgramErase": [
+              10,
+              11
+            ],
+            "acLimits": 14
+          },
+          "pageCount": 24,
+          "version": "Issue Date: February, 2004, Rev: 1.4",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp."
+        },
+        {
+          "model": "Pm25LV010",
           "path": "datasheets/pmc/PM25LV010-542867.pdf",
           "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "statusVariants": [
-              8
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
             ]
           },
           "pageCount": 32,
           "version": "Issue Date: July, 2005, Rev: 1.2",
           "versionPages": [
             1
-          ]
-        },
-        {
-          "model": "Pm25LV010",
-          "path": "datasheets/pmc/PM25LV512-525262.pdf",
-          "url": "https://datasheet4u.com/pdf/525262/PM25LV512.pdf",
-          "pages": {
-            "statusVariants": [
-              8
-            ]
-          },
-          "pageCount": 24,
-          "version": "Issue Date: February, 2004, Rev: 1.4",
-          "versionPages": [
-            1
-          ]
+          ],
+          "publisher": "Programmable Microelectronics Corp."
         }
       ],
       "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageOperatingRangeMv"
-      ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "catalog ID match and identification-command mapping",
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
         "statusBitsLowFirst",
         "statusBitAccess",
-        "statusReadCommands",
-        "statusWriteCommands"
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [
+        "Identify the revision before using revision-specific status, configuration or identification commands. The catalog exposes only the common status bits."
       ],
       "verifiedValues": {
         "capacityBytes": 131072,
         "pageBytes": 256,
-        "statusVariantsByRevision": [
-          {
-            "revision": "2004-02 Rev 1.4",
-            "path": "datasheets/pmc/PM25LV512-525262.pdf",
-            "page": 8,
-            "bitsLowFirst": [
-              [
-                "RDY",
-                "WEN",
-                "BP0",
-                "BP1",
-                "",
-                "",
-                "",
-                "WPEN"
-              ]
-            ]
-          },
-          {
-            "revision": "2005-07 Rev 1.2",
-            "path": "datasheets/pmc/PM25LV010-542867.pdf",
-            "page": 8,
-            "bitsLowFirst": [
-              [
-                "WIP",
-                "WEL",
-                "BP0",
-                "BP1",
-                "BP2",
-                "",
-                "",
-                "SRWD"
-              ],
-              [
-                "SCFG",
-                "SP0_0",
-                "SP0_1",
-                "SP0_2",
-                "SP0_3",
-                "",
-                "",
-                ""
-              ]
-            ]
-          }
-        ],
         "voltageMv": {
           "min": 2700,
           "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7C7F"
+          }
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "revision-specific",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "revision-specific"
+        },
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "Pm25LV010-1.4": {
+          "document": "datasheets/pmc/PM25LV512-525262.pdf",
+          "model": "Pm25LV010",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010-25SCE",
+              "Pm25LV010-25SC",
+              "Pm25LV010-25QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 20000000,
+            "maxFastReadHz": 25000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "WPEN"
+            ],
+            "typicalEraseMs": 40
+          }
+        },
+        "Pm25LV010-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV010",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010-33SC",
+              "Pm25LV010-33SCE",
+              "Pm25LV010-33QC",
+              "Pm25LV010-33QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
         }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 512,
+        "maxNormalReadHz": 20000000,
+        "maxFastReadHz": 25000000,
+        "protectedUpperBytesByBp": [
+          0,
+          32768,
+          65536,
+          131072
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "identificationScope": "ABh requires three dummy bytes. No common 9Fh response is documented for this selection."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-nor-pm25lv010a",
       "model": "PM25LV010A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV010A",
+          "publisher": "Chingis Technology Corporation",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
         {
           "model": "Pm25LV010A",
           "path": "datasheets/pmc/Pm25LV010A-914583.pdf",
           "url": "https://datasheet4u.com/pdf/914583/Pm25LV010A.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "configuration": 6,
-            "status": 8,
-            "commands": 10,
-            "identification": 11
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation"
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "identificationWithContinuation",
+        "jedecId",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 131072,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
         "documentedIdentification": [
           {
             "command": "9F",
             "sequence": "7F9D7C"
+          },
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7C7F"
           }
-        ],
-        "pageBytes": 256,
-        "statusBitAccess": {
-          "0": "read-only",
-          "1": "read-only",
-          "2": "writable",
-          "3": "writable",
-          "4": "writable",
-          "5": "reserved",
-          "6": "reserved",
-          "7": "writable",
-          "8": "writable",
-          "9": "writable",
-          "10": "writable",
-          "11": "writable",
-          "12": "writable",
-          "13": "reserved",
-          "14": "reserved",
-          "15": "reserved"
-        },
-        "statusBitsLowFirst": [
-          [
-            "WIP",
-            "WEL",
-            "BP0",
-            "BP1",
-            "BP2",
-            "",
-            "",
-            "SRWD"
-          ],
-          [
-            "SCFG",
-            "SP0_0",
-            "SP0_1",
-            "SP0_2",
-            "SP0_3",
-            "",
-            "",
-            ""
-          ]
         ],
         "statusReadCommands": [
           {
@@ -21455,96 +22022,427 @@
             ]
           }
         ],
-        "voltageMv": {
-          "min": 2700,
-          "max": 3600
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRWD"
+          ],
+          [
+            "SCFG",
+            "SP0_0",
+            "SP0_1",
+            "SP0_2",
+            "SP0_3",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable",
+          "8": "writable",
+          "9": "writable",
+          "10": "writable",
+          "11": "writable",
+          "12": "writable",
+          "13": "reserved",
+          "14": "reserved",
+          "15": "reserved"
+        },
+        "identificationWithContinuation": "7F9D7C",
+        "jedecId": "7F9D7C",
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "Pm25LV010A-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV010A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010A-100SCE",
+              "Pm25LV010A-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV010A-3.5": {
+          "document": "datasheets/pmc/Pm25LV010A-914583.pdf",
+          "model": "Pm25LV010A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010A-100SCE",
+              "Pm25LV010A-100KCE",
+              "Pm25LV010A-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
         }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Only BP1:0 are editable. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 512,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 100000000,
+        "protectedUpperBytesByBp": [
+          0,
+          32768,
+          65536,
+          131072
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "jedecIdCommand": "9F",
+        "configurationRegister": {
+          "read": "A1",
+          "write": "F1",
+          "writeEnableRequired": false,
+          "volatile": true,
+          "powerOnHex": "00",
+          "bottomSectorBytes": 4096,
+          "subsectorBytes": 1024,
+          "subsectorCount": 4,
+          "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+          "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "7F9D7C",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-pm25lv020",
       "model": "PM25LV020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "Pm25LV020",
+          "path": "datasheets/pmc/PM25LV010-542867.pdf",
+          "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
+          },
+          "pageCount": 32,
+          "version": "Issue Date: July, 2005, Rev: 1.2",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV020",
+          "publisher": "Chingis Technology Corporation",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
         {
           "model": "Pm25LV020",
           "path": "datasheets/pmc/Pm25LV020-914584.pdf",
           "url": "https://datasheet4u.com/pdf/914584/Pm25LV020.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "configuration": 6,
-            "status": 8,
-            "commands": 10,
-            "identification": 11
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation"
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "identificationWithContinuation",
+        "jedecId",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "catalog ID match and identification-command mapping"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 262144,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
         "documentedIdentification": [
           {
             "command": "9F",
             "sequence": "7F9D7D"
+          },
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7D7F"
           }
-        ],
-        "pageBytes": 256,
-        "statusBitAccess": {
-          "0": "read-only",
-          "1": "read-only",
-          "2": "writable",
-          "3": "writable",
-          "4": "writable",
-          "5": "reserved",
-          "6": "reserved",
-          "7": "writable",
-          "8": "writable",
-          "9": "writable",
-          "10": "writable",
-          "11": "writable",
-          "12": "writable",
-          "13": "reserved",
-          "14": "reserved",
-          "15": "reserved"
-        },
-        "statusBitsLowFirst": [
-          [
-            "WIP",
-            "WEL",
-            "BP0",
-            "BP1",
-            "BP2",
-            "",
-            "",
-            "SRWD"
-          ],
-          [
-            "SCFG",
-            "SP0_0",
-            "SP0_1",
-            "SP0_2",
-            "SP0_3",
-            "",
-            "",
-            ""
-          ]
         ],
         "statusReadCommands": [
           {
@@ -21570,10 +22468,302 @@
             ]
           }
         ],
-        "voltageMv": {
-          "min": 2700,
-          "max": 3600
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRWD"
+          ],
+          [
+            "SCFG",
+            "SP0_0",
+            "SP0_1",
+            "SP0_2",
+            "SP0_3",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable",
+          "8": "writable",
+          "9": "writable",
+          "10": "writable",
+          "11": "writable",
+          "12": "writable",
+          "13": "reserved",
+          "14": "reserved",
+          "15": "reserved"
+        },
+        "identificationWithContinuation": "7F9D7D",
+        "jedecId": "7F9D7D",
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "Pm25LV020-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-33SC",
+              "Pm25LV020-33SCE",
+              "Pm25LV020-33QC",
+              "Pm25LV020-33QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
+        },
+        "Pm25LV020-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-100SCE",
+              "Pm25LV020-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV020-3.5": {
+          "document": "datasheets/pmc/Pm25LV020-914584.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-100SCE",
+              "Pm25LV020-100KCE",
+              "Pm25LV020-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
         }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Only BP1:0 are editable. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 65536,
+        "pageCount": 1024,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 33000000,
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "jedecIdCommand": "9F",
+        "configurationRegister": {
+          "read": "A1",
+          "write": "F1",
+          "writeEnableRequired": false,
+          "volatile": true,
+          "powerOnHex": "00",
+          "bottomSectorBytes": 4096,
+          "subsectorBytes": 1024,
+          "subsectorCount": 4,
+          "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+          "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "7F9D7D",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -21583,62 +22773,189 @@
       "documents": [
         {
           "model": "Pm25LV040",
+          "path": "datasheets/pmc/PM25LV010-542867.pdf",
+          "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
+          },
+          "pageCount": 32,
+          "version": "Issue Date: July, 2005, Rev: 1.2",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV040",
+          "publisher": "Chingis Technology Corporation",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV040",
           "path": "datasheets/pmc/Pm25LV040-914585.pdf",
           "url": "https://datasheet4u.com/pdf/914585/Pm25LV040.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "configuration": 6,
-            "status": 8,
-            "commands": 10,
-            "identification": 11
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation"
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "identificationWithContinuation",
+        "jedecId",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv",
-        "statusRegisters.normalMode"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "catalog ID match and identification-command mapping"
+        "Obtain a corrected Table 6. For BP2=1 it names all blocks 0–7 but ends the range at 03FFFFh. Table 12 on p. 22 places the end of block 7 at 07FFFFh."
       ],
       "verifiedValues": {
         "capacityBytes": 524288,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
         "documentedIdentification": [
           {
             "command": "9F",
             "sequence": "7F9D7E"
+          },
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7E7F"
           }
         ],
-        "pageBytes": 256,
-        "statusBitAccess": {
-          "0": "read-only",
-          "1": "read-only",
-          "2": "writable",
-          "3": "writable",
-          "4": "writable",
-          "5": "reserved",
-          "6": "reserved",
-          "7": "writable",
-          "8": "writable",
-          "9": "writable",
-          "10": "writable",
-          "11": "writable",
-          "12": "writable",
-          "13": "reserved",
-          "14": "reserved",
-          "15": "reserved"
-        },
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "A1",
+            "registerIndex": 1
+          }
+        ],
+        "statusWriteCommands": [],
         "statusBitsLowFirst": [
           [
             "WIP",
@@ -21661,34 +22978,284 @@
             ""
           ]
         ],
-        "statusReadCommands": [
-          {
-            "command": "05",
-            "registerIndex": 0
-          },
-          {
-            "command": "A1",
-            "registerIndex": 1
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable",
+          "8": "writable",
+          "9": "writable",
+          "10": "writable",
+          "11": "writable",
+          "12": "writable",
+          "13": "reserved",
+          "14": "reserved",
+          "15": "reserved"
+        },
+        "identificationWithContinuation": "7F9D7E",
+        "jedecId": "7F9D7E",
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "modelVariantFacts": {
+        "Pm25LV040-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-33SC",
+              "Pm25LV040-33SCE",
+              "Pm25LV040-33QC",
+              "Pm25LV040-33QCE",
+              "Pm25LV040-33BC",
+              "Pm25LV040-33BCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
           }
-        ],
-        "statusWriteCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          },
-          {
-            "command": "F1",
-            "registers": [
-              1
-            ]
+        },
+        "Pm25LV040-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-100SCE",
+              "Pm25LV040-100QCE",
+              "Pm25LV040-100BCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
           }
-        ],
-        "voltageMv": {
-          "min": 2700,
-          "max": 3600
+        },
+        "Pm25LV040-3.5": {
+          "document": "datasheets/pmc/Pm25LV040-914585.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-100SCE",
+              "Pm25LV040-100KCE",
+              "Pm25LV040-100BCE",
+              "Pm25LV040-100PCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
         }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 65536,
+        "pageCount": 2048,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 33000000,
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "jedecIdCommand": "9F",
+        "configurationRegister": {
+          "read": "A1",
+          "write": "F1",
+          "writeEnableRequired": false,
+          "volatile": true,
+          "powerOnHex": "00",
+          "bottomSectorBytes": 4096,
+          "subsectorBytes": 1024,
+          "subsectorCount": 4,
+          "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+          "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "7F9D7E",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -171705,81 +173272,383 @@
       "status": "fields-reviewed",
       "documents": [
         {
-          "model": "PM25LV512",
+          "model": "Pm25LV512",
           "path": "datasheets/pmc/PM25LV512-525262.pdf",
           "url": "https://datasheet4u.com/pdf/525262/PM25LV512.pdf",
           "pages": {
-            "geometry": 1,
-            "status": 8,
-            "commands": 7
+            "geometryAndOrdering": [
+              1,
+              3
+            ],
+            "commandsAndIdentification": 7,
+            "statusAndProtection": [
+              8,
+              9
+            ],
+            "readProgramErase": [
+              10,
+              11
+            ],
+            "acLimits": 14
           },
           "pageCount": 24,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: February, 2004, Rev: 1.4",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         },
         {
-          "model": "PM25LV512A",
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV512A",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV512A",
           "path": "datasheets/pmc/Pm25LV512A-914582.pdf",
           "url": "https://datasheet4u.com/pdf/914582/Pm25LV512A.pdf",
           "pages": {
-            "geometry": 1,
-            "status": 8,
-            "commands": 10,
-            "configurationScope": [
+            "geometryAndOrdering": [
               1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
               6,
-              7
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
             ]
           },
           "pageCount": 36,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus",
-        "statusReadCommands",
-        "statusWriteCommands"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "Catalog trailing separator and short identification sequence. Device-specific continuation and command bytes were not inferred.",
-        "BP2 and bit 7 depend on revision; only the common status fields are shown"
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3.",
+        "Identify the revision before using revision-specific status, configuration or identification commands. The catalog exposes only the common status bits."
       ],
       "verifiedValues": {
-        "geometry.capacityBytes": 65536,
-        "geometry.pageBytes": 256,
-        "bus": "SPI_NOR",
+        "capacityBytes": 65536,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7B7F"
+          }
+        ],
         "statusReadCommands": [
           {
             "command": "05",
             "registerIndex": 0
           }
         ],
-        "statusWriteCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ]
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "revision-specific",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "revision-specific"
+        },
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
       },
       "referenceModels": [
-        "PM25LV512",
-        "PM25LV512A"
-      ]
+        "Pm25LV512",
+        "Pm25LV512A"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV512-1.4": {
+          "document": "datasheets/pmc/PM25LV512-525262.pdf",
+          "model": "Pm25LV512",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512-25SCE",
+              "Pm25LV512-25SC",
+              "Pm25LV512-25QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 20000000,
+            "maxFastReadHz": 25000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "WPEN"
+            ],
+            "typicalEraseMs": 40
+          }
+        },
+        "Pm25LV512A-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV512A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512A-100SCE",
+              "Pm25LV512A-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV512A-3.5": {
+          "document": "datasheets/pmc/Pm25LV512A-914582.pdf",
+          "model": "Pm25LV512A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512A-100SCE",
+              "Pm25LV512A-100KCE",
+              "Pm25LV512A-100DCE",
+              "Pm25LV512A-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 256,
+        "maxNormalReadHz": 20000000,
+        "maxFastReadHz": 25000000,
+        "protectedUpperBytesByBp": [
+          0,
+          0,
+          0,
+          65536
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "identificationScope": "ABh requires three dummy bytes. No common 9Fh response is documented for this selection."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-pm25lv010-2",
@@ -171787,55 +173656,511 @@
       "status": "fields-reviewed",
       "documents": [
         {
-          "model": "PM25LV010",
+          "model": "Pm25LV010",
+          "path": "datasheets/pmc/PM25LV512-525262.pdf",
+          "url": "https://datasheet4u.com/pdf/525262/PM25LV512.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3
+            ],
+            "commandsAndIdentification": 7,
+            "statusAndProtection": [
+              8,
+              9
+            ],
+            "readProgramErase": [
+              10,
+              11
+            ],
+            "acLimits": 14
+          },
+          "pageCount": 24,
+          "version": "Issue Date: February, 2004, Rev: 1.4",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "model": "Pm25LV010",
           "path": "datasheets/pmc/PM25LV010-542867.pdf",
           "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
           "pages": {
-            "geometry": 1
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
           },
           "pageCount": 32,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: July, 2005, Rev: 1.2",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         },
         {
-          "model": "PM25LV010A",
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV010A",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV010A",
           "path": "datasheets/pmc/Pm25LV010A-914583.pdf",
           "url": "https://datasheet4u.com/pdf/914583/Pm25LV010A.pdf",
           "pages": {
-            "geometry": 1
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "Catalog trailing separator and short identification sequence. Device-specific continuation and command bytes were not inferred."
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3.",
+        "Identify the revision before using revision-specific status, configuration or identification commands. The catalog exposes only the common status bits."
       ],
       "verifiedValues": {
+        "capacityBytes": 131072,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7C7F"
+          }
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "revision-specific",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "revision-specific"
+        },
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
         "geometry.capacityBytes": 131072,
-        "geometry.pageBytes": 256,
-        "bus": "SPI_NOR"
+        "geometry.pageBytes": 256
       },
       "referenceModels": [
-        "PM25LV010",
-        "PM25LV010A"
-      ]
+        "Pm25LV010",
+        "Pm25LV010A"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV010-1.4": {
+          "document": "datasheets/pmc/PM25LV512-525262.pdf",
+          "model": "Pm25LV010",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010-25SCE",
+              "Pm25LV010-25SC",
+              "Pm25LV010-25QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 20000000,
+            "maxFastReadHz": 25000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "WPEN"
+            ],
+            "typicalEraseMs": 40
+          }
+        },
+        "Pm25LV010-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV010",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010-33SC",
+              "Pm25LV010-33SCE",
+              "Pm25LV010-33QC",
+              "Pm25LV010-33QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
+        },
+        "Pm25LV010A-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV010A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010A-100SCE",
+              "Pm25LV010A-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV010A-3.5": {
+          "document": "datasheets/pmc/Pm25LV010A-914583.pdf",
+          "model": "Pm25LV010A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010A-100SCE",
+              "Pm25LV010A-100KCE",
+              "Pm25LV010A-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 512,
+        "maxNormalReadHz": 20000000,
+        "maxFastReadHz": 25000000,
+        "protectedUpperBytesByBp": [
+          0,
+          32768,
+          65536,
+          131072
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "identificationScope": "ABh requires three dummy bytes. No common 9Fh response is documented for this selection."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-pm25lv020-2",
@@ -171843,41 +174168,493 @@
       "status": "fields-reviewed",
       "documents": [
         {
-          "model": "PM25LV020",
+          "model": "Pm25LV020",
+          "path": "datasheets/pmc/PM25LV010-542867.pdf",
+          "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
+          },
+          "pageCount": 32,
+          "version": "Issue Date: July, 2005, Rev: 1.2",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV020",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV020",
           "path": "datasheets/pmc/Pm25LV020-914584.pdf",
           "url": "https://datasheet4u.com/pdf/914584/Pm25LV020.pdf",
           "pages": {
-            "geometry": 1
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "identificationWithContinuation",
+        "jedecId",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "Catalog trailing separator and short identification sequence. Device-specific continuation and command bytes were not inferred."
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3."
       ],
       "verifiedValues": {
+        "capacityBytes": 262144,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "9F",
+            "sequence": "7F9D7D"
+          },
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7D7F"
+          }
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "A1",
+            "registerIndex": 1
+          }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRWD"
+          ],
+          [
+            "SCFG",
+            "SP0_0",
+            "SP0_1",
+            "SP0_2",
+            "SP0_3",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable",
+          "8": "writable",
+          "9": "writable",
+          "10": "writable",
+          "11": "writable",
+          "12": "writable",
+          "13": "reserved",
+          "14": "reserved",
+          "15": "reserved"
+        },
+        "identificationWithContinuation": "7F9D7D",
+        "jedecId": "7F9D7D",
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
         "geometry.capacityBytes": 262144,
-        "geometry.pageBytes": 256,
-        "bus": "SPI_NOR"
+        "geometry.pageBytes": 256
       },
       "referenceModels": [
-        "PM25LV020"
-      ]
+        "Pm25LV020"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV020-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-33SC",
+              "Pm25LV020-33SCE",
+              "Pm25LV020-33QC",
+              "Pm25LV020-33QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
+        },
+        "Pm25LV020-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-100SCE",
+              "Pm25LV020-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV020-3.5": {
+          "document": "datasheets/pmc/Pm25LV020-914584.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-100SCE",
+              "Pm25LV020-100KCE",
+              "Pm25LV020-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 65536,
+        "pageCount": 1024,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 33000000,
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "jedecIdCommand": "9F",
+        "configurationRegister": {
+          "read": "A1",
+          "write": "F1",
+          "writeEnableRequired": false,
+          "volatile": true,
+          "powerOnHex": "00",
+          "bottomSectorBytes": 4096,
+          "subsectorBytes": 1024,
+          "subsectorCount": 4,
+          "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+          "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "7F9D7D",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-pm25lv040-2",
@@ -171885,41 +174662,498 @@
       "status": "fields-reviewed",
       "documents": [
         {
-          "model": "PM25LV040",
+          "model": "Pm25LV040",
+          "path": "datasheets/pmc/PM25LV010-542867.pdf",
+          "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
+          },
+          "pageCount": 32,
+          "version": "Issue Date: July, 2005, Rev: 1.2",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV040",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV040",
           "path": "datasheets/pmc/Pm25LV040-914585.pdf",
           "url": "https://datasheet4u.com/pdf/914585/Pm25LV040.pdf",
           "pages": {
-            "geometry": 1
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "identificationWithContinuation",
+        "jedecId",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "Catalog trailing separator and short identification sequence. Device-specific continuation and command bytes were not inferred."
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3.",
+        "Obtain a corrected Table 6. For BP2=1 it names all blocks 0–7 but ends the range at 03FFFFh. Table 12 on p. 22 places the end of block 7 at 07FFFFh."
       ],
       "verifiedValues": {
+        "capacityBytes": 524288,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "9F",
+            "sequence": "7F9D7E"
+          },
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7E7F"
+          }
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "A1",
+            "registerIndex": 1
+          }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRWD"
+          ],
+          [
+            "SCFG",
+            "SP0_0",
+            "SP0_1",
+            "SP0_2",
+            "SP0_3",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable",
+          "8": "writable",
+          "9": "writable",
+          "10": "writable",
+          "11": "writable",
+          "12": "writable",
+          "13": "reserved",
+          "14": "reserved",
+          "15": "reserved"
+        },
+        "identificationWithContinuation": "7F9D7E",
+        "jedecId": "7F9D7E",
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
         "geometry.capacityBytes": 524288,
-        "geometry.pageBytes": 256,
-        "bus": "SPI_NOR"
+        "geometry.pageBytes": 256
       },
       "referenceModels": [
-        "PM25LV040"
-      ]
+        "Pm25LV040"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV040-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-33SC",
+              "Pm25LV040-33SCE",
+              "Pm25LV040-33QC",
+              "Pm25LV040-33QCE",
+              "Pm25LV040-33BC",
+              "Pm25LV040-33BCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
+        },
+        "Pm25LV040-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-100SCE",
+              "Pm25LV040-100QCE",
+              "Pm25LV040-100BCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV040-3.5": {
+          "document": "datasheets/pmc/Pm25LV040-914585.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-100SCE",
+              "Pm25LV040-100KCE",
+              "Pm25LV040-100BCE",
+              "Pm25LV040-100PCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. 468750 Hz is within every listed normal-read limit. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 65536,
+        "pageCount": 2048,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 33000000,
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "jedecIdCommand": "9F",
+        "configurationRegister": {
+          "read": "A1",
+          "write": "F1",
+          "writeEnableRequired": false,
+          "volatile": true,
+          "powerOnHex": "00",
+          "bottomSectorBytes": 4096,
+          "subsectorBytes": 1024,
+          "subsectorCount": 4,
+          "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+          "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "7F9D7E",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-pm25lv080",
@@ -399129,52 +402363,150 @@
           "path": "datasheets/pmc/PM25LV512-525262.pdf",
           "url": "https://datasheet4u.com/pdf/525262/PM25LV512.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "status": 8,
-            "commands": 7,
-            "identification": 7
+            "geometryAndOrdering": [
+              1,
+              3
+            ],
+            "commandsAndIdentification": 7,
+            "statusAndProtection": [
+              8,
+              9
+            ],
+            "readProgramErase": [
+              10,
+              11
+            ],
+            "acLimits": 14
           },
           "pageCount": 24,
           "version": "Issue Date: February, 2004, Rev: 1.4",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV512A",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
         },
         {
           "model": "Pm25LV512A",
           "path": "datasheets/pmc/Pm25LV512A-914582.pdf",
           "url": "https://datasheet4u.com/pdf/914582/Pm25LV512A.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "status": 8,
-            "commands": 10,
-            "identification": 11
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageOperatingRangeMv"
-      ],
-      "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "revision-dependent identification mapping",
-        "catalog ID match and identification-command mapping",
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
         "statusBitsLowFirst",
         "statusBitAccess",
-        "exact model within the grouped selection for identification and status layout"
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
+      "remainingFields": [
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3.",
+        "Identify the revision before using revision-specific status, configuration or identification commands. The catalog exposes only the common status bits."
       ],
       "verifiedValues": {
         "capacityBytes": 65536,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
         "documentedIdentification": [
           {
             "command": "AB",
@@ -399182,32 +402514,68 @@
             "sequence": "9D7B7F"
           }
         ],
-        "pageBytes": 256,
-        "statusBitAccessByModel": {
-          "Pm25LV512": {
-            "0": "read-only",
-            "1": "read-only",
-            "2": "writable",
-            "3": "writable",
-            "4": "reserved",
-            "5": "reserved",
-            "6": "reserved",
-            "7": "writable"
-          },
-          "Pm25LV512A": {
-            "0": "read-only",
-            "1": "read-only",
-            "2": "writable",
-            "3": "writable",
-            "4": "writable",
-            "5": "reserved",
-            "6": "reserved",
-            "7": "writable"
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
           }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "revision-specific",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "revision-specific"
         },
-        "statusBitsLowFirstByModel": {
-          "Pm25LV512": [
-            [
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
+      },
+      "referenceModels": [
+        "Pm25LV512",
+        "Pm25LV512A"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV512-1.4": {
+          "document": "datasheets/pmc/PM25LV512-525262.pdf",
+          "model": "Pm25LV512",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512-25SCE",
+              "Pm25LV512-25SC",
+              "Pm25LV512-25QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 20000000,
+            "maxFastReadHz": 25000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
               "RDY",
               "WEN",
               "BP0",
@@ -399216,10 +402584,32 @@
               "",
               "",
               "WPEN"
-            ]
-          ],
-          "Pm25LV512A": [
-            [
+            ],
+            "typicalEraseMs": 40
+          }
+        },
+        "Pm25LV512A-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV512A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512A-100SCE",
+              "Pm25LV512A-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
               "WIP",
               "WEL",
               "BP0",
@@ -399228,27 +402618,123 @@
               "",
               "",
               "SRWD"
-            ]
-          ]
+            ],
+            "typicalEraseMs": 40,
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
         },
-        "statusReadCommands": [
-          {
-            "command": "05",
-            "registerIndex": 0
+        "Pm25LV512A-3.5": {
+          "document": "datasheets/pmc/Pm25LV512A-914582.pdf",
+          "model": "Pm25LV512A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV512A-100SCE",
+              "Pm25LV512A-100KCE",
+              "Pm25LV512A-100DCE",
+              "Pm25LV512A-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7B7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
           }
-        ],
-        "statusWriteCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "voltageMv": {
-          "min": 2700,
-          "max": 3600
         }
+      },
+      "hostSelectionNote": "2700 mV is the rated minimum. 468750 Hz is within every listed normal-read limit. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 256,
+        "maxNormalReadHz": 20000000,
+        "maxFastReadHz": 25000000,
+        "protectedUpperBytesByBp": [
+          0,
+          0,
+          0,
+          65536
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "identificationScope": "ABh requires three dummy bytes. No common 9Fh response is documented for this selection."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": []
       }
     },
     {
@@ -425358,44 +428844,511 @@
       "status": "fields-reviewed",
       "documents": [
         {
-          "model": "PM25LV010A",
+          "model": "Pm25LV010",
+          "path": "datasheets/pmc/PM25LV512-525262.pdf",
+          "url": "https://datasheet4u.com/pdf/525262/PM25LV512.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3
+            ],
+            "commandsAndIdentification": 7,
+            "statusAndProtection": [
+              8,
+              9
+            ],
+            "readProgramErase": [
+              10,
+              11
+            ],
+            "acLimits": 14
+          },
+          "pageCount": 24,
+          "version": "Issue Date: February, 2004, Rev: 1.4",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "model": "Pm25LV010",
+          "path": "datasheets/pmc/PM25LV010-542867.pdf",
+          "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
+          },
+          "pageCount": 32,
+          "version": "Issue Date: July, 2005, Rev: 1.2",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV010A",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV010A",
           "path": "datasheets/pmc/Pm25LV010A-914583.pdf",
           "url": "https://datasheet4u.com/pdf/914583/Pm25LV010A.pdf",
           "pages": {
-            "geometry": 1,
-            "identification": 11
+            "geometryAndOrdering": [
+              1,
+              3,
+              21,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus",
-        "identificationWithContinuation"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "catalog omits 7F continuation byte; matching policy is not established by the datasheet"
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3.",
+        "Identify the revision before using revision-specific status, configuration or identification commands. The catalog exposes only the common status bits."
       ],
       "verifiedValues": {
-        "geometry.capacityBytes": 131072,
-        "geometry.pageBytes": 256,
+        "capacityBytes": 131072,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7C7F"
+          }
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "revision-specific",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "revision-specific"
+        },
+        "manufacturer": "PMC",
         "bus": "SPI_NOR",
-        "identificationWithContinuation": "7F9D7C"
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
       },
       "referenceModels": [
-        "PM25LV010A"
-      ]
+        "Pm25LV010",
+        "Pm25LV010A"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV010-1.4": {
+          "document": "datasheets/pmc/PM25LV512-525262.pdf",
+          "model": "Pm25LV010",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010-25SCE",
+              "Pm25LV010-25SC",
+              "Pm25LV010-25QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 20000000,
+            "maxFastReadHz": 25000000,
+            "documentedIdentification": [
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "WPEN"
+            ],
+            "typicalEraseMs": 40
+          }
+        },
+        "Pm25LV010-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV010",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010-33SC",
+              "Pm25LV010-33SCE",
+              "Pm25LV010-33QC",
+              "Pm25LV010-33QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
+        },
+        "Pm25LV010A-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV010A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010A-100SCE",
+              "Pm25LV010A-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV010A-3.5": {
+          "document": "datasheets/pmc/Pm25LV010A-914583.pdf",
+          "model": "Pm25LV010A",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV010A-100SCE",
+              "Pm25LV010A-100KCE",
+              "Pm25LV010A-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7C"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7C7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. Clock unspecified. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 32768,
+        "pageCount": 512,
+        "maxNormalReadHz": 20000000,
+        "maxFastReadHz": 25000000,
+        "protectedUpperBytesByBp": [
+          0,
+          32768,
+          65536,
+          131072
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "identificationScope": "ABh requires three dummy bytes. No common 9Fh response is documented for this selection."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-pm25lv20",
@@ -425403,44 +429356,493 @@
       "status": "fields-reviewed",
       "documents": [
         {
-          "model": "PM25LV020",
+          "model": "Pm25LV020",
+          "path": "datasheets/pmc/PM25LV010-542867.pdf",
+          "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
+          },
+          "pageCount": 32,
+          "version": "Issue Date: July, 2005, Rev: 1.2",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV020",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV020",
           "path": "datasheets/pmc/Pm25LV020-914584.pdf",
           "url": "https://datasheet4u.com/pdf/914584/Pm25LV020.pdf",
           "pages": {
-            "geometry": 1,
-            "identification": 11
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "identificationWithContinuation",
+        "jedecId",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus",
-        "identificationWithContinuation"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "catalog omits 7F continuation byte; matching policy is not established by the datasheet"
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3."
       ],
       "verifiedValues": {
-        "geometry.capacityBytes": 262144,
-        "geometry.pageBytes": 256,
+        "capacityBytes": 262144,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "9F",
+            "sequence": "7F9D7D"
+          },
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7D7F"
+          }
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "A1",
+            "registerIndex": 1
+          }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRWD"
+          ],
+          [
+            "SCFG",
+            "SP0_0",
+            "SP0_1",
+            "SP0_2",
+            "SP0_3",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable",
+          "8": "writable",
+          "9": "writable",
+          "10": "writable",
+          "11": "writable",
+          "12": "writable",
+          "13": "reserved",
+          "14": "reserved",
+          "15": "reserved"
+        },
+        "identificationWithContinuation": "7F9D7D",
+        "jedecId": "7F9D7D",
+        "manufacturer": "PMC",
         "bus": "SPI_NOR",
-        "identificationWithContinuation": "7F9D7D"
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
       },
       "referenceModels": [
-        "PM25LV020"
-      ]
+        "Pm25LV020"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV020-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-33SC",
+              "Pm25LV020-33SCE",
+              "Pm25LV020-33QC",
+              "Pm25LV020-33QCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
+        },
+        "Pm25LV020-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-100SCE",
+              "Pm25LV020-100QCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV020-3.5": {
+          "document": "datasheets/pmc/Pm25LV020-914584.pdf",
+          "model": "Pm25LV020",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV020-100SCE",
+              "Pm25LV020-100KCE",
+              "Pm25LV020-100WC"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7D"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7D7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. Clock unspecified. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 65536,
+        "pageCount": 1024,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 33000000,
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "jedecIdCommand": "9F",
+        "configurationRegister": {
+          "read": "A1",
+          "write": "F1",
+          "writeEnableRequired": false,
+          "volatile": true,
+          "powerOnHex": "00",
+          "bottomSectorBytes": 4096,
+          "subsectorBytes": 1024,
+          "subsectorCount": 4,
+          "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+          "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "7F9D7D",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-pm25lv40",
@@ -425448,44 +429850,498 @@
       "status": "fields-reviewed",
       "documents": [
         {
-          "model": "PM25LV040",
+          "model": "Pm25LV040",
+          "path": "datasheets/pmc/PM25LV010-542867.pdf",
+          "url": "https://datasheet4u.com/pdf/542867/PM25LV010.pdf",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25
+            ]
+          },
+          "pageCount": 32,
+          "version": "Issue Date: July, 2005, Rev: 1.2",
+          "versionPages": [
+            1
+          ],
+          "publisher": "Programmable Microelectronics Corp.",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
+        },
+        {
+          "path": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "version": "Issue Date: June, 2006, Rev: 2.9",
+          "url": "https://www.datasheetarchive.com/datasheet/89f58008bb053fee?term=pm25lv512a",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 33,
+          "model": "Pm25LV040",
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code.",
+          "pages": {
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
+          }
+        },
+        {
+          "model": "Pm25LV040",
           "path": "datasheets/pmc/Pm25LV040-914585.pdf",
           "url": "https://datasheet4u.com/pdf/914585/Pm25LV040.pdf",
           "pages": {
-            "geometry": 1,
-            "identification": 11
+            "geometryAndOrdering": [
+              1,
+              3,
+              22,
+              23
+            ],
+            "statusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15
+            ],
+            "commandsAndIdentification": [
+              10,
+              11,
+              12
+            ],
+            "readProgramErase": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "acLimits": [
+              25,
+              28
+            ]
           },
           "pageCount": 36,
-          "identityScope": "Only the listed family member is covered by this reference. No revision-specific command or register layout is transferred.",
           "version": "Issue Date: Feb., 2009, Rev: 3.5",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Chingis Technology Corporation",
+          "identityScope": "Reference member; the catalog label does not identify the order code."
         }
       ],
       "reviewedFields": [
+        "capacityBytes",
+        "pageBytes",
+        "voltageMv",
+        "documentedIdentification",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitsLowFirst",
+        "statusBitAccess",
+        "identificationWithContinuation",
+        "jedecId",
+        "idMatch",
+        "statusRegisters.normalMode",
+        "modelVariantFacts",
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus",
-        "identificationWithContinuation"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "catalog omits 7F continuation byte; matching policy is not established by the datasheet"
+        "Confirm the full part number and speed grade for this catalog label against the ordering table on p. 3.",
+        "Obtain a corrected Table 6. For BP2=1 it names all blocks 0–7 but ends the range at 03FFFFh. Table 12 on p. 22 places the end of block 7 at 07FFFFh."
       ],
       "verifiedValues": {
-        "geometry.capacityBytes": 524288,
-        "geometry.pageBytes": 256,
+        "capacityBytes": 524288,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "documentedIdentification": [
+          {
+            "command": "9F",
+            "sequence": "7F9D7E"
+          },
+          {
+            "command": "AB",
+            "dummyBytes": 3,
+            "sequence": "9D7E7F"
+          }
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "A1",
+            "registerIndex": 1
+          }
+        ],
+        "statusWriteCommands": [],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRWD"
+          ],
+          [
+            "SCFG",
+            "SP0_0",
+            "SP0_1",
+            "SP0_2",
+            "SP0_3",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "WREN/WRDI",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "reserved",
+          "6": "reserved",
+          "7": "writable",
+          "8": "writable",
+          "9": "writable",
+          "10": "writable",
+          "11": "writable",
+          "12": "writable",
+          "13": "reserved",
+          "14": "reserved",
+          "15": "reserved"
+        },
+        "identificationWithContinuation": "7F9D7E",
+        "jedecId": "7F9D7E",
+        "manufacturer": "PMC",
         "bus": "SPI_NOR",
-        "identificationWithContinuation": "7F9D7E"
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
       },
       "referenceModels": [
-        "PM25LV040"
-      ]
+        "Pm25LV040"
+      ],
+      "modelVariantFacts": {
+        "Pm25LV040-1.2": {
+          "document": "datasheets/pmc/PM25LV010-542867.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-33SC",
+              "Pm25LV040-33SCE",
+              "Pm25LV040-33QC",
+              "Pm25LV040-33QCE",
+              "Pm25LV040-33BC",
+              "Pm25LV040-33BCE"
+            ],
+            "temperatureC": [
+              0,
+              85
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 33000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50
+          }
+        },
+        "Pm25LV040-2.9": {
+          "document": "datasheets/pmc/Pm25LV512A-010A-020-040-Rev2.9.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-100SCE",
+              "Pm25LV040-100QCE",
+              "Pm25LV040-100BCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 40,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        },
+        "Pm25LV040-3.5": {
+          "document": "datasheets/pmc/Pm25LV040-914585.pdf",
+          "model": "Pm25LV040",
+          "facts": {
+            "orderCodes": [
+              "Pm25LV040-100SCE",
+              "Pm25LV040-100KCE",
+              "Pm25LV040-100BCE",
+              "Pm25LV040-100PCE"
+            ],
+            "temperatureC": [
+              -40,
+              105
+            ],
+            "maxNormalReadHz": 33000000,
+            "maxFastReadHz": 100000000,
+            "documentedIdentification": [
+              {
+                "command": "9F",
+                "sequence": "7F9D7E"
+              },
+              {
+                "command": "AB",
+                "dummyBytes": 3,
+                "sequence": "9D7E7F"
+              }
+            ],
+            "statusBitsLowFirst": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "typicalEraseMs": 60,
+            "configurationRegister": {
+              "read": "A1",
+              "write": "F1",
+              "writeEnableRequired": false,
+              "volatile": true,
+              "powerOnHex": "00",
+              "bottomSectorBytes": 4096,
+              "subsectorBytes": 1024,
+              "subsectorCount": 4,
+              "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+              "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+            },
+            "vccSetupUs": 50,
+            "powerUp": {
+              "vccMinToCsLowUs": 10,
+              "vwiToWriteDelayMs": [
+                1,
+                10
+              ],
+              "vwiMv": [
+                2100,
+                2300
+              ],
+              "characterizedOnly": true
+            }
+          }
+        }
+      },
+      "hostSelectionNote": "Supply unspecified. Clock unspecified. Register access is read-only. No programming profile or transfer deadlines are selected.",
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyCycles": 8,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "pageProgram": "02",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "chipErase": [
+          "C7"
+        ],
+        "maxTimeMs": {
+          "writeStatus": 100,
+          "pageProgram": 5,
+          "sectorErase": 100,
+          "blockErase": 100,
+          "chipErase": 100
+        },
+        "blockBytes": 65536,
+        "pageCount": 2048,
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 33000000,
+        "protectedUpperBytesByBp": [
+          0,
+          65536,
+          131072,
+          262144
+        ],
+        "readLimitScope": "Minimum of the listed speed grades; individual limits appear with each revision.",
+        "jedecIdCommand": "9F",
+        "configurationRegister": {
+          "read": "A1",
+          "write": "F1",
+          "writeEnableRequired": false,
+          "volatile": true,
+          "powerOnHex": "00",
+          "bottomSectorBytes": 4096,
+          "subsectorBytes": 1024,
+          "subsectorCount": 4,
+          "subsectorEnable": "SCFG requires BP2:0 = 111; SP0_0 through SP0_3 apply only when SCFG is set.",
+          "bitRangeNote": "The WRCR paragraph abbreviates the range to SP0_3 through SP0_1 but Table 2 and the protection description explicitly include SP0_0. No CR bits are editable in the host."
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "7F9D7E",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-pm25lv80",
