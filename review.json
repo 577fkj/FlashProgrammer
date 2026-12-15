@@ -67990,7 +67990,7 @@
     {
       "key": "spi-nor-m25p05",
       "model": "M25P05",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P05.pdf",
@@ -67998,7 +67998,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P05/STMicroelectronics?term=M25P05",
           "title": "1/32 NOT FOR NEW DESIGN February 2002 This is information on a product still in production but not recommended for new designs. M25P05 512 Kbit, Low Voltage, Serial Flash Memory With 20 MHz SPI Bus Interface FEATURES SUMMARY This device is now designated as “Not for New De- sign”. Please use the M25P05-A in all future de- signs (as described in application note AN1511). I 512 Kbit of Flash Memory I Page Program (up to 128 Bytes) in 3 ms (typical) I Sector Erase (256 Kbit) in 1 s (typical) I Bulk Erase (512 Kbit) in 2 s (typical) I 2.7 V to 3.6 V Single Supply Voltage I SPI Bus Compatible Serial Interface I 20 MHz Clock Rate (maximum) I Deep Power-down Mode 1 µA (typical) I Electronic Signature I More than 100,000 Erase/Program Cycles per Sector I More than 20 Year Data Retention Figure 1. Packages SO8 (MN) 150 mil width 8 1",
           "pageCount": 33,
-          "version": "STMicroelectronics, February 2002",
+          "version": "STMicroelectronics Rev 1.5, February 25, 2002",
           "pages": {
             "geometry": [
               1,
@@ -68013,21 +68013,42 @@
             "statusRegisters": [
               11,
               12
+            ],
+            "protocolAndLimits": [
+              8,
+              9,
+              19,
+              11,
+              12,
+              24,
+              26,
+              31
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            31
+          ],
+          "model": "M25P05"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "9Fh JEDEC identification is not documented for this original non-A revision; retain catalog ID pending a protocol review",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 128,
@@ -68035,7 +68056,7 @@
           "min": 2700,
           "max": 3600
         },
-        "readId.method": "ABh plus 3 dummy bytes returns an 8-bit electronic signature",
+        "readId.method": "ABh after three dummy bytes; one-byte electronic signature",
         "readId.legacySignature": "10",
         "statusRegisters.layout": {
           "registers": [
@@ -68054,10 +68075,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68068,13 +68086,57 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "10"
+        },
+        "idMatch": [],
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "identificationCatalogDifference": {
+        "previousIdMatch": [
+          {
+            "value": "202010",
+            "mask": "FFFFFF"
+          }
+        ],
+        "reason": "The cited original non-A device documents no 9Fh command; the former ID applies to the A revision."
+      },
+      "selectionRestriction": "Manual selection only; 9Fh cannot match this ABh selection. Status writes require an exact 9Fh match. M25P05 and M25P10 both return 10h; the signature does not distinguish capacity.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 2,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "blockProtectMask": "0C",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 2,
+          "bulkEraseMaxS": 4,
+          "writeStatusMaxMs": 5
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-nor-m25p05a",
       "model": "M25P05A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P05-A.pdf",
@@ -68082,9 +68144,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Numonyx/M25P05-A/1068672",
           "title": "April 2008 Rev 11 1/52 1 M25P05-A 512-Kbit, serial flash memory, 50 MHz SPI bus interface Features ■ 512 Kbits of flash memory ■ Page program (up to 256 bytes) in 1.4 ms (typical) ■ Sector erase (256 Kbits) in 0.65 s (typical) ■ Bulk erase (512 Kbits) in 0.85 s (typical) ■ 2.3 to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ Deep power-down mode 1 µA (typical) ■ Electronic signatures – JEDEC standard two-byte signature (2010h) – RES instruction, one-byte, signature (05h), for backward compatibility ■ More than 100,000 erase/program cycles per sector ■ More than 20 years data retention ■ ECOPACK® packages available SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) TSSOP8 (DW) UFDFPN8 (MB) 2 x 3 mm www.numonyx.com",
           "pageCount": 52,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, April 2008",
           "pages": {
             "geometry": [
               1,
@@ -68099,21 +68159,46 @@
             "statusRegisters": [
               22,
               23
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              33,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P05-A"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 256,
@@ -68140,10 +68225,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68154,13 +68236,61 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "05"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "Numonyx documents 9Fh for X/Y. X requires 2700–3600 mV, Y allows 2300–3600 mV. READ is limited to 20 MHz for 25/40 MHz operation and 25 MHz for 50 MHz operation, including eligible X devices.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 2,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202010",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByOperationMHz": {
+            "25": 20,
+            "40": 20,
+            "50": 25
+          }
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202010",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p10",
       "model": "M25P10",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P10.pdf",
@@ -68168,7 +68298,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P10/STMicroelectronics?term=M25P10",
           "title": "1/32 NOT FOR NEW DESIGN February 2002 This is information on a product still in production but not recommended for new designs. M25P10 1 Mbit, Low Voltage, Serial Flash Memory With 20 MHz SPI Bus Interface FEATURES SUMMARY This device is now designated as “Not for New De- sign”. Please use the M25P10-A in all future de- signs (as described in application note AN1511). I 1 Mbit of Flash Memory I Page Program (up to 128 Bytes) in 3 ms (typical) I Sector Erase (256 Kbit) in 1 s (typical) I Bulk Erase (1 Mbit) in 2 s (typical) I 2.7 V to 3.6 V Single Supply Voltage I SPI Bus Compatible Serial Interface I 20 MHz Clock Rate (maximum) I Deep Power-down Mode 1 µA (typical) I Electronic Signature I More than 100,000 Erase/Program Cycles per Sector I More than 20 Year Data Retention Figure 1. Packages SO8 (MN) 150 mil width 8 1",
           "pageCount": 33,
-          "version": "STMicroelectronics, February 2002",
+          "version": "STMicroelectronics Rev 2.6, February 25, 2002",
           "pages": {
             "geometry": [
               1,
@@ -68183,21 +68313,42 @@
             "statusRegisters": [
               11,
               12
+            ],
+            "protocolAndLimits": [
+              8,
+              9,
+              19,
+              11,
+              12,
+              24,
+              26,
+              31
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            31
+          ],
+          "model": "M25P10"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "9Fh JEDEC identification is not documented for this original non-A revision; retain catalog ID pending a protocol review",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 128,
@@ -68205,7 +68356,7 @@
           "min": 2700,
           "max": 3600
         },
-        "readId.method": "ABh plus 3 dummy bytes returns an 8-bit electronic signature",
+        "readId.method": "ABh after three dummy bytes; one-byte electronic signature",
         "readId.legacySignature": "10",
         "statusRegisters.layout": {
           "registers": [
@@ -68224,10 +68375,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68238,13 +68386,57 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "10"
+        },
+        "idMatch": [],
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "identificationCatalogDifference": {
+        "previousIdMatch": [
+          {
+            "value": "202011",
+            "mask": "FFFFFF"
+          }
+        ],
+        "reason": "The cited original non-A device documents no 9Fh command; the former ID applies to the A revision."
+      },
+      "selectionRestriction": "Manual selection only; 9Fh cannot match this ABh selection. Status writes require an exact 9Fh match. M25P05 and M25P10 both return 10h; the signature does not distinguish capacity.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "blockProtectMask": "0C",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 2,
+          "bulkEraseMaxS": 4,
+          "writeStatusMaxMs": 5
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-nor-m25p10a",
       "model": "M25P10A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P10-A.pdf",
@@ -68252,9 +68444,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Micron/M25P10A/953704",
           "title": "M25P10A 1Mb 3V Serial Flash Embedded Memory Features • SPI bus-compatible serial interface • 1Mb Flash memory • 50 MHz clock frequency (maximum) • 2.3V to 3.6V single supply voltage • Page program (up to 256 bytes) in 1.4ms (TYP) • Erase capability – Sector erase: 256Kb in 0.65s (TYP) – Bulk erase: 1Mb in 1.7s (TYP) • Deep power-down: 1µA (TYP) • Electronic signature – JEDEC-standard 2-byte signature (2011h) – RES command, 1-byte signature (10h) for back- ward compatibility • More than 20 years data retention • Automotive-certified parts available • Packages (RoHS-compliant) – SO8N (MN) 150 mils – VFQFPN8 (MP) MLP8 6mm x 5mm – UFDFN8 (MB) 2mm x 3mm M25P10A Serial Flash Embedded Memory Features PDF: 09005aef8456656b m25p10A.pdf - Rev. B 05/14 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2013 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
           "pageCount": 48,
-          "version": [
-            "B"
-          ],
+          "version": "Micron Rev B, May 2014",
           "pages": {
             "geometry": [
               1,
@@ -68270,21 +68460,76 @@
               20,
               21,
               22
+            ],
+            "protocolAndLimits": [
+              13,
+              16,
+              19,
+              20,
+              21,
+              22,
+              31,
+              35,
+              38,
+              39,
+              40,
+              46,
+              47
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P10-A"
+        },
+        {
+          "model": "M25P10-A",
+          "path": "datasheets/st-micron/M25P10-A-N12.pdf",
+          "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4846/DS_557_M25P10-A.pdf",
+          "pages": {
+            "processConditions": [
+              1,
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              31,
+              36,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          "pageCount": 51,
+          "version": "Numonyx Rev 12, December 2008",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
@@ -68311,10 +68556,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68325,13 +68567,62 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "10"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "Numonyx documents 9Fh for X/Y. X requires 2700–3600 mV, Y allows 2300–3600 mV. READ is limited to 20 MHz for 25/40 MHz operation and 25 MHz for 50 MHz operation, including eligible X devices. Numonyx Rev 12 grade 3 has a 10 s bulk erase maximum. Micron Rev B specifies 2300–3600 mV except autograde 3 (2700–3600 mV), with 50 MHz operation requiring at least 2700 mV.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202011",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByOperationMHz": {
+            "25": 20,
+            "40": 20,
+            "50": 25
+          },
+          "bulkEraseMaxSNumonyxGrade3": 10
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202011",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p20",
       "model": "M25P20",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P20.pdf",
@@ -68339,9 +68630,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P20/Numonyx?term=M25P20",
           "title": "December 2007 Rev 11 1/50 1 M25P20 2 Mbit, low voltage, Serial Flash memory with 50MHz SPI bus interface Feature summary ■ 2 Mbit of Flash Memory ■ Page Program (up to 256 Bytes) in 1.4ms (typical) ■ Sector Erase (512 Kbit) in 1s (typical) ■ Bulk Erase (2 Mbit) in 3s (typical) ■ 2.7 to 3.6V Single Supply Voltage ■ SPI Bus Compatible Serial Interface ■ 50MHz Clock Rate (maximum) ■ Deep Power-down Mode 1μA (typical) ■ Electronic Signatures – JEDEC Standard two-Byte Signature (2012h) – RES Instruction, One-Byte, Signature (11h), for backward compatibility ■ Packages – ECOPACK® (RoHS compliant) SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) www.numonyx.com",
           "pageCount": 51,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -68356,22 +68645,48 @@
             "statusRegisters": [
               20,
               22
+            ],
+            "protocolAndLimits": [
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              31,
+              36,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P20"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "9Fh Read Identification is available only for process technology code X in this revision",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -68398,10 +68713,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68412,13 +68724,57 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "11"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "9Fh is documented only for process X; the ABh signature is not a 9Fh response.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202012",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p40",
       "model": "M25P40",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P40.pdf",
@@ -68426,9 +68782,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P40/Numonyx?term=M25P40",
           "title": "December 2007 Rev 15 1/53 1 M25P40 4 Mbit, low voltage, serial Flash memory with 50 MHz SPI bus interface Features ■ 4 Mbit of Flash memory ■ 2.3 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ Page Program (up to 256 bytes) in 1.5 ms (typical) ■ Sector Erase (512 Kbit) in 1 s (typical) ■ Bulk Erase (4 Mbit) in 4.5 s (typical) ■ Deep Power-down mode 1 µA (typical) ■ Hardware Write Protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ Electronic signatures – JEDEC standard two-byte signature (2013h) – RES instruction, one-byte, signature (12h), for backward compatibility ■ Packages – ECOPACK® (RoHS compliant) SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) www.numonyx.com",
           "pageCount": 54,
-          "version": [
-            "15"
-          ],
+          "version": "Numonyx Rev 15, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -68443,22 +68797,48 @@
             "statusRegisters": [
               22,
               24
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              33,
+              38,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P40"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "9Fh Read Identification is available only for process technology code X in this revision",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -68485,10 +68865,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68499,13 +68876,57 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "12"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "9Fh is documented only for process X. 2300 mV and 25 MHz READ require grade 6 process X; use 2700 mV and 20 MHz for grade 3.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 8,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202013",
+        "timingLimits": {
+          "readClockMaxMHz": 25,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 10,
+          "writeStatusMaxMs": 15
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p80",
       "model": "M25P80",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P80.pdf",
@@ -68513,9 +68934,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P80/Numonyx?term=M25P80",
           "title": "December 2007 Rev 16 1/52 1 M25P80 8 Mbit, low voltage, serial Flash memory with 75 MHz SPI bus interface Features ■ SPI bus compatible serial interface ■ 75 MHz Clock rate (maximum) ■ 2.7 V to 3.6 V single supply voltage ■ 8 Mbit of Flash memory ■ Page Program (up to 256 bytes) in 0.64 ms (typical) ■ Sector Erase (512 Kbit) in 0.6 s (typical) ■ Bulk Erase (8 Mbit) in 8 s (typical) ■ Hardware Write protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ Deep Power-down mode 1 µA (typical) ■ Electronic signatures – JEDEC Standard two-byte signature (2014h) – Unique ID code (UID) +16 bytes of CFI data – RES instruction one-byte signature (13h) for backward compatibility ■ More than 100 000 Program/Erase cycles per sector ■ More than 20 years’ data retention ■ Packages – ECOPACK® (RoHS compliant) SO8W (MW) 208 mils width VFQFPN8 (MP) 6 × 5 mm (MLP8) SO8N (MN) 150 mils width www.numonyx.com",
           "pageCount": 53,
-          "version": [
-            "16"
-          ],
+          "version": "Numonyx Rev 16, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -68530,21 +68949,47 @@
             "statusRegisters": [
               22,
               24
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              33,
+              38,
+              40,
+              41,
+              42,
+              43
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P80"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -68571,10 +69016,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68585,13 +69027,60 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "13"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "9Fh is documented only for T9HX (process digit 4). READ at 33 MHz is specified for grade 6 T9HX (process digit 4). Grade 3 is limited to 20 MHz.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 16,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202014",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 20,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByGrade": {
+            "6-T9HX": 33,
+            "3": 20
+          }
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p16",
       "model": "M25P16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P16.pdf",
@@ -68599,9 +69088,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P16/Numonyx?term=M25P16",
           "title": "December 2007 Rev 13 1/55 1 M25P16 16 Mbit, serial Flash memory, 75 MHz SPI bus interface Features ■ 16 Mbit of Flash memory ■ Page Program (up to 256 bytes) in 0.64 ms (typical) ■ Sector Erase (512 Kbit) in 0.6 s (typical) ■ Bulk Erase (16 Mbit) in 13 s (typical) ■ 2.7 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 75 MHz Clock rate (maximum) ■ Deep Power-down mode 1 µA (typical) ■ Electronic signatures – JEDEC standard two-byte signature (2015h) – Unique ID code (UID) with 16 bytes read- only, available upon customer request – RES instruction, one-byte, signature (14h), for backward compatibility ■ More than 100,000 Erase/Program cycles per sector ■ Hardware Write Protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ More than 20 year data retention ■ Packages – ECOPACK® (RoHS compliant) VDFPN8 (ME) 8 x 6 mm (MLP8) SO16 (MF) 300 mils width VFQFPN8 (MP) 6 × 5 mm (MLP8) SO8N (MN) 150 mils width SO8W (MW) 208 mils width www.numonyx.com",
           "pageCount": 56,
-          "version": [
-            "13"
-          ],
+          "version": "Numonyx Rev 13, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -68616,21 +69103,47 @@
             "statusRegisters": [
               22,
               24
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              33,
+              38,
+              40,
+              41,
+              42,
+              43
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P16"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -68657,10 +69170,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68671,13 +69181,60 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "14"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "READ at 33 MHz is specified for grade 6 T9HX (process digit 4). Grade 3 is limited to 20 MHz.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 32,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202015",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 40,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByGrade": {
+            "6-T9HX": 33,
+            "3": 20
+          }
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p32",
       "model": "M25P32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P32.pdf",
@@ -68685,9 +69242,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P32/Numonyx?term=M25P32",
           "title": "December 2007 Rev 11 1/53 1 M25P32 32-Mbit, low voltage, serial Flash memory with 75 MHz SPI bus interface Features ■ 32 Mbit of Flash memory ■ 2.7 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 75 MHz clock rate (maximum) ■ VPP = 9 V for Fast Program/Erase mode (optional) ■ Page Program (up to 256 bytes) – in 0.64 ms (typical) ■ Sector Erase (512 Kbit) in 0.6 s (typical) ■ Bulk Erase: – in 23 s (typical) – in 17 s (typical with VPP = 9 V) ■ Deep Power-down mode 1 µA (typical) ■ Electronic Signatures – JEDEC standard two-byte signature (2016h) – Unique ID code (UID) +16 bytes of CFI data – RES instruction, one-byte, signature (15h), for backward compatibility ■ Hardware Write Protection of the memory area selected using the BP0, BP1 and BP2 bits ■ More than 100 000 Erase/Program cycles per sector ■ More than 20 year data retention ■ Packages – ECOPACK® (RoHS compliant) VDFPN8 (ME) 8 × 6 mm (MLP8) VFQFPN8 (MP) 6 × 5 mm SO16 (MF) SO8W (MW) 208 mils 300 mils width www.numonyx.com",
           "pageCount": 54,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -68702,21 +69257,45 @@
             "statusRegisters": [
               24,
               26
+            ],
+            "protocolAndLimits": [
+              17,
+              21,
+              23,
+              24,
+              25,
+              26,
+              35,
+              40,
+              42,
+              43
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P32"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -68743,10 +69322,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68757,13 +69333,57 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "15"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 64,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202016",
+        "timingLimits": {
+          "readClockMaxMHz": 33,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 80,
+          "writeStatusMaxMs": 15
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202016",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "selectionRestriction": "The timing limits in Table 14 apply to T9HX devices (process digit 4)."
     },
     {
       "key": "spi-nor-m25p64",
       "model": "M25P64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P64.pdf",
@@ -68771,9 +69391,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P64/Numonyx?term=M25P64",
           "title": "December 2007 Rev 7 1/50 1 M25P64 64 Mbit, low voltage, Serial Flash memory with 50 MHz SPI bus interface Features ■ 64 Mbit of Flash memory ■ 2.7 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ VPP = 9 V for Fast Program/Erase mode (optional) ■ Page Program (up to 256 Bytes) – in 1.4 ms (typical) – in 0.35 ms (typical with VPP = 9 V) ■ Sector Erase (512 Kbit) ■ Bulk Erase (64 Mbit) ■ Electronic Signatures – JEDEC standard two-Byte signature (2017h) – RES instruction, one-Byte, signature (16h), for backward compatibility ■ Hardware Write Protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ More than 100 000 Erase/Program cycles per sector ■ More than 20-year data retention ■ Packages – ECOPACK® (RoHS compliant) VDFPN8 (ME) 8 × 6 mm (MLP8) SO16 (MF) 300 mils width www.numonyx.com",
           "pageCount": 51,
-          "version": [
-            "7"
-          ],
+          "version": "Numonyx Rev 7, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -68788,21 +69406,44 @@
             "statusRegisters": [
               26,
               28
+            ],
+            "protocolAndLimits": [
+              17,
+              22,
+              25,
+              26,
+              27,
+              28,
+              36,
+              40,
+              42
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P64"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -68829,10 +69470,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -68843,13 +69481,56 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "16"
+        },
+        "manufacturer": "NUMONYX",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 128,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202017",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 160,
+          "writeStatusMaxMs": 15
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p128-st25p28v6g",
       "model": "M25P128_ST25P28V6G",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P128.pdf",
@@ -68857,9 +69538,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Numonyx/M25P128/815529",
           "title": "March 2010 Rev 6 1/47 1 M25P128 128-Mbit, low-voltage, serial flash memory with 54-MHz SPI bus interface Features  128-Mbit flash memory  2.7 to 3.6 V single supply voltage  SPI bus compatible serial interface  54 MHz clock rate (maximum) for 65 nm devices  VPP = 9 V for fast program/erase mode (optional)  Page program (up to 256 Bytes): – in 0.5 ms (typical) for 65 nm devices – in 0.4 ms (typical with VPP = 9 V) for 65 nm devices  Sector erase (2 Mbit)  Bulk erase (128 Mbit)  Electronic signature – JEDEC standard two-byte signature (2018h)  More than 10,000 erase/program cycles per sector  More than 20-year data retention  RoHS compliant packages VDFPN8 (ME) 8 x 6 mm (MLP8) SO16 (MF) 300 mils width www.numonyx.com",
           "pageCount": 47,
-          "version": [
-            "6"
-          ],
+          "version": "Numonyx Rev 6, March 2010",
           "pages": {
             "geometry": [
               1,
@@ -68867,35 +69546,219 @@
             ],
             "id": [
               21
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P128",
-          "identityScope": "Catalog shorthand mapped to M25P128 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "The catalog marking suffix is 25P28V6G, substantiated by TN-12-24 Table 7; ST in the alias is not printed on this package.",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "M25P128",
+          "path": "datasheets/st-micron/M25P128-DA10.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/M25P128-VME6TGB%20TR/Micron-Technology?term=M25P128",
+          "pages": {
+            "protocol": [
+              1,
+              13,
+              16,
+              19,
+              20,
+              21,
+              22
+            ],
+            "limits": [
+              32,
+              35,
+              36,
+              41,
+              42
+            ]
+          },
+          "pageCount": 42,
+          "version": "Micron Rev A, November 2016",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "TN-12-24 (M25P128)",
+          "path": "datasheets/st-micron/TN-12-24-RevH.pdf",
+          "url": "https://www.alliancememory.com/wp-content/uploads/AllianceCoC-including_tn1224_Micron-spi_Flash-marking_27July2020_v1.pdf",
+          "pages": {
+            "certificate": [
+              1
+            ],
+            "version": [
+              2,
+              29
+            ],
+            "marking": [
+              13
+            ]
+          },
+          "pageCount": 29,
+          "version": "Micron TN-12-24 Rev H, April 2016, with Alliance certificate dated July 27, 2020",
+          "versionPages": [
+            2,
+            29
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "packageMarking",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "ST25P28V6G name not confirmed"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202018"
+        "idMatch.value": "202018",
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "packageMarking": {
+          "value": "25P28V6G",
+          "package": "VDFPN8 8 × 6 mm (ME)",
+          "orderCode": "M25P128-VME6G or TG",
+          "processNm": 65,
+          "processDigit": "A",
+          "temperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "stLogo": false,
+          "document": "datasheets/st-micron/TN-12-24-RevH.pdf",
+          "pages": [
+            13
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "NUMONYX"
       },
       "referenceModels": [
         "M25P128"
-      ]
+      ],
+      "statusRegisterCatalogDifference": {
+        "previousBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "documentedBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "BP2",
+          "",
+          "",
+          "SRWD"
+        ]
+      },
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 262144,
+        "sectorCount": 64,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202018",
+        "timingLimits": {
+          "readClockMaxMHz": 33,
+          "pageProgramMaxMs": 5,
+          "bulkEraseMaxS": 250,
+          "writeStatusMaxMs": 15,
+          "sectorEraseMaxSAfter100000Cycles": 6,
+          "scope": "Micron Rev A, 65 nm, without VPP acceleration. Sector erase maxima are specified after 10,000, 50,000 and 100,000 cycles respectively.",
+          "sectorEraseMaxSAfter50000Cycles": 5,
+          "sectorEraseMaxSAfter10000Cycles": 3
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202018",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "documentDiscrepancy": "Numonyx Rev 6 p. 37 Table 15 prints 15 s for 65 nm tW. Micron Rev A p. 36 gives 15 ms for its 65 nm device. The 15 ms on Numonyx p. 39 Table 17 is for 130 nm only."
     },
     {
       "key": "spi-nor-m25pe10",
@@ -90427,7 +91290,7 @@
     {
       "key": "spi-nor-st25p05",
       "model": "ST25P05",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P05.pdf",
@@ -90435,7 +91298,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P05/STMicroelectronics?term=M25P05",
           "title": "1/32 NOT FOR NEW DESIGN February 2002 This is information on a product still in production but not recommended for new designs. M25P05 512 Kbit, Low Voltage, Serial Flash Memory With 20 MHz SPI Bus Interface FEATURES SUMMARY This device is now designated as “Not for New De- sign”. Please use the M25P05-A in all future de- signs (as described in application note AN1511). I 512 Kbit of Flash Memory I Page Program (up to 128 Bytes) in 3 ms (typical) I Sector Erase (256 Kbit) in 1 s (typical) I Bulk Erase (512 Kbit) in 2 s (typical) I 2.7 V to 3.6 V Single Supply Voltage I SPI Bus Compatible Serial Interface I 20 MHz Clock Rate (maximum) I Deep Power-down Mode 1 µA (typical) I Electronic Signature I More than 100,000 Erase/Program Cycles per Sector I More than 20 Year Data Retention Figure 1. Packages SO8 (MN) 150 mil width 8 1",
           "pageCount": 33,
-          "version": "STMicroelectronics, February 2002",
+          "version": "STMicroelectronics Rev 1.5, February 25, 2002",
           "pages": {
             "geometry": [
               1,
@@ -90443,38 +91306,154 @@
             ],
             "id": [
               19
+            ],
+            "protocolAndLimits": [
+              8,
+              9,
+              19,
+              11,
+              12,
+              24,
+              26,
+              31
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P05",
-          "identityScope": "Catalog shorthand mapped to M25P05 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P05 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            31
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus"
+        "bus",
+        "electronicSignature",
+        "idMatch",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "The original pre-A part has an electronic signature. The catalog 9F identifier is not confirmed by this document."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 128,
-        "bus": "SPI_NOR"
+        "bus": "SPI_NOR",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "10"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "idMatch": [],
+        "readId.method": "ABh after three dummy bytes; one-byte electronic signature",
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P05"
-      ]
+      ],
+      "statusRegisterCatalogDifference": {
+        "previousBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "BP2",
+          "",
+          "",
+          "SRWD"
+        ],
+        "documentedBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "",
+          "",
+          "",
+          "SRWD"
+        ]
+      },
+      "identificationCatalogDifference": {
+        "previousIdMatch": [
+          {
+            "value": "202010",
+            "mask": "FFFFFF"
+          }
+        ],
+        "reason": "The cited original non-A device documents no 9Fh command; the former ID applies to the A revision."
+      },
+      "selectionRestriction": "Manual selection only; 9Fh cannot match this ABh selection. Status writes require an exact 9Fh match. M25P05 and M25P10 both return 10h; the signature does not distinguish capacity.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 2,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "blockProtectMask": "0C",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 2,
+          "bulkEraseMaxS": 4,
+          "writeStatusMaxMs": 5
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-st25p05a",
       "model": "ST25P05A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P05-A.pdf",
@@ -90482,9 +91461,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Numonyx/M25P05-A/1068672",
           "title": "April 2008 Rev 11 1/52 1 M25P05-A 512-Kbit, serial flash memory, 50 MHz SPI bus interface Features ■ 512 Kbits of flash memory ■ Page program (up to 256 bytes) in 1.4 ms (typical) ■ Sector erase (256 Kbits) in 0.65 s (typical) ■ Bulk erase (512 Kbits) in 0.85 s (typical) ■ 2.3 to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ Deep power-down mode 1 µA (typical) ■ Electronic signatures – JEDEC standard two-byte signature (2010h) – RES instruction, one-byte, signature (05h), for backward compatibility ■ More than 100,000 erase/program cycles per sector ■ More than 20 years data retention ■ ECOPACK® packages available SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) TSSOP8 (DW) UFDFPN8 (MB) 2 x 3 mm www.numonyx.com",
           "pageCount": 52,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, April 2008",
           "pages": {
             "geometry": [
               1,
@@ -90492,39 +91469,162 @@
             ],
             "id": [
               21
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              33,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "cover": [
+              1
             ]
           },
-          "model": "M25P05A",
-          "identityScope": "Catalog shorthand mapped to M25P05A using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "model": "M25P05-A",
+          "identityScope": "Catalog shorthand mapped to M25P05A using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202010"
+        "idMatch.value": "202010",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "05"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2300,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
-        "M25P05A"
-      ]
+        "M25P05-A"
+      ],
+      "statusRegisterCatalogDifference": {
+        "previousBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "BP2",
+          "",
+          "",
+          "SRWD"
+        ],
+        "documentedBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "",
+          "",
+          "",
+          "SRWD"
+        ]
+      },
+      "selectionRestriction": "Numonyx documents 9Fh for X/Y. X requires 2700–3600 mV, Y allows 2300–3600 mV. READ is limited to 20 MHz for 25/40 MHz operation and 25 MHz for 50 MHz operation, including eligible X devices.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 2,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202010",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByOperationMHz": {
+            "25": 20,
+            "40": 20,
+            "50": 25
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202010",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-st25p10",
       "model": "ST25P10",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P10.pdf",
@@ -90532,7 +91632,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P10/STMicroelectronics?term=M25P10",
           "title": "1/32 NOT FOR NEW DESIGN February 2002 This is information on a product still in production but not recommended for new designs. M25P10 1 Mbit, Low Voltage, Serial Flash Memory With 20 MHz SPI Bus Interface FEATURES SUMMARY This device is now designated as “Not for New De- sign”. Please use the M25P10-A in all future de- signs (as described in application note AN1511). I 1 Mbit of Flash Memory I Page Program (up to 128 Bytes) in 3 ms (typical) I Sector Erase (256 Kbit) in 1 s (typical) I Bulk Erase (1 Mbit) in 2 s (typical) I 2.7 V to 3.6 V Single Supply Voltage I SPI Bus Compatible Serial Interface I 20 MHz Clock Rate (maximum) I Deep Power-down Mode 1 µA (typical) I Electronic Signature I More than 100,000 Erase/Program Cycles per Sector I More than 20 Year Data Retention Figure 1. Packages SO8 (MN) 150 mil width 8 1",
           "pageCount": 33,
-          "version": "STMicroelectronics, February 2002",
+          "version": "STMicroelectronics Rev 2.6, February 25, 2002",
           "pages": {
             "geometry": [
               1,
@@ -90540,38 +91640,154 @@
             ],
             "id": [
               19
+            ],
+            "protocolAndLimits": [
+              8,
+              9,
+              19,
+              11,
+              12,
+              24,
+              26,
+              31
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P10",
-          "identityScope": "Catalog shorthand mapped to M25P10 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P10 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            31
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "bus"
+        "bus",
+        "electronicSignature",
+        "idMatch",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage",
-        "The original pre-A part has an electronic signature. The catalog 9F identifier is not confirmed by this document."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 128,
-        "bus": "SPI_NOR"
+        "bus": "SPI_NOR",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "10"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "idMatch": [],
+        "readId.method": "ABh after three dummy bytes; one-byte electronic signature",
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P10"
-      ]
+      ],
+      "statusRegisterCatalogDifference": {
+        "previousBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "BP2",
+          "",
+          "",
+          "SRWD"
+        ],
+        "documentedBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "",
+          "",
+          "",
+          "SRWD"
+        ]
+      },
+      "identificationCatalogDifference": {
+        "previousIdMatch": [
+          {
+            "value": "202011",
+            "mask": "FFFFFF"
+          }
+        ],
+        "reason": "The cited original non-A device documents no 9Fh command; the former ID applies to the A revision."
+      },
+      "selectionRestriction": "Manual selection only; 9Fh cannot match this ABh selection. Status writes require an exact 9Fh match. M25P05 and M25P10 both return 10h; the signature does not distinguish capacity.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "blockProtectMask": "0C",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 2,
+          "bulkEraseMaxS": 4,
+          "writeStatusMaxMs": 5
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-st25p10a",
       "model": "ST25P10A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P10-A.pdf",
@@ -90579,9 +91795,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Micron/M25P10A/953704",
           "title": "M25P10A 1Mb 3V Serial Flash Embedded Memory Features • SPI bus-compatible serial interface • 1Mb Flash memory • 50 MHz clock frequency (maximum) • 2.3V to 3.6V single supply voltage • Page program (up to 256 bytes) in 1.4ms (TYP) • Erase capability – Sector erase: 256Kb in 0.65s (TYP) – Bulk erase: 1Mb in 1.7s (TYP) • Deep power-down: 1µA (TYP) • Electronic signature – JEDEC-standard 2-byte signature (2011h) – RES command, 1-byte signature (10h) for back- ward compatibility • More than 20 years data retention • Automotive-certified parts available • Packages (RoHS-compliant) – SO8N (MN) 150 mils – VFQFPN8 (MP) MLP8 6mm x 5mm – UFDFN8 (MB) 2mm x 3mm M25P10A Serial Flash Embedded Memory Features PDF: 09005aef8456656b m25p10A.pdf - Rev. B 05/14 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2013 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
           "pageCount": 48,
-          "version": [
-            "B"
-          ],
+          "version": "Micron Rev B, May 2014",
           "pages": {
             "geometry": [
               1,
@@ -90589,39 +91803,193 @@
             ],
             "id": [
               19
+            ],
+            "protocolAndLimits": [
+              13,
+              16,
+              19,
+              20,
+              21,
+              22,
+              31,
+              35,
+              38,
+              39,
+              40,
+              46,
+              47
+            ],
+            "cover": [
+              1
             ]
           },
-          "model": "M25P10A",
-          "identityScope": "Catalog shorthand mapped to M25P10A using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "model": "M25P10-A",
+          "identityScope": "Catalog shorthand mapped to M25P10A using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "M25P10-A",
+          "path": "datasheets/st-micron/M25P10-A-N12.pdf",
+          "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4846/DS_557_M25P10-A.pdf",
+          "pages": {
+            "processConditions": [
+              1,
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              31,
+              36,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          "pageCount": 51,
+          "version": "Numonyx Rev 12, December 2008",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202011"
+        "idMatch.value": "202011",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "10"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2300,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
-        "M25P10A"
-      ]
+        "M25P10-A"
+      ],
+      "statusRegisterCatalogDifference": {
+        "previousBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "BP2",
+          "",
+          "",
+          "SRWD"
+        ],
+        "documentedBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "",
+          "",
+          "",
+          "SRWD"
+        ]
+      },
+      "selectionRestriction": "Numonyx documents 9Fh for X/Y. X requires 2700–3600 mV, Y allows 2300–3600 mV. READ is limited to 20 MHz for 25/40 MHz operation and 25 MHz for 50 MHz operation, including eligible X devices. Numonyx Rev 12 grade 3 has a 10 s bulk erase maximum. Micron Rev B specifies 2300–3600 mV except autograde 3 (2700–3600 mV), with 50 MHz operation requiring at least 2700 mV.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202011",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByOperationMHz": {
+            "25": 20,
+            "40": 20,
+            "50": 25
+          },
+          "bulkEraseMaxSNumonyxGrade3": 10
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202011",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-st25p16",
       "model": "ST25P16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P16.pdf",
@@ -90629,9 +91997,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P16/Numonyx?term=M25P16",
           "title": "December 2007 Rev 13 1/55 1 M25P16 16 Mbit, serial Flash memory, 75 MHz SPI bus interface Features ■ 16 Mbit of Flash memory ■ Page Program (up to 256 bytes) in 0.64 ms (typical) ■ Sector Erase (512 Kbit) in 0.6 s (typical) ■ Bulk Erase (16 Mbit) in 13 s (typical) ■ 2.7 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 75 MHz Clock rate (maximum) ■ Deep Power-down mode 1 µA (typical) ■ Electronic signatures – JEDEC standard two-byte signature (2015h) – Unique ID code (UID) with 16 bytes read- only, available upon customer request – RES instruction, one-byte, signature (14h), for backward compatibility ■ More than 100,000 Erase/Program cycles per sector ■ Hardware Write Protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ More than 20 year data retention ■ Packages – ECOPACK® (RoHS compliant) VDFPN8 (ME) 8 x 6 mm (MLP8) SO16 (MF) 300 mils width VFQFPN8 (MP) 6 × 5 mm (MLP8) SO8N (MN) 150 mils width SO8W (MW) 208 mils width www.numonyx.com",
           "pageCount": 56,
-          "version": [
-            "13"
-          ],
+          "version": "Numonyx Rev 13, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -90639,39 +92005,140 @@
             ],
             "id": [
               21
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              33,
+              38,
+              40,
+              41,
+              42,
+              43
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P16",
-          "identityScope": "Catalog shorthand mapped to M25P16 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P16 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202015"
+        "idMatch.value": "202015",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "14"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P16"
-      ]
+      ],
+      "selectionRestriction": "READ at 33 MHz is specified for grade 6 T9HX (process digit 4). Grade 3 is limited to 20 MHz.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 32,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202015",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 40,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByGrade": {
+            "6-T9HX": 33,
+            "3": 20
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202015",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-st25p20",
       "model": "ST25P20",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P20.pdf",
@@ -90679,9 +92146,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P20/Numonyx?term=M25P20",
           "title": "December 2007 Rev 11 1/50 1 M25P20 2 Mbit, low voltage, Serial Flash memory with 50MHz SPI bus interface Feature summary ■ 2 Mbit of Flash Memory ■ Page Program (up to 256 Bytes) in 1.4ms (typical) ■ Sector Erase (512 Kbit) in 1s (typical) ■ Bulk Erase (2 Mbit) in 3s (typical) ■ 2.7 to 3.6V Single Supply Voltage ■ SPI Bus Compatible Serial Interface ■ 50MHz Clock Rate (maximum) ■ Deep Power-down Mode 1μA (typical) ■ Electronic Signatures – JEDEC Standard two-Byte Signature (2012h) – RES Instruction, One-Byte, Signature (11h), for backward compatibility ■ Packages – ECOPACK® (RoHS compliant) SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) www.numonyx.com",
           "pageCount": 51,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -90689,39 +92154,160 @@
             ],
             "id": [
               19
+            ],
+            "protocolAndLimits": [
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              31,
+              36,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P20",
-          "identityScope": "Catalog shorthand mapped to M25P20 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P20 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202012"
+        "idMatch.value": "202012",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "11"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P20"
-      ]
+      ],
+      "statusRegisterCatalogDifference": {
+        "previousBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "BP2",
+          "",
+          "",
+          "SRWD"
+        ],
+        "documentedBits": [
+          "BUSY",
+          "WEL",
+          "BP0",
+          "BP1",
+          "",
+          "",
+          "",
+          "SRWD"
+        ]
+      },
+      "selectionRestriction": "9Fh is documented only for process X; the ABh signature is not a 9Fh response.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202012",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202012",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-st25p32",
       "model": "ST25P32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P32.pdf",
@@ -90729,9 +92315,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P32/Numonyx?term=M25P32",
           "title": "December 2007 Rev 11 1/53 1 M25P32 32-Mbit, low voltage, serial Flash memory with 75 MHz SPI bus interface Features ■ 32 Mbit of Flash memory ■ 2.7 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 75 MHz clock rate (maximum) ■ VPP = 9 V for Fast Program/Erase mode (optional) ■ Page Program (up to 256 bytes) – in 0.64 ms (typical) ■ Sector Erase (512 Kbit) in 0.6 s (typical) ■ Bulk Erase: – in 23 s (typical) – in 17 s (typical with VPP = 9 V) ■ Deep Power-down mode 1 µA (typical) ■ Electronic Signatures – JEDEC standard two-byte signature (2016h) – Unique ID code (UID) +16 bytes of CFI data – RES instruction, one-byte, signature (15h), for backward compatibility ■ Hardware Write Protection of the memory area selected using the BP0, BP1 and BP2 bits ■ More than 100 000 Erase/Program cycles per sector ■ More than 20 year data retention ■ Packages – ECOPACK® (RoHS compliant) VDFPN8 (ME) 8 × 6 mm (MLP8) VFQFPN8 (MP) 6 × 5 mm SO16 (MF) SO8W (MW) 208 mils 300 mils width www.numonyx.com",
           "pageCount": 54,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -90739,39 +92323,135 @@
             ],
             "id": [
               23
+            ],
+            "protocolAndLimits": [
+              17,
+              21,
+              23,
+              24,
+              25,
+              26,
+              35,
+              40,
+              42,
+              43
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P32",
-          "identityScope": "Catalog shorthand mapped to M25P32 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P32 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202016"
+        "idMatch.value": "202016",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "15"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P32"
-      ]
+      ],
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 64,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202016",
+        "timingLimits": {
+          "readClockMaxMHz": 33,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 80,
+          "writeStatusMaxMs": 15
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202016",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "selectionRestriction": "The timing limits in Table 14 apply to T9HX devices (process digit 4)."
     },
     {
       "key": "spi-nor-st25p40",
       "model": "ST25P40",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P40.pdf",
@@ -90779,9 +92459,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P40/Numonyx?term=M25P40",
           "title": "December 2007 Rev 15 1/53 1 M25P40 4 Mbit, low voltage, serial Flash memory with 50 MHz SPI bus interface Features ■ 4 Mbit of Flash memory ■ 2.3 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ Page Program (up to 256 bytes) in 1.5 ms (typical) ■ Sector Erase (512 Kbit) in 1 s (typical) ■ Bulk Erase (4 Mbit) in 4.5 s (typical) ■ Deep Power-down mode 1 µA (typical) ■ Hardware Write Protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ Electronic signatures – JEDEC standard two-byte signature (2013h) – RES instruction, one-byte, signature (12h), for backward compatibility ■ Packages – ECOPACK® (RoHS compliant) SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) www.numonyx.com",
           "pageCount": 54,
-          "version": [
-            "15"
-          ],
+          "version": "Numonyx Rev 15, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -90789,39 +92467,138 @@
             ],
             "id": [
               21
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              33,
+              38,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P40",
-          "identityScope": "Catalog shorthand mapped to M25P40 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P40 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202013"
+        "idMatch.value": "202013",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "12"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2300,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P40"
-      ]
+      ],
+      "selectionRestriction": "9Fh is documented only for process X. 2300 mV and 25 MHz READ require grade 6 process X; use 2700 mV and 20 MHz for grade 3.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 8,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202013",
+        "timingLimits": {
+          "readClockMaxMHz": 25,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 10,
+          "writeStatusMaxMs": 15
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202013",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-st25p64",
       "model": "ST25P64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P64.pdf",
@@ -90829,9 +92606,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P64/Numonyx?term=M25P64",
           "title": "December 2007 Rev 7 1/50 1 M25P64 64 Mbit, low voltage, Serial Flash memory with 50 MHz SPI bus interface Features ■ 64 Mbit of Flash memory ■ 2.7 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ VPP = 9 V for Fast Program/Erase mode (optional) ■ Page Program (up to 256 Bytes) – in 1.4 ms (typical) – in 0.35 ms (typical with VPP = 9 V) ■ Sector Erase (512 Kbit) ■ Bulk Erase (64 Mbit) ■ Electronic Signatures – JEDEC standard two-Byte signature (2017h) – RES instruction, one-Byte, signature (16h), for backward compatibility ■ Hardware Write Protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ More than 100 000 Erase/Program cycles per sector ■ More than 20-year data retention ■ Packages – ECOPACK® (RoHS compliant) VDFPN8 (ME) 8 × 6 mm (MLP8) SO16 (MF) 300 mils width www.numonyx.com",
           "pageCount": 51,
-          "version": [
-            "7"
-          ],
+          "version": "Numonyx Rev 7, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -90839,39 +92614,133 @@
             ],
             "id": [
               25
+            ],
+            "protocolAndLimits": [
+              17,
+              22,
+              25,
+              26,
+              27,
+              28,
+              36,
+              40,
+              42
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P64",
-          "identityScope": "Catalog shorthand mapped to M25P64 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P64 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202017"
+        "idMatch.value": "202017",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "16"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P64"
-      ]
+      ],
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 128,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202017",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 160,
+          "writeStatusMaxMs": 15
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202017",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-st25p80",
       "model": "ST25P80",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P80.pdf",
@@ -90879,9 +92748,7 @@
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P80/Numonyx?term=M25P80",
           "title": "December 2007 Rev 16 1/52 1 M25P80 8 Mbit, low voltage, serial Flash memory with 75 MHz SPI bus interface Features ■ SPI bus compatible serial interface ■ 75 MHz Clock rate (maximum) ■ 2.7 V to 3.6 V single supply voltage ■ 8 Mbit of Flash memory ■ Page Program (up to 256 bytes) in 0.64 ms (typical) ■ Sector Erase (512 Kbit) in 0.6 s (typical) ■ Bulk Erase (8 Mbit) in 8 s (typical) ■ Hardware Write protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ Deep Power-down mode 1 µA (typical) ■ Electronic signatures – JEDEC Standard two-byte signature (2014h) – Unique ID code (UID) +16 bytes of CFI data – RES instruction one-byte signature (13h) for backward compatibility ■ More than 100 000 Program/Erase cycles per sector ■ More than 20 years’ data retention ■ Packages – ECOPACK® (RoHS compliant) SO8W (MW) 208 mils width VFQFPN8 (MP) 6 × 5 mm (MLP8) SO8N (MN) 150 mils width www.numonyx.com",
           "pageCount": 53,
-          "version": [
-            "16"
-          ],
+          "version": "Numonyx Rev 16, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -90889,34 +92756,135 @@
             ],
             "id": [
               21
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              33,
+              38,
+              40,
+              41,
+              42,
+              43
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P80",
-          "identityScope": "Catalog shorthand mapped to M25P80 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code."
+          "identityScope": "Catalog shorthand mapped to M25P80 using manufacturer, bus, capacity and page size. The catalog spelling is not a separate ordering code.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "bus",
-        "idMatch.value"
+        "idMatch.value",
+        "electronicSignature",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact revision, supply limits and status register profile",
-        "programming and identification commands by revision",
-        "other suffixes not covered by the cited member",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
         "bus": "SPI_NOR",
-        "idMatch.value": "202014"
+        "idMatch.value": "202014",
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "13"
+        },
+        "statusRegisters.layout": {
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ]
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ]
+        },
+        "readId.method": "9Fh manufacturer and device identification",
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "manufacturer": "ST"
       },
       "referenceModels": [
         "M25P80"
-      ]
+      ],
+      "selectionRestriction": "9Fh is documented only for T9HX (process digit 4). READ at 33 MHz is specified for grade 6 T9HX (process digit 4). Grade 3 is limited to 20 MHz.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 16,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202014",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 20,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByGrade": {
+            "6-T9HX": 33,
+            "3": 20
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202014",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-w25p10",
@@ -175371,9 +177339,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Numonyx/M25P128/815529",
           "title": "March 2010 Rev 6 1/47 1 M25P128 128-Mbit, low-voltage, serial flash memory with 54-MHz SPI bus interface Features  128-Mbit flash memory  2.7 to 3.6 V single supply voltage  SPI bus compatible serial interface  54 MHz clock rate (maximum) for 65 nm devices  VPP = 9 V for fast program/erase mode (optional)  Page program (up to 256 Bytes): – in 0.5 ms (typical) for 65 nm devices – in 0.4 ms (typical with VPP = 9 V) for 65 nm devices  Sector erase (2 Mbit)  Bulk erase (128 Mbit)  Electronic signature – JEDEC standard two-byte signature (2018h)  More than 10,000 erase/program cycles per sector  More than 20-year data retention  RoHS compliant packages VDFPN8 (ME) 8 x 6 mm (MLP8) SO16 (MF) 300 mils width www.numonyx.com",
           "pageCount": 47,
-          "version": [
-            "6"
-          ],
+          "version": "Numonyx Rev 6, March 2010",
           "pages": {
             "geometry": [
               1,
@@ -175388,20 +177354,98 @@
             "statusRegisters": [
               22,
               24
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P128"
+        },
+        {
+          "model": "M25P128",
+          "path": "datasheets/st-micron/M25P128-DA10.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/M25P128-VME6TGB%20TR/Micron-Technology?term=M25P128",
+          "pages": {
+            "protocol": [
+              1,
+              13,
+              16,
+              19,
+              20,
+              21,
+              22
+            ],
+            "limits": [
+              32,
+              35,
+              36,
+              41,
+              42
+            ]
+          },
+          "pageCount": 42,
+          "version": "Micron Rev A, November 2016",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "TN-12-24 (M25P128)",
+          "path": "datasheets/st-micron/TN-12-24-RevH.pdf",
+          "url": "https://www.alliancememory.com/wp-content/uploads/AllianceCoC-including_tn1224_Micron-spi_Flash-marking_27July2020_v1.pdf",
+          "pages": {
+            "certificate": [
+              1
+            ],
+            "version": [
+              2,
+              29
+            ],
+            "marking": [
+              13
+            ]
+          },
+          "pageCount": 29,
+          "version": "Micron TN-12-24 Rev H, April 2016, with Alliance certificate dated July 27, 2020",
+          "versionPages": [
+            2,
+            29
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "idMatch.value",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "Confirm the unit of the 65 nm tW maximum in Numonyx Rev 6 Table 15. Micron Rev A specifies its own 15 ms limit."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -175429,10 +177473,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "E3",
-              "editableMask": "1C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -175443,7 +177484,65 @@
               ]
             }
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "SPI_NOR"
+      },
+      "documentDiscrepancy": "Numonyx Rev 6 p. 37 Table 15 prints 15 s for 65 nm tW. Micron Rev A p. 36 gives 15 ms for its 65 nm device. The 15 ms on Numonyx p. 39 Table 17 is for 130 nm only.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 262144,
+        "sectorCount": 64,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "1C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202018",
+        "timingLimits": {
+          "65nm": {
+            "readClockMaxMHz": 33,
+            "pageProgramMaxMs": 5,
+            "bulkEraseMaxS": 250,
+            "writeStatusMaxMs": 15,
+            "sectorEraseMaxSAfter100000Cycles": 6,
+            "sectorEraseMaxSAfter50000Cycles": 5,
+            "scope": "Micron Rev A, 65 nm, without VPP acceleration. Sector erase maxima are specified after 10,000, 50,000 and 100,000 cycles respectively.",
+            "sectorEraseMaxSAfter10000Cycles": 3
+          },
+          "130nm": {
+            "readClockMaxMHz": 20,
+            "pageProgramMaxMs": 7,
+            "sectorEraseMaxS": 6,
+            "bulkEraseMaxS": 250,
+            "writeStatusMaxMs": 15
+          },
+          "65nmNumonyxRev6": {
+            "readClockMaxMHz": 33,
+            "pageProgramMaxMs": 5,
+            "sectorEraseMaxS": 3,
+            "bulkEraseMaxS": 250,
+            "writeStatusAsPrinted": "15 s"
+          }
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "202018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -377695,7 +379794,7 @@
     {
       "key": "spi-nor-m25p05-a",
       "model": "M25P05-A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P05-A.pdf",
@@ -377703,9 +379802,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Numonyx/M25P05-A/1068672",
           "title": "April 2008 Rev 11 1/52 1 M25P05-A 512-Kbit, serial flash memory, 50 MHz SPI bus interface Features ■ 512 Kbits of flash memory ■ Page program (up to 256 bytes) in 1.4 ms (typical) ■ Sector erase (256 Kbits) in 0.65 s (typical) ■ Bulk erase (512 Kbits) in 0.85 s (typical) ■ 2.3 to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ Deep power-down mode 1 µA (typical) ■ Electronic signatures – JEDEC standard two-byte signature (2010h) – RES instruction, one-byte, signature (05h), for backward compatibility ■ More than 100,000 erase/program cycles per sector ■ More than 20 years data retention ■ ECOPACK® packages available SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) TSSOP8 (DW) UFDFPN8 (MB) 2 x 3 mm www.numonyx.com",
           "pageCount": 52,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, April 2008",
           "pages": {
             "geometry": [
               1,
@@ -377720,20 +379817,47 @@
             "statusRegisters": [
               22,
               23
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              33,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P05-A"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 256,
@@ -377761,10 +379885,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -377775,13 +379896,61 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "05"
+        },
+        "manufacturer": "Micron/Numonyx/ST",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "Numonyx documents 9Fh for X/Y. X requires 2700–3600 mV, Y allows 2300–3600 mV. READ is limited to 20 MHz for 25/40 MHz operation and 25 MHz for 50 MHz operation, including eligible X devices.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 2,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202010",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByOperationMHz": {
+            "25": 20,
+            "40": 20,
+            "50": 25
+          }
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "202010",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p10-a",
       "model": "M25P10-A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M25P10-A.pdf",
@@ -377789,9 +379958,7 @@
           "landingUrl": "https://datasheet4u.com/datasheets/Micron/M25P10A/953704",
           "title": "M25P10A 1Mb 3V Serial Flash Embedded Memory Features • SPI bus-compatible serial interface • 1Mb Flash memory • 50 MHz clock frequency (maximum) • 2.3V to 3.6V single supply voltage • Page program (up to 256 bytes) in 1.4ms (TYP) • Erase capability – Sector erase: 256Kb in 0.65s (TYP) – Bulk erase: 1Mb in 1.7s (TYP) • Deep power-down: 1µA (TYP) • Electronic signature – JEDEC-standard 2-byte signature (2011h) – RES command, 1-byte signature (10h) for back- ward compatibility • More than 20 years data retention • Automotive-certified parts available • Packages (RoHS-compliant) – SO8N (MN) 150 mils – VFQFPN8 (MP) MLP8 6mm x 5mm – UFDFN8 (MB) 2mm x 3mm M25P10A Serial Flash Embedded Memory Features PDF: 09005aef8456656b m25p10A.pdf - Rev. B 05/14 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2013 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
           "pageCount": 48,
-          "version": [
-            "B"
-          ],
+          "version": "Micron Rev B, May 2014",
           "pages": {
             "geometry": [
               1,
@@ -377807,20 +379974,77 @@
               20,
               21,
               22
+            ],
+            "protocolAndLimits": [
+              13,
+              16,
+              19,
+              20,
+              21,
+              22,
+              31,
+              35,
+              38,
+              39,
+              40,
+              46,
+              47
+            ],
+            "cover": [
+              1
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "M25P10-A"
+        },
+        {
+          "model": "M25P10-A",
+          "path": "datasheets/st-micron/M25P10-A-N12.pdf",
+          "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4846/DS_557_M25P10-A.pdf",
+          "pages": {
+            "processConditions": [
+              1,
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              31,
+              36,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          "pageCount": 51,
+          "version": "Numonyx Rev 12, December 2008",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "idMatch",
-        "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "electronicSignature",
+        "idMatch.value",
+        "voltageMv.selectedValid",
+        "voltageMv.operatingRange",
+        "readId.method",
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
@@ -377848,10 +380072,7 @@
                 "",
                 "",
                 "SRWD"
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
+              ]
             }
           ],
           "writeCommands": [
@@ -377862,23 +380083,104 @@
               ]
             }
           ]
+        },
+        "electronicSignature": {
+          "command": "AB",
+          "dummyBytes": 3,
+          "value": "10"
+        },
+        "manufacturer": "Micron/Numonyx/ST",
+        "bus": "SPI_NOR"
+      },
+      "selectionRestriction": "Numonyx documents 9Fh for X/Y. X requires 2700–3600 mV, Y allows 2300–3600 mV. READ is limited to 20 MHz for 25/40 MHz operation and 25 MHz for 50 MHz operation, including eligible X devices. Numonyx Rev 12 grade 3 has a 10 s bulk erase maximum. Micron Rev B specifies 2300–3600 mV except autograde 3 (2700–3600 mV), with 50 MHz operation requiring at least 2700 mV.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 32768,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1,
+        "blockProtectMask": "0C",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponse": "202011",
+        "timingLimits": {
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15,
+          "readClockMaxMHzByOperationMHz": {
+            "25": 20,
+            "40": 20,
+            "50": 25
+          },
+          "bulkEraseMaxSNumonyxGrade3": 10
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "202011",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-m25p20-old",
       "model": "M25P20-old",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "M25P20",
+          "path": "datasheets/st-micron/M25P20-ST16.pdf",
+          "url": "https://pdf.dzsc.com/VMN/M25P20-VMN6T.pdf",
+          "pages": {
+            "cover": [
+              1
+            ],
+            "geometry": [
+              1,
+              8
+            ],
+            "protocol": [
+              9,
+              11,
+              12,
+              20
+            ],
+            "limits": [
+              25,
+              26,
+              27
+            ],
+            "revision": [
+              33
+            ]
+          },
+          "pageCount": 35,
+          "version": "STMicroelectronics Rev 1.6, December 13, 2002",
+          "versionPages": [
+            33
+          ],
+          "identityScope": "Early ST revision using ABh identification without 9Fh. The -old suffix is a catalog qualifier."
+        },
         {
           "path": "datasheets/st-micron/M25P20.pdf",
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-3/DSA-50838.pdf?h=00bffc7e503bb7bcdc3e8bd856c339bd%3A868864471fe0755a08f9cb8c658b1315598ca03df478a61b2bab47855e0809%3Ada80b3bdebcf15098999215fc64d3698",
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P20/Numonyx?term=M25P20",
           "title": "December 2007 Rev 11 1/50 1 M25P20 2 Mbit, low voltage, Serial Flash memory with 50MHz SPI bus interface Feature summary ■ 2 Mbit of Flash Memory ■ Page Program (up to 256 Bytes) in 1.4ms (typical) ■ Sector Erase (512 Kbit) in 1s (typical) ■ Bulk Erase (2 Mbit) in 3s (typical) ■ 2.7 to 3.6V Single Supply Voltage ■ SPI Bus Compatible Serial Interface ■ 50MHz Clock Rate (maximum) ■ Deep Power-down Mode 1μA (typical) ■ Electronic Signatures – JEDEC Standard two-Byte Signature (2012h) – RES Instruction, One-Byte, Signature (11h), for backward compatibility ■ Packages – ECOPACK® (RoHS compliant) SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) www.numonyx.com",
           "pageCount": 51,
-          "version": [
-            "11"
-          ],
+          "version": "Numonyx Rev 11, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -377899,10 +380201,31 @@
               17,
               31,
               32
+            ],
+            "protocolAndLimits": [
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              31,
+              36,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P20",
-          "identityScope": "The -old selection uses the one-byte electronic signature with two leading zero bytes in the catalog, not the three-byte 9F identification."
+          "identityScope": "Catalog -old suffix selects the ABh form; not a manufacturer ordering code. 9Fh and newer process limits are not evidence for this suffix.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -377911,12 +380234,15 @@
         "voltageMv.operatingRange",
         "electronicSignature",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "idMatch",
+        "voltageMv.selectedValid",
+        "readId.method",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact legacy silicon revision and host support for signature reads",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -377927,8 +380253,7 @@
         "electronicSignature": {
           "command": "AB",
           "dummyBytes": 3,
-          "value": "11",
-          "catalogValue": "000011"
+          "value": "11"
         },
         "statusRegisters.layout": {
           "registers": [
@@ -377959,26 +380284,100 @@
             }
           ]
         },
-        "bus": "SPI_NOR"
+        "bus": "SPI_NOR",
+        "idMatch": [],
+        "readId.method": "ABh after three dummy bytes; one-byte electronic signature",
+        "voltageMv.selectedValid": true,
+        "manufacturer": "Micron/Numonyx/ST"
       },
       "referenceModels": [
         "M25P20"
-      ]
+      ],
+      "identificationCatalogDifference": {
+        "previousIdMatch": [
+          {
+            "value": "000011",
+            "mask": "FFFFFF"
+          }
+        ],
+        "reason": "0000 is catalog padding, not a response byte sequence."
+      },
+      "selectionRestriction": "Manual selection only; 9Fh cannot match this ABh selection. Status writes require an exact 9Fh match.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 4,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "blockProtectMask": "0C",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 6,
+          "writeStatusMaxMs": 15
+        },
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-m25p40-old",
       "model": "M25P40-old",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
+        {
+          "model": "M25P40",
+          "path": "datasheets/st-micron/M25P40-ST16.pdf",
+          "url": "https://pdf.dzsc.com/VMN/M25P40-VMN6T.pdf",
+          "pages": {
+            "cover": [
+              1
+            ],
+            "geometry": [
+              1,
+              8
+            ],
+            "protocol": [
+              10,
+              12,
+              13,
+              21
+            ],
+            "limits": [
+              26,
+              27,
+              28
+            ],
+            "revision": [
+              34
+            ]
+          },
+          "pageCount": 36,
+          "version": "STMicroelectronics Rev 1.6, June 12, 2003",
+          "versionPages": [
+            34
+          ],
+          "identityScope": "Early ST revision using ABh identification without 9Fh. The -old suffix is a catalog qualifier."
+        },
         {
           "path": "datasheets/st-micron/M25P40.pdf",
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-3/DSA-50846.pdf?h=caa09c29792ddbe5dffe259c331d208c%3Aa81608d04dde51dae0d591247e4035929468e516d2b2d32fa5db586aaaf354%3Affa5b7e9504993058c27e4688ddc60c1",
           "landingUrl": "https://www.datasheetarchive.com/datasheet/M25P40/Numonyx?term=M25P40",
           "title": "December 2007 Rev 15 1/53 1 M25P40 4 Mbit, low voltage, serial Flash memory with 50 MHz SPI bus interface Features ■ 4 Mbit of Flash memory ■ 2.3 V to 3.6 V single supply voltage ■ SPI bus compatible serial interface ■ 50 MHz clock rate (maximum) ■ Page Program (up to 256 bytes) in 1.5 ms (typical) ■ Sector Erase (512 Kbit) in 1 s (typical) ■ Bulk Erase (4 Mbit) in 4.5 s (typical) ■ Deep Power-down mode 1 µA (typical) ■ Hardware Write Protection: protected area size defined by three non-volatile bits (BP0, BP1 and BP2) ■ Electronic signatures – JEDEC standard two-byte signature (2013h) – RES instruction, one-byte, signature (12h), for backward compatibility ■ Packages – ECOPACK® (RoHS compliant) SO8 (MN) 150 mil width VFQFPN8 (MP) (MLP8) www.numonyx.com",
           "pageCount": 54,
-          "version": [
-            "15"
-          ],
+          "version": "Numonyx Rev 15, December 2007",
           "pages": {
             "geometry": [
               1,
@@ -377999,10 +380398,31 @@
               19,
               33,
               34
+            ],
+            "protocolAndLimits": [
+              16,
+              19,
+              21,
+              22,
+              23,
+              24,
+              33,
+              38,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "cover": [
+              1
             ]
           },
           "model": "M25P40",
-          "identityScope": "The -old selection uses the one-byte electronic signature with two leading zero bytes in the catalog, not the three-byte 9F identification."
+          "identityScope": "Catalog -old suffix selects the ABh form; not a manufacturer ordering code. 9Fh and newer process limits are not evidence for this suffix.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -378011,13 +380431,14 @@
         "voltageMv.operatingRange",
         "electronicSignature",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "idMatch",
+        "readId.method",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "exact legacy silicon revision and host support for signature reads",
-        "host clock and timeout policy",
-        "selected supply voltage"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -378028,8 +380449,7 @@
         "electronicSignature": {
           "command": "AB",
           "dummyBytes": 3,
-          "value": "12",
-          "catalogValue": "000012"
+          "value": "12"
         },
         "statusRegisters.layout": {
           "registers": [
@@ -378060,11 +380480,52 @@
             }
           ]
         },
-        "bus": "SPI_NOR"
+        "bus": "SPI_NOR",
+        "idMatch": [],
+        "readId.method": "ABh after three dummy bytes; one-byte electronic signature",
+        "manufacturer": "Micron/Numonyx/ST"
       },
       "referenceModels": [
         "M25P40"
-      ]
+      ],
+      "identificationCatalogDifference": {
+        "previousIdMatch": [
+          {
+            "value": "000012",
+            "mask": "FFFFFF"
+          }
+        ],
+        "reason": "0000 is catalog padding, not a response byte sequence."
+      },
+      "selectionRestriction": "Manual selection only; 9Fh cannot match this ABh selection. Status writes require an exact 9Fh match.",
+      "protocolFacts": {
+        "addressBytes": 3,
+        "readCommand": "03",
+        "pageProgramCommand": "02",
+        "sectorEraseCommand": "D8",
+        "sectorEraseBytes": 65536,
+        "sectorCount": 8,
+        "bulkEraseCommand": "C7",
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "blockProtectMask": "1C",
+        "timingLimits": {
+          "readClockMaxMHz": 20,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxS": 3,
+          "bulkEraseMaxS": 10,
+          "writeStatusMaxMs": 15
+        },
+        "fastReadCommand": "0B",
+        "fastReadDummyBytes": 1
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-n25q00a-1g",
