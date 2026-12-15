@@ -126631,13 +126631,20 @@
             1,
             3,
             4,
+            7,
             9,
             14,
             24,
             25,
             26,
+            27,
+            28,
             30
-          ]
+          ],
+          "versionPages": [
+            32
+          ],
+          "model": "GD5F1GQ4UAY"
         },
         {
           "id": "GD5F1GQ4UAY-2012",
@@ -126653,10 +126660,20 @@
           },
           "pages": [
             1,
+            3,
             4,
+            7,
             9,
+            18,
             31,
-            33
+            32,
+            33,
+            36,
+            37
+          ],
+          "model": "GD5F1GQ4UAY",
+          "versionPages": [
+            41
           ]
         }
       ],
@@ -126672,15 +126689,14 @@
         "readId.transaction",
         "nandBadBlockMark",
         "statusRegisters.readOnlyFeatureAddresses",
-        "statusRegisters.protection"
+        "statusRegisters.protection",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "voltageMv.selected: unspecified (0)",
-        "OOB size/ECC capability/feature bit2/status bit6: Rev0.1 GD5F1GQ4UAY gives128/4-bit/BBI/CBSY; Rev1.3 GD5F1GQ4UAYIG gives64/8-bit/reserved/reserved; catalog order-code is incomplete",
-        "Feature B0 and Status C0 catalog descriptions require the physical revision"
+        "Revision selection: the ID tables on Rev0.1 p. 18 and Rev1.3 p. 14 both give C8 F1. Rev0.1 p. 7 note 7 instead gives device byte 10h. The order prefix does not distinguish the 128-byte and 64-byte spare areas, BBI, CBSY, ECC or timing.",
+        "Rev0.1 ECC-enabled page read: p. 1 gives 25+60 us, p. 37 gives 65 us."
       ],
       "verifiedValues": {
         "bus": {
@@ -126737,7 +126753,8 @@
           "pages": [
             1,
             30
-          ]
+          ],
+          "document": "datasheets/gigadevice/GD5F1GQ4UAYIG.pdf"
         },
         "idMatch": {
           "value": [
@@ -126748,7 +126765,8 @@
           ],
           "pages": [
             14
-          ]
+          ],
+          "document": "datasheets/gigadevice/GD5F1GQ4UAYIG.pdf"
         },
         "readId.transaction": {
           "value": {
@@ -126763,7 +126781,8 @@
           },
           "pages": [
             14
-          ]
+          ],
+          "document": "datasheets/gigadevice/GD5F1GQ4UAYIG.pdf"
         },
         "nandBadBlockMark": {
           "value": {
@@ -126776,7 +126795,8 @@
           },
           "pages": [
             25
-          ]
+          ],
+          "document": "datasheets/gigadevice/GD5F1GQ4UAYIG.pdf"
         },
         "statusRegisters.readOnlyFeatureAddresses": {
           "value": [
@@ -126815,7 +126835,8 @@
             "datasheets/gigadevice/GD5F1GQ4UAYIG.pdf",
             "datasheets/gigadevice/GD5F1GQ4UAY.pdf"
           ]
-        }
+        },
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -126827,7 +126848,32 @@
           "responseLength": 2,
           "responseStartsAfterOpcodeClocks": 8,
           "wireTransmitHex": "9F00"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          7
+        ],
+        "cacheReadColumnHighNibble": "wrap mode"
       },
       "documentVariantFacts": [
         {
@@ -126850,11 +126896,37 @@
           "statusC0bit6": "CBSY",
           "pages": [
             1,
+            3,
             4,
+            7,
             9,
+            18,
             31,
-            33
-          ]
+            32,
+            33,
+            36,
+            37
+          ],
+          "readIdTableHex": "C8F1",
+          "commandNoteDeviceIdHex": "10",
+          "maxClockHz": 104000000,
+          "pageReadMaxUsWithoutEcc": 25,
+          "pageReadMaxUsWithEccBySource": {
+            "p. 1": "25+60",
+            "p. 37": 65
+          },
+          "pageProgramMaxUs": 500,
+          "blockEraseMaxMs": 5,
+          "spareReservedColumns": [
+            2112,
+            2175
+          ],
+          "eccStatusCodes": {
+            "00": "no errors",
+            "01": "corrected",
+            "10": "uncorrectable, more than 4 bits",
+            "11": "reserved"
+          }
         },
         {
           "document": {
@@ -126877,18 +126949,48 @@
           "pages": [
             1,
             3,
+            4,
+            7,
             9,
+            14,
             24,
             25,
-            26
-          ]
+            26,
+            27,
+            28,
+            30
+          ],
+          "maxClockHz": 108000000,
+          "pageReadMaxUs": 120,
+          "pageProgramMaxUs": 700,
+          "blockEraseMaxMs": 5,
+          "resetMaxUs": 500,
+          "readIdTableHex": "C8F1",
+          "setFeatureOptionalTrailingByte": true,
+          "eccStatusCodes": {
+            "00": "no errors",
+            "01": "corrected 1 to 7 bits",
+            "10": "uncorrectable, more than 8 bits",
+            "11": "corrected 8 bits"
+          }
         }
-      ]
+      ],
+      "orderingScope": "U selects 2.7 to 3.6 V, A is the device version, Y is WSON. The catalog name does not select a temperature grade.",
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C8F1",
+            "mask": "FFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nand-gd5f2gq4uay",
       "model": "GD5F2GQ4UAY",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "GD5F2GQ4UAY",
@@ -126906,13 +127008,20 @@
             1,
             3,
             4,
+            7,
             9,
             14,
             24,
             25,
             26,
+            27,
+            28,
             30
-          ]
+          ],
+          "versionPages": [
+            32
+          ],
+          "model": "GD5F2GQ4UAY"
         }
       ],
       "reviewedFields": [
@@ -126929,14 +127038,12 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
-      "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "voltageMv.selected: unspecified (0)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_NAND",
@@ -127227,9 +127334,11 @@
             "eccDisabledHostAccess": "entire physical spare area"
           },
           "pages": [
+            25,
             26
           ]
-        }
+        },
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -127241,7 +127350,53 @@
           "responseLength": 2,
           "responseStartsAfterOpcodeClocks": 8,
           "wireTransmitHex": "9F00"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          7
+        ],
+        "maxClockHz": 108000000,
+        "pageReadMaxUs": 120,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          28
+        ],
+        "setFeatureOptionalTrailingByte": true,
+        "cacheReadColumnHighNibble": "wrap mode",
+        "eccCorrectionBits": 8
+      },
+      "orderingScope": "U selects 2.7 to 3.6 V, A is the device version, Y is WSON. The catalog name does not select a temperature grade.",
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C8F2",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -127266,14 +127421,21 @@
             2,
             4,
             7,
+            11,
             13,
             14,
             20,
             21,
             33,
             34,
-            35
-          ]
+            35,
+            40,
+            41
+          ],
+          "versionPages": [
+            48
+          ],
+          "model": "GD5F1GQ4UExxH"
         }
       ],
       "reviewedFields": [
@@ -127290,14 +127452,13 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "voltageMv.selected: unspecified (0)",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC code 0100 on p. 33 specifies fewer than 4 corrected bits; 0101 starts at 5. The code for exactly 4 bits is unspecified."
       ],
       "verifiedValues": {
         "bus": {
@@ -127530,7 +127691,7 @@
             "extendedShift": 4,
             "codes": {
               "00xx": "no errors",
-              "0100": "corrected 1..4 bits",
+              "0100": "corrected; document gives <4 bits",
               "0101": "corrected 5 bits",
               "0110": "corrected 6 bits",
               "0111": "corrected 7 bits",
@@ -127617,7 +127778,8 @@
           "pages": [
             35
           ]
-        }
+        },
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -127629,7 +127791,52 @@
           "responseLength": 2,
           "responseStartsAfterOpcodeClocks": 8,
           "wireTransmitHex": "9F00"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          11
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          40,
+          41
+        ],
+        "setFeatureOptionalTrailingByte": true,
+        "cacheReadColumnHighNibble": "dummy"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C8D9",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -127654,14 +127861,21 @@
             2,
             4,
             7,
+            11,
             13,
             14,
             20,
             21,
             33,
             34,
-            35
-          ]
+            35,
+            40,
+            41
+          ],
+          "versionPages": [
+            48
+          ],
+          "model": "GD5F1GQ4RExxH"
         }
       ],
       "reviewedFields": [
@@ -127679,13 +127893,14 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "voltageMv.selectedValid",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC code 0100 on p. 33 specifies fewer than 4 corrected bits; 0101 starts at 5. The code for exactly 4 bits is unspecified."
       ],
       "verifiedValues": {
         "bus": {
@@ -127925,7 +128140,7 @@
             "extendedShift": 4,
             "codes": {
               "00xx": "no errors",
-              "0100": "corrected 1..4 bits",
+              "0100": "corrected; document gives <4 bits",
               "0101": "corrected 5 bits",
               "0110": "corrected 6 bits",
               "0111": "corrected 7 bits",
@@ -128012,7 +128227,9 @@
           "pages": [
             35
           ]
-        }
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -128024,7 +128241,52 @@
           "responseLength": 2,
           "responseStartsAfterOpcodeClocks": 8,
           "wireTransmitHex": "9F00"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          11
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          40,
+          41
+        ],
+        "setFeatureOptionalTrailingByte": true,
+        "cacheReadColumnHighNibble": "dummy"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C8C9",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -128049,14 +128311,21 @@
             2,
             4,
             7,
+            11,
             13,
             14,
             20,
             21,
             33,
             34,
-            35
-          ]
+            35,
+            40,
+            41
+          ],
+          "versionPages": [
+            49
+          ],
+          "model": "GD5F1GQ4UExxG"
         }
       ],
       "reviewedFields": [
@@ -128073,15 +128342,14 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "voltageMv.selected: unspecified (0)",
-        "Internal ECC correction capability: feature note PDFp2 says4-bit while ECC status table PDFp33 describes8-bit; status bit positions and literal table retained",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC code 0100 on p. 33 specifies fewer than 4 corrected bits; 0101 starts at 5. The code for exactly 4 bits is unspecified.",
+        "Rev3.1 p. 2 specifies 4-bit ECC; the status table on p. 33 reports correction through 8 bits."
       ],
       "verifiedValues": {
         "bus": {
@@ -128314,7 +128582,7 @@
             "extendedShift": 4,
             "codes": {
               "00xx": "no errors",
-              "0100": "corrected 1..4 bits",
+              "0100": "corrected; document gives <4 bits",
               "0101": "corrected 5 bits",
               "0110": "corrected 6 bits",
               "0111": "corrected 7 bits",
@@ -128408,7 +128676,8 @@
           "pages": [
             35
           ]
-        }
+        },
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -128420,7 +128689,52 @@
           "responseLength": 2,
           "responseStartsAfterOpcodeClocks": 8,
           "wireTransmitHex": "9F00"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          11
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          40,
+          41
+        ],
+        "setFeatureOptionalTrailingByte": true,
+        "cacheReadColumnHighNibble": "dummy"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C8D1",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -128445,13 +128759,20 @@
             4,
             5,
             8,
+            12,
             14,
             15,
             21,
             32,
             33,
-            34
-          ]
+            34,
+            39,
+            40
+          ],
+          "versionPages": [
+            46
+          ],
+          "model": "GD5F2GQ4RBxx"
         }
       ],
       "reviewedFields": [
@@ -128469,14 +128790,15 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "voltageMv.selectedValid",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "Catalog RBxx pattern omits final G; source explicitly covers RBxIG ordering family",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC code 0100 on p. 32 specifies fewer than 4 corrected bits; 0101 starts at 5. The code for exactly 4 bits is unspecified.",
+        "The RBxx catalog pattern omits the final G of the documented GD5F2GQ4RBxIG ordering family."
       ],
       "verifiedValues": {
         "bus": {
@@ -128714,7 +129036,7 @@
             "extendedShift": 4,
             "codes": {
               "00xx": "no errors",
-              "0100": "corrected 1..4 bits",
+              "0100": "corrected; document gives <4 bits",
               "0101": "corrected 5 bits",
               "0110": "corrected 6 bits",
               "0111": "corrected 7 bits",
@@ -128808,7 +129130,9 @@
           "pages": [
             34
           ]
-        }
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -128820,7 +129144,52 @@
           "responseLength": 2,
           "responseStartsAfterOpcodeClocks": 8,
           "wireTransmitHex": "9F00"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          12
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          39,
+          40
+        ],
+        "setFeatureOptionalTrailingByte": true,
+        "cacheReadColumnHighNibble": "dummy"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C8C2",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -128845,14 +129214,21 @@
             2,
             4,
             7,
+            11,
             13,
             14,
             20,
             21,
             33,
             34,
-            35
-          ]
+            35,
+            40,
+            41
+          ],
+          "versionPages": [
+            49
+          ],
+          "model": "GD5F1GQ4RExxG"
         }
       ],
       "reviewedFields": [
@@ -128870,14 +129246,15 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "voltageMv.selectedValid",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "Internal ECC correction capability: feature note PDFp2 says4-bit while ECC status table PDFp33 describes8-bit; status bit positions and literal table retained",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC code 0100 on p. 33 specifies fewer than 4 corrected bits; 0101 starts at 5. The code for exactly 4 bits is unspecified.",
+        "Rev3.1 p. 2 specifies 4-bit ECC; the status table on p. 33 reports correction through 8 bits."
       ],
       "verifiedValues": {
         "bus": {
@@ -129117,7 +129494,7 @@
             "extendedShift": 4,
             "codes": {
               "00xx": "no errors",
-              "0100": "corrected 1..4 bits",
+              "0100": "corrected; document gives <4 bits",
               "0101": "corrected 5 bits",
               "0110": "corrected 6 bits",
               "0111": "corrected 7 bits",
@@ -129211,7 +129588,9 @@
           "pages": [
             35
           ]
-        }
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -129223,7 +129602,52 @@
           "responseLength": 2,
           "responseStartsAfterOpcodeClocks": 8,
           "wireTransmitHex": "9F00"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 0,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          11
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          40,
+          41
+        ],
+        "setFeatureOptionalTrailingByte": true,
+        "cacheReadColumnHighNibble": "dummy"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C8C1",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -129248,12 +129672,46 @@
             2,
             4,
             7,
+            11,
             13,
             20,
             31,
             32,
-            33
-          ]
+            33,
+            38,
+            39
+          ],
+          "versionPages": [
+            46
+          ],
+          "model": "GD5F1GQ4UFxxG"
+        },
+        {
+          "model": "GD5F1GQ4xFxxG",
+          "path": "datasheets/gigadevice/GD5F1GQ4xFxxG-Rev2.6.pdf",
+          "url": "https://uploadcdn.oneyac.com/attachments/files/brand_pdf/gigadevice/E5/9D/GD5F1GQ4UFYIGR.pdf",
+          "pages": {
+            "features": 4,
+            "products": 6,
+            "commands": 13,
+            "registers": 15,
+            "identification": 22,
+            "eccAndBadBlocks": [
+              33,
+              34,
+              35
+            ],
+            "timing": [
+              40,
+              41
+            ]
+          },
+          "pageCount": 51,
+          "version": "Rev2.6, 2020-04-23",
+          "versionPages": [
+            49
+          ],
+          "publisher": "GigaDevice"
         }
       ],
       "reviewedFields": [
@@ -129270,15 +129728,14 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "voltageMv.selected: unspecified (0)",
-        "ECC corrected-bit count for status001: table states <3 while next code is4; state is corrected but exact count3 needs manufacturer clarification",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC status 001 on p. 31 specifies fewer than 3 corrected bits; 010 starts at 4. The code for exactly 3 bits is unspecified.",
+        "Rev2.6 p. 4 describes 4-bit ECC, while its status table on p. 33 reports correction through 8 bits. The Rev2.1 and Rev2.6 tables both omit the code for exactly 3 bits."
       ],
       "verifiedValues": {
         "bus": {
@@ -129439,8 +129896,8 @@
                   "",
                   "",
                   "",
-                  "DS_S0",
-                  "DS_S1",
+                  "DS_IO[0]",
+                  "DS_IO[1]",
                   ""
                 ],
                 "hardwareReadOnly": false
@@ -129558,7 +130015,8 @@
           "pages": [
             33
           ]
-        }
+        },
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -129570,7 +130028,52 @@
           "responseLength": 3,
           "responseStartsAfterOpcodeClocks": 0,
           "wireTransmitHex": "9F"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 0,
+            "requiredZeroColumnMask": "0001"
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          11
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          38,
+          39
+        ],
+        "setFeatureOptionalTrailingByte": true
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C8B148",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -129595,12 +130098,19 @@
             2,
             4,
             6,
+            10,
             12,
             19,
             30,
             31,
-            32
-          ]
+            32,
+            37,
+            38
+          ],
+          "versionPages": [
+            43
+          ],
+          "model": "GD5F2GQ4UFxxG"
         }
       ],
       "reviewedFields": [
@@ -129617,15 +130127,14 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "voltageMv.selected: unspecified (0)",
-        "ECC corrected-bit count for status001: table states <3 while next code is4; state is corrected but exact count3 needs manufacturer clarification",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC status 001 on p. 30 specifies fewer than 3 corrected bits; 010 starts at 4. The code for exactly 3 bits is unspecified.",
+        "Rev2.2 p. 2 specifies 4-bit ECC; the status table on p. 30 reports correction through 8 bits."
       ],
       "verifiedValues": {
         "bus": {
@@ -129786,8 +130295,8 @@
                   "",
                   "",
                   "",
-                  "DS_S0",
-                  "DS_S1",
+                  "DS_IO[0]",
+                  "DS_IO[1]",
                   ""
                 ],
                 "hardwareReadOnly": false
@@ -129905,7 +130414,8 @@
           "pages": [
             32
           ]
-        }
+        },
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -129917,7 +130427,52 @@
           "responseLength": 3,
           "responseStartsAfterOpcodeClocks": 0,
           "wireTransmitHex": "9F"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 0,
+            "requiredZeroColumnMask": "0001"
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          10
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          37,
+          38
+        ],
+        "setFeatureOptionalTrailingByte": true
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C8B248",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -129942,12 +130497,46 @@
             2,
             4,
             7,
+            11,
             13,
             20,
             31,
             32,
-            33
-          ]
+            33,
+            38,
+            39
+          ],
+          "versionPages": [
+            46
+          ],
+          "model": "GD5F1GQ4RFxxG"
+        },
+        {
+          "model": "GD5F1GQ4xFxxG",
+          "path": "datasheets/gigadevice/GD5F1GQ4xFxxG-Rev2.6.pdf",
+          "url": "https://uploadcdn.oneyac.com/attachments/files/brand_pdf/gigadevice/E5/9D/GD5F1GQ4UFYIGR.pdf",
+          "pages": {
+            "features": 4,
+            "products": 6,
+            "commands": 13,
+            "registers": 15,
+            "identification": 22,
+            "eccAndBadBlocks": [
+              33,
+              34,
+              35
+            ],
+            "timing": [
+              40,
+              41
+            ]
+          },
+          "pageCount": 51,
+          "version": "Rev2.6, 2020-04-23",
+          "versionPages": [
+            49
+          ],
+          "publisher": "GigaDevice"
         }
       ],
       "reviewedFields": [
@@ -129965,14 +130554,15 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "voltageMv.selectedValid",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "ECC corrected-bit count for status001: table states <3 while next code is4; state is corrected but exact count3 needs manufacturer clarification",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC status 001 on p. 31 specifies fewer than 3 corrected bits; 010 starts at 4. The code for exactly 3 bits is unspecified.",
+        "Rev2.6 p. 4 describes 4-bit ECC, while its status table on p. 33 reports correction through 8 bits. The Rev2.1 and Rev2.6 tables both omit the code for exactly 3 bits."
       ],
       "verifiedValues": {
         "bus": {
@@ -130140,8 +130730,8 @@
                   "",
                   "",
                   "",
-                  "DS_S0",
-                  "DS_S1",
+                  "DS_IO[0]",
+                  "DS_IO[1]",
                   ""
                 ],
                 "hardwareReadOnly": false
@@ -130259,7 +130849,9 @@
           "pages": [
             33
           ]
-        }
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -130271,7 +130863,52 @@
           "responseLength": 3,
           "responseStartsAfterOpcodeClocks": 0,
           "wireTransmitHex": "9F"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 0,
+            "requiredZeroColumnMask": "0001"
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          11
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          38,
+          39
+        ],
+        "setFeatureOptionalTrailingByte": true
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C8A148",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -130296,12 +130933,19 @@
             2,
             4,
             6,
+            10,
             12,
             19,
             30,
             31,
-            32
-          ]
+            32,
+            37,
+            38
+          ],
+          "versionPages": [
+            43
+          ],
+          "model": "GD5F2GQ4RFxxG"
         }
       ],
       "reviewedFields": [
@@ -130319,14 +130963,15 @@
         "statusRegisters",
         "nandEcc.status",
         "nandBadBlockMark",
-        "nandOob.layout"
+        "nandOob.layout",
+        "voltageMv.selectedValid",
+        "selectionSettings",
+        "protocolFacts",
+        "manufacturer"
       ],
       "remainingFields": [
-        "clockHz host policy",
-        "transfer profile and timeout policy",
-        "package/temperature suffix not selected in catalog model pattern",
-        "ECC corrected-bit count for status001: table states <3 while next code is4; state is corrected but exact count3 needs manufacturer clarification",
-        "Driver and extended ECC feature registers are documented outside the three-register catalog representation"
+        "ECC status 001 on p. 30 specifies fewer than 3 corrected bits; 010 starts at 4. The code for exactly 3 bits is unspecified.",
+        "Rev2.2 p. 2 specifies 4-bit ECC; the status table on p. 30 reports correction through 8 bits."
       ],
       "verifiedValues": {
         "bus": {
@@ -130494,8 +131139,8 @@
                   "",
                   "",
                   "",
-                  "DS_S0",
-                  "DS_S1",
+                  "DS_IO[0]",
+                  "DS_IO[1]",
                   ""
                 ],
                 "hardwareReadOnly": false
@@ -130613,7 +131258,9 @@
           "pages": [
             32
           ]
-        }
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "GIGADEVICE"
       },
       "protocolFacts": {
         "readId": {
@@ -130625,7 +131272,52 @@
           "responseLength": 3,
           "responseStartsAfterOpcodeClocks": 0,
           "wireTransmitHex": "9F"
-        }
+        },
+        "pageReadOpcode": "13",
+        "rowAddressBytes": 3,
+        "columnAddressBytes": 2,
+        "cacheRead": {
+          "03": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 0,
+            "requiredZeroColumnMask": "0001"
+          },
+          "0B": {
+            "dummyBytesBeforeColumn": 1,
+            "dummyBytesAfterColumn": 1
+          }
+        },
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "commandPages": [
+          10
+        ],
+        "maxClockHz": 120000000,
+        "pageReadMaxUs": 80,
+        "pageProgramMaxUs": 700,
+        "blockEraseMaxMs": 5,
+        "resetMaxUs": 500,
+        "timingPages": [
+          37,
+          38
+        ],
+        "setFeatureOptionalTrailingByte": true
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C8A248",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
