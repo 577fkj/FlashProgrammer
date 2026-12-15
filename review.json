@@ -126739,18 +126739,47 @@
     {
       "key": "spi-nand-mx35lf1ge4ab",
       "model": "MX35LF1GE4AB",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35LF1GE4AB, 3V, 1Gb, v2.0.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/9075/MX35LF1GE4AB%2C%203V%2C%201Gb%2C%20v2.0.pdf",
-          "pages": [
-            5,
-            13,
-            23,
-            25,
-            43
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              23,
+              25,
+              43
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              35,
+              36,
+              37,
+              38
+            ],
+            "badBlocks": [
+              39,
+              40
+            ],
+            "timing": [
+              43,
+              44
+            ],
+            "ecc": [
+              38,
+              41
+            ],
+            "plane": [
+              10
+            ],
+            "powerUp": 42
+          },
           "pageCount": 50,
           "version": "PM2128 Rev. 2.0, September 04, 2024",
           "versionPages": [
@@ -126767,12 +126796,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 2700,
@@ -126783,20 +126817,8 @@
           "dummyBytes": 1,
           "value": "C212"
         },
-        "geometry.capacityBytes": {
-          "value": 134217728,
-          "pages": [
-            5,
-            25
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            25
-          ]
-        },
+        "geometry.capacityBytes": 134217728,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C212",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -126829,13 +126851,121 @@
             5,
             25
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "ECC_EN",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "ECC_S0",
+            "ECC_S1",
+            "CRBSY",
+            ""
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "device",
+          "correctableBits": 4,
+          "segmentBytes": 528,
+          "enabledAtPowerUp": true,
+          "enableMask": "10",
+          "statusMask": "30",
+          "programSegmentOnce": true,
+          "detailCommand": "7C"
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 1004,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 70,
+          "pageProgram": 600,
+          "blockErase": 3500,
+          "pageReadEccDisabled": 25
+        },
+        "maxClockHz": 104000000,
+        "powerUpWaitMs": 1
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C212",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35lf2ge4ab",
       "model": "MX35LF2GE4AB",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "mx35lf2ge4ab-v1.8",
@@ -126843,7 +126973,7 @@
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8197/MX35LF2GE4AB%2C%203V%2C%202Gb%2C%20v1.8.pdf",
           "landingUrl": null,
           "title": "3V, 1Gb/2Gb Serial NAND Flash Memory",
-          "version": "Rev. 1.8, December 31, 2019",
+          "version": "PM2128 Rev. 1.8, December 31, 2019",
           "pageCount": 51,
           "pages": {
             "identity": [
@@ -126876,7 +127006,35 @@
             "clockHz": [
               5,
               44
-            ]
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              35,
+              36,
+              37,
+              38
+            ],
+            "badBlocks": [
+              39,
+              40
+            ],
+            "timing": [
+              43,
+              44
+            ],
+            "ecc": [
+              38,
+              41
+            ],
+            "plane": [
+              17,
+              29
+            ],
+            "powerUp": 42
           },
           "pageNumbering": "one-based PDF pages"
         }
@@ -126886,39 +127044,225 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.eraseBlockBytes",
+        "nandGeometry.oobBytes",
+        "statusRegisters",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "readId"
       ],
-      "remainingFields": [
-        "clockHz: host/controller limit is not set in the catalog; datasheet maximum is 104000000 Hz",
-        "statusRegisters.writeCommands: the NeoProgrammer source entry is not independently confirmed by this manufacturer datasheet",
-        "Exclude datasheets/macronix/MX35LF2GE4AB-1327691.pdf: its Rev. 2.0 history at PDF page 46 removes the 2Gb model"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 268435456,
         "geometry.pageBytes": 2048,
-        "voltageMv.operatingRange": {
-          "min": 2700,
-          "max": 3600
-        },
         "idMatch.value": "C222",
         "readId.method": "9Fh, one dummy byte, manufacturer ID C2h followed by the 2Gb device ID 22h",
-        "clockHz.maximumHz": 104000000
+        "clockHz.maximumHz": {
+          "value": 104000000,
+          "pages": [
+            5,
+            44
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "dummyBytes": 1,
+          "value": "C222"
+        },
+        "nandGeometry.pagesPerBlock": {
+          "value": 64,
+          "pages": [
+            5,
+            10,
+            25
+          ]
+        },
+        "nandGeometry.blocksPerDevice": {
+          "value": 2048,
+          "pages": [
+            5,
+            10,
+            25
+          ]
+        },
+        "nandGeometry.eraseBlockBytes": {
+          "value": 131072,
+          "pages": [
+            5,
+            10,
+            25
+          ]
+        },
+        "nandGeometry.oobBytes": {
+          "value": 64,
+          "pages": [
+            5,
+            10,
+            25
+          ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "",
+            "",
+            "",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "ECC_EN",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "ECC_S0",
+            "ECC_S1",
+            "",
+            ""
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "min": 2700,
+          "max": 3600
+        }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "device",
+          "correctableBits": 4,
+          "segmentBytes": 528,
+          "enabledAtPowerUp": true,
+          "enableMask": "10",
+          "statusMask": "30",
+          "programSegmentOnce": true
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 2008,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 70,
+          "pageProgram": 600,
+          "blockErase": 3500,
+          "pageReadEccDisabled": 25
+        },
+        "maxClockHz": 104000000,
+        "columnBit12": "RA[6]",
+        "powerUpWaitMs": 1
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C222",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35lf2g14ac",
       "model": "MX35LF2G14AC",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35LF2G14AC, 3V, 2Gb, v1.1.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8198/MX35LF2G14AC%2C%203V%2C%202Gb%2C%20v1.1.pdf",
-          "pages": [
-            5,
-            13,
-            22,
-            24
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              22,
+              24
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "badBlocks": [
+              36,
+              37
+            ],
+            "timing": [
+              39,
+              40
+            ],
+            "columnAddress": [
+              10,
+              16,
+              26
+            ],
+            "powerUp": 38
+          },
           "pageCount": 45,
           "version": "PM2513 Rev. 1.1, October 23, 2020",
           "versionPages": [
@@ -126935,12 +127279,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 2700,
@@ -126951,20 +127300,8 @@
           "dummyBytes": 1,
           "value": "C220"
         },
-        "geometry.capacityBytes": {
-          "value": 268435456,
-          "pages": [
-            5,
-            24
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            24
-          ]
-        },
+        "geometry.capacityBytes": 268435456,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C220",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -126997,7 +127334,110 @@
             5,
             24
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "",
+            "",
+            "CRBSY",
+            ""
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "host",
+          "correctableBits": 4,
+          "segmentBytes": 528
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 2008,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 25,
+          "pageProgram": 600,
+          "blockErase": 3500
+        },
+        "maxClockHz": 104000000,
+        "columnBit12": "RA[6]",
+        "powerUpWaitMs": 1
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C220",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
@@ -127008,14 +127448,52 @@
         {
           "path": "datasheets/macronix/MX35LF2GE4AD, 3V, 2Gb, v1.6.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/9046/MX35LF2GE4AD%2C%203V%2C%202Gb%2C%20v1.6.pdf",
-          "pages": [
-            5,
-            13,
-            16,
-            30,
-            31,
-            66
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              16,
+              30,
+              31,
+              66
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              52,
+              53,
+              54,
+              55,
+              56,
+              57
+            ],
+            "badBlocks": [
+              58,
+              59,
+              60,
+              61,
+              62
+            ],
+            "timing": [
+              67,
+              68
+            ],
+            "powerUp": 64,
+            "ecc": [
+              35,
+              37,
+              38,
+              39
+            ],
+            "mode": [
+              11,
+              16,
+              40
+            ]
+          },
           "pageCount": 75,
           "version": "PM2794 Rev. 1.6, April 22, 2024",
           "versionPages": [
@@ -127032,11 +127510,18 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytesByMode"
+        "nandGeometry.oobBytesByMode",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
       "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
+        "PM2794 pp. 16 and 35 allow 2176 bytes for a conventional read with ECC disabled. Page 40 limits program loads to 2112 bytes. Programming the final 64 spare bytes in that mode requires clarification."
       ],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
@@ -127048,20 +127533,8 @@
           "dummyBytes": 1,
           "value": "C22603"
         },
-        "geometry.capacityBytes": {
-          "value": 268435456,
-          "pages": [
-            5,
-            31
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            31
-          ]
-        },
+        "geometry.capacityBytes": 268435456,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C22603",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -127099,24 +127572,168 @@
             16,
             31
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "CONT",
+            "",
+            "ECC_EN",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "ECC_S0",
+            "ECC_S1",
+            "BBMT_F",
+            "CRBSY"
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "device",
+          "correctableBits": 8,
+          "segmentBytes": 544,
+          "enabledAtPowerUp": true,
+          "enableMask": "10",
+          "statusMask": "30",
+          "programSegmentOnce": true,
+          "detailCommand": "7C"
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 2008,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 70,
+          "pageProgram": 760,
+          "blockErase": 6000
+        },
+        "maxClockHz": 133000000,
+        "continuousReadOobBytes": 0,
+        "continuousReadMaxHz": 80000000,
+        "spiNorModeRead03MaxHz": 20000000,
+        "standardMode": {
+          "SPI_NOR_EN": 0,
+          "CONT": 0
+        },
+        "badBlockMappingEntries": 40,
+        "maxClockScope": "133 MHz applies only to 8-WSON parts in non-continuous mode.",
+        "programLoadLimitBytes": 2112,
+        "powerUpWaitMs": 5
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22603",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35lf1g24ad",
       "model": "MX35LF1G24AD",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35LF1G24AD, 3V, 1Gb, v1.4.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/9034/MX35LF1G24AD%2C%203V%2C%201Gb%2C%20v1.4.pdf",
-          "pages": [
-            5,
-            13,
-            33,
-            34,
-            61
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              33,
+              34,
+              61
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              53,
+              54,
+              55,
+              56
+            ],
+            "badBlocks": [
+              57,
+              58
+            ],
+            "timing": [
+              62,
+              63
+            ],
+            "powerUp": 59,
+            "plane": [
+              10,
+              33,
+              45
+            ]
+          },
           "pageCount": 69,
           "version": "PM2646 Rev. 1.4, March 20, 2024",
           "versionPages": [
@@ -127133,12 +127750,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 2700,
@@ -127149,20 +127771,8 @@
           "dummyBytes": 1,
           "value": "C21403"
         },
-        "geometry.capacityBytes": {
-          "value": 134217728,
-          "pages": [
-            5,
-            34
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            34
-          ]
-        },
+        "geometry.capacityBytes": 134217728,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C21403",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -127195,25 +127805,157 @@
             5,
             34
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "",
+            "",
+            "",
+            "CRBSY"
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "host",
+          "correctableBits": 8,
+          "segmentBytes": 544
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 1004,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 25,
+          "pageProgram": 740,
+          "blockErase": 6000,
+          "pageProgramRandomizerDisabled": 700
+        },
+        "maxClockHz": 120000000,
+        "maxRead03Hz": 20000000,
+        "maxDualQuadIoReadHz": 108000000,
+        "powerUpWaitMs": 5
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C21403",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35lf2g24ad",
       "model": "MX35LF2G24AD",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35LF2G24AD, 3V, 2Gb, v1.4.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/9035/MX35LF2G24AD%2C%203V%2C%202Gb%2C%20v1.4.pdf",
-          "pages": [
-            5,
-            13,
-            33,
-            36,
-            40,
-            61
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              33,
+              36,
+              40,
+              61
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              53,
+              54,
+              55,
+              56
+            ],
+            "badBlocks": [
+              57,
+              58
+            ],
+            "timing": [
+              62,
+              63
+            ],
+            "powerUp": 59,
+            "plane": [
+              10,
+              33,
+              45
+            ]
+          },
           "pageCount": 69,
           "version": "PM2646 Rev. 1.4, March 20, 2024",
           "versionPages": [
@@ -127231,13 +127973,17 @@
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
         "nandGeometry.oobBytes",
-        "readId.byOrderingSuffix"
+        "readId.byOrderingSuffix",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata",
-        "ordering suffix Z4I8 uses C26403 and different plane-address selection"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 2700,
@@ -127246,23 +127992,13 @@
         "readId": {
           "opcode": "9F",
           "dummyBytes": 1,
-          "value": "C22403"
+          "byOrderingSuffix": {
+            "Z4I": "C22403",
+            "Z4I8": "C26403"
+          }
         },
-        "geometry.capacityBytes": {
-          "value": 268435456,
-          "pages": [
-            5,
-            36
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            36
-          ]
-        },
-        "idMatch.value": "C22403",
+        "geometry.capacityBytes": 268435456,
+        "geometry.pageBytes": 2048,
         "nandGeometry.pagesPerBlock": {
           "value": 64,
           "pages": [
@@ -127312,24 +128048,174 @@
             36,
             40
           ]
+        },
+        "idMatch": [
+          {
+            "value": "C22403",
+            "mask": "FFFFFF"
+          },
+          {
+            "value": "C26403",
+            "mask": "FFFFFF"
+          }
+        ],
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "",
+            "",
+            "",
+            "CRBSY"
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "host",
+          "correctableBits": 8,
+          "segmentBytes": 544
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 2008,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 25,
+          "pageProgram": 740,
+          "blockErase": 6000,
+          "pageProgramRandomizerDisabled": 700
+        },
+        "maxClockHz": 120000000,
+        "maxRead03Hz": 20000000,
+        "maxDualQuadIoReadHz": 108000000,
+        "columnBit12ByOrderCode": {
+          "Z4I": "RA[6]",
+          "Z4I8": "ignored"
+        },
+        "powerUpWaitMs": 5
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22403",
+            "mask": "FFFFFF"
+          },
+          {
+            "value": "C26403",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35uf1g14ac",
       "model": "MX35UF1G14AC",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35UF1G14AC, 1.8V, 1Gb, v1.1.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8199/MX35UF1G14AC%2C%201.8V%2C%201Gb%2C%20v1.1.pdf",
-          "pages": [
-            5,
-            13,
-            19,
-            21,
-            38
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              19,
+              21,
+              38
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              31,
+              32,
+              33,
+              34
+            ],
+            "badBlocks": [
+              35,
+              36
+            ],
+            "timing": [
+              38,
+              39
+            ],
+            "columnAddress": [
+              10,
+              16,
+              26
+            ],
+            "powerUp": 37
+          },
           "pageCount": 45,
           "version": "PM2153 Rev. 1.1, November 18, 2020",
           "versionPages": [
@@ -127346,12 +128232,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 1700,
@@ -127362,20 +128253,8 @@
           "dummyBytes": 1,
           "value": "C290"
         },
-        "geometry.capacityBytes": {
-          "value": 134217728,
-          "pages": [
-            5,
-            21
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            21
-          ]
-        },
+        "geometry.capacityBytes": 134217728,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C290",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -127408,24 +128287,153 @@
             5,
             21
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "host",
+          "correctableBits": 4,
+          "segmentBytes": 528
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 1004,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 25,
+          "pageProgram": 600,
+          "blockErase": 3500
+        },
+        "maxClockHz": 104000000,
+        "powerUpWaitMs": 1
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C290",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35uf2g14ac",
       "model": "MX35UF2G14AC",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35UF2G14AC, 1.8V, 2Gb, v1.1.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8200/MX35UF2G14AC%2C%201.8V%2C%202Gb%2C%20v1.1.pdf",
-          "pages": [
-            5,
-            13,
-            19,
-            23,
-            38
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              19,
+              23,
+              38
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              31,
+              32,
+              33,
+              34
+            ],
+            "badBlocks": [
+              35,
+              36
+            ],
+            "timing": [
+              38,
+              39
+            ],
+            "columnAddress": [
+              10,
+              16,
+              26
+            ],
+            "powerUp": 37
+          },
           "pageCount": 45,
           "version": "PM2153 Rev. 1.1, November 18, 2020",
           "versionPages": [
@@ -127442,12 +128450,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 1700,
@@ -127458,20 +128471,8 @@
           "dummyBytes": 1,
           "value": "C2A0"
         },
-        "geometry.capacityBytes": {
-          "value": 268435456,
-          "pages": [
-            5,
-            23
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            23
-          ]
-        },
+        "geometry.capacityBytes": 268435456,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C2A0",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -127504,25 +128505,164 @@
             5,
             23
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "host",
+          "correctableBits": 4,
+          "segmentBytes": 528
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 2008,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 25,
+          "pageProgram": 600,
+          "blockErase": 3500
+        },
+        "maxClockHz": 104000000,
+        "columnBit12": "RA[6]",
+        "powerUpWaitMs": 1
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C2A0",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35uf1ge4ac",
       "model": "MX35UF1GE4AC",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35UF1GE4AC, 1.8V, 1Gb, v1.3.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8996/MX35UF1GE4AC%2C%201.8V%2C%201Gb%2C%20v1.3.pdf",
-          "pages": [
-            6,
-            14,
-            34,
-            35,
-            36,
-            65
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              6,
+              14,
+              34,
+              35,
+              36,
+              65
+            ],
+            "commands": [
+              11,
+              12,
+              14
+            ],
+            "protectionAndStatus": [
+              49,
+              50,
+              51,
+              52
+            ],
+            "badBlocks": [
+              57,
+              58,
+              59,
+              60,
+              61
+            ],
+            "timing": [
+              66,
+              67
+            ],
+            "powerUp": 63,
+            "ecc": [
+              39,
+              40,
+              41,
+              42
+            ],
+            "mode": [
+              12,
+              16,
+              17
+            ]
+          },
           "pageCount": 74,
           "version": "PM2796 Rev. 1.3, December 08, 2023",
           "versionPages": [
@@ -127539,12 +128679,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 1700,
@@ -127555,22 +128700,8 @@
           "dummyBytes": 1,
           "value": "C29201"
         },
-        "geometry.capacityBytes": {
-          "value": 134217728,
-          "pages": [
-            6,
-            35,
-            36
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            6,
-            35,
-            36
-          ]
-        },
+        "geometry.capacityBytes": 134217728,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C29201",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -127603,24 +128734,175 @@
             6,
             36
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "CONT",
+            "",
+            "ECC_EN",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "ECC_S0",
+            "ECC_S1",
+            "BBMT_F",
+            "CRBSY"
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "device",
+          "correctableBits": 4,
+          "segmentBytes": 528,
+          "enabledAtPowerUp": true,
+          "enableMask": "10",
+          "statusMask": "30",
+          "programSegmentOnce": true,
+          "detailCommand": "7C"
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 1004,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 80,
+          "pageProgram": 660,
+          "blockErase": 3500
+        },
+        "maxClockHz": 104000000,
+        "continuousReadOobBytes": 0,
+        "continuousReadMaxHz": 80000000,
+        "spiNorModeRead03MaxHz": 20000000,
+        "standardMode": {
+          "SPI_NOR_EN": 0,
+          "CONT": 0
+        },
+        "badBlockMappingEntries": 40,
+        "powerUpWaitMs": 2
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C29201",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35uf2ge4ac",
       "model": "MX35UF2GE4AC",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35UF2GE4AC, 1.8V, 2Gb, v1.3.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8997/MX35UF2GE4AC%2C%201.8V%2C%202Gb%2C%20v1.3.pdf",
-          "pages": [
-            6,
-            14,
-            34,
-            37,
-            65
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              6,
+              14,
+              34,
+              37,
+              65
+            ],
+            "commands": [
+              11,
+              12,
+              14
+            ],
+            "protectionAndStatus": [
+              49,
+              50,
+              51,
+              52
+            ],
+            "badBlocks": [
+              57,
+              58,
+              59,
+              60,
+              61
+            ],
+            "timing": [
+              66,
+              67
+            ],
+            "powerUp": 63,
+            "ecc": [
+              39,
+              40,
+              41,
+              42
+            ],
+            "mode": [
+              12,
+              16,
+              17
+            ]
+          },
           "pageCount": 74,
           "version": "PM2796 Rev. 1.3, December 08, 2023",
           "versionPages": [
@@ -127637,12 +128919,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 1700,
@@ -127653,20 +128940,8 @@
           "dummyBytes": 1,
           "value": "C2A201"
         },
-        "geometry.capacityBytes": {
-          "value": 268435456,
-          "pages": [
-            6,
-            37
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            6,
-            37
-          ]
-        },
+        "geometry.capacityBytes": 268435456,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C2A201",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -127699,7 +128974,122 @@
             6,
             37
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "CONT",
+            "",
+            "ECC_EN",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "ECC_S0",
+            "ECC_S1",
+            "BBMT_F",
+            "CRBSY"
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "device",
+          "correctableBits": 4,
+          "segmentBytes": 528,
+          "enabledAtPowerUp": true,
+          "enableMask": "10",
+          "statusMask": "30",
+          "programSegmentOnce": true,
+          "detailCommand": "7C"
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 2008,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 80,
+          "pageProgram": 660,
+          "blockErase": 3500
+        },
+        "maxClockHz": 104000000,
+        "continuousReadOobBytes": 0,
+        "continuousReadMaxHz": 80000000,
+        "spiNorModeRead03MaxHz": 20000000,
+        "standardMode": {
+          "SPI_NOR_EN": 0,
+          "CONT": 0
+        },
+        "badBlockMappingEntries": 40,
+        "powerUpWaitMs": 2
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C2A201",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -401356,18 +402746,45 @@
     {
       "key": "spi-nand-mx35uf1g14ac-1-8v",
       "model": "MX35UF1G14AC_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35UF1G14AC, 1.8V, 1Gb, v1.1.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8199/MX35UF1G14AC%2C%201.8V%2C%201Gb%2C%20v1.1.pdf",
-          "pages": [
-            5,
-            13,
-            19,
-            21,
-            38
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              19,
+              21,
+              38
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              31,
+              32,
+              33,
+              34
+            ],
+            "badBlocks": [
+              35,
+              36
+            ],
+            "timing": [
+              38,
+              39
+            ],
+            "columnAddress": [
+              10,
+              16,
+              26
+            ],
+            "powerUp": 37
+          },
           "pageCount": 45,
           "version": "PM2153 Rev. 1.1, November 18, 2020",
           "versionPages": [
@@ -401384,12 +402801,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 1700,
@@ -401400,20 +402822,8 @@
           "dummyBytes": 1,
           "value": "C290"
         },
-        "geometry.capacityBytes": {
-          "value": 134217728,
-          "pages": [
-            5,
-            21
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            21
-          ]
-        },
+        "geometry.capacityBytes": 134217728,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C290",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -401446,24 +402856,153 @@
             5,
             21
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "host",
+          "correctableBits": 4,
+          "segmentBytes": 528
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 1004,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 25,
+          "pageProgram": 600,
+          "blockErase": 3500
+        },
+        "maxClockHz": 104000000,
+        "powerUpWaitMs": 1
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C290",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nand-mx35uf2g14ac-1-8v",
       "model": "MX35UF2G14AC_1.8V",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX35UF2G14AC, 1.8V, 2Gb, v1.1.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8200/MX35UF2G14AC%2C%201.8V%2C%202Gb%2C%20v1.1.pdf",
-          "pages": [
-            5,
-            13,
-            19,
-            23,
-            38
-          ],
+          "pages": {
+            "deviceAndParameterPage": [
+              5,
+              13,
+              19,
+              23,
+              38
+            ],
+            "commands": [
+              10,
+              11,
+              13
+            ],
+            "protectionAndStatus": [
+              31,
+              32,
+              33,
+              34
+            ],
+            "badBlocks": [
+              35,
+              36
+            ],
+            "timing": [
+              38,
+              39
+            ],
+            "columnAddress": [
+              10,
+              16,
+              26
+            ],
+            "powerUp": 37
+          },
           "pageCount": 45,
           "version": "PM2153 Rev. 1.1, November 18, 2020",
           "versionPages": [
@@ -401480,12 +403019,17 @@
         "nandGeometry.pagesPerBlock",
         "nandGeometry.blocksPerDevice",
         "nandGeometry.eraseBlockBytes",
-        "nandGeometry.oobBytes"
+        "nandGeometry.oobBytes",
+        "statusRegisters.writeCommands",
+        "clockHz.maximumHz",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "statusRegisters.layout",
+        "readId"
       ],
-      "remainingFields": [
-        "host clock policy",
-        "NAND transfer profile, ECC, OOB and bad-block operations outside selection metadata"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageOperatingRangeMv": {
           "min": 1700,
@@ -401496,20 +403040,8 @@
           "dummyBytes": 1,
           "value": "C2A0"
         },
-        "geometry.capacityBytes": {
-          "value": 268435456,
-          "pages": [
-            5,
-            23
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 2048,
-          "pages": [
-            5,
-            23
-          ]
-        },
+        "geometry.capacityBytes": 268435456,
+        "geometry.pageBytes": 2048,
         "idMatch.value": "C2A0",
         "nandGeometry.pagesPerBlock": {
           "value": 64,
@@ -401542,7 +403074,110 @@
             5,
             23
           ]
+        },
+        "statusRegisters.writeCommands": [
+          {
+            "command": "1FA0",
+            "registers": [
+              0
+            ]
+          },
+          {
+            "command": "1FB0",
+            "registers": [
+              1
+            ]
+          }
+        ],
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NAND",
+        "statusRegisters.layout": {
+          "0FA0": [
+            "SP",
+            "Complementary",
+            "Invert",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "BPRWD"
+          ],
+          "0FB0": [
+            "QE",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OTPEN",
+            "OTP_PROT"
+          ],
+          "0FC0": [
+            "OIP",
+            "WEL",
+            "E_FAIL",
+            "P_FAIL",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
+      },
+      "protocolFacts": {
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 1,
+        "getFeatureCommand": "0F",
+        "setFeatureCommand": "1F",
+        "writableFeatureAddresses": [
+          "A0",
+          "B0"
+        ],
+        "statusAddress": "C0",
+        "writeEnableCommand": "06",
+        "pageReadCommand": "13",
+        "rowAddressBytes": 3,
+        "cacheReadCommand": "03",
+        "columnAddressBytes": 2,
+        "cacheReadDummyBytes": 1,
+        "programLoadCommand": "02",
+        "randomProgramLoadCommand": "84",
+        "programExecuteCommand": "10",
+        "blockEraseCommand": "D8",
+        "resetCommand": "FF",
+        "ecc": {
+          "provider": "host",
+          "correctableBits": 4,
+          "segmentBytes": 528
+        },
+        "badBlockMarker": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "column": 2048,
+          "value": "00"
+        },
+        "minimumValidBlocks": 2008,
+        "maxPartialProgramsPerPage": 4,
+        "operationMaxUs": {
+          "pageRead": 25,
+          "pageProgram": 600,
+          "blockErase": 3500
+        },
+        "maxClockHz": 104000000,
+        "columnBit12": "RA[6]",
+        "powerUpWaitMs": 1
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C2A0",
+            "mask": "FFFF"
+          }
+        ]
       }
     },
     {
