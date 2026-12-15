@@ -395,8 +395,44 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertIn("DS00536C", record["documents"][0]["version"])
             self.assertEqual(record["verifiedValues"]["geometry.pageBytes"], size)
             self.assertNotIn("voltageMv.operatingRange", record["verifiedValues"])
-            self.assertEqual("geometry.capacityBytes" in record["reviewedFields"], model == "24LC16")
+            self.assertEqual("geometry.capacityBytes" in record["reviewedFields"], model != "24LC08")
         self.assertEqual(self.reviews["24LC16"]["verifiedValues"]["addressFrame"]["addressBits"], 11)
+
+    def test_microchip_1992_unsuffixed_lc_parts_have_exact_manual_evidence(self):
+        for model, first, capacity, page, word, block, wp in (
+                ("24LC01", 328, 128, 8, 7, 0, False), ("24LC02", 336, 256, 8, 8, 0, True),
+                ("24LC04", 344, 512, 16, 8, 1, True), ("24LC16", 352, 2048, 16, 8, 3, True)):
+            with self.subTest(model=model):
+                chip, review = self.chips[model], self.reviews[model]
+                doc = next(d for d in review["documents"] if d.get("id") == "DS00018E")
+                self.assertEqual(doc["model"], model)
+                self.assertEqual(doc["sourceType"], "manufacturer data book")
+                self.assertEqual(doc["pages"], list(range(first, first + 8)))
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=page))
+                facts = review["protocolFacts"]
+                self.assertEqual((facts["wordAddressBits"], facts["bankAddressBits"]), (word, block))
+                self.assertEqual(facts["wpPin"], wp)
+                self.assertEqual((facts["maxClockHz"], facts["writeCycleMaxMs"]), (100000, 10))
+                self.assertEqual(review["status"], "reviewed")
+        legacy08 = self.reviews["24LC08"]
+        self.assertFalse(any(d.get("id") == "DS00018E" for d in legacy08["documents"]))
+        self.assertIn("Capacity and exact address frame", legacy08["remainingFields"][0])
+
+    def test_microchip_package_exceptions_and_disputed_read_boundary(self):
+        for prefix in ("", "MIC"):
+            for model in ("24AA04", "24AA08"):
+                facts = self.reviews[prefix + model]["protocolFacts"]
+                self.assertTrue(facts["wpPin"])
+                self.assertEqual(facts["packageException"], dict(package="CS16K", wpPin=False, wpHighProtectedBytes=0))
+            for model in ("24AA32", "24LC32"):
+                record = self.reviews[prefix + model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertNotIn("sequentialReadBoundaryBytes", record["protocolFacts"])
+                self.assertTrue(any("07FFh" in reason for reason in record["remainingFields"]))
+            for density, page in ((64, 3), (128, 3), (256, 4), (512, 3)):
+                for series in ("AA", "LC", "FC"):
+                    record = self.reviews[f"{prefix}24{series}{density}"]
+                    self.assertIn(page, record["verifiedValues"]["acLimitsByDocument"][0]["pages"])
 
     def test_issi_eeprom_control_byte_and_write_protection(self):
         for density, pins, blocks in ((1, 3, 0), (2, 3, 0), (4, 2, 1), (8, 1, 2), (16, 0, 3),
@@ -1640,7 +1676,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(chip["idMatch"], [])
                 self.assertNotIn("i2cRead", chip)
                 self.assertNotIn("profile", chip)
-                self.assertEqual(self.reviews[model]["status"], "reviewed")
+                self.assertEqual(self.reviews[model]["status"], "fields-reviewed" if model == "24AA32" else "reviewed")
                 self.assertEqual(chip["voltageMv"]["selected"], 5000)
         self.assertEqual(self.reviews["24AA32"]["verifiedValues"]["writeCacheBytes"]["value"], 64)
         self.assertEqual(self.reviews["24FC32"]["protocolFacts"]["protocol"], "SE2.bus, stated functionally equivalent to standard I2C")
