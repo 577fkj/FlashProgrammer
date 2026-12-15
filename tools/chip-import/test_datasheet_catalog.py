@@ -1303,6 +1303,30 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["AT26DF321"]["idMatch"][0]["value"], "1F4700")
         self.assertEqual(self.chips["AT26DF321"]["statusRegisters"]["registers"][0]["editableMask"], "00")
 
+    def test_adesto_high_density_protection_and_write_lengths(self):
+        for model in ("AT25SF128A", "AT25QF128A", "AT25xF128A"):
+            status = self.chips[model]["statusRegisters"]
+            sr1, sr2, sr3 = status["registers"]
+            self.assertEqual(sr1["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "BP4", "SRP0"])
+            self.assertEqual((sr1["editableMask"], sr2["editableMask"], sr3["editableMask"]), ("1C", "40", "00"))
+            self.assertEqual(sr2["oneTimeMask"], "38")
+            self.assertEqual(status["writeCommands"], [dict(command=op, registers=[i])
+                                                       for i, op in enumerate(("01", "31", "11"))])
+        for model in ("AT25SF641", "AT25QF641", "AT25xF641", "AT25SL641", "AT25QL641",
+                      "AT25SL128A", "AT25QL128A", "AT25xL128A", "AT25SL321", "AT25QL321"):
+            status = self.chips[model]["statusRegisters"]
+            self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(facts["statusWriteByteCounts"], {"01": [1, 2], "31": [1]})
+            if model.endswith("321"):
+                for register in status["registers"]:
+                    self.assertEqual(register["bits"][2:7], [""] * 5)
+                    self.assertEqual(register["readOnlyMask"], "FF")
+        record = self.reviews["AT25QL641"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(record["verifiedValues"]["eraseBytesByCommand"],
+                         {"20": 4096, "52": 32768, "D8": 65536, "60": 8388608})
+
     def test_adesto_erase_scope_and_protection_modes(self):
         for model in ("AT25DN256", "AT25DF256", "AT25DN512C", "AT25DF512C", "AT25XE512C",
                       "AT25DN011", "AT25DF011", "AT25XE011"):
