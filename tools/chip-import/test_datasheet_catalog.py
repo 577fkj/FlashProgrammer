@@ -503,7 +503,7 @@ class DatasheetReviewChecks(unittest.TestCase):
 
     def test_mx35_parameter_pages_and_ordering_options(self):
         for model, record in self.reviews.items():
-            if not model.startswith("MX35") or model == "MX35LF2GE4AB":
+            if not model.startswith("MX35"):
                 continue
             with self.subTest(model=model):
                 values = record["verifiedValues"]
@@ -511,29 +511,40 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(block, values["nandGeometry.pagesPerBlock"]["value"] * 2048)
                 self.assertEqual(block * values["nandGeometry.blocksPerDevice"]["value"],
                                  self.chips[model]["geometry"]["capacityBytes"])
-                self.assertEqual(values["readId"]["value"], values["idMatch.value"])
+                if "byOrderingSuffix" in values["readId"]:
+                    self.assertEqual(set(values["readId"]["byOrderingSuffix"].values()),
+                                     {match["value"] for match in self.chips[model]["idMatch"]})
+                else:
+                    self.assertEqual(values["readId"]["value"], values["idMatch.value"])
+                self.assertEqual(record["protocolFacts"]["writableFeatureAddresses"], ["A0", "B0"])
+                self.assertEqual(record["protocolFacts"]["badBlockMarker"],
+                                 dict(pageIndices=[0, 1], column=2048, value="00"))
         values = self.reviews["MX35LF2GE4AD"]["verifiedValues"]
         self.assertEqual(values["nandGeometry.oobBytesByMode"]["value"],
                          dict(conventionalEccEnabled=64, conventionalEccDisabled=128, continuous=0))
         variants = self.reviews["MX35LF2G24AD"]["verifiedValues"]["readId.byOrderingSuffix"]["value"]
         self.assertEqual(variants["Z4I"], dict(id="C22403", planeSelectRequired=True))
         self.assertEqual(variants["Z4I8"], dict(id="C26403", planeSelectRequired=False))
-        self.assertEqual(self.chips["MX35LF2G24AD"]["idMatch"], [dict(value="C22403", mask="FFFFFF")])
+        self.assertEqual(self.chips["MX35LF2G24AD"]["idMatch"],
+                         [dict(value=value, mask="FFFFFF") for value in ("C22403", "C26403")])
+        self.assertEqual(self.reviews["MX35LF2G24AD"]["protocolFacts"]["columnBit12ByOrderCode"],
+                         dict(Z4I="RA[6]", Z4I8="ignored"))
 
     def test_mx35lf2ge4ab_uses_exact_2gb_datasheet(self):
         chip, record = self.chips["MX35LF2GE4AB"], self.reviews["MX35LF2GE4AB"]
         document, = record["documents"]
-        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(record["status"], "reviewed")
         self.assertEqual(document["path"], "datasheets/macronix/MX35LF2GE4AB-3V-2Gb-v1.8.pdf")
-        self.assertEqual(document["version"], "Rev. 1.8, December 31, 2019")
+        self.assertEqual(document["version"], "PM2128 Rev. 1.8, December 31, 2019")
         self.assertEqual(document["pageCount"], 51)
         self.assertEqual(record["verifiedValues"]["idMatch.value"], "C222")
         self.assertIn("statusRegisters.layout", record["reviewedFields"])
         registers = chip["statusRegisters"]["registers"]
         self.assertEqual([register["readCommand"] for register in registers], ["0FA0", "0FB0", "0FC0"])
-        self.assertEqual(registers[2]["bits"], ["BUSY", "WEL", "E-FAIL", "P-FAIL", "ECC-S0", "ECC-S1", "", ""])
-        self.assertTrue(any("NeoProgrammer" in field for field in record["remainingFields"]))
-        self.assertTrue(any("MX35LF2GE4AB-1327691.pdf" in field for field in record["remainingFields"]))
+        self.assertEqual(registers[2]["bits"], ["OIP", "WEL", "E_FAIL", "P_FAIL", "ECC_S0", "ECC_S1", "", ""])
+        self.assertEqual(chip["statusRegisters"]["writeCommands"],
+                         [dict(command="1FA0", registers=[0]), dict(command="1FB0", registers=[1])])
+        self.assertEqual(record["protocolFacts"]["ecc"]["statusMask"], "30")
 
     def test_gigadevice_64mbit_selection_guide_supply_limits(self):
         for model, minimum in (("GD25VE64C", 2100), ("GD25VQ64C", 2300)):

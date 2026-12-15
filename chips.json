@@ -57360,9 +57360,9 @@
       },
       "clockHz": 0,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
+        "source": "Datasheet",
         "model": "MX35LF2GE4AB",
-        "match": "id",
+        "match": "model",
         "regtype": 10,
         "registers": [
           {
@@ -57393,10 +57393,10 @@
               "",
               "",
               "",
-              "ECC-E",
+              "ECC_EN",
               "",
-              "OTP-E",
-              "OTP-L"
+              "OTPEN",
+              "OTP_PROT"
             ]
           },
           {
@@ -57406,12 +57406,12 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "OIP",
               "WEL",
-              "E-FAIL",
-              "P-FAIL",
-              "ECC-S0",
-              "ECC-S1",
+              "E_FAIL",
+              "P_FAIL",
+              "ECC_S0",
+              "ECC_S1",
               "",
               ""
             ]
@@ -57429,12 +57429,6 @@
             "registers": [
               1
             ]
-          },
-          {
-            "command": "1FC0",
-            "registers": [
-              2
-            ]
           }
         ]
       },
@@ -57442,7 +57436,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8197/MX35LF2GE4AB%2C%203V%2C%202Gb%2C%20v1.8.pdf",
-          "details": "MX35LF2GE4AB. PDF pages: {\"identity\": [1, 7], \"geometry.capacityBytes\": [5, 10, 25, 39], \"geometry.pageBytes\": [5, 25], \"idMatch\": [7, 23, 25], \"voltageOperatingRangeMv\": [5, 43], \"statusRegisters.layout\": [13, 38], \"clockHz\": [5, 44]}."
+          "details": "PM2128 v1.8, pp. 10-14, 23, 25, 35-41, 44. Table 2-1 defines the 2 Gb layout. Set Feature applies to A0h and B0h. C0h reports operation and ECC status."
         }
       ]
     },
@@ -57755,6 +57749,10 @@
         {
           "value": "C22403",
           "mask": "FFFFFF"
+        },
+        {
+          "value": "C26403",
+          "mask": "FFFFFF"
         }
       ],
       "geometry": {
@@ -57842,7 +57840,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/9035/MX35LF2G24AD%2C%203V%2C%202Gb%2C%20v1.4.pdf",
-          "details": "Macronix MX35LF2G24AD. PDF pages 5, 13, 33, 36, 40, 61. Operating supply 2700-3600 mV. Reviewed geometry.capacityBytes, geometry.pageBytes, idMatch, voltageOperatingRangeMv, statusRegisters."
+          "details": "PM2646 v1.4, pp. 5, 10, 33, 36, 40-41, 45. Z4I returns C22403 and uses RA[6] at column bit 12. Z4I8 returns C26403 and ignores the plane bit."
         }
       ]
     },
