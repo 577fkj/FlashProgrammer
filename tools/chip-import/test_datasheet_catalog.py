@@ -707,6 +707,54 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(facts["unloadedByteValue"], "FF")
                 self.assertFalse(facts["industrialSoftwareChipErase"])
 
+    def test_atmel_parallel_sector_load_and_speed_grades(self):
+        for model, size, sectors in (("AT29C512", 128, 512), ("AT29C010A", 128, 1024),
+                                     ("AT29C020", 256, 1024), ("AT29C040A", 256, 2048)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=size * sectors, pageBytes=size))
+                self.assertEqual((facts["sectorBytes"], facts["sectorCount"]), (size, sectors))
+                self.assertTrue(facts["fullSectorLoadRequired"])
+                self.assertEqual((facts["writeCycleMaxMs"], facts["byteLoadCycleMaxUs"]), (10, 150))
+                grades = facts["orderingAndReadTiming"]["bySpeedCode"]
+                if size == 128:
+                    self.assertEqual(grades["70"]["supplyMv"], [4750, 5250])
+                    self.assertEqual(chip["voltageMv"]["selected"], 5000)
+                for grade in grades.values():
+                    low, high = grade["supplyMv"]
+                    self.assertTrue(low <= chip["voltageMv"]["selected"] <= high)
+        record = self.reviews["AT29C020"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertNotIn("tOeMaxNs", record["protocolFacts"]["orderingAndReadTiming"]["bySpeedCode"]["70"])
+        self.assertIn(8, record["documents"][1]["pages"])
+
+    def test_atmel_parallel_byte_program_and_boot_lock_addresses(self):
+        for model, device, boot, lock in (
+            ("AT49(H)F010", "17", 0, "00002"), ("AT49BV512", "03", 0, "00002"),
+            ("AT49F002(N)", "07", 0, "00002"), ("AT49F002(N)T", "08", 0x3C000, "3C002"),
+            ("AT49F020", "0B", 0, "00002"), ("AT49F040", "13", 0, "00002"),
+            ("AT49F080", "23", 0, "00002"), ("AT49F080T", "27", 0xFC000, "00002"),
+        ):
+            with self.subTest(model=model):
+                chip, facts = self.chips[model], self.reviews[model]["protocolFacts"]
+                self.assertEqual(chip["idMatch"], [dict(value="1F00" + device, mask="FFFFFF")])
+                self.assertEqual(chip["geometry"]["pageBytes"], 1)
+                self.assertEqual(facts["byteProgram"], ["5555:AA", "2AAA:55", "5555:A0", "address:data"])
+                self.assertEqual(facts["eraseMaxMs"], 10000)
+                self.assertEqual(facts["bootBlock"]["start"], boot)
+                self.assertEqual(facts["bootBlock"]["lockStatusAddress"], lock)
+                if model == "AT49BV512":
+                    self.assertEqual(facts["byteProgramTypicalUs"], 30)
+                    self.assertNotIn("byteProgramMaxUs", facts)
+                else:
+                    self.assertEqual(facts["byteProgramMaxUs"], 50)
+                if "(N)" in model:
+                    self.assertEqual(facts["sectorEraseEffect"]["main1"], ["parameter1", "parameter2", "main1"])
+                    self.assertFalse(facts["resetPinByModel"][model.replace("(N)", "N")])
+                else:
+                    self.assertNotIn("sectorErase", facts)
+
     def test_parallel_ids_and_boot_sector_ordering(self):
         self.assertEqual(self.reviews["AT29C512"]["verifiedValues"]["idMatch"]["value"][0]["value"], "1F005D")
         values = self.reviews["A29002T"]["verifiedValues"]
