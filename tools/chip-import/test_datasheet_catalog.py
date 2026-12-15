@@ -407,6 +407,18 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(frame["wordAddressBytes"], 1 if density <= 16 else 2)
             self.assertEqual(values["writeProtection"]["wpHigh"], "upper half" if density == 16 else "entire array")
             self.assertEqual(values["acTableLimits"][1]["maxWriteCycleMs"], 10 if density == 256 else 5)
+            facts = self.reviews[f"IS24C{density:02}"]["protocolFacts"]
+            self.assertEqual(facts["sequentialReadBoundaryBytes"], density * 128)
+            self.assertEqual(facts["wpHighProtectedBytes"], density * (64 if density == 16 else 128))
+
+    def test_holtek_address_windows_and_protection(self):
+        for model, length in (("HT24C04", 256), ("HT24LC04", 512)):
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(facts["sequentialReadBoundaryBytes"], length)
+            self.assertEqual(facts["wpHighProtectedBytes"], length)
+        self.assertEqual(self.reviews["HT24LC32"]["protocolFacts"]["maxClockHz"], 1000000)
+        self.assertEqual(self.reviews["HT24LC64"]["status"], "fields-reviewed")
+        self.assertNotIn("i2cRead", self.chips["HT24LC64"])
 
     def test_issi_parallel_autoselect_and_write_buffer(self):
         for suffix, identifiers, size in (("064B", ["9D7E1000"], 256), ("064T", ["9D7E1001"], 256),
