@@ -1777,6 +1777,27 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(transaction["responseLength"], 6)
         self.assertEqual(transaction["configurationByMode"], dict(extendedSpi="00", octalDdr="04"))
 
+    def test_at24c_address_pins_write_protection_and_timing(self):
+        for density in (32, 64):
+            for suffix in ("", "A", "B"):
+                model = f"AT24C{density}{suffix}"
+                facts = self.reviews[model]["protocolFacts"]
+                capacity = self.chips[model]["geometry"]["capacityBytes"]
+                self.assertEqual(facts["wpHighProtectedBytes"], capacity if suffix == "A" else capacity // 4)
+                self.assertEqual(facts["writeCycleMaxMs"], 5 if suffix else 20)
+        for density in (128, 256, 512, 1024):
+            for suffix in ("", "B"):
+                model = f"AT24C{density}{suffix}"
+                facts = self.reviews[model]["protocolFacts"]
+                bank = int(density == 1024)
+                self.assertEqual(facts["bankAddressBits"], bank)
+                self.assertEqual(facts["pinAddressBits"], (3 if suffix else 2) - bank)
+                self.assertEqual(facts["writeCycleMaxMs"], 5 if suffix else 10 if bank else 20)
+        self.assertEqual(self.reviews["AT24C1024"]["protocolFacts"]["controlByteBits"], "1010 0 A1 P0 R/W")
+        self.assertEqual(self.reviews["AT24C1024B"]["protocolFacts"]["controlByteBits"], "1010 A2 A1 P0 R/W")
+        for model in ("AT24C02D", "AT24C04B", "AT24C08B"):
+            self.assertEqual(self.reviews[model]["protocolFacts"]["sot23AddressPinBits"], 0)
+
     def test_atmel_i2c_model_specific_supply_and_protection(self):
         for model, capacity, page in (
             ("AT24C01B", 128, 8), ("AT24C02A", 256, 8), ("AT24C02D", 256, 8),
@@ -1786,7 +1807,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
                 self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=page))
-                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["status"], "fields-reviewed" if model == "AT34C04" else "reviewed")
                 self.assertNotIn("profile", chip)
                 self.assertNotIn("i2cRead", chip)
         for model in ("AT24C02D", "AT34C04"):
