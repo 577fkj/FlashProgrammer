@@ -363797,7 +363797,7 @@
     {
       "key": "parallel-at29c010a",
       "model": "AT29C010A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT29C010A",
@@ -363805,62 +363805,64 @@
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT29C010A.pdf",
           "version": "0394F–FLASH–02/03",
           "pageCount": 18,
-          "pages": [
-            1,
-            5
-          ]
+          "pages": {
+            "geometryAndOperation": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "operatingRangeAndIdentification": 5,
+            "readTiming": 6,
+            "sectorWrite": [
+              8,
+              9,
+              10
+            ],
+            "polling": 11,
+            "softwareIdentification": 12,
+            "ordering": 14
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT29C010A"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus",
-        "idMatch"
+        "idMatch",
+        "geometry.programUnitBytes",
+        "writeCycleMaxMs",
+        "byteLoadCycleMaxUs"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 131072,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 128,
-          "pages": [
-            1
-          ],
-          "assessment": "page/program boundary"
-        },
-        "voltageOperatingVariantsMv": {
-          "value": [
-            {
-              "min": 4500,
-              "max": 5500
-            }
-          ],
-          "pages": [
-            1
-          ],
-          "condition": "select actual ordering variant before using its minimum voltage"
-        },
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 128,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
         "voltageMv.selected": {
-          "value": 4500,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "PARALLEL",
-          "pages": [
-            1
-          ]
+          "value": 5000,
+          "validForAllListedGrades": true
         },
         "idMatch": {
           "value": [
@@ -363869,13 +363871,167 @@
               "mask": "FFFFFF"
             }
           ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
+        "geometry.programUnitBytes": 128,
+        "writeCycleMaxMs": {
+          "value": 10,
           "pages": [
-            5
-          ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+            9
+          ]
+        },
+        "byteLoadCycleMaxUs": {
+          "value": 150,
+          "pages": [
+            9
+          ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT29C010A": [
+              "70",
+              "90",
+              "12",
+              "15"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "tOeMaxNs": 35,
+              "supplyMv": [
+                4750,
+                5250
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "sectorBytes": 128,
+        "sectorCount": 1024,
+        "fullSectorLoadRequired": true,
+        "unloadedBytes": "indeterminate",
+        "sectorWriteIncludesErase": true,
+        "softwareDataProtection": {
+          "enableAndProgram": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:A0"
+          ],
+          "disable": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:80",
+            "5555:AA",
+            "2AAA:55",
+            "5555:20"
+          ],
+          "powerCycleRetained": true
+        },
+        "productIdEntryAndExitDelayMs": 10,
+        "writeCycleMaxMs": 10,
+        "byteLoadCycleMaxUs": 150,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 35,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 100
+        },
+        "dataPollingAddress": "last byte loaded",
+        "bootBlocks": {
+          "bytesEach": 8192,
+          "starts": [
+            0,
+            122880
+          ],
+          "lockStatusAddresses": [
+            "00002",
+            "1FFF2"
+          ],
+          "programmable": "FE",
+          "locked": "FF",
+          "eitherLockDisablesChipErase": true
+        },
+        "interface": "asynchronous parallel x8",
+        "addressBits": 17,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "D5",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "1F00D5",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at29c020",
@@ -363888,62 +364044,82 @@
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT29C020.pdf",
           "version": "0291N–FLASH–07/02",
           "pageCount": 17,
+          "pages": {
+            "geometryAndOperation": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "operatingRangeAndIdentification": 5,
+            "readTiming": 6,
+            "sectorWrite": [
+              8,
+              9,
+              10
+            ],
+            "polling": 11,
+            "softwareIdentification": 12,
+            "ordering": 13
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT29C020"
+        },
+        {
+          "model": "AT29C020",
+          "url": "https://datasheet4u.com/pdf/182008/AT29C020.pdf",
+          "path": "datasheets/atmel-adesto/AT29C020-0291I.pdf",
+          "version": "0291I/G20-I–6/97",
+          "versionPages": [
+            1
+          ],
           "pages": [
             1,
-            5
-          ]
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "pageCount": 11,
+          "publisher": "Atmel Corporation"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus",
-        "idMatch"
+        "idMatch",
+        "geometry.programUnitBytes",
+        "writeCycleMaxMs",
+        "byteLoadCycleMaxUs"
       ],
       "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
+        "Confirm the 70 ns grade OE limit in a corrected 0291N AC table. Page 6 repeats the -90 heading over the 70 and 90 ns columns. Pages 5 and 13 distinguish the two grades."
       ],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 262144,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 256,
-          "pages": [
-            1
-          ],
-          "assessment": "page/program boundary"
-        },
-        "voltageOperatingVariantsMv": {
-          "value": [
-            {
-              "min": 4500,
-              "max": 5500
-            }
-          ],
-          "pages": [
-            1
-          ],
-          "condition": "select actual ordering variant before using its minimum voltage"
-        },
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
         "voltageMv.selected": {
           "value": 4500,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "PARALLEL",
-          "pages": [
-            1
-          ]
+          "validForAllListedGrades": true
         },
         "idMatch": {
           "value": [
@@ -363952,18 +364128,182 @@
               "mask": "FFFFFF"
             }
           ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
+        "geometry.programUnitBytes": 256,
+        "writeCycleMaxMs": {
+          "value": 10,
           "pages": [
-            5
-          ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+            9
+          ]
+        },
+        "byteLoadCycleMaxUs": {
+          "value": 150,
+          "pages": [
+            9
+          ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT29C020": [
+              "70",
+              "90",
+              "10",
+              "12",
+              "15"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "10": {
+              "tAccMaxNs": 100,
+              "tCeMaxNs": 100,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "sectorBytes": 256,
+        "sectorCount": 1024,
+        "fullSectorLoadRequired": true,
+        "unloadedBytes": "indeterminate",
+        "sectorWriteIncludesErase": true,
+        "softwareDataProtection": {
+          "enableAndProgram": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:A0"
+          ],
+          "disable": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:80",
+            "5555:AA",
+            "2AAA:55",
+            "5555:20"
+          ],
+          "powerCycleRetained": true
+        },
+        "productIdEntryAndExitDelayMs": 10,
+        "writeCycleMaxMs": 10,
+        "byteLoadCycleMaxUs": 150,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 100
+        },
+        "dataPollingAddress": "last byte loaded",
+        "bootBlocks": {
+          "bytesEach": 8192,
+          "starts": [
+            0,
+            253952
+          ],
+          "lockStatusAddresses": [
+            "00002",
+            "3FFF2"
+          ],
+          "programmable": "FE",
+          "locked": "FF",
+          "eitherLockDisablesChipErase": true
+        },
+        "sectorSizeNote": "Revision 0291N p. 10 labels two boxes 128 bytes. Note 4 requires 256 bytes, as do the sector count and A8–A17 on pp. 1, 9. Revision 0291I pp. 7–8 explicitly shows a 256-byte load for both operations.",
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "DA",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F00DA",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at29c040a",
       "model": "AT29C040A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT29C040A",
@@ -363971,62 +364311,60 @@
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT29C040A.pdf",
           "version": "0333I–FLASH–05/02",
           "pageCount": 17,
-          "pages": [
-            1,
-            5
-          ]
+          "pages": {
+            "geometryAndOperation": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "operatingRangeAndIdentification": 5,
+            "readTiming": 6,
+            "sectorWrite": [
+              8,
+              9,
+              10
+            ],
+            "polling": 11,
+            "softwareIdentification": 12,
+            "ordering": 13
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT29C040A"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus",
-        "idMatch"
+        "idMatch",
+        "geometry.programUnitBytes",
+        "writeCycleMaxMs",
+        "byteLoadCycleMaxUs"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 524288,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 256,
-          "pages": [
-            1
-          ],
-          "assessment": "page/program boundary"
-        },
-        "voltageOperatingVariantsMv": {
-          "value": [
-            {
-              "min": 4500,
-              "max": 5500
-            }
-          ],
-          "pages": [
-            1
-          ],
-          "condition": "select actual ordering variant before using its minimum voltage"
-        },
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
         "voltageMv.selected": {
           "value": 4500,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "PARALLEL",
-          "pages": [
-            1
-          ]
+          "validForAllListedGrades": true
         },
         "idMatch": {
           "value": [
@@ -364035,18 +364373,172 @@
               "mask": "FFFFFF"
             }
           ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
+        "geometry.programUnitBytes": 256,
+        "writeCycleMaxMs": {
+          "value": 10,
           "pages": [
-            5
-          ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+            9
+          ]
+        },
+        "byteLoadCycleMaxUs": {
+          "value": 150,
+          "pages": [
+            9
+          ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT29C040A": [
+              "90",
+              "12",
+              "15",
+              "20"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "20": {
+              "tAccMaxNs": 200,
+              "tCeMaxNs": 200,
+              "tOeMaxNs": 80,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "sectorBytes": 256,
+        "sectorCount": 2048,
+        "fullSectorLoadRequired": true,
+        "unloadedBytes": "indeterminate",
+        "sectorWriteIncludesErase": true,
+        "softwareDataProtection": {
+          "enableAndProgram": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:A0"
+          ],
+          "disable": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:80",
+            "5555:AA",
+            "2AAA:55",
+            "5555:20"
+          ],
+          "powerCycleRetained": true
+        },
+        "productIdEntryAndExitDelayMs": 10,
+        "writeCycleMaxMs": 10,
+        "byteLoadCycleMaxUs": 150,
+        "writeMinNs": {
+          "addressSetup": 10,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 10,
+          "writePulse": 90,
+          "writePulseHigh": 100
+        },
+        "dataPollingAddress": "last byte loaded",
+        "bootBlocks": {
+          "bytesEach": 16384,
+          "starts": [
+            0,
+            507904
+          ],
+          "lockStatusAddresses": [
+            "00002",
+            "7FFF2"
+          ],
+          "programmable": "FE",
+          "locked": "FF",
+          "eitherLockDisablesChipErase": true
+        },
+        "interface": "asynchronous parallel x8",
+        "addressBits": 19,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "A4",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F00A4",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at29c512",
       "model": "AT29C512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT29C512",
@@ -364059,60 +364551,72 @@
             4,
             7,
             10
-          ]
+          ],
+          "model": "AT29C512",
+          "publisher": "Atmel Corporation"
+        },
+        {
+          "model": "AT29C512",
+          "url": "https://www.datasheetarchive.com/datasheet/AT29C512/Atmel?term=at29c512",
+          "path": "datasheets/atmel-adesto/AT29C512-0456C.pdf",
+          "version": "0456C–10/98",
+          "versionPages": [
+            1
+          ],
+          "pages": {
+            "geometryAndOperation": [
+              1,
+              2,
+              3
+            ],
+            "operatingRangeAndIdentification": 4,
+            "readTiming": 5,
+            "sectorWrite": [
+              6,
+              7,
+              8
+            ],
+            "polling": 9,
+            "softwareIdentification": 10,
+            "ordering": 12
+          },
+          "pageCount": 17,
+          "publisher": "Atmel Corporation"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus",
         "idMatch",
+        "geometry.programUnitBytes",
         "writeCycleMaxMs",
         "byteLoadCycleMaxUs"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 65536,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 128,
-          "pages": [
-            1
-          ],
-          "assessment": "page/program boundary"
-        },
-        "voltageOperatingVariantsMv": {
-          "value": [
-            {
-              "min": 4500,
-              "max": 5500
-            }
-          ],
-          "pages": [
-            4
-          ]
-        },
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 128,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
         "voltageMv.selected": {
-          "value": 4500,
-          "pages": [
-            4
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "PARALLEL",
-          "pages": [
-            1
-          ]
+          "value": 5000,
+          "validForAllListedGrades": true
         },
         "idMatch": {
           "value": [
@@ -364121,12 +364625,9 @@
               "mask": "FFFFFF"
             }
           ],
-          "pages": [
-            4,
-            10
-          ],
-          "assessment": "Parallel product identification: manufacturer 1F, device 5D. The intervening 00 is catalog padding."
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
         },
+        "geometry.programUnitBytes": 128,
         "writeCycleMaxMs": {
           "value": 10,
           "pages": [
@@ -364140,7 +364641,137 @@
           ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT29C512": [
+              "70",
+              "90",
+              "12",
+              "15"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "tOeMaxNs": 35,
+              "supplyMv": [
+                4750,
+                5250
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "sectorBytes": 128,
+        "sectorCount": 512,
+        "fullSectorLoadRequired": true,
+        "unloadedBytes": "indeterminate",
+        "sectorWriteIncludesErase": true,
+        "softwareDataProtection": {
+          "enableAndProgram": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:A0"
+          ],
+          "disable": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:80",
+            "5555:AA",
+            "2AAA:55",
+            "5555:20"
+          ],
+          "powerCycleRetained": true
+        },
+        "productIdEntryAndExitDelayMs": 10,
+        "writeCycleMaxMs": 10,
+        "byteLoadCycleMaxUs": 150,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 35,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 100
+        },
+        "dataPollingAddress": "last byte loaded",
+        "interface": "asynchronous parallel x8",
+        "addressBits": 16,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "5D",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "1F005D",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "spi-nor-at45cs1282",
@@ -366593,7 +367224,7 @@
     {
       "key": "parallel-at49-h-f010",
       "model": "AT49(H)F010",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT49F010-DA.pdf",
@@ -366601,45 +367232,220 @@
           "version": "Atmel 0852AX-5/97",
           "pageCount": 11,
           "pages": {
-            "geometry": [
+            "geometryAndOperation": [
               1,
               2
             ],
-            "identification": [
-              4
+            "commands": 3,
+            "operatingRangeAndIdentification": 4,
+            "readTiming": 5,
+            "writeTiming": [
+              6,
+              7
             ],
-            "supply": [
-              4
+            "polling": 8,
+            "softwareIdentification": 9,
+            "ordering": [
+              10
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49(H)F010"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "idMatch",
         "geometry.programUnitBytes"
       ],
-      "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
         "geometry.capacityBytes": 131072,
-        "voltageMv.operatingRange": {
-          "min": 4500,
-          "max": 5500
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 4500,
+          "validForAllListedGrades": true
         },
-        "readId.manufacturer": "1F",
-        "readId.device": "17",
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F0017",
+              "mask": "FFFFFF"
+            }
+          ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
         "geometry.programUnitBytes": 1
-      }
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49F010": [
+              "70",
+              "90",
+              "12"
+            ],
+            "AT49HF010": [
+              "45",
+              "55"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "45": {
+              "tAccMaxNs": 45,
+              "tCeMaxNs": 45,
+              "tOeMaxNs": 25,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "55": {
+              "tAccMaxNs": 55,
+              "tCeMaxNs": 55,
+              "tOeMaxNs": 30,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "tOeMaxNs": 35,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 10,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 90
+        },
+        "bootBlock": {
+          "start": 0,
+          "bytes": 8192,
+          "lockStatusAddress": "00002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramMaxUs": 50,
+        "interface": "asynchronous parallel x8",
+        "addressBits": 17,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "17",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F0017",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at49bv512",
       "model": "AT49BV512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT49BV512",
@@ -366647,62 +367453,59 @@
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT49BV512.pdf",
           "version": "1026E–FLASH–06/02",
           "pageCount": 17,
-          "pages": [
-            1,
-            5
-          ]
+          "pages": {
+            "geometryAndOperation": [
+              1,
+              2,
+              3
+            ],
+            "commands": 4,
+            "operatingRangeAndIdentification": 5,
+            "readTiming": 6,
+            "writeTiming": [
+              8,
+              9
+            ],
+            "polling": 10,
+            "softwareIdentification": 11,
+            "ordering": [
+              12
+            ]
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49BV512"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus",
-        "idMatch"
+        "idMatch",
+        "geometry.programUnitBytes"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 65536,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 1,
-          "pages": [
-            1
-          ],
-          "assessment": "page/program boundary"
-        },
-        "voltageOperatingVariantsMv": {
-          "value": [
-            {
-              "min": 2700,
-              "max": 3600
-            }
-          ],
-          "pages": [
-            1
-          ],
-          "condition": "select actual ordering variant before using its minimum voltage"
-        },
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 2700,
+            "max": 3600
+          }
+        ],
         "voltageMv.selected": {
           "value": 2700,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "PARALLEL",
-          "pages": [
-            1
-          ]
+          "validForAllListedGrades": true
         },
         "idMatch": {
           "value": [
@@ -366711,18 +367514,150 @@
               "mask": "FFFFFF"
             }
           ],
-          "pages": [
-            5
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
+        "geometry.programUnitBytes": 1
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49BV512": [
+              "70",
+              "90",
+              "12",
+              "15"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP",
+            "V": "32V VSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "tOeMaxNs": 35,
+              "supplyMv": [
+                2700,
+                3600
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                2700,
+                3600
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                2700,
+                3600
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                2700,
+                3600
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 30,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 100,
+          "dataSetup": 100,
+          "dataHold": 0,
+          "writePulse": 200,
+          "writePulseHigh": 200
+        },
+        "bootBlock": {
+          "start": 0,
+          "bytes": 8192,
+          "lockStatusAddress": "00002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramLimitNote": "Page 9 places 30 µs in the typical column. No maximum is specified.",
+        "interface": "asynchronous parallel x8",
+        "addressBits": 16,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "03",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
           ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
         }
       },
-      "protocolFacts": {}
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "1F0003",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at49f002-n",
       "model": "AT49F002(N)",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT49F002-DA.pdf",
@@ -366730,45 +367665,255 @@
           "version": "Atmel 1017C-06/98",
           "pageCount": 17,
           "pages": {
-            "geometry": [
+            "geometryAndOperation": [
               1,
-              2
+              2,
+              3,
+              4
             ],
-            "identification": [
-              6
+            "commands": 5,
+            "operatingRangeAndIdentification": 6,
+            "readTiming": 7,
+            "writeTiming": [
+              8,
+              9
             ],
-            "supply": [
-              6
+            "polling": 10,
+            "softwareIdentification": 11,
+            "ordering": [
+              12,
+              13
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49F002(N)"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "idMatch",
         "geometry.programUnitBytes"
       ],
-      "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
         "geometry.capacityBytes": 262144,
-        "voltageMv.operatingRange": {
-          "min": 4500,
-          "max": 5500
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 4500,
+          "validForAllListedGrades": true
         },
-        "readId.manufacturer": "1F",
-        "readId.device": "07",
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F0007",
+              "mask": "FFFFFF"
+            }
+          ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
         "geometry.programUnitBytes": 1
-      }
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49F002": [
+              "50",
+              "70",
+              "90",
+              "12"
+            ],
+            "AT49F002N": [
+              "50",
+              "70",
+              "90",
+              "12"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP",
+            "V": "32V VSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "50": {
+              "tAccMaxNs": 50,
+              "tCeMaxNs": 50,
+              "tOeMaxNs": 30,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "tOeMaxNs": 35,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 10,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 90
+        },
+        "bootBlock": {
+          "start": 0,
+          "bytes": 16384,
+          "lockStatusAddress": "00002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramMaxUs": 50,
+        "sectorErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "sector:30"
+        ],
+        "resetPinByModel": {
+          "AT49F002": true,
+          "AT49F002N": false
+        },
+        "sectorAddresses": {
+          "boot": "00000",
+          "parameter1": "04000",
+          "parameter2": "06000",
+          "main1": "08000",
+          "main2": "20000"
+        },
+        "sectorEraseEffect": {
+          "boot": "No erase; returns to read mode in 100 ns.",
+          "parameter1": [
+            "parameter1"
+          ],
+          "parameter2": [
+            "parameter2"
+          ],
+          "main1": [
+            "parameter1",
+            "parameter2",
+            "main1"
+          ],
+          "main2": [
+            "main2"
+          ]
+        },
+        "mainMemoryAlternatingEraseRequired": true,
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "07",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F0007",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at49f002-n-t",
       "model": "AT49F002(N)T",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT49F002-DA.pdf",
@@ -366776,45 +367921,255 @@
           "version": "Atmel 1017C-06/98",
           "pageCount": 17,
           "pages": {
-            "geometry": [
+            "geometryAndOperation": [
               1,
-              2
+              2,
+              3,
+              4
             ],
-            "identification": [
-              6
+            "commands": 5,
+            "operatingRangeAndIdentification": 6,
+            "readTiming": 7,
+            "writeTiming": [
+              8,
+              9
             ],
-            "supply": [
-              6
+            "polling": 10,
+            "softwareIdentification": 11,
+            "ordering": [
+              14,
+              15
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49F002(N)T"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "idMatch",
         "geometry.programUnitBytes"
       ],
-      "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
         "geometry.capacityBytes": 262144,
-        "voltageMv.operatingRange": {
-          "min": 4500,
-          "max": 5500
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 4500,
+          "validForAllListedGrades": true
         },
-        "readId.manufacturer": "1F",
-        "readId.device": "08",
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F0008",
+              "mask": "FFFFFF"
+            }
+          ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
         "geometry.programUnitBytes": 1
-      }
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49F002T": [
+              "50",
+              "70",
+              "90",
+              "12"
+            ],
+            "AT49F002NT": [
+              "50",
+              "70",
+              "90",
+              "12"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP",
+            "V": "32V VSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "50": {
+              "tAccMaxNs": 50,
+              "tCeMaxNs": 50,
+              "tOeMaxNs": 30,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "tOeMaxNs": 35,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 10,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 90
+        },
+        "bootBlock": {
+          "start": 245760,
+          "bytes": 16384,
+          "lockStatusAddress": "3C002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramMaxUs": 50,
+        "sectorErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "sector:30"
+        ],
+        "resetPinByModel": {
+          "AT49F002T": true,
+          "AT49F002NT": false
+        },
+        "sectorAddresses": {
+          "boot": "3C000",
+          "parameter1": "3A000",
+          "parameter2": "38000",
+          "main1": "20000",
+          "main2": "00000"
+        },
+        "sectorEraseEffect": {
+          "boot": "No erase; returns to read mode in 100 ns.",
+          "parameter1": [
+            "parameter1"
+          ],
+          "parameter2": [
+            "parameter2"
+          ],
+          "main1": [
+            "parameter1",
+            "parameter2",
+            "main1"
+          ],
+          "main2": [
+            "main2"
+          ]
+        },
+        "mainMemoryAlternatingEraseRequired": true,
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "08",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F0008",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at49f020",
       "model": "AT49F020",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT49F020-DA.pdf",
@@ -366822,45 +368177,198 @@
           "version": "Atmel 0567C-10/98",
           "pageCount": 13,
           "pages": {
-            "geometry": [
+            "geometryAndOperation": [
               1,
               2
             ],
-            "identification": [
-              4
+            "commands": 3,
+            "operatingRangeAndIdentification": 4,
+            "readTiming": 5,
+            "writeTiming": [
+              6,
+              7
             ],
-            "supply": [
-              4
+            "polling": 8,
+            "softwareIdentification": 9,
+            "ordering": [
+              10
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49F020"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "idMatch",
         "geometry.programUnitBytes"
       ],
-      "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
         "geometry.capacityBytes": 262144,
-        "voltageMv.operatingRange": {
-          "min": 4500,
-          "max": 5500
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 4500,
+          "validForAllListedGrades": true
         },
-        "readId.manufacturer": "1F",
-        "readId.device": "0B",
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F000B",
+              "mask": "FFFFFF"
+            }
+          ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
         "geometry.programUnitBytes": 1
-      }
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49F020": [
+              "90",
+              "12",
+              "15"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 10,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 90
+        },
+        "bootBlock": {
+          "start": 0,
+          "bytes": 8192,
+          "lockStatusAddress": "00002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramMaxUs": 50,
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "0B",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F000B",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at49f040",
       "model": "AT49F040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT49F040",
@@ -366868,62 +368376,59 @@
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT49F040.pdf",
           "version": "0998D–03/01",
           "pageCount": 13,
-          "pages": [
-            1,
-            5
-          ]
+          "pages": {
+            "geometryAndOperation": [
+              1,
+              2,
+              3
+            ],
+            "commands": 4,
+            "operatingRangeAndIdentification": 5,
+            "readTiming": 6,
+            "writeTiming": [
+              7,
+              8
+            ],
+            "polling": 9,
+            "softwareIdentification": 10,
+            "ordering": [
+              11
+            ]
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49F040"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus",
-        "idMatch"
+        "idMatch",
+        "geometry.programUnitBytes"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 524288,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 1,
-          "pages": [
-            1
-          ],
-          "assessment": "page/program boundary"
-        },
-        "voltageOperatingVariantsMv": {
-          "value": [
-            {
-              "min": 4500,
-              "max": 5500
-            }
-          ],
-          "pages": [
-            1
-          ],
-          "condition": "select actual ordering variant before using its minimum voltage"
-        },
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
         "voltageMv.selected": {
           "value": 4500,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "PARALLEL",
-          "pages": [
-            1
-          ]
+          "validForAllListedGrades": true
         },
         "idMatch": {
           "value": [
@@ -366932,13 +368437,144 @@
               "mask": "FFFFFF"
             }
           ],
-          "pages": [
-            5
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
+        "geometry.programUnitBytes": 1
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49F040": [
+              "55",
+              "70",
+              "90",
+              "12"
+            ]
+          },
+          "packages": {
+            "J": "32J PLCC",
+            "P": "32P6 PDIP",
+            "T": "32T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "55": {
+              "tAccMaxNs": 55,
+              "tCeMaxNs": 55,
+              "tOeMaxNs": 30,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "70": {
+              "tAccMaxNs": 70,
+              "tCeMaxNs": 70,
+              "tOeMaxNs": 35,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 10,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 90
+        },
+        "bootBlock": {
+          "start": 0,
+          "bytes": 16384,
+          "lockStatusAddress": "00002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramMaxUs": 50,
+        "interface": "asynchronous parallel x8",
+        "addressBits": 19,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "13",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
           ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
         }
       },
-      "protocolFacts": {}
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F0013",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at49f080",
@@ -366951,45 +368587,202 @@
           "version": "Atmel 0584B-A-8/97",
           "pageCount": 13,
           "pages": {
-            "geometry": [
+            "geometryAndOperation": [
               1,
-              2
+              2,
+              3
             ],
-            "identification": [
-              5
+            "commands": 4,
+            "operatingRangeAndIdentification": 5,
+            "readTiming": 6,
+            "writeTiming": [
+              7,
+              8
             ],
-            "supply": [
-              5
+            "polling": 9,
+            "softwareIdentification": 10,
+            "ordering": [
+              11
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49F080"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "idMatch",
         "geometry.programUnitBytes"
       ],
       "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
+        "Confirm the industrial 150 ns CBGA and SOIC order codes. Page 11 repeats AT49F080-15TI for all three packages."
       ],
       "verifiedValues": {
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
         "geometry.capacityBytes": 1048576,
-        "voltageMv.operatingRange": {
-          "min": 4500,
-          "max": 5500
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 4500,
+          "validForAllListedGrades": true
         },
-        "readId.manufacturer": "1F",
-        "readId.device": "23",
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F0023",
+              "mask": "FFFFFF"
+            }
+          ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
         "geometry.programUnitBytes": 1
-      }
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49F080": [
+              "90",
+              "12",
+              "15"
+            ]
+          },
+          "packages": {
+            "C": "42C2 CBGA",
+            "R": "44R SOIC",
+            "T": "40T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 10,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 90
+        },
+        "bootBlock": {
+          "start": 0,
+          "bytes": 16384,
+          "lockStatusAddress": "00002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramMaxUs": 50,
+        "orderingNote": "The industrial -15 row gives package types 42C2, 44R and 40T but only one distinct order code.",
+        "interface": "asynchronous parallel x8",
+        "addressBits": 20,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "23",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F0023",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "parallel-at49f080t",
       "model": "AT49F080T",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT49F080-DA.pdf",
@@ -366997,40 +368790,194 @@
           "version": "Atmel 0584B-A-8/97",
           "pageCount": 13,
           "pages": {
-            "geometry": [
+            "geometryAndOperation": [
               1,
-              2
+              2,
+              3
             ],
-            "identification": [
-              5
+            "commands": 4,
+            "operatingRangeAndIdentification": 5,
+            "readTiming": 6,
+            "writeTiming": [
+              7,
+              8
             ],
-            "supply": [
-              5
+            "polling": 9,
+            "softwareIdentification": 10,
+            "ordering": [
+              12
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "publisher": "Atmel Corporation",
+          "model": "AT49F080T"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "idMatch",
         "geometry.programUnitBytes"
       ],
-      "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "Atmel",
+        "bus": "PARALLEL",
         "geometry.capacityBytes": 1048576,
-        "voltageMv.operatingRange": {
-          "min": 4500,
-          "max": 5500
+        "geometry.pageBytes": 1,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 4500,
+          "validForAllListedGrades": true
         },
-        "readId.manufacturer": "1F",
-        "readId.device": "27",
+        "idMatch": {
+          "value": [
+            {
+              "value": "1F0027",
+              "mask": "FFFFFF"
+            }
+          ],
+          "assessment": "Parallel ID tuple with 00 padding between manufacturer and device bytes."
+        },
         "geometry.programUnitBytes": 1
-      }
+      },
+      "protocolFacts": {
+        "orderingAndReadTiming": {
+          "speedCodesByModel": {
+            "AT49F080T": [
+              "90",
+              "12",
+              "15"
+            ]
+          },
+          "packages": {
+            "C": "42C2 CBGA",
+            "R": "44R SOIC",
+            "T": "40T TSOP"
+          },
+          "caseTemperatureC": {
+            "C": [
+              0,
+              70
+            ],
+            "I": [
+              -40,
+              85
+            ]
+          },
+          "bySpeedCode": {
+            "90": {
+              "tAccMaxNs": 90,
+              "tCeMaxNs": 90,
+              "tOeMaxNs": 40,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "12": {
+              "tAccMaxNs": 120,
+              "tCeMaxNs": 120,
+              "tOeMaxNs": 50,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            },
+            "15": {
+              "tAccMaxNs": 150,
+              "tCeMaxNs": 150,
+              "tOeMaxNs": 70,
+              "supplyMv": [
+                4500,
+                5500
+              ]
+            }
+          }
+        },
+        "byteProgram": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:A0",
+          "address:data"
+        ],
+        "chipErase": [
+          "5555:AA",
+          "2AAA:55",
+          "5555:80",
+          "5555:AA",
+          "2AAA:55",
+          "5555:10"
+        ],
+        "shortIdExit": "any:F0",
+        "programUnitBytes": 1,
+        "programChanges": "1 to 0",
+        "eraseMaxMs": 10000,
+        "byteProgramTypicalUs": 10,
+        "writeMinNs": {
+          "addressSetup": 0,
+          "addressHold": 50,
+          "dataSetup": 50,
+          "dataHold": 0,
+          "writePulse": 90,
+          "writePulseHigh": 90
+        },
+        "bootBlock": {
+          "start": 1032192,
+          "bytes": 16384,
+          "lockStatusAddress": "00002",
+          "lockMask": "01",
+          "lockedValue": "01",
+          "chipEraseSkipsLockedBlock": true
+        },
+        "byteProgramMaxUs": 50,
+        "interface": "asynchronous parallel x8",
+        "addressBits": 20,
+        "identification": {
+          "manufacturer": "1F",
+          "device": "27",
+          "manufacturerAddress": 0,
+          "deviceAddress": 1,
+          "entry": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:90"
+          ],
+          "exit": [
+            "5555:AA",
+            "2AAA:55",
+            "5555:F0"
+          ]
+        },
+        "polling": {
+          "dataBit": 7,
+          "toggleBit": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "1F0027",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "No synchronous bus clock, transfer profile or operation timeouts are selected. The timing table is indexed by the part speed code."
     },
     {
       "key": "lpc-fwh-at49lh002",
