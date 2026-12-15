@@ -588,6 +588,38 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(status["writeCommands"], [])
             self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
 
+    def test_winbond_dtr_identification_and_registers(self):
+        for model, code in (("W25Q32JV-xM", "EF7016"), ("W25Q32JV_M", "EF7016"),
+                            ("W25Q64JV-xM", "EF7017"), ("W25Q64JV-.M", "EF7017"),
+                            ("W25Q128JW-xM", "EF8018"), ("W25Q512JV-xM", "EF7020"),
+                            ("W25Q512JV_M", "EF7020")):
+            with self.subTest(model=model):
+                chip, review = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["idMatch"], [dict(value=code, mask="FFFFFF")])
+                status = chip["statusRegisters"]
+                self.assertEqual(status["source"], "Datasheet")
+                sr1, sr2, sr3 = status["registers"]
+                self.assertEqual(sr1["bits"][7], "SRP")
+                self.assertEqual(sr2["bits"][:3], ["SRL", "QE", ""])
+                self.assertEqual(sr2["oneTimeMask"], "38")
+                self.assertEqual(sr3["bits"][7], "HOLD/RST")
+                if code == "EF7020":
+                    self.assertEqual(sr1["bits"][5:7], ["BP3", "TB"])
+                    self.assertEqual(sr1["editableMask"], "3C")
+                    self.assertEqual(sr3["bits"][:2], ["ADS", "ADP"])
+                    self.assertEqual(review["protocolFacts"]["fourByteAddressCommands"]["read"], "13")
+                else:
+                    self.assertEqual(sr1["bits"][5:7], ["TB", "SEC"])
+                    self.assertEqual(sr1["editableMask"], "1C")
+        for model in ("W25Q128JW", "W25Q128JW-xM", "W25Q128.JW.DTR"):
+            self.assertEqual(self.reviews[model]["verifiedValues"]["voltageMv.operatingRange"],
+                             dict(min=1700, max=1950))
+        self.assertEqual(self.chips["W25Q128.W"]["voltageMv"]["selected"], 1800)
+        for model in ("W25Q01JV", "W25Q01JV-xM", "W25Q01JV-iM"):
+            self.assertEqual(self.reviews[model]["protocolFacts"]["dieCount"], 2)
+            self.assertEqual(self.chips[model]["statusRegisters"]["writeCommands"], [])
+            self.assertTrue(all(r["readOnlyMask"] == "FF" for r in self.chips[model]["statusRegisters"]["registers"]))
+
     def test_winbond_identification_and_register_revisions(self):
         for model, chip in self.chips.items():
             record = self.reviews[model]
