@@ -110158,6 +110158,10 @@
             ],
             "writeTiming": [
               4
+            ],
+            "acLimits": [
+              4,
+              8
             ]
           }
         }
@@ -110167,13 +110171,11 @@
         "physicalPageBytes",
         "voltageOperatingVariantsMv",
         "wordAddressBits",
-        "writeCycleMaxMs"
+        "writeCycleMaxMs",
+        "protocolFacts"
       ],
       "remainingFields": [
-        "supply variant",
-        "single-byte host transfer boundary",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The control byte carries the complete word address. The host profile expects a separate word-address field."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
@@ -110192,7 +110194,29 @@
         "writeCycleMaxMs": 10
       },
       "protocolFacts": {
-        "addressing": "Seven word address bits followed by the read/write bit"
+        "controlByteAddressBits": 7,
+        "wordAddressBytes": 0,
+        "addressing": "The first byte contains A6 through A0 followed by R/W.",
+        "pageWriteBytes": 4,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 128,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": [
+              1800,
+              2500,
+              2700
+            ],
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          }
+        ]
       }
     },
     {
@@ -196016,6 +196040,7 @@
           "pages": [
             1,
             3,
+            4,
             8
           ],
           "model": "AT24C01",
@@ -196039,19 +196064,53 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "controlByteAddressBits",
-        "wordAddressBytes"
+        "wordAddressBytes",
+        "protocolFacts",
+        "voltageOperatingVariantsMv"
       ],
       "remainingFields": [
-        "operation support for the one-byte address frame",
-        "revision-specific electrical characteristics",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The control byte carries the complete word address. The host profile expects a separate word-address field."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
         "geometry.pageBytes": 4,
         "controlByteAddressBits": 7,
-        "wordAddressBytes": 0
+        "wordAddressBytes": 0,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 1800,
+            "max": 5500
+          },
+          {
+            "min": 2700,
+            "max": 5500
+          }
+        ]
+      },
+      "protocolFacts": {
+        "controlByteAddressBits": 7,
+        "wordAddressBytes": 0,
+        "addressing": "The first byte contains A6 through A0 followed by R/W.",
+        "pageWriteBytes": 4,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 128,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": [
+              1800,
+              2500,
+              2700
+            ],
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          }
+        ]
       }
     },
     {
@@ -196234,6 +196293,7 @@
           "pages": [
             1,
             3,
+            4,
             8
           ],
           "model": "AT24C01",
@@ -196244,19 +196304,53 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "controlByteAddressBits",
-        "wordAddressBytes"
+        "wordAddressBytes",
+        "protocolFacts",
+        "voltageOperatingVariantsMv"
       ],
       "remainingFields": [
-        "operation support for the one-byte address frame",
-        "revision-specific electrical characteristics",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The control byte carries the complete word address. The host profile expects a separate word-address field."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
         "geometry.pageBytes": 4,
         "controlByteAddressBits": 7,
-        "wordAddressBytes": 0
+        "wordAddressBytes": 0,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 1800,
+            "max": 5500
+          },
+          {
+            "min": 2700,
+            "max": 5500
+          }
+        ]
+      },
+      "protocolFacts": {
+        "controlByteAddressBits": 7,
+        "wordAddressBytes": 0,
+        "addressing": "The first byte contains A6 through A0 followed by R/W.",
+        "pageWriteBytes": 4,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 128,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": [
+              1800,
+              2500,
+              2700
+            ],
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          }
+        ]
       }
     },
     {
@@ -249530,7 +249624,7 @@
     {
       "key": "i2c-eeprom-at24c01a",
       "model": "AT24C01A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C01A-02-04-08-16",
@@ -249539,7 +249633,12 @@
           "version": "0180Z1–SEEPR–5/07",
           "pageCount": 27,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -249548,13 +249647,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 128,
@@ -249597,14 +249696,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 7,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 128,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 128,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c01b",
       "model": "AT24C01B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C01B-8517D-Automotive.pdf",
@@ -249640,6 +249774,15 @@
             ],
             "writeCompletion": [
               9
+            ],
+            "acLimits": [
+              4
+            ],
+            "addressAndWrite": [
+              3,
+              8,
+              9,
+              11
             ]
           },
           "variantScope": "Automotive-temperature variants, 2.5V to 5.5V."
@@ -249653,13 +249796,14 @@
         "controlAddress",
         "writeProtection",
         "maxClockHz",
-        "writeCompletion"
+        "writeCompletion",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 128,
@@ -249734,14 +249878,46 @@
           "pages": [
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "Automotive-temperature variants, 2.5V to 5.5V."
+      "documentVariantScope": "Automotive-temperature variants, 2.5V to 5.5V.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 7,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 128,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 128,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyRangeMv": [
+              2500,
+              5500
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c02",
       "model": "AT24C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C01A-02-04-08-16",
@@ -249750,7 +249926,12 @@
           "version": "0180Z1–SEEPR–5/07",
           "pageCount": 27,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -249759,13 +249940,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 256,
@@ -249808,14 +249989,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 256,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 256,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c02a",
       "model": "AT24C02A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C02A-AT24C04A-0976Q.pdf",
@@ -249851,6 +250067,15 @@
             "writeCompletion": [
               8,
               9
+            ],
+            "acLimits": [
+              5
+            ],
+            "addressAndWrite": [
+              3,
+              8,
+              9,
+              10
             ]
           },
           "variantScope": "1.8V and 2.7V operating-voltage ordering variants; industrial and extended grades are distinguished by full order code."
@@ -249864,13 +250089,14 @@
         "controlAddress",
         "writeProtection",
         "maxClockHzBySupply",
-        "writeCompletion"
+        "writeCompletion",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 256,
@@ -249965,14 +250191,52 @@
             8,
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "1.8V and 2.7V operating-voltage ordering variants; industrial and extended grades are distinguished by full order code."
+      "documentVariantScope": "1.8V and 2.7V operating-voltage ordering variants; industrial and extended grades are distinguished by full order code.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 128,
+        "wpHighProtectedStartByte": 128,
+        "sequentialReadBoundaryBytes": 256,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2500,
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c02b",
       "model": "AT24C02B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C02B",
@@ -249981,7 +250245,12 @@
           "version": "5126H–SEEPR–8/07",
           "pageCount": 26,
           "pages": [
-            1
+            1,
+            3,
+            4,
+            5,
+            9,
+            10
           ]
         }
       ],
@@ -249990,13 +250259,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 256,
@@ -250035,14 +250304,50 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 256,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 256,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": [
+              1800,
+              2500,
+              2700
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c02d",
       "model": "AT24C02D",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C01D-AT24C02D-DS20006100A.pdf",
@@ -250078,6 +250383,17 @@
             "writeCompletion": [
               19,
               20
+            ],
+            "acLimits": [
+              10,
+              11
+            ],
+            "addressAndWrite": [
+              17,
+              19,
+              20,
+              21,
+              24
             ]
           },
           "variantScope": "1.7V to 3.6V devices. Package and shipping suffixes follow the device revision D."
@@ -250092,14 +250408,14 @@
         "writeProtection",
         "maxClockHzBySupply",
         "writeCompletion",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution",
-        "selected supply operating point"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 256,
@@ -250196,14 +250512,55 @@
             1,
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "1.7V to 3.6V devices. Package and shipping suffixes follow the device revision D."
+      "documentVariantScope": "1.7V to 3.6V devices. Package and shipping suffixes follow the device revision D.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 256,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 256,
+        "ackPolling": true,
+        "pageWriteBytes": 8,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyRangeMv": [
+              1700,
+              3600
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyRangeMv": [
+              2500,
+              3600
+            ],
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ],
+        "sot23AddressPinBits": 0
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c04",
       "model": "AT24C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C01A-02-04-08-16",
@@ -250212,7 +250569,12 @@
           "version": "0180Z1–SEEPR–5/07",
           "pageCount": 27,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -250221,13 +250583,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 512,
@@ -250270,14 +250632,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "wpHighProtectedBytes": 512,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 512,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c04a",
       "model": "AT24C04A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C02A-AT24C04A-0976Q.pdf",
@@ -250313,6 +250710,15 @@
             "writeCompletion": [
               8,
               9
+            ],
+            "acLimits": [
+              5
+            ],
+            "addressAndWrite": [
+              3,
+              8,
+              9,
+              10
             ]
           },
           "variantScope": "1.8V and 2.7V operating-voltage ordering variants; industrial and extended grades are distinguished by full order code."
@@ -250326,13 +250732,14 @@
         "controlAddress",
         "writeProtection",
         "maxClockHzBySupply",
-        "writeCompletion"
+        "writeCompletion",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 512,
@@ -250427,14 +250834,52 @@
             8,
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "1.8V and 2.7V operating-voltage ordering variants; industrial and extended grades are distinguished by full order code."
+      "documentVariantScope": "1.8V and 2.7V operating-voltage ordering variants; industrial and extended grades are distinguished by full order code.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "wpHighProtectedBytes": 256,
+        "wpHighProtectedStartByte": 256,
+        "sequentialReadBoundaryBytes": 512,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2500,
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c04b",
       "model": "AT24C04B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C04B-08B",
@@ -250443,7 +250888,11 @@
           "version": "5226G–SEEPR–11/09",
           "pageCount": 28,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10
           ]
         }
       ],
@@ -250452,13 +250901,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 512,
@@ -250497,14 +250946,51 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "wpHighProtectedBytes": 512,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 512,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": [
+              1800,
+              2500,
+              2700
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ],
+        "sot23AddressPinBits": 0
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c08",
       "model": "AT24C08",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C01A-02-04-08-16-3256F-Automotive.pdf",
@@ -250541,6 +251027,14 @@
             "writeCompletion": [
               8,
               9
+            ],
+            "acLimits": [
+              5
+            ],
+            "addressAndWrite": [
+              3,
+              8,
+              9
             ]
           },
           "variantScope": "Automotive-temperature variants with 2.7V to 5.5V or 4.5V to 5.5V ordering options."
@@ -250554,13 +251048,14 @@
         "controlAddress",
         "writeProtection",
         "clockConditions",
-        "writeCompletion"
+        "writeCompletion",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1024,
@@ -250646,14 +251141,49 @@
             8,
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "Automotive-temperature variants with 2.7V to 5.5V or 4.5V to 5.5V ordering options."
+      "documentVariantScope": "Automotive-temperature variants with 2.7V to 5.5V or 4.5V to 5.5V ordering options.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 P1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 2,
+        "pinAddressBits": 1,
+        "wpHighProtectedBytes": 0,
+        "wpHighProtectedStartByte": null,
+        "sequentialReadBoundaryBytes": 1024,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 2700,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5,
+            "processLetter": "D"
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c08a",
       "model": "AT24C08A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C01A-02-04-08-16",
@@ -250662,7 +251192,12 @@
           "version": "0180Z1–SEEPR–5/07",
           "pageCount": 27,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -250671,13 +251206,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1024,
@@ -250720,14 +251255,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 P1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 2,
+        "pinAddressBits": 1,
+        "wpHighProtectedBytes": 1024,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 1024,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c08b",
       "model": "AT24C08B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C04B-08B",
@@ -250736,7 +251306,11 @@
           "version": "5226G–SEEPR–11/09",
           "pageCount": 28,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10
           ]
         }
       ],
@@ -250745,13 +251319,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1024,
@@ -250790,14 +251364,51 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 P1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 2,
+        "pinAddressBits": 1,
+        "wpHighProtectedBytes": 1024,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 1024,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": [
+              1800,
+              2500,
+              2700
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ],
+        "sot23AddressPinBits": 0
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c16",
       "model": "AT24C16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C01A-02-04-08-16-3256F-Automotive.pdf",
@@ -250834,6 +251445,14 @@
             "writeCompletion": [
               8,
               9
+            ],
+            "acLimits": [
+              5
+            ],
+            "addressAndWrite": [
+              3,
+              8,
+              9
             ]
           },
           "variantScope": "Automotive-temperature variants with 2.7V to 5.5V or 4.5V to 5.5V ordering options."
@@ -250847,13 +251466,14 @@
         "controlAddress",
         "writeProtection",
         "clockConditions",
-        "writeCompletion"
+        "writeCompletion",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 2048,
@@ -250941,14 +251561,48 @@
             8,
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "Automotive-temperature variants with 2.7V to 5.5V or 4.5V to 5.5V ordering options."
+      "documentVariantScope": "Automotive-temperature variants with 2.7V to 5.5V or 4.5V to 5.5V ordering options.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 P2 P1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 3,
+        "pinAddressBits": 0,
+        "wpHighProtectedBytes": 1024,
+        "wpHighProtectedStartByte": 1024,
+        "sequentialReadBoundaryBytes": 2048,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 2700,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c16a",
       "model": "AT24C16A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C01A-02-04-08-16",
@@ -250957,7 +251611,12 @@
           "version": "0180Z1–SEEPR–5/07",
           "pageCount": 27,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -250966,13 +251625,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 2048,
@@ -251015,14 +251674,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 P2 P1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 3,
+        "pinAddressBits": 0,
+        "wpHighProtectedBytes": 2048,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 2048,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2700,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c16b",
       "model": "AT24C16B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C16B",
@@ -251031,7 +251725,11 @@
           "version": "5175E–SEEPR–3/09",
           "pageCount": 27,
           "pages": [
-            1
+            1,
+            3,
+            5,
+            9,
+            10
           ]
         }
       ],
@@ -251040,13 +251738,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 2048,
@@ -251085,14 +251783,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 P2 P1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 3,
+        "pinAddressBits": 0,
+        "wpHighProtectedBytes": 2048,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 2048,
+        "ackPolling": true,
+        "pageWriteBytes": 16,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2500,
+              5000
+            ],
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c32",
       "model": "AT24C32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C32-64",
@@ -251101,7 +251834,11 @@
           "version": "0336K–SEEPR–7/03",
           "pageCount": 19,
           "pages": [
-            1
+            1,
+            5,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -251110,13 +251847,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 4096,
@@ -251159,14 +251896,54 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 12,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 1024,
+        "wpHighProtectedStartByte": 3072,
+        "sequentialReadBoundaryBytes": 4096,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 20,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 20
+          },
+          {
+            "supplyMv": [
+              2500,
+              2700
+            ],
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c32a",
       "model": "AT24C32A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C32A-AT24C64A-5120D-Automotive.pdf",
@@ -251203,6 +251980,14 @@
             ],
             "writeCompletion": [
               9
+            ],
+            "acLimits": [
+              5
+            ],
+            "addressAndWrite": [
+              9,
+              10,
+              11
             ]
           },
           "variantScope": "Automotive-temperature variants, 2.7V to 5.5V."
@@ -251216,13 +252001,14 @@
         "controlAddress",
         "writeProtection",
         "maxClockHz",
-        "writeCompletion"
+        "writeCompletion",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 4096,
@@ -251298,14 +252084,46 @@
           "pages": [
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "Automotive-temperature variants, 2.7V to 5.5V."
+      "documentVariantScope": "Automotive-temperature variants, 2.7V to 5.5V.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 12,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 4096,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 4096,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyRangeMv": [
+              2700,
+              5500
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c32b",
       "model": "AT24C32B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C32B-3350B.pdf",
@@ -251318,6 +252136,14 @@
             ],
             "supply": [
               1
+            ],
+            "acLimits": [
+              5
+            ],
+            "addressAndWrite": [
+              9,
+              10,
+              11
             ]
           }
         },
@@ -251338,13 +252164,14 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "writeCycleMaxMs",
-        "supplyByOptionMv"
+        "supplyByOptionMv",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "addressing and write protection commands",
-        "voltage option",
-        "host clock and timeout policy"
-      ],
+      "remainingFields": [],
       "candidateModelFacts": {
         "AT24C32-64": {
           "document": "datasheets/atmel-adesto/AT24C32-64.pdf",
@@ -251398,13 +252225,50 @@
             "min": 1800,
             "max": 5500
           }
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 12,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 1024,
+        "wpHighProtectedStartByte": 3072,
+        "sequentialReadBoundaryBytes": 4096,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyRangeMv": [
+              2500,
+              5000
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
       "key": "i2c-eeprom-at24c64",
       "model": "AT24C64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C32-64",
@@ -251413,7 +252277,11 @@
           "version": "0336K–SEEPR–7/03",
           "pageCount": 19,
           "pages": [
-            1
+            1,
+            5,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -251422,13 +252290,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 8192,
@@ -251471,14 +252339,54 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 13,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 2048,
+        "wpHighProtectedStartByte": 6144,
+        "sequentialReadBoundaryBytes": 8192,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 20,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 20
+          },
+          {
+            "supplyMv": [
+              2500,
+              2700
+            ],
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c64a",
       "model": "AT24C64A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/atmel-adesto/AT24C32A-AT24C64A-5120D-Automotive.pdf",
@@ -251515,6 +252423,14 @@
             ],
             "writeCompletion": [
               9
+            ],
+            "acLimits": [
+              5
+            ],
+            "addressAndWrite": [
+              9,
+              10,
+              11
             ]
           },
           "variantScope": "Automotive-temperature variants, 2.7V to 5.5V."
@@ -251528,13 +252444,14 @@
         "controlAddress",
         "writeProtection",
         "maxClockHz",
-        "writeCompletion"
+        "writeCompletion",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "package, temperature grade and operating-voltage order code of the physical device",
-        "host clock and timeout policy",
-        "programming transaction execution"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 8192,
@@ -251610,14 +252527,46 @@
           "pages": [
             9
           ]
-        }
+        },
+        "manufacturer": "ATMEL",
+        "bus": "I2C_EEPROM"
       },
-      "documentVariantScope": "Automotive-temperature variants, 2.7V to 5.5V."
+      "documentVariantScope": "Automotive-temperature variants, 2.7V to 5.5V.",
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 13,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 8192,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 8192,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyRangeMv": [
+              2700,
+              5500
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c64b",
       "model": "AT24C64B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C64B",
@@ -251626,7 +252575,10 @@
           "version": "3350E–SEEPR–9/07",
           "pageCount": 16,
           "pages": [
-            1
+            1,
+            4,
+            8,
+            9
           ]
         }
       ],
@@ -251635,13 +252587,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 8192,
@@ -251684,9 +252636,44 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 13,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 2048,
+        "wpHighProtectedStartByte": 6144,
+        "sequentialReadBoundaryBytes": 8192,
+        "ackPolling": true,
+        "pageWriteBytes": 32,
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyRangeMv": [
+              1800,
+              3600
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24128",
@@ -251901,7 +252888,7 @@
     {
       "key": "i2c-eeprom-at24c256",
       "model": "AT24C256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C128-256",
@@ -251910,7 +252897,11 @@
           "version": "0670T–SEEPR–3/07",
           "pageCount": 23,
           "pages": [
-            1
+            1,
+            5,
+            6,
+            10,
+            11
           ]
         }
       ],
@@ -251919,13 +252910,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 32768,
@@ -251968,9 +252959,66 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ATMEL"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 0 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 15,
+        "bankAddressBits": 0,
+        "pinAddressBits": 2,
+        "wpHighProtectedBytes": 32768,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 32768,
+        "ackPolling": true,
+        "pageWriteBytes": 64,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 20,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 20
+          },
+          {
+            "supplyMv": 2500,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 10
+          }
+        ],
+        "writeCycleMaxMsByProcessLetter": {
+          "B": 5
+        },
+        "extendedTemperature": {
+          "processLetter": "B",
+          "minTemperatureC": -40,
+          "maxTemperatureC": 125,
+          "acLimitsAtSpecifiedSupply": [
+            {
+              "supplyMv": 2700,
+              "maxClockHz": 400000,
+              "writeCycleMaxMs": 5
+            },
+            {
+              "supplyMv": 5000,
+              "maxClockHz": 1000000,
+              "writeCycleMaxMs": 5
+            }
+          ]
         }
       },
-      "protocolFacts": {}
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c256a",
@@ -252045,7 +253093,7 @@
     {
       "key": "i2c-eeprom-at24c256b",
       "model": "AT24C256B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C256B",
@@ -252054,7 +253102,11 @@
           "version": "5279C–SEEPR–3/09",
           "pageCount": 24,
           "pages": [
-            1
+            1,
+            5,
+            9,
+            10,
+            12
           ]
         }
       ],
@@ -252063,13 +253115,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 32768,
@@ -252108,14 +253160,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 15,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 32768,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 32768,
+        "ackPolling": true,
+        "pageWriteBytes": 64,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2500,
+              5000
+            ],
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c512",
       "model": "AT24C512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C512",
@@ -252124,7 +253211,10 @@
           "version": "1116O–SEEPR–1/07",
           "pageCount": 22,
           "pages": [
-            1
+            1,
+            5,
+            9,
+            10
           ]
         }
       ],
@@ -252133,13 +253223,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 65536,
@@ -252182,9 +253272,49 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ATMEL"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 0 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 16,
+        "bankAddressBits": 0,
+        "pinAddressBits": 2,
+        "wpHighProtectedBytes": 65536,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 65536,
+        "ackPolling": true,
+        "pageWriteBytes": 128,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 20,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 20
+          },
+          {
+            "supplyMv": 2700,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 10
+          }
+        ],
+        "writeCycleMaxMsByProcessLetter": {
+          "A": 5
         }
       },
-      "protocolFacts": {}
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c512a",
@@ -252259,7 +253389,7 @@
     {
       "key": "i2c-eeprom-at24c512b",
       "model": "AT24C512B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C512B",
@@ -252268,7 +253398,10 @@
           "version": "5297A–SEEPR–1/08",
           "pageCount": 26,
           "pages": [
-            1
+            1,
+            5,
+            9,
+            10
           ]
         }
       ],
@@ -252277,13 +253410,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 65536,
@@ -252326,14 +253459,49 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 16,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 65536,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 65536,
+        "ackPolling": true,
+        "pageWriteBytes": 128,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2500,
+              5000
+            ],
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c1024",
       "model": "AT24C1024",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C1024",
@@ -252342,7 +253510,12 @@
           "version": "1471O–SEEPR–3/07",
           "pageCount": 19,
           "pages": [
-            1
+            1,
+            5,
+            8,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -252351,13 +253524,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 131072,
@@ -252396,9 +253569,47 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 0 A1 P0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 16,
+        "bankAddressBits": 1,
+        "pinAddressBits": 1,
+        "wpHighProtectedBytes": 131072,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 131072,
+        "ackPolling": true,
+        "pageWriteBytes": 256,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 10,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyRangeMv": [
+              2700,
+              5500
+            ],
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyRangeMv": [
+              4500,
+              5500
+            ],
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 10
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c1024a",
@@ -252473,7 +253684,7 @@
     {
       "key": "i2c-eeprom-at24c1024b",
       "model": "AT24C1024B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C1024B",
@@ -252482,7 +253693,13 @@
           "version": "5194F–SEEPR–1/08",
           "pageCount": 25,
           "pages": [
-            1
+            1,
+            4,
+            5,
+            8,
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -252491,13 +253708,13 @@
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 131072,
@@ -252540,9 +253757,44 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 P0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 16,
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "wpHighProtectedBytes": 131072,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 131072,
+        "ackPolling": true,
+        "pageWriteBytes": 256,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2500,
+              5000
+            ],
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-fm24c01",
@@ -319994,7 +321246,7 @@
     {
       "key": "i2c-eeprom-at24c128",
       "model": "AT24C128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C128-256",
@@ -320003,7 +321255,11 @@
           "version": "0670T–SEEPR–3/07",
           "pageCount": 23,
           "pages": [
-            1
+            1,
+            5,
+            6,
+            10,
+            11
           ]
         }
       ],
@@ -320011,14 +321267,13 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 16384,
@@ -320054,9 +321309,66 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ATMEL"
+      },
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 0 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 14,
+        "bankAddressBits": 0,
+        "pinAddressBits": 2,
+        "wpHighProtectedBytes": 16384,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 16384,
+        "ackPolling": true,
+        "pageWriteBytes": 64,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 20,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 20
+          },
+          {
+            "supplyMv": 2500,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 10
+          }
+        ],
+        "writeCycleMaxMsByProcessLetter": {
+          "B": 5
+        },
+        "extendedTemperature": {
+          "processLetter": "B",
+          "minTemperatureC": -40,
+          "maxTemperatureC": 125,
+          "acLimitsAtSpecifiedSupply": [
+            {
+              "supplyMv": 2700,
+              "maxClockHz": 400000,
+              "writeCycleMaxMs": 5
+            },
+            {
+              "supplyMv": 5000,
+              "maxClockHz": 1000000,
+              "writeCycleMaxMs": 5
+            }
+          ]
         }
       },
-      "protocolFacts": {}
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "i2c-eeprom-at24c128a",
@@ -320131,7 +321443,7 @@
     {
       "key": "i2c-eeprom-at24c128b",
       "model": "AT24C128B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT24C128B",
@@ -320140,7 +321452,11 @@
           "version": "5296A–SEEPR–1/08",
           "pageCount": 23,
           "pages": [
-            1
+            1,
+            5,
+            8,
+            9,
+            10
           ]
         }
       ],
@@ -320148,14 +321464,13 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageOperatingVariantsMv",
-        "bus"
+        "bus",
+        "manufacturer",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "addressing, package/address-pin variants and write timing are not declared in this imported entry and were not audited as a transfer profile",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 16384,
@@ -320187,9 +321502,44 @@
           "pages": [
             1
           ]
-        }
+        },
+        "manufacturer": "ATMEL"
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 14,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "wpHighProtectedBytes": 16384,
+        "wpHighProtectedStartByte": 0,
+        "sequentialReadBoundaryBytes": 16384,
+        "ackPolling": true,
+        "pageWriteBytes": 64,
+        "maxClockHz": 1000000,
+        "writeCycleMaxMs": 5,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": 1800,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 5
+          },
+          {
+            "supplyMv": [
+              2500,
+              5500
+            ],
+            "maxClockHz": 1000000,
+            "writeCycleMaxMs": 5
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      }
     },
     {
       "key": "spi-nor-mx25l8035",
@@ -384887,6 +386237,7 @@
           "pages": [
             1,
             3,
+            4,
             8
           ],
           "model": "AT24C01",
@@ -384910,19 +386261,53 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "controlByteAddressBits",
-        "wordAddressBytes"
+        "wordAddressBytes",
+        "protocolFacts",
+        "voltageOperatingVariantsMv"
       ],
       "remainingFields": [
-        "operation support for the one-byte address frame",
-        "revision-specific electrical characteristics",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "The control byte carries the complete word address. The host profile expects a separate word-address field."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
         "geometry.pageBytes": 4,
         "controlByteAddressBits": 7,
-        "wordAddressBytes": 0
+        "wordAddressBytes": 0,
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 1800,
+            "max": 5500
+          },
+          {
+            "min": 2700,
+            "max": 5500
+          }
+        ]
+      },
+      "protocolFacts": {
+        "controlByteAddressBits": 7,
+        "wordAddressBytes": 0,
+        "addressing": "The first byte contains A6 through A0 followed by R/W.",
+        "pageWriteBytes": 4,
+        "ackPolling": true,
+        "writeCycleMaxMs": 10,
+        "sequentialReadBoundaryBytes": 128,
+        "acLimitsAtSpecifiedSupply": [
+          {
+            "supplyMv": [
+              1800,
+              2500,
+              2700
+            ],
+            "maxClockHz": 100000,
+            "writeCycleMaxMs": 10
+          },
+          {
+            "supplyMv": 5000,
+            "maxClockHz": 400000,
+            "writeCycleMaxMs": 10
+          }
+        ]
       }
     },
     {
