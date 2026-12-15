@@ -396752,33 +396752,71 @@
     {
       "key": "parallel-mx29f001b",
       "model": "MX29F001B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX29F001B-604689.pdf",
           "url": "https://datasheet4u.com/pdf/604689/MX29F001B.pdf",
           "pageCount": 43,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "operatingSupply": [
+              1,
+              13,
+              14,
+              16,
+              17
+            ],
+            "readTiming": [
+              14
+            ],
+            "writeTiming": [
+              16,
+              17
+            ],
+            "performance": [
+              37
+            ],
+            "ordering": [
+              38
+            ],
+            "revisionHistory": [
+              42
             ]
           },
           "version": "PM0515 Rev. 2.5, NOV. 20, 2002",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F001B"
         }
       ],
       "reviewedFields": [
@@ -396786,13 +396824,19 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
-      "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 131072,
@@ -396814,7 +396858,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -396837,40 +396882,264 @@
           "pages": [
             7
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 5000,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
-      "modelObservations": []
+      "modelObservations": [],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 17,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          8192,
+          4096,
+          4096,
+          8192,
+          8192,
+          32768,
+          65536
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "19",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "chip",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "unlockFor5VSystem": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:20"
+          ],
+          "protectPulseMinUs": 10,
+          "unprotectPulseMinMs": 12
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "2.5": {
+            "orderedSuffixes": {
+              "MX29F001B": [
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12"
+              ]
+            },
+            "byGrade": {
+              "55": {
+                "supplyMv": [
+                  4750,
+                  5250
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 20
+              },
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 100,
+            "byteProgramMaxUs": 210,
+            "chipEraseMaxMs": 24000,
+            "sectorEraseMaxMs": 8000,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 4500
+            }
+          }
+        },
+        "orderingNote": "Page 38 explicitly directs substitution of B for T in the example order codes."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "C20019",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "parallel-mx29f001t",
       "model": "MX29F001T",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX29F001T-604690.pdf",
           "url": "https://datasheet4u.com/pdf/604690/MX29F001T.pdf",
           "pageCount": 43,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "operatingSupply": [
+              1,
+              13,
+              14,
+              16,
+              17
+            ],
+            "readTiming": [
+              14
+            ],
+            "writeTiming": [
+              16,
+              17
+            ],
+            "performance": [
+              37
+            ],
+            "ordering": [
+              38
+            ],
+            "revisionHistory": [
+              42
             ]
           },
           "version": "PM0515 Rev. 2.5, NOV. 20, 2002",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F001T"
         }
       ],
       "reviewedFields": [
@@ -396878,13 +397147,19 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
-      "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 131072,
@@ -396906,7 +397181,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -396929,9 +397205,195 @@
           "pages": [
             7
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 5000,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
-      "modelObservations": []
+      "modelObservations": [],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 17,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          65536,
+          32768,
+          8192,
+          8192,
+          4096,
+          4096,
+          8192
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "18",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "chip",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "unlockFor5VSystem": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:20"
+          ],
+          "protectPulseMinUs": 10,
+          "unprotectPulseMinMs": 12
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "2.5": {
+            "orderedSuffixes": {
+              "MX29F001T": [
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12"
+              ]
+            },
+            "byGrade": {
+              "55": {
+                "supplyMv": [
+                  4750,
+                  5250
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 20
+              },
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 100,
+            "byteProgramMaxUs": 210,
+            "chipEraseMaxMs": 24000,
+            "sectorEraseMaxMs": 8000,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 4500
+            }
+          }
+        },
+        "orderingNote": "Page 38 explicitly directs substitution of B for T in the example order codes."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "C20018",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "parallel-mx29f002-n-b",
@@ -396943,52 +397405,136 @@
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-17/DSA-326942.pdf?h=852115b5374d977a64dae773a70aa87e%3A550ea76a993527884ace19c3d3d423c1acfbc73210357d27d2370220641cf16f5275d0a20e6360d9d3829e1d%3Add034ea4bc672d349d88a2dc25786d7f",
           "pageCount": 49,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "operatingSupply": [
+              1,
+              17,
+              20
+            ],
+            "readTiming": [
+              18
+            ],
+            "writeTiming": [
+              20,
+              21
+            ],
+            "performance": [
+              44
+            ],
+            "ordering": [
+              41,
+              42,
+              43
+            ],
+            "revisionHistory": [
+              48
             ]
           },
           "version": "PM0547 Rev. 1.1, JUN. 14, 2001",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F002(N)B"
         },
         {
           "path": "datasheets/macronix/MX29F002NBPC-12-archive49.pdf",
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-17/DSA-326942.pdf?h=0b878840b4bb3d1cbcaab9f61545158e%3A559766b42ce3d889be03e54ab97c17a57baf05bebbb61e42692b09c802011d834b5122fe4c289dcfa2b24c1ccd%3Aff21c292fed9e79e2fa6520c6c9ef2f7",
           "pageCount": 49,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "operatingSupply": [
+              1,
+              17,
+              20
+            ],
+            "readTiming": [
+              18
+            ],
+            "writeTiming": [
+              20,
+              21
+            ],
+            "performance": [
+              44
+            ],
+            "ordering": [
+              41,
+              42,
+              43
+            ],
+            "revisionHistory": [
+              48
             ]
           },
           "version": "PM0547 Rev. 1.1, JUN. 14, 2001",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F002(N)B"
         }
       ],
       "reviewedFields": [
@@ -396996,12 +397542,20 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
       "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
+        "Check the initial I in the industrial 70 ns rows on pp. 42–43: IMX29F002BPI-70, IMX29F002BTI-70. The exact strings were retained separately and not normalized to MX order codes."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -397024,7 +397578,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -397047,7 +397602,23 @@
           "pages": [
             7
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 5000,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
       "modelObservations": [],
       "modelVariantFacts": [
@@ -397079,7 +397650,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "General range only; the 55 ns grade requires 4.75–5.25 V in Rev. 1.1."
             },
             "idMatch": {
               "value": [
@@ -397102,12 +397674,36 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": true,
+            "programUnitBytes": 1,
+            "protectionScope": "sector",
+            "orderingByRevision": {
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-90",
+                "PI-12",
+                "TI-90",
+                "TI-12",
+                "QI-70",
+                "QI-90",
+                "QI-12"
+              ]
             }
           },
           "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
+            "Check the initial I in the industrial 70 ns rows on pp. 42–43: IMX29F002BPI-70, IMX29F002BTI-70. The exact strings were retained separately and not normalized to MX order codes."
           ],
           "observations": []
         },
@@ -397139,7 +397735,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "General range only; the 55 ns grade requires 4.75–5.25 V in Rev. 1.1."
             },
             "idMatch": {
               "value": [
@@ -397162,18 +397759,249 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": false,
+            "programUnitBytes": 1,
+            "protectionScope": "sector",
+            "orderingByRevision": {
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-70",
+                "PI-90",
+                "PI-12",
+                "TI-70",
+                "TI-90",
+                "TI-12",
+                "QI-70",
+                "QI-90",
+                "QI-12"
+              ]
             }
           },
-          "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
-          ],
+          "unverifiedFields": [],
           "observations": [
             "N option has NC in place of RESET; family header and pin configuration cover this option (PDF pages 1-2)."
           ]
         }
-      ]
+      ],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          16384,
+          8192,
+          8192,
+          32768,
+          65536,
+          65536,
+          65536
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "34",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "sector",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "unlockFor5VSystem": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:20"
+          ],
+          "protectPulseMinUs": 10,
+          "unprotectPulseMinMs": 12
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "1.1": {
+            "orderedSuffixes": {
+              "MX29F002B": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-90",
+                "PI-12",
+                "TI-90",
+                "TI-12",
+                "QI-70",
+                "QI-90",
+                "QI-12"
+              ],
+              "MX29F002NB": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-70",
+                "PI-90",
+                "PI-12",
+                "TI-70",
+                "TI-90",
+                "TI-12",
+                "QI-70",
+                "QI-90",
+                "QI-12"
+              ]
+            },
+            "byGrade": {
+              "55": {
+                "supplyMv": [
+                  4750,
+                  5250
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 25,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 20
+              },
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 100,
+            "byteProgramMaxUs": 210,
+            "chipEraseMaxMs": 24000,
+            "sectorEraseMaxMs": 8000,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 4500
+            },
+            "printedWithExtraPrefix": [
+              "IMX29F002BPI-70",
+              "IMX29F002BTI-70"
+            ]
+          }
+        },
+        "resetPinByModel": {
+          "MX29F002B": true,
+          "MX29F002NB": false
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "C20034",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "parallel-mx29f002-n-t",
@@ -397185,52 +398013,136 @@
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-17/DSA-326942.pdf?h=6e095c69655240c09afb3ec9acf1e9e2%3A289f1b85b6b72daee91da89ff772c78a80f193f0328690a94eef4171a2c85e2a9ec2e35cef8edbee210000c0%3Afe01cd6d46964c39cb6f4790b64980b5",
           "pageCount": 49,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "operatingSupply": [
+              1,
+              17,
+              20
+            ],
+            "readTiming": [
+              18
+            ],
+            "writeTiming": [
+              20,
+              21
+            ],
+            "performance": [
+              44
+            ],
+            "ordering": [
+              41,
+              42,
+              43
+            ],
+            "revisionHistory": [
+              48
             ]
           },
           "version": "PM0547 Rev. 1.1, JUN. 14, 2001",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F002(N)T"
         },
         {
           "path": "datasheets/macronix/MX29F002NTPC-12-archive49.pdf",
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-17/DSA-326942.pdf?h=0c83628fafa0d7e981849ae0ff8b10d3%3A372fc6ce971fd29f40104f1558ecb24e124682bb91d0b2926bf45b45f5e3dc1363544fc1762bbbbe4e6053697b%3A962d32aba18c281a8b9e1fb48471374a",
           "pageCount": 49,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "operatingSupply": [
+              1,
+              17,
+              20
+            ],
+            "readTiming": [
+              18
+            ],
+            "writeTiming": [
+              20,
+              21
+            ],
+            "performance": [
+              44
+            ],
+            "ordering": [
+              41,
+              42,
+              43
+            ],
+            "revisionHistory": [
+              48
             ]
           },
           "version": "PM0547 Rev. 1.1, JUN. 14, 2001",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F002(N)T"
         }
       ],
       "reviewedFields": [
@@ -397238,12 +398150,20 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
       "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
+        "Check the initial I in the industrial 70 ns rows on p. 42: IMX29F002TQI-70. The exact strings were retained separately and not normalized to MX order codes."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -397266,7 +398186,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -397289,7 +398210,23 @@
           "pages": [
             7
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 5000,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
       "modelObservations": [],
       "modelVariantFacts": [
@@ -397321,7 +398258,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "General range only; the 55 ns grade requires 4.75–5.25 V in Rev. 1.1."
             },
             "idMatch": {
               "value": [
@@ -397344,12 +398282,37 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": true,
+            "programUnitBytes": 1,
+            "protectionScope": "sector",
+            "orderingByRevision": {
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-70",
+                "PI-90",
+                "PI-12",
+                "TI-70",
+                "TI-90",
+                "TI-12",
+                "QI-90",
+                "QI-12"
+              ]
             }
           },
           "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
+            "Check the initial I in the industrial 70 ns rows on p. 42: IMX29F002TQI-70. The exact strings were retained separately and not normalized to MX order codes."
           ],
           "observations": []
         },
@@ -397381,7 +398344,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "General range only; the 55 ns grade requires 4.75–5.25 V in Rev. 1.1."
             },
             "idMatch": {
               "value": [
@@ -397404,18 +398368,249 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": false,
+            "programUnitBytes": 1,
+            "protectionScope": "sector",
+            "orderingByRevision": {
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-70",
+                "PI-90",
+                "PI-12",
+                "TI-70",
+                "TI-90",
+                "TI-12",
+                "QI-70",
+                "QI-90",
+                "QI-12"
+              ]
             }
           },
-          "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
-          ],
+          "unverifiedFields": [],
           "observations": [
             "N option has NC in place of RESET; family header and pin configuration cover this option (PDF pages 1-2)."
           ]
         }
-      ]
+      ],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          65536,
+          65536,
+          65536,
+          32768,
+          8192,
+          8192,
+          16384
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "B0",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "sector",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "unlockFor5VSystem": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:20"
+          ],
+          "protectPulseMinUs": 10,
+          "unprotectPulseMinMs": 12
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "1.1": {
+            "orderedSuffixes": {
+              "MX29F002T": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-70",
+                "PI-90",
+                "PI-12",
+                "TI-70",
+                "TI-90",
+                "TI-12",
+                "QI-90",
+                "QI-12"
+              ],
+              "MX29F002NT": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "PI-70",
+                "PI-90",
+                "PI-12",
+                "TI-70",
+                "TI-90",
+                "TI-12",
+                "QI-70",
+                "QI-90",
+                "QI-12"
+              ]
+            },
+            "byGrade": {
+              "55": {
+                "supplyMv": [
+                  4750,
+                  5250
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 25,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 20
+              },
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 100,
+            "byteProgramMaxUs": 210,
+            "chipEraseMaxMs": 24000,
+            "sectorEraseMaxMs": 8000,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 4500
+            },
+            "printedWithExtraPrefix": [
+              "IMX29F002TQI-70"
+            ]
+          }
+        },
+        "resetPinByModel": {
+          "MX29F002T": true,
+          "MX29F002NT": false
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "C200B0",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "parallel-mx29f022-n-b",
@@ -397427,52 +398622,125 @@
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-2/DSA-31416.pdf?h=c92c17aab555a6a0e0de9a770293d7a1%3A89bdc8af8ce9867a566261cec192a4412243c56d3230ee38c817d58a473ac18e6eac218cfb6fda%3A8d38822a916d89c046a43ac70464a301",
           "pageCount": 39,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "protection": [
+              11,
+              12,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "operatingSupply": [
+              1,
+              13,
+              14,
+              16
+            ],
+            "readTiming": [
+              14
+            ],
+            "writeTiming": [
+              16
+            ],
+            "performance": [
+              1,
+              16
+            ],
+            "ordering": [
+              34
             ]
           },
           "version": "P/N:PM0556 Rev. 0.6, DEC. 09, 1998",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F022B"
         },
         {
           "path": "datasheets/macronix/MX29F022NBPC-12-archive46.pdf",
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-17/DSA-327008.pdf?h=737f4820815b1dd7ee838f51e307f792%3A3ff9f165a514bf7e43e5f2d5103d275398f89279e1270afbb8222d1a99b02aa42169512bf01a580e77f395825a%3A32a126d070ec4e40af0d0b678e22313e",
           "pageCount": 46,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "operatingSupply": [
+              1,
+              17,
+              18,
+              21
+            ],
+            "readTiming": [
+              18
+            ],
+            "writeTiming": [
+              21
+            ],
+            "performance": [
+              41
+            ],
+            "ordering": [
+              39,
+              40
+            ],
+            "revisionHistory": [
+              45
             ]
           },
           "version": "P/N:PM0556 Rev. 1.1, JUN. 14, 2001",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F022(N)B"
         }
       ],
       "reviewedFields": [
@@ -397480,12 +398748,20 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
       "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
+        "PM0556 Rev. 1.1 p. 16 names 29F002T/B rather than 29F022T/B in its hardware RESET timing caption. No RESET timing is inferred for the standard part. The N option uses NC (p. 2)."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -397508,7 +398784,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -397531,7 +398808,23 @@
           "pages": [
             7
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 5000,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
       "modelObservations": [],
       "modelVariantFacts": [
@@ -397563,7 +398856,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "Rev. 0.6 has only -70, -90 and -12. Rev. 1.1 adds -55 with 4.75–5.25 V limits."
             },
             "idMatch": {
               "value": [
@@ -397586,12 +398880,39 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": true,
+            "programUnitBytes": 1,
+            "protectionScope": "chip",
+            "orderingByRevision": {
+              "0.6": [
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ],
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
             }
           },
           "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
+            "PM0556 Rev. 1.1 p. 16 names 29F002T/B rather than 29F022T/B in its hardware RESET timing caption. No RESET timing is inferred for the standard part. The N option uses NC (p. 2)."
           ],
           "observations": []
         },
@@ -397623,7 +398944,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "General range only; the 55 ns grade requires 4.75–5.25 V in Rev. 1.1."
             },
             "idMatch": {
               "value": [
@@ -397646,18 +398968,279 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": false,
+            "programUnitBytes": 1,
+            "protectionScope": "chip",
+            "orderingByRevision": {
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
             }
           },
-          "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
-          ],
+          "unverifiedFields": [],
           "observations": [
             "N option has NC in place of RESET; family header and pin configuration cover this option (PDF pages 1-2)."
           ]
         }
-      ]
+      ],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          16384,
+          8192,
+          8192,
+          32768,
+          65536,
+          65536,
+          65536
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "37",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "chip",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "unlockFor5VSystem": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:20"
+          ],
+          "protectPulseMinUs": 10,
+          "unprotectPulseMinMs": 12
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "0.6": {
+            "orderedSuffixes": {
+              "MX29F022B": [
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
+            },
+            "byGrade": {
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 35,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30000,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 80,
+            "chipEraseTypicalMs": 2000,
+            "scope": "Advanced information for non-N parts only. Page 1 gives 7 us typical, not a program limit. Do not apply this edition to the N option."
+          },
+          "1.1": {
+            "orderedSuffixes": {
+              "MX29F022B": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ],
+              "MX29F022NB": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
+            },
+            "byGrade": {
+              "55": {
+                "supplyMv": [
+                  4750,
+                  5250
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 25,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 20
+              },
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 100,
+            "byteProgramMaxUs": 210,
+            "chipEraseMaxMs": 24000,
+            "sectorEraseMaxMs": 8000,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 4500
+            }
+          }
+        },
+        "resetPinByModel": {
+          "MX29F022B": true,
+          "MX29F022NB": false
+        },
+        "revisionNote": "PM0556 Rev. 1.1 p. 45 records the correction from 30 ms to 30 us between erase addresses and from 80 us to 100 us for tBAL. These are different quantities. Rev. 0.6 does not list N packages."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "C20037",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "parallel-mx29f022-n-t",
@@ -397669,52 +399252,125 @@
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-2/DSA-31413.pdf?h=5890457114cf01942a2e41a179145c4b%3A224d36bad83fd034e5e7f77cac25ff9bc4b143f090d50460b3aae9a5293e88da45a3150a94f41f%3A5636c5acf0e5636e1dbe4d00fa867aac",
           "pageCount": 39,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "protection": [
+              11,
+              12,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "operatingSupply": [
+              1,
+              13,
+              14,
+              16
+            ],
+            "readTiming": [
+              14
+            ],
+            "writeTiming": [
+              16
+            ],
+            "performance": [
+              1,
+              16
+            ],
+            "ordering": [
+              34
             ]
           },
           "version": "P/N:PM0556 Rev. 0.6, DEC. 09, 1998",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F022T"
         },
         {
           "path": "datasheets/macronix/MX29F022NTPC-12-archive46.pdf",
           "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-17/DSA-327008.pdf?h=387a6cd7a9015526b446db90f40c0e58%3Ad66a46357671bc42ae99ea2c08461b139328aa1462b48b7a5d7668317e5722455cd1e389f76fa73a7dd725df22%3A8ce234a4046940d818bd755f58eb6671",
           "pageCount": 46,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "operatingSupply": [
+              1,
+              17,
+              18,
+              21
+            ],
+            "readTiming": [
+              18
+            ],
+            "writeTiming": [
+              21
+            ],
+            "performance": [
+              41
+            ],
+            "ordering": [
+              39,
+              40
+            ],
+            "revisionHistory": [
+              45
             ]
           },
           "version": "P/N:PM0556 Rev. 1.1, JUN. 14, 2001",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F022(N)T"
         }
       ],
       "reviewedFields": [
@@ -397722,12 +399378,20 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
       "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
+        "PM0556 Rev. 1.1 p. 16 names 29F002T/B rather than 29F022T/B in its hardware RESET timing caption. No RESET timing is inferred for the standard part. The N option uses NC (p. 2)."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -397750,7 +399414,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -397773,7 +399438,23 @@
           "pages": [
             7
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          },
+          {
+            "min": 4750,
+            "max": 5250
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 5000,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
       "modelObservations": [],
       "modelVariantFacts": [
@@ -397805,7 +399486,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "Rev. 0.6 has only -70, -90 and -12. Rev. 1.1 adds -55 with 4.75–5.25 V limits."
             },
             "idMatch": {
               "value": [
@@ -397828,12 +399510,40 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": true,
+            "programUnitBytes": 1,
+            "protectionScope": "chip",
+            "orderingByRevision": {
+              "0.6": [
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ],
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
             }
           },
           "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
+            "PM0556 Rev. 1.1 p. 16 names 29F002T/B rather than 29F022T/B in its hardware RESET timing caption. No RESET timing is inferred for the standard part. The N option uses NC (p. 2)."
           ],
           "observations": []
         },
@@ -397865,7 +399575,8 @@
               },
               "pages": [
                 1
-              ]
+              ],
+              "assessment": "General range only; the 55 ns grade requires 4.75–5.25 V in Rev. 1.1."
             },
             "idMatch": {
               "value": [
@@ -397888,49 +399599,348 @@
               "pages": [
                 7
               ]
+            },
+            "resetPin": false,
+            "programUnitBytes": 1,
+            "protectionScope": "chip",
+            "orderingByRevision": {
+              "1.1": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
             }
           },
-          "unverifiedFields": [
-            "parallel execution and timing",
-            "sector protection operations",
-            "clockHz host policy"
-          ],
+          "unverifiedFields": [],
           "observations": [
             "N option has NC in place of RESET; family header and pin configuration cover this option (PDF pages 1-2)."
           ]
         }
-      ]
+      ],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 18,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          65536,
+          65536,
+          65536,
+          32768,
+          8192,
+          8192,
+          16384
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "36",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "chip",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "unlockFor5VSystem": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:20"
+          ],
+          "protectPulseMinUs": 10,
+          "unprotectPulseMinMs": 12
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "0.6": {
+            "orderedSuffixes": {
+              "MX29F022T": [
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
+            },
+            "byGrade": {
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 35,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30000,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 80,
+            "chipEraseTypicalMs": 2000,
+            "scope": "Advanced information for non-N parts only. Page 1 gives 7 us typical, not a program limit. Do not apply this edition to the N option."
+          },
+          "1.1": {
+            "orderedSuffixes": {
+              "MX29F022T": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ],
+              "MX29F022NT": [
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12"
+              ]
+            },
+            "byGrade": {
+              "55": {
+                "supplyMv": [
+                  4750,
+                  5250
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 25,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 20
+              },
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 100,
+            "byteProgramMaxUs": 210,
+            "chipEraseMaxMs": 24000,
+            "sectorEraseMaxMs": 8000,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 4500
+            }
+          }
+        },
+        "resetPinByModel": {
+          "MX29F022T": true,
+          "MX29F022NT": false
+        },
+        "revisionNote": "PM0556 Rev. 1.1 p. 45 records the correction from 30 ms to 30 us between erase addresses and from 80 us to 100 us for tBAL. These are different quantities. Rev. 0.6 does not list N packages."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "C20036",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "parallel-mx29f040",
       "model": "MX29F040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX29F040-505406.pdf",
           "url": "https://datasheet4u.com/pdf/505406/MX29F040.pdf",
           "pageCount": 39,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               7
             ],
-            "readId": [
+            "commands": [
+              5,
+              6,
               7
+            ],
+            "operation": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "protection": [
+              12,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "operatingSupply": [
+              1,
+              13,
+              15
+            ],
+            "readTiming": [
+              13
+            ],
+            "writeTiming": [
+              15
+            ],
+            "performance": [
+              34
+            ],
+            "ordering": [
+              33
+            ],
+            "revisionHistory": [
+              38
             ]
           },
           "version": "P/N:PM0538 Rev. 1.6, AUG. 08, 2001",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29F040"
         }
       ],
       "reviewedFields": [
@@ -397938,13 +399948,19 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
-      "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
@@ -397966,7 +399982,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -397989,9 +400006,192 @@
           "pages": [
             7
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 4500,
+            "max": 5500
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 4500,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
-      "modelObservations": []
+      "modelObservations": [],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 19,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "A4",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "sector",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "unlockFor5VSystem": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:20"
+          ],
+          "protectPulseMinUs": 10,
+          "unprotectPulseMinMs": 12
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "1.6": {
+            "orderedSuffixes": {
+              "MX29F040": [
+                "QC-55",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "TC-55",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "PC-55",
+                "PC-70",
+                "PC-90",
+                "PC-12"
+              ]
+            },
+            "byGrade": {
+              "55": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "70": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 30
+              },
+              "90": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 40,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 45,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  4500,
+                  5500
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 50,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 50,
+                "writeHighMinNs": 20,
+                "addressHoldMinNs": 50,
+                "dataSetupMinNs": 50
+              }
+            },
+            "nextEraseAddressWithinUs": 30,
+            "byteProgramTypicalUs": 7,
+            "tBalMinUs": 100,
+            "byteProgramMaxUs": 210,
+            "chipEraseMaxMs": 32000,
+            "sectorEraseMaxMs": 10400,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 4500
+            }
+          }
+        },
+        "orderingNote": "The 55 ns grade also uses 5 V ±10% in the AC table. No 5% restriction is imported from other families."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "C200A4",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "parallel-mx29gl128f",
@@ -401097,33 +403297,69 @@
     {
       "key": "parallel-mx29lv040",
       "model": "MX29LV040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/macronix/MX29LV040-534450.pdf",
           "url": "https://datasheet4u.com/pdf/534450/MX29LV040.pdf",
           "pageCount": 48,
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              2
             ],
-            "geometry.pageBytes": [
-              1
-            ],
-            "voltageOperatingRangeMv": [
-              1
-            ],
-            "idMatch": [
+            "identification": [
               5
             ],
-            "readId": [
-              5
+            "commands": [
+              5,
+              6,
+              7
+            ],
+            "operation": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "protection": [
+              15,
+              16,
+              33,
+              34,
+              35,
+              36
+            ],
+            "operatingSupply": [
+              1,
+              18,
+              19,
+              22
+            ],
+            "readTiming": [
+              19
+            ],
+            "writeTiming": [
+              22
+            ],
+            "performance": [
+              43
+            ],
+            "ordering": [
+              44
+            ],
+            "revisionHistory": [
+              47
             ]
           },
           "version": "P/N:PM0722 Rev. 1.3, DEC. 20, 2004",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International",
+          "model": "MX29LV040"
         }
       ],
       "reviewedFields": [
@@ -401131,13 +403367,19 @@
         "geometry.pageBytes",
         "voltageOperatingRangeMv",
         "idMatch",
-        "readId"
+        "readId",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageOperatingVariantsMv",
+        "voltageMv.selected",
+        "sectorMap",
+        "protection",
+        "timing",
+        "ordering"
       ],
-      "remainingFields": [
-        "parallel execution and timing",
-        "sector protection operations",
-        "clockHz host policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
@@ -401159,7 +403401,8 @@
           },
           "pages": [
             1
-          ]
+          ],
+          "assessment": "General operating range. See the separate AC limits per speed code."
         },
         "idMatch": {
           "value": [
@@ -401182,9 +403425,201 @@
           "pages": [
             5
           ]
-        }
+        },
+        "voltageOperatingVariantsMv": [
+          {
+            "min": 2700,
+            "max": 3600
+          },
+          {
+            "min": 3135,
+            "max": 3465
+          }
+        ],
+        "voltageMv.selected": {
+          "value": 3300,
+          "validForAllListedGrades": true
+        },
+        "manufacturer": "Macronix",
+        "bus": "PARALLEL"
       },
-      "modelObservations": []
+      "modelObservations": [],
+      "protocolFacts": {
+        "interface": "asynchronous parallel x8",
+        "addressBits": 19,
+        "programUnitBytes": 1,
+        "sectorBytesLowToHigh": [
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "readId": {
+          "manufacturer": "C2",
+          "device": "4F",
+          "manufacturerAddress": "00",
+          "deviceAddress": "01",
+          "catalogPadding": "00"
+        },
+        "commands": {
+          "reset": "any:F0",
+          "autoSelect": [
+            "555:AA",
+            "2AA:55",
+            "555:90"
+          ],
+          "program": [
+            "555:AA",
+            "2AA:55",
+            "555:A0",
+            "address:data"
+          ],
+          "chipErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "555:10"
+          ],
+          "sectorErase": [
+            "555:AA",
+            "2AA:55",
+            "555:80",
+            "555:AA",
+            "2AA:55",
+            "sector:30"
+          ],
+          "eraseSuspend": "B0",
+          "eraseResume": "30"
+        },
+        "protection": {
+          "scope": "sector",
+          "unprotectScope": "chip",
+          "verifyOffset": "02",
+          "protected": "01",
+          "unprotected": "00",
+          "method": "hardware sector protection; verify with automatic select"
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6
+        },
+        "revisionDetails": {
+          "1.3": {
+            "orderedSuffixes": {
+              "MX29LV040": [
+                "TC-55R",
+                "TC-70",
+                "TC-90",
+                "TC-12",
+                "QC-55R",
+                "QC-70",
+                "QC-90",
+                "QC-12",
+                "TI-70",
+                "TI-90",
+                "TI-12",
+                "QI-70",
+                "QI-90",
+                "QI-12",
+                "TC-70G",
+                "TC-90G",
+                "TC-12G",
+                "QC-70G",
+                "QC-90G",
+                "QC-12G",
+                "TI-70G",
+                "TI-90G",
+                "TI-12G",
+                "QI-70G",
+                "QI-90G",
+                "QI-12G"
+              ]
+            },
+            "byGrade": {
+              "55R": {
+                "supplyMv": [
+                  3135,
+                  3465
+                ],
+                "accessMaxNs": 55,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 55,
+                "writeLowMinNs": 35,
+                "writeHighMinNs": 30,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 35
+              },
+              "70": {
+                "supplyMv": [
+                  2700,
+                  3600
+                ],
+                "accessMaxNs": 70,
+                "oeMaxNs": 30,
+                "commandCycleMinNs": 70,
+                "writeLowMinNs": 35,
+                "writeHighMinNs": 30,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 35
+              },
+              "90": {
+                "supplyMv": [
+                  2700,
+                  3600
+                ],
+                "accessMaxNs": 90,
+                "oeMaxNs": 35,
+                "commandCycleMinNs": 90,
+                "writeLowMinNs": 35,
+                "writeHighMinNs": 30,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              },
+              "12": {
+                "supplyMv": [
+                  2700,
+                  3600
+                ],
+                "accessMaxNs": 120,
+                "oeMaxNs": 35,
+                "commandCycleMinNs": 120,
+                "writeLowMinNs": 35,
+                "writeHighMinNs": 30,
+                "addressHoldMinNs": 45,
+                "dataSetupMinNs": 45
+              }
+            },
+            "nextEraseAddressWithinUs": 50,
+            "byteProgramTypicalUs": 9,
+            "tBalMaxUs": 50,
+            "byteProgramMaxUs": 300,
+            "chipEraseMaxMs": 32000,
+            "sectorEraseMaxMs": 15000,
+            "maximaMeasuredAt": {
+              "temperatureC": 25,
+              "supplyMv": 2700
+            }
+          }
+        },
+        "orderingNote": "The 55R AC rows on pp. 19 and 22 specify 0–70 °C and 3.3 V ±5%. The 70/90/120 ns options use 2.7–3.6 V."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "C2004F",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "clockHz=0: asynchronous bus. The catalog selects neither a synchronous clock nor operation timeouts."
     },
     {
       "key": "spi-nor-mx66l51235f-mx25l51245g",
