@@ -391701,90 +391701,663 @@
         "geometry",
         "voltage",
         "status registers and commands"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.electronicsdatasheets.com/parts/chingis-technology-corporation/PM25LQ016",
+          "result": "Part listing only, no original specification or identification table."
+        },
+        {
+          "url": "https://www.datasheetarchive.com/?q=pm25lq016",
+          "result": "Results are LQ020/040 and LQ080, not the 16 Mbit model."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=Pm25LQ016",
+          "result": "No exact Chingis manual found."
+        }
       ]
     },
     {
       "key": "spi-nor-pm25lq020",
       "model": "Pm25LQ020",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "Pm25LQ020B",
-          "path": "datasheets/pmc/Pm25LQ020B-1328294.pdf",
-          "url": "https://datasheet4u.com/pdf/1328294/Pm25LQ020B.pdf",
-          "version": "ISSI Rev. B, April 16, 2015",
-          "pageCount": 62,
-          "pages": [
+          "model": "Pm25LQ020",
+          "path": "datasheets/pmc/Pm25LQ020-040-Rev0.3.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/0c8b000679ba7ff3?term=pm25lq020",
+          "pages": {
+            "orderingAndGeometry": [
+              1,
+              2,
+              8
+            ],
+            "status": [
+              9,
+              10,
+              17,
+              18
+            ],
+            "commands": [
+              11,
+              12
+            ],
+            "identification": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "read": [
+              19,
+              20,
+              21
+            ],
+            "programErase": [
+              28,
+              29,
+              30,
+              31
+            ],
+            "voltageAndAc": [
+              37,
+              38,
+              42
+            ]
+          },
+          "pageCount": 54,
+          "version": "Chingis DRAFT February 2012 Rev.0.3 (p. 54 dates 0.3 to June 2012)",
+          "versionPages": [
             1,
-            2
-          ],
-          "identityScope": "B-suffix family datasheet, not an exact unsuffixed LQ target."
+            54
+          ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "physicalModel",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "identificationByteOrder9F",
+        "voltageMv.selectedValid",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+        "The ordering table names Pm25LQ020, but p. 13 identifies Pm25LQ020C. Page 14 specifies three bytes, not the catalog value 7F9D0042. Need a manufacturer cross-reference or corrected identification table before changing idMatch.",
+        "The QE bit is R/W in Table 8, but the WRSR text on p. 18 only enumerates SRWD and BP3:0.",
+        "Table 9 for 2 Mbit references blocks 6 and 7, outside the four-block map on p. 8."
+      ],
+      "verifiedValues": {
+        "physicalModel": "Pm25LQ020",
+        "voltageOperatingRangeMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          }
+        ],
+        "statusBitAccess": "WIP and WEL read-only via SR. BP3:0, QE, SRWD nonvolatile. QE changes WP#/HOLD# pin functions; no host status writes.",
+        "identificationByteOrder9F": [
+          "manufacturer1",
+          "device1",
+          "device2"
+        ],
+        "voltageMv.selectedValid": true,
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "candidateModelFacts": {
+        "Pm25LQ020C": {
+          "document": "datasheets/pmc/Pm25LQ020-040-Rev0.3.pdf",
+          "facts": {
+            "pages": [
+              13,
+              14
+            ],
+            "manufacturer1": "9D",
+            "manufacturer2": "7F",
+            "device1": "11",
+            "device2": "42",
+            "inferred9F": "9D1142"
+          }
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "dualOutputRead": "3B",
+        "fastAndDualDummyCycles": 8,
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7",
+          "20"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "blockBytes": 65536,
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "readStatus": "05",
+        "writeStatus": "01",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "securityArea": {
+          "bytes": 256,
+          "read": "4B",
+          "program": "B1"
+        },
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 104000000,
+        "maxQuadOutputHz": 100000000,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 700,
+          "sectorErase": 150000,
+          "blockErase": 1000000,
+          "chipErase": 1300000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2300,
+        "idMatch": [
+          {
+            "value": "7F9D0042",
+            "mask": "FFFFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-pm25lq040",
       "model": "Pm25LQ040",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "Pm25LQ040B",
-          "path": "datasheets/pmc/Pm25LQ040B-1328295.pdf",
-          "url": "https://datasheet4u.com/pdf/1328295/Pm25LQ040B.pdf",
-          "version": "ISSI Rev. B, April 16, 2015",
-          "pageCount": 62,
-          "pages": [
+          "model": "Pm25LQ040",
+          "path": "datasheets/pmc/Pm25LQ020-040-Rev0.3.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/0c8b000679ba7ff3?term=pm25lq020",
+          "pages": {
+            "orderingAndGeometry": [
+              1,
+              2,
+              8
+            ],
+            "status": [
+              9,
+              10,
+              17,
+              18
+            ],
+            "commands": [
+              11,
+              12
+            ],
+            "identification": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "read": [
+              19,
+              20,
+              21
+            ],
+            "programErase": [
+              28,
+              29,
+              30,
+              31
+            ],
+            "voltageAndAc": [
+              37,
+              38,
+              42
+            ]
+          },
+          "pageCount": 54,
+          "version": "Chingis DRAFT February 2012 Rev.0.3 (p. 54 dates 0.3 to June 2012)",
+          "versionPages": [
             1,
-            2
-          ],
-          "identityScope": "B-suffix family datasheet, not an exact unsuffixed LQ target."
+            54
+          ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "physicalModel",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "identificationByteOrder9F",
+        "voltageMv.selectedValid",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+        "The ordering table names Pm25LQ040, but p. 13 identifies Pm25LQ040C. Page 14 specifies three bytes, not the catalog value 7F9D0043. Need a manufacturer cross-reference or corrected identification table before changing idMatch.",
+        "The QE bit is R/W in Table 8, but the WRSR text on p. 18 only enumerates SRWD and BP3:0."
+      ],
+      "verifiedValues": {
+        "physicalModel": "Pm25LQ040",
+        "voltageOperatingRangeMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          }
+        ],
+        "statusBitAccess": "WIP and WEL read-only via SR. BP3:0, QE, SRWD nonvolatile. QE changes WP#/HOLD# pin functions; no host status writes.",
+        "identificationByteOrder9F": [
+          "manufacturer1",
+          "device1",
+          "device2"
+        ],
+        "voltageMv.selectedValid": true,
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "candidateModelFacts": {
+        "Pm25LQ040C": {
+          "document": "datasheets/pmc/Pm25LQ020-040-Rev0.3.pdf",
+          "facts": {
+            "pages": [
+              13,
+              14
+            ],
+            "manufacturer1": "9D",
+            "manufacturer2": "7F",
+            "device1": "12",
+            "device2": "43",
+            "inferred9F": "9D1243"
+          }
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "dualOutputRead": "3B",
+        "fastAndDualDummyCycles": 8,
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7",
+          "20"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "blockBytes": 65536,
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "readStatus": "05",
+        "writeStatus": "01",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "securityArea": {
+          "bytes": 256,
+          "read": "4B",
+          "program": "B1"
+        },
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 104000000,
+        "maxQuadOutputHz": 100000000,
+        "maxTimeUs": {
+          "writeStatus": 15000,
+          "pageProgram": 700,
+          "sectorErase": 150000,
+          "blockErase": 1000000,
+          "chipErase": 2500000
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2300,
+        "idMatch": [
+          {
+            "value": "7F9D0043",
+            "mask": "FFFFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-pm25lq080",
       "model": "Pm25LQ080",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "Pm25WQ080",
-          "path": "datasheets/pmc/Pm25WQ080.pdf",
-          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS19/DSA00366871.pdf",
-          "version": "Pm25WQ080",
-          "pageCount": 62,
-          "pages": [
-            1
-          ],
-          "identityScope": "Different WQ model prefix; not an exact pending LQ target."
+          "model": "Pm25LQ080",
+          "path": "datasheets/pmc/Pm25LQ080-Rev0.5.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/9423800435ee3ff7?term=pm25lq080",
+          "pages": {
+            "orderingAndGeometry": [
+              1,
+              2,
+              8
+            ],
+            "status": [
+              9,
+              10,
+              17,
+              18
+            ],
+            "commands": [
+              11,
+              12
+            ],
+            "identification": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "read": [
+              19,
+              20,
+              21
+            ],
+            "programErase": [
+              28,
+              29,
+              30,
+              31
+            ],
+            "voltageAndAc": [
+              37,
+              38,
+              42
+            ]
+          },
+          "pageCount": 54,
+          "version": "Chingis DRAFT October 2012 Rev.0.5 (p. 54 lists later package changes through 0.61)",
+          "versionPages": [
+            1,
+            54
+          ]
+        },
+        {
+          "model": "Pm25LQ080",
+          "path": "datasheets/pmc/Pm25LQ080-Rev0.4.4.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/0c8a800679babff3?term=pm25lq080",
+          "pages": {
+            "orderingAndGeometry": [
+              1,
+              2,
+              8
+            ],
+            "status": [
+              9,
+              10,
+              17,
+              18
+            ],
+            "commands": [
+              11,
+              12
+            ],
+            "identification": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "read": [
+              19,
+              20,
+              21
+            ],
+            "programErase": [
+              28,
+              29,
+              30,
+              31
+            ],
+            "voltageAndAc": [
+              37,
+              38,
+              42
+            ]
+          },
+          "pageCount": 53,
+          "version": "Chingis DRAFT February 2012 Rev.0.4.4",
+          "versionPages": [
+            1,
+            53
+          ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "physicalModel",
+        "voltageOperatingRangeMv",
+        "statusBitsLowFirst",
+        "statusReadCommands",
+        "statusWriteCommands",
+        "statusBitAccess",
+        "identificationByteOrder9F",
+        "voltageMv.selectedValid",
+        "statusRegisters.hostAccess",
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+        "The ordering table names Pm25LQ080, but p. 13 identifies Pm25LQ080C. Page 14 specifies three bytes, not the catalog value 7F9D0044. Need a manufacturer cross-reference or corrected identification table before changing idMatch.",
+        "The QE bit is R/W in Table 8, but the WRSR text on p. 18 only enumerates SRWD and BP3:0."
+      ],
+      "verifiedValues": {
+        "physicalModel": "Pm25LQ080",
+        "voltageOperatingRangeMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          }
+        ],
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ]
+          }
+        ],
+        "statusBitAccess": "WIP and WEL read-only via SR. BP3:0, QE, SRWD nonvolatile. QE changes WP#/HOLD# pin functions; no host status writes.",
+        "identificationByteOrder9F": [
+          "manufacturer2",
+          "manufacturer1",
+          "device2"
+        ],
+        "voltageMv.selectedValid": true,
+        "manufacturer": "PMC",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 256
+      },
+      "candidateModelFacts": {
+        "Pm25LQ080C": {
+          "document": "datasheets/pmc/Pm25LQ080-Rev0.4.4.pdf",
+          "facts": {
+            "pages": [
+              13,
+              14
+            ],
+            "manufacturer1": "9D",
+            "manufacturer2": "7F",
+            "device1": "13",
+            "device2": "44",
+            "inferred9F": "7F9D44"
+          }
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "read": "03",
+        "fastRead": "0B",
+        "dualOutputRead": "3B",
+        "fastAndDualDummyCycles": 8,
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "pageWrap": true,
+        "sectorErase": [
+          "D7",
+          "20"
+        ],
+        "sectorBytes": 4096,
+        "blockErase": "D8",
+        "blockBytes": 65536,
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "readStatus": "05",
+        "writeStatus": "01",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "busyMask": "01",
+        "writeEnableMask": "02",
+        "securityArea": {
+          "bytes": 256,
+          "read": "4B",
+          "program": "B1"
+        },
+        "maxNormalReadHz": 33000000,
+        "maxFastReadHz": 104000000,
+        "maxQuadOutputHz": 100000000,
+        "maxTimeUsByHeaderRevision": {
+          "0.4.4": {
+            "writeStatus": 2000,
+            "pageProgram": 700,
+            "sectorErase": 150000,
+            "blockErase": 2000000,
+            "chipErase": 5000000
+          },
+          "0.5": {
+            "writeStatus": 10000,
+            "pageProgram": 1000,
+            "sectorErase": 300000,
+            "blockErase": 1000000,
+            "chipErase": 6000000
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2300,
+        "idMatch": [
+          {
+            "value": "7F9D0044",
+            "mask": "FFFFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-pm25lv512-a",
