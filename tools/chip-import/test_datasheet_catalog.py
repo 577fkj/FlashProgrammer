@@ -1310,6 +1310,35 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["AT26DF321"]["idMatch"][0]["value"], "1F4700")
         self.assertEqual(self.chips["AT26DF321"]["statusRegisters"]["registers"][0]["editableMask"], "00")
 
+    def test_sst25_byte_program_and_status_enable_sequences(self):
+        for suffix in ("LF020A", "LF040A", "LF080A", "VF010", "VF010A", "VF020", "VF040", "VF080",
+                       "VF512", "VF512A", "VF010(A)", "VF512(A)"):
+            model = "SST25" + suffix
+            chip = self.chips[model]
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(chip["geometry"]["pageBytes"], 1)
+            self.assertEqual((facts["aaiCommand"], facts["aaiUnitBytes"]), ("AF", 1))
+            self.assertEqual(facts["statusWriteEnableCommand"], "50")
+            self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+            self.assertEqual(chip["statusRegisters"]["registers"][0]["readOnlyMask"], "FF")
+        for suffix in ("VF016B", "VF020B", "VF032B", "VF040B", "VF040B.REMS", "VF080B",
+                       "WF512", "WF010", "WF020", "WF040", "WF080"):
+            model = "SST25" + suffix
+            chip = self.chips[model]
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(chip["geometry"]["pageBytes"], 1)
+            self.assertEqual((facts["aaiCommand"], facts["aaiUnitBytes"]), ("AD", 2))
+            self.assertEqual(facts["statusWriteEnableCommand"], "06")
+            mask = "0C" if suffix in ("VF020B", "WF512", "WF010", "WF020") else "1C"
+            self.assertEqual(chip["statusRegisters"]["registers"][0]["editableMask"], mask)
+        for model, size in (("SST25VF010A", 32768), ("SST25VF512A", 32768), ("SST25VF040B", 65536)):
+            self.assertEqual(self.reviews[model]["verifiedValues"]["eraseBytesByCommand"]["D8"], size)
+        for model in ("SST25PF040C", "SST25WF020A", "SST25WF040B", "SST25WF080B"):
+            record = self.reviews[model]
+            self.assertEqual(self.chips[model]["geometry"]["pageBytes"], 256)
+            self.assertEqual(record["verifiedValues"]["eraseBytesByCommand"]["D7"], 4096)
+            self.assertEqual(record["protocolFacts"]["readIdResponseHex"], self.chips[model]["idMatch"][0]["value"] + "00")
+
     def test_adesto_high_density_protection_and_write_lengths(self):
         for model in ("AT25SF128A", "AT25QF128A", "AT25xF128A"):
             status = self.chips[model]["statusRegisters"]
