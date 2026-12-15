@@ -1339,6 +1339,32 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(record["verifiedValues"]["eraseBytesByCommand"]["D7"], 4096)
             self.assertEqual(record["protocolFacts"]["readIdResponseHex"], self.chips[model]["idMatch"][0]["value"] + "00")
 
+    def test_sst26_status_layout_and_separate_block_protection(self):
+        for model, mask in (("SST26VF020A", "0C"), ("SST26VF040A", "1C"), ("SST26VF080A", "1C")):
+            status = self.chips[model]["statusRegisters"]
+            sr, config = status["registers"]
+            self.assertEqual(sr["editableMask"], mask)
+            self.assertEqual(sr["bits"][6:], ["", "BPL"])
+            self.assertEqual(config["readCommand"], "35")
+            self.assertEqual(config["bits"], ["", "IOC", "VLP", "SEC", "WSE", "WSP", "RSTHLD", "WPEN"])
+            self.assertEqual(config["readOnlyMask"], "FF")
+            self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
+        for suffix, bits in (("VF016B", 48), ("VF032B", 80), ("VF064B", 144), ("WF040B", 24),
+                             ("WF080B", 32), ("WF016B", 48), ("WF064C", 144)):
+            model = "SST26" + suffix
+            sr, config = self.chips[model]["statusRegisters"]["registers"]
+            self.assertEqual(sr["bits"], ["BUSY", "WEL", "WSE", "WSP", "WPLD", "SEC", "", "BUSY"])
+            self.assertEqual(config["bits"][6], "RSTHLD" if suffix == "WF064C" else "")
+            self.assertEqual((sr["readOnlyMask"], config["readOnlyMask"]), ("FF", "FF"))
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(facts["blockProtection"]["registerBits"], bits)
+            counts = facts["blockEraseD8"]["blockCountByBytes"]
+            self.assertEqual(sum(int(size) * count for size, count in counts.items()),
+                             self.chips[model]["geometry"]["capacityBytes"])
+        for model in ("SST26VF016B", "SST26VF032B", "SST26VF064B"):
+            facts = self.reviews[model + "(A)"]["protocolFacts"]
+            self.assertEqual(facts["powerUpIOCByModel"], {model: 0, model + "A": 1})
+
     def test_adesto_high_density_protection_and_write_lengths(self):
         for model in ("AT25SF128A", "AT25QF128A", "AT25xF128A"):
             status = self.chips[model]["statusRegisters"]
