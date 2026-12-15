@@ -3096,6 +3096,25 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertNotIn("idMatch", values)
         self.assertNotIn("geometry.capacityBytes", values)
 
+    def test_xmc_ambiguous_suffixes_preserve_candidate_scope(self):
+        record = self.reviews["XM25QH16x"]
+        self.assertEqual(record["status"], "pending")
+        for suffix, low_mv, uid_bits, area in (("B", 2700, 64, 256), ("C", 2300, 64, 256), ("D", 2300, 128, 1024)):
+            candidate = record["candidateModelFacts"]["XM25QH16" + suffix]
+            self.assertFalse(candidate["appliedToCatalog"])
+            facts = candidate["facts"]
+            self.assertEqual(facts["idResponses"][0]["responseHex"], "204015")
+            self.assertEqual(facts["voltageMv"]["min"], low_mv)
+            self.assertEqual(facts["uniqueIdBits"], uid_bits)
+            self.assertEqual(facts["securityRegisters"]["bytesEach"], area)
+            self.assertEqual(facts["statusBitsLowFirst"][1][2], "LB0" if suffix == "B" else "")
+        record = self.reviews["XM25QU128C/XM25QU128D"]
+        self.assertEqual(list(record["modelVariantFacts"]), ["XM25QU128C"])
+        self.assertNotIn("protocolFacts", record)
+        c = record["modelVariantFacts"]["XM25QU128C"]["facts"]["protocolFacts"]
+        self.assertEqual(c["uniqueIdBits"], 64)
+        self.assertEqual(c["securityRegisters"]["bytesEach"], 256)
+
     def test_sst_suffix_facts_remain_candidates(self):
         record = self.reviews["SST25LF080(A)"]
         self.assertEqual(record["status"], "pending")
@@ -3161,6 +3180,8 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual([reg["readCommand"] for reg in registers], ["05", "35", "15"])
         self.assertEqual((registers[1]["bits"][1], registers[1]["bits"][5]), ("QE", ""))
         xmc = self.reviews["XM25RU256C"]["verifiedValues"]
+        self.assertTrue(xmc["rpmc"])
+        self.assertEqual(xmc["securityArea"], dict(count=3, bytesEach=256, userOtpLocks=True))
         self.assertNotIn("voltageMv.operatingRange", xmc)
         self.assertEqual({v["max"] for v in xmc["voltageBySource"].values()}, {1950, 2000})
 
