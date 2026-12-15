@@ -1280,6 +1280,20 @@ class DatasheetReviewChecks(unittest.TestCase):
                          [("05", 2, 0), ("05", 2, 1)])
         self.assertTrue(all(r["editableMask"] == "00" for r in status["registers"]))
 
+    def test_atmel_df_identification_and_erase_limits(self):
+        match = self.chips["AT25DF081"]["idMatch"]
+        self.assertEqual(match, [{"value": "1F4502", "mask": "FFFFFF"}])
+        self.assertEqual(match, self.chips["AT25DL081"]["idMatch"])
+        self.assertNotEqual(match, self.chips["AT26DF081"]["idMatch"])
+        for model in ("AT26DF161", "AT26DF321"):
+            facts = self.reviews[model]["protocolFacts"]
+            self.assertEqual(facts["chipEraseRestriction"]["avoidOpcodes"], ["60", "C7"])
+            self.assertEqual(set(self.reviews[model]["verifiedValues"]["eraseBytesByCommand"]),
+                             {"20", "52", "D8"})
+        self.assertEqual(self.reviews["AT25F512B"]["verifiedValues"]["eraseBytesByCommand"]["D8"], 32768)
+        self.assertEqual(self.reviews["AT25DF641"]["protocolFacts"]["maxRead03Hz"], 45000000)
+        self.assertEqual(self.reviews["AT26F004"]["protocolFacts"]["operationMaxMs"]["erase4KiB"], 350)
+
     def test_adesto_status_sequences_and_revision_specific_limits(self):
         for model in ("AT25DN256", "AT25DF256", "AT25DN512C", "AT25DF512C", "AT25DN011", "AT25DF011",
                       "AT25XE011", "AT25XV021A", "AT25DF041B", "AT25XE041B"):
