@@ -3322,23 +3322,35 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertNotIn("Exact model/suffix datasheet not obtained; ID, geometry, voltage and status unverified",
                              record["remainingFields"])
 
-    def test_st_parallel_program_units_and_electronic_signatures(self):
-        for model, capacity, page in (
-            ("M29F002B", 262144, 1), ("M29F002T/NT", 262144, 1),
+    def test_st_m29f002_original_revision_commands_and_reset_variants(self):
+        for model, device, sizes in (
+            ("M29F002B", "34", [16384, 8192, 8192, 32768, 65536, 65536, 65536]),
+            ("M29F002T/NT", "B0", [65536, 65536, 65536, 32768, 8192, 8192, 16384]),
         ):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
-                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=page))
+                self.assertEqual(chip["geometry"], dict(capacityBytes=262144, pageBytes=1))
                 self.assertEqual(chip["bus"], "PARALLEL")
+                self.assertEqual(chip["idMatch"], [dict(value="2000" + device, mask="FFFFFF")])
                 self.assertNotIn("profile", chip)
                 self.assertEqual(record["status"], "fields-reviewed")
-                self.assertNotIn("idMatch", record["reviewedFields"])
-                signature = record["verifiedValues"]["electronicSignature"]["value"]
-                self.assertIn(signature["manufacturerCode"], ("20", "0020"))
-                units = record["verifiedValues"]["programUnitBytes"]["value"]
-                self.assertEqual(units, [1, 2] if "M29F400" in model else [1])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["commands"]["program"],
+                                 [["555", "AA"], ["AAA", "55"], ["555", "A0"], ["PA", "PD"]])
+                self.assertTrue(facts["commands"]["unlockBypass20Reserved"])
+                self.assertEqual(facts["eraseGeometry"]["blockBytesAscending"], sizes)
+                self.assertEqual(facts["erasePolicy"]["blockSelectionWindowUs"], {"min": 50, "max": 120})
+                self.assertEqual(facts["operationTiming"]["table17ByteProgramMaxUs"], 2400)
+                self.assertEqual(facts["writeTiming"]["writeEnableControlled"]["dataHoldMinNs"], 0)
+                self.assertEqual(facts["writeTiming"]["chipEnableControlled"]["dataHoldMinNs"], 5)
+                self.assertFalse(facts["protection"]["inSystemTechniqueDocumented"])
+                self.assertEqual(len(record["remainingFields"]), 1)
         self.assertEqual(self.reviews["M29F002T/NT"]["verifiedValues"]["modelComponents"]["value"],
                          ["M29F002T", "M29F002NT"])
+        variants = self.reviews["M29F002T/NT"]["protocolFacts"]["variantCapabilities"]
+        self.assertTrue(variants["M29F002T"]["hardwareReset"])
+        self.assertFalse(variants["M29F002NT"]["hardwareReset"])
+        self.assertFalse(variants["M29F002NT"]["temporaryUnprotection"])
 
     def test_st_m29w512b_bulk_erase_and_unlock_bypass(self):
         chip, record = self.chips["M29W512B"], self.reviews["M29W512B"]
