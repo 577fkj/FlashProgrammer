@@ -393922,7 +393922,7 @@
     {
       "key": "parallel-en29f010",
       "model": "EN29F010",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "EN29F010",
@@ -393930,7 +393930,27 @@
           "url": "https://datasheet4u.com/pdf/953799/EN29F010.pdf",
           "pages": {
             "geometry": 1,
-            "voltage": 20
+            "voltage": 20,
+            "programUnit": 8,
+            "sectorArchitecture": 2,
+            "identification": [
+              5,
+              6,
+              8
+            ],
+            "commands": 8,
+            "sectorEraseRestriction": 9,
+            "statusPolling": [
+              11,
+              12,
+              13
+            ],
+            "readTiming": 22,
+            "writeTiming": [
+              23,
+              24
+            ],
+            "operationLimits": 25
           },
           "pageCount": 35,
           "version": "Rev. A, Issue Date: 2003/10/20",
@@ -393940,14 +393960,19 @@
         }
       ],
       "reviewedFields": [
-        "geometry.capacityBytes"
+        "geometry.capacityBytes",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "geometry.pageBytes",
+        "geometry.programUnitBytes",
+        "sectorBytesInAddressOrder",
+        "voltageMv.selectedValid",
+        "voltageBySpeedGradeMv",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase command profile",
-        "host clock and timeouts",
-        "identification-command mapping",
-        "geometry.pageBytes"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 131072,
         "voltageByOperatingGrade": {
@@ -393959,7 +393984,152 @@
             "min": 4500,
             "max": 5500
           }
-        }
+        },
+        "manufacturer": "Eon",
+        "bus": "PARALLEL",
+        "idMatch": [
+          {
+            "value": "7F1C0020",
+            "mask": "FFFFFFFF"
+          }
+        ],
+        "geometry.pageBytes": 1,
+        "geometry.programUnitBytes": 1,
+        "sectorBytesInAddressOrder": [
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageBySpeedGradeMv": {
+          "-45 and -55": {
+            "min": 4750,
+            "max": 5250
+          },
+          "-70 and -90": {
+            "min": 4500,
+            "max": 5500
+          }
+        },
+        "geometry.capacityBytes": 131072
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 17,
+        "byteProgramBytes": 1,
+        "pageProgramSupported": false,
+        "catalogDataWidthBits": 8,
+        "catalogIdPadding": "00 between the 7F/1C manufacturer continuation bytes and the 8-bit device code",
+        "identificationBytes": [
+          "7F",
+          "1C",
+          "20"
+        ],
+        "readArray": "No command required in array-read mode; CE and OE active, WE inactive.",
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "autoselectCommand": "90",
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "sectorEraseConfirm": "30",
+        "resetSequence": [
+          "F0"
+        ],
+        "eraseSuspend": "B0",
+        "eraseResume": "30",
+        "eraseSuspendMaxUs": 20,
+        "multipleSectorEraseSupported": false,
+        "sectorEraseRestriction": "The first 30h starts erase immediately; complete it before issuing the next sector erase sequence.",
+        "polling": {
+          "programDataBit": "DQ7",
+          "toggleBit": "DQ6",
+          "errorBit": "DQ5",
+          "eraseToggleBit": "DQ2",
+          "completionCheck": "Recheck the toggle or data-polling result after DQ5 becomes 1 before declaring failure; F0 exits a confirmed failure."
+        },
+        "readCycleMinNsBySpeedGrade": {
+          "-45": 45,
+          "-55": 55,
+          "-70": 70,
+          "-90": 90
+        },
+        "writeCycleMinNsBySpeedGrade": {
+          "-45": 45,
+          "-55": 55,
+          "-70": 70,
+          "-90": 90
+        },
+        "byteProgramMaxUs": 200,
+        "sectorEraseMaxMs": 5000,
+        "chipEraseMaxMs": 35000,
+        "eraseTimingCondition": "Sector and chip erase performance excludes 00h preprogramming prior to erasure.",
+        "operationTimingSource": {
+          "document": "datasheets/eon/EN29F010-953799.pdf",
+          "pages": [
+            25
+          ]
+        },
+        "hostPolicy": "Selection-only entry without a parallel read/program/erase executor profile or host timeout settings; clockHz 0 denotes no synchronous clock. Supply is selected within all documented speed-grade ranges.",
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "manufacturerAddresses": [
+          "000",
+          "100"
+        ],
+        "manufacturerValues": [
+          "7F",
+          "1C"
+        ],
+        "deviceAddress": "001",
+        "sectorProtectionAddress": "sector base + 002",
+        "sectorProtectionValues": {
+          "unprotected": "00",
+          "protected": "01"
+        },
+        "wholeChipProgramMaxMs": 2500
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "7F1C0020",
+            "mask": "FFFFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "differences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 1,
+            "basis": "Single-byte programming in the catalog x8 organization; no page-program command is specified.",
+            "pages": [
+              8
+            ]
+          },
+          {
+            "field": "voltageMv.selected",
+            "catalogValue": 5000,
+            "basis": "Nominal supply common to every documented speed grade.",
+            "pages": [
+              20,
+              22
+            ]
+          }
+        ]
       }
     },
     {
@@ -394178,7 +394348,7 @@
     {
       "key": "parallel-en29lv640b",
       "model": "EN29LV640B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "EN29LV640B",
@@ -394186,7 +394356,40 @@
           "url": "https://datasheet4u.com/pdf/770760/EN29LV640B.pdf",
           "pages": {
             "geometry": 2,
-            "voltage": 36
+            "voltage": 36,
+            "programUnit": 25,
+            "sectorArchitecture": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "identification": [
+              15,
+              24,
+              25
+            ],
+            "commands": 24,
+            "sectorEraseRestriction": [
+              26,
+              28
+            ],
+            "statusPolling": [
+              27,
+              28,
+              29,
+              30
+            ],
+            "readTiming": 41,
+            "writeTiming": [
+              42,
+              43
+            ],
+            "operationLimits": 50,
+            "cfiTimingAndGeometry": 21,
+            "noPageRead": 22,
+            "voltageBySpeedGrade": 41,
+            "hardwareWriteProtection": 14
           },
           "pageCount": 53,
           "version": "Rev. H, Issue Date: 2009/04/20",
@@ -394197,20 +394400,339 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "geometry.pageBytes",
+        "geometry.programUnitBytes",
+        "sectorBytesInAddressOrder",
+        "voltageMv.selectedValid",
+        "voltageBySpeedGradeMv",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "read/program/erase command profile",
-        "host clock and timeouts",
-        "identification-command mapping",
-        "geometry.pageBytes"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 8388608,
         "voltageMv": {
           "min": 2700,
           "max": 3600
-        }
+        },
+        "manufacturer": "Eon",
+        "bus": "PARALLEL",
+        "idMatch": [
+          {
+            "value": "7F1C00CB",
+            "mask": "FFFFFFFF"
+          }
+        ],
+        "geometry.pageBytes": 1,
+        "geometry.programUnitBytes": 1,
+        "sectorBytesInAddressOrder": [
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "voltageMv.selectedValid": true,
+        "voltageBySpeedGradeMv": {
+          "-70": {
+            "min": 3000,
+            "max": 3600
+          },
+          "-90": {
+            "min": 2700,
+            "max": 3600
+          }
+        },
+        "geometry.capacityBytes": 8388608
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": [
+          8,
+          16
+        ],
+        "addressBits": {
+          "byteMode": 23,
+          "wordMode": 22
+        },
+        "byteProgramBytes": 1,
+        "pageProgramSupported": false,
+        "catalogDataWidthBits": 8,
+        "catalogIdPadding": "00 between the 7F/1C manufacturer continuation bytes and the 8-bit device code",
+        "identificationBytes": [
+          "7F",
+          "1C",
+          "CB"
+        ],
+        "readArray": "No command required in array-read mode; CE and OE active, WE inactive.",
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "autoselectCommand": "90",
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "sectorEraseConfirm": "30",
+        "resetSequence": [
+          "F0"
+        ],
+        "eraseSuspend": "B0",
+        "eraseResume": "30",
+        "eraseSuspendMaxUs": 20,
+        "multipleSectorEraseSupported": false,
+        "sectorEraseRestriction": "The first 30h starts erase immediately; complete it before issuing the next sector erase sequence.",
+        "polling": {
+          "programDataBit": "DQ7",
+          "toggleBit": "DQ6",
+          "errorBit": "DQ5",
+          "eraseToggleBit": "DQ2",
+          "completionCheck": "Recheck the toggle or data-polling result after DQ5 becomes 1 before declaring failure; F0 exits a confirmed failure."
+        },
+        "readCycleMinNsBySpeedGrade": {
+          "-70": 70,
+          "-90": 90
+        },
+        "writeCycleMinNsBySpeedGrade": {
+          "-70": 70,
+          "-90": 90
+        },
+        "byteProgramMaxUs": 200,
+        "sectorEraseMaxMs": 2000,
+        "chipEraseMaxMs": 140000,
+        "eraseTimingCondition": "Sector and chip erase performance excludes 00h preprogramming prior to erasure.",
+        "operationTimingSource": {
+          "document": "datasheets/eon/EN29LV640B-770760.pdf",
+          "pages": [
+            50
+          ]
+        },
+        "hostPolicy": "Selection-only entry without a parallel read/program/erase executor profile or host timeout settings; clockHz 0 denotes no synchronous clock. Supply is selected within all documented speed-grade ranges.",
+        "byteMode": {
+          "bytePin": "low",
+          "unlockAddresses": [
+            "AAA",
+            "555"
+          ],
+          "manufacturerAddresses": [
+            "000",
+            "200"
+          ],
+          "manufacturerValues": [
+            "7F",
+            "1C"
+          ],
+          "deviceAddress": "002",
+          "deviceId": "CB",
+          "sectorProtectionAddress": "sector base + 004"
+        },
+        "wordMode": {
+          "bytePin": "high",
+          "programUnitBytes": 2,
+          "unlockAddresses": [
+            "555",
+            "2AA"
+          ],
+          "manufacturerAddresses": [
+            "000",
+            "100"
+          ],
+          "manufacturerValues": [
+            "007F",
+            "001C"
+          ],
+          "deviceAddress": "001",
+          "deviceId": "22CB",
+          "sectorProtectionAddress": "sector base + 002"
+        },
+        "wordProgramMaxUs": 200,
+        "acceleratedProgramMaxUs": 120,
+        "wholeChipProgramMaxMs": {
+          "byteMode": 201600,
+          "wordMode": 100800
+        },
+        "cfiQuery": {
+          "command": "98",
+          "wordAddress": "55",
+          "byteAddress": "AA",
+          "multiByteWriteSupported": false,
+          "pageModeSupported": false,
+          "byteWordWriteTypicalUs": 16,
+          "byteWordWriteMaximumUs": 512,
+          "sectorEraseTypicalMs": 1024,
+          "sectorEraseMaximumMs": 16384,
+          "chipEraseTimingSpecified": false,
+          "timingNote": "These CFI query timeout fields are separate from the erase/program performance limits on PDF page 50."
+        },
+        "hardwareWriteProtect": "WP#/ACC low protects the two outermost 8-Kbyte bottom-boot sectors regardless of the sector-group protection state."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "7F1C00CB",
+            "mask": "FFFFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "differences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 1,
+            "basis": "Single-byte programming in the catalog x8 organization; no page-program command is specified.",
+            "pages": [
+              21,
+              24,
+              25
+            ]
+          },
+          {
+            "field": "voltageMv.selected",
+            "catalogValue": 3300,
+            "basis": "Nominal supply common to every documented speed grade.",
+            "pages": [
+              36,
+              41
+            ]
+          }
+        ]
       }
     },
     {
