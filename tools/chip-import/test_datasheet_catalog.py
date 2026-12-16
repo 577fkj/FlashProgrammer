@@ -4537,6 +4537,43 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertFalse(record["verification"]["executorProfileConfigured"])
                 self.assertNotIn("profile", chip)
 
+    def test_hyundai_hy29f002_boot_versions_reset_and_voltage_conditions(self):
+        for model, device, blocks, version in (
+            ("HY29F002B", "34", [16384, 8192, 8192, 32768] + [65536] * 3,
+             "Preliminary Revision 4, January 2000"),
+            ("HY29F002T", "B0", [65536] * 3 + [32768, 8192, 8192, 16384],
+             "Revision 4.1, May 2001"),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(chip["geometry"], dict(capacityBytes=262144, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="AD00" + device, mask="FFFFFF")])
+                self.assertEqual(facts["eraseGeometry"]["sectorBytesAscending"], blocks)
+                self.assertEqual(sum(blocks), chip["geometry"]["capacityBytes"])
+                self.assertEqual(facts["commands"]["decodedCommandAddressBits"], [0, 10])
+                self.assertEqual(facts["hardwareReset"]["pulseLowMinNs"], 500)
+                self.assertEqual(facts["hardwareReset"]["activeAlgorithmReadyMaxUs"], 20)
+                self.assertEqual(facts["hardwareReset"]["highBeforeReadMinNs"], 50)
+                self.assertEqual(facts["protection"]["temporaryUnprotectHighVoltagePin"], "RESET#")
+                self.assertEqual(facts["protection"]["unprotectPulseMinMs"], 100)
+                self.assertEqual(facts["erasePolicy"]["sectorSelectionWindowMinUs"], 50)
+                self.assertEqual(facts["erasePolicy"]["eraseSuspendMaxUs"], 20)
+                self.assertEqual(facts["operationTiming"]["chipEraseMaxMs"], 55000)
+                self.assertEqual(facts["operationTiming"]["weTableHigherVoltageSpeed"], "45")
+                self.assertEqual(facts["operationTiming"]["ceTableHigherVoltageSpeed"], "55")
+                self.assertEqual(record["documents"][0]["version"], version)
+                self.assertEqual(len(record["verification"]["sourceConflicts"]), 2)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+        bottom = self.reviews["HY29F002B"]["protocolFacts"]
+        top = self.reviews["HY29F002T"]["protocolFacts"]
+        self.assertIn("P", bottom["ordering"]["packageCodes"])
+        self.assertNotIn("P", top["ordering"]["packageCodes"])
+        self.assertEqual(set(top["ordering"]["temperatureCodes"]), {"blank"})
+        self.assertEqual(set(bottom["ordering"]["temperatureCodes"]), {"blank", "I", "E"})
+
     def test_hyundai_hy29f040a_revision_specific_limits(self):
         chip, record = self.chips["HY29F040A"], self.reviews["HY29F040A"]
         facts = record["protocolFacts"]
