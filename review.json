@@ -393382,17 +393382,63 @@
     {
       "key": "lpc-fwh-at49lh002",
       "model": "AT49LH002",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT49LH002",
           "path": "datasheets/atmel-adesto/AT49LH002.pdf",
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT49LH002.pdf",
-          "version": "3377B–FLASH–9/03",
+          "version": "3377B-FLASH-9/03",
           "pageCount": 36,
-          "pages": [
-            1,
-            24
+          "pages": {
+            "geometryAndSupply": [
+              1,
+              2
+            ],
+            "interface": [
+              3,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "sectorProtection": [
+              16,
+              17,
+              18,
+              19
+            ],
+            "muxAddressing": [
+              21
+            ],
+            "commands": [
+              22,
+              23
+            ],
+            "identificationAndStatus": [
+              24
+            ],
+            "clock": [
+              27
+            ],
+            "reset": [
+              29
+            ],
+            "programEraseTiming": [
+              29
+            ],
+            "ordering": [
+              33
+            ]
+          },
+          "versionPages": [
+            1
           ]
         }
       ],
@@ -393402,26 +393448,18 @@
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
         "bus",
-        "idMatch"
+        "idMatch",
+        "manufacturer",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "orderingVariants",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 262144,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 1,
-          "pages": [
-            1
-          ],
-          "assessment": "write unit"
-        },
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1,
         "voltageOperatingVariantsMv": {
           "value": [
             {
@@ -393436,17 +393474,12 @@
         },
         "voltageMv.selected": {
           "value": 3000,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "LPC_FWH",
+          "valid": true,
           "pages": [
             1
           ]
         },
+        "bus": "LPC_FWH",
         "idMatch": {
           "value": [
             {
@@ -393457,25 +393490,305 @@
           "pages": [
             24
           ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+          "assessment": "Catalog representation concatenates the manufacturer byte and a 16-bit device code; 00 is padding, not a third device response byte."
+        },
+        "manufacturer": "Atmel",
+        "geometry.pageBytesMeaning": "One byte per program operation; erase geometry is recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "AT49LH002-33JC",
+              "package": "32-lead PLCC",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": false
+            },
+            {
+              "orderCode": "AT49LH002-33TC",
+              "package": "40-lead TSOP",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": false
+            }
+          ],
+          "pages": [
+            33
+          ],
+          "scope": "The catalog base model covers the listed package variants; no individual package is selected."
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "1F",
+          "device": "E9",
+          "addresses": [
+            0,
+            1
+          ],
+          "enterCommand": "90",
+          "exitCommand": "FF",
+          "pages": [
+            22,
+            24
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled"
+        },
+        "byteProgramBytes": 1,
+        "commands": {
+          "readArray": "FF",
+          "byteProgramSetup": [
+            "40",
+            "10"
+          ],
+          "sectorErase": [
+            "21",
+            "D0"
+          ],
+          "uniformSectorErase": [
+            "20",
+            "D0"
+          ],
+          "readStatus": "70",
+          "clearStatus": "50",
+          "productId": "90",
+          "pages": [
+            22,
+            23
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "protectionErrorMask": "02",
+          "clearErrorCommand": "50",
+          "remainsInStatusModeAfterProgramErase": true,
+          "pages": [
+            24
+          ]
+        },
+        "eraseGeometry": {
+          "sectorSizesAscendingAddress": [
+            65536,
+            65536,
+            65536,
+            32768,
+            8192,
+            8192,
+            16384
+          ],
+          "uniformSectorBytes": 65536,
+          "uniformSectorCount": 4,
+          "subsectorsErasedTogetherByUniformCommand": true,
+          "pages": [
+            1,
+            2,
+            22
+          ]
+        },
+        "interface": {
+          "configurationPin": {
+            "low": "FWH/LPC",
+            "high": "A/A Mux"
+          },
+          "startFields": {
+            "LPC": "0000",
+            "FWH-read": "1101",
+            "FWH-write": "1110"
+          },
+          "fwhAddressBits": 28,
+          "lpcAddressBits": 32,
+          "fwhMsizeHex": "0",
+          "addressOrder": "Most significant nibble first",
+          "dataOrder": "Least significant nibble first",
+          "transferBytes": 1,
+          "fwhMemoryRegisterSelectBit": 22,
+          "lpcMemoryRegisterSelectBit": 23,
+          "muxRowBits": [
+            0,
+            10
+          ],
+          "muxColumnBits": [
+            11,
+            17
+          ],
+          "pages": [
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            21
+          ]
+        },
+        "sectorProtection": {
+          "fwhRegisterCount": 7,
+          "lpcRegisterCount": 7,
+          "powerUpAndResetHex": "01",
+          "lockMasks": {
+            "writeLock": "01",
+            "lockDown": "02",
+            "readLock": "04"
+          },
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RST",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideRegisterUnlock": true,
+          "hardwareProtectActiveLevel": "low",
+          "pinsSampledAtOperationStart": true,
+          "pages": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "tblScope": "Top 16 KiB for byte program and 21h erase; top 64 KiB for 20h uniform erase.",
+          "wpScope": "Remaining regions for the corresponding operation."
+        },
+        "clock": {
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "supportedMaximumHz": 33000000,
+          "minimumNominalHz": 0,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            27
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 30,
+          "byteProgramMaxUs": 50,
+          "sectorEraseTypicalMs": 150,
+          "sectorEraseMaxMs": 500,
+          "systemOverheadIncluded": false,
+          "pages": [
+            29
+          ]
+        },
+        "reset": {
+          "lowPulseMinNs": 100,
+          "highToFrameMinUs": 1,
+          "busyResetLatencyUs": 20,
+          "returnsToReadArray": true,
+          "resetsSectorLocks": true,
+          "activeOperationDataValidAfterAbort": false,
+          "pages": [
+            16,
+            29
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "1F00E9",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model catalog fields and device protocol",
+        "method": "Manufacturer-authored PDF text and coordinate-grouped tables",
+        "manualHosting": "DigiKey mirror of the Atmel manual",
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset; no LPC/FWH executor settings are supplied.",
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc3377.pdf",
+          "result": "HTTP 403; the exact-model Atmel manual is retained from the documented DigiKey mirror."
+        }
+      ]
     },
     {
       "key": "lpc-fwh-at49lh004",
       "model": "AT49LH004",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT49LH004",
           "path": "datasheets/atmel-adesto/AT49LH004.pdf",
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT49LH004.pdf",
-          "version": "3383D–FLASH–6/05",
+          "version": "3383D-FLASH-6/05",
           "pageCount": 40,
-          "pages": [
-            1,
-            28
+          "pages": {
+            "geometryAndSupply": [
+              1,
+              2
+            ],
+            "interface": [
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "sectorProtection": [
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "muxAddressing": [
+              25
+            ],
+            "commands": [
+              26,
+              27
+            ],
+            "identificationAndStatus": [
+              28
+            ],
+            "clock": [
+              31
+            ],
+            "reset": [
+              32
+            ],
+            "programEraseTiming": [
+              33
+            ],
+            "ordering": [
+              37
+            ]
+          },
+          "versionPages": [
+            1
           ]
         }
       ],
@@ -393485,26 +393798,18 @@
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
         "bus",
-        "idMatch"
+        "idMatch",
+        "manufacturer",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "orderingVariants",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 524288,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 1,
-          "pages": [
-            1
-          ],
-          "assessment": "write unit"
-        },
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1,
         "voltageOperatingVariantsMv": {
           "value": [
             {
@@ -393519,17 +393824,12 @@
         },
         "voltageMv.selected": {
           "value": 3000,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "LPC_FWH",
+          "valid": true,
           "pages": [
             1
           ]
         },
+        "bus": "LPC_FWH",
         "idMatch": {
           "value": [
             {
@@ -393540,25 +393840,347 @@
           "pages": [
             28
           ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+          "assessment": "Catalog representation concatenates the manufacturer byte and a 16-bit device code; 00 is padding, not a third device response byte."
+        },
+        "manufacturer": "Atmel",
+        "geometry.pageBytesMeaning": "One byte per program operation; erase geometry is recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "AT49LH004-33JC",
+              "package": "32-lead PLCC",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": false
+            },
+            {
+              "orderCode": "AT49LH004-33TC",
+              "package": "40-lead TSOP",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": false
+            },
+            {
+              "orderCode": "AT49LH004-33JX",
+              "package": "32-lead PLCC",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": true
+            },
+            {
+              "orderCode": "AT49LH004-33TX",
+              "package": "40-lead TSOP",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": true
+            }
+          ],
+          "pages": [
+            37
+          ],
+          "scope": "The catalog base model covers the listed package variants; no individual package is selected."
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "1F",
+          "device": "EE",
+          "addresses": [
+            0,
+            1
+          ],
+          "enterCommand": "90",
+          "exitCommand": "FF",
+          "pages": [
+            26,
+            28
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled"
+        },
+        "byteProgramBytes": 1,
+        "commands": {
+          "readArray": "FF",
+          "byteProgramSetup": [
+            "40",
+            "10"
+          ],
+          "sectorErase": [
+            "21",
+            "D0"
+          ],
+          "uniformSectorErase": [
+            "20",
+            "D0"
+          ],
+          "readStatus": "70",
+          "clearStatus": "50",
+          "productId": "90",
+          "pages": [
+            26,
+            27
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "protectionErrorMask": "02",
+          "clearErrorCommand": "50",
+          "remainsInStatusModeAfterProgramErase": true,
+          "pages": [
+            28
+          ]
+        },
+        "eraseGeometry": {
+          "sectorSizesAscendingAddress": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            16384,
+            8192,
+            8192,
+            32768
+          ],
+          "uniformSectorBytes": 65536,
+          "uniformSectorCount": 8,
+          "subsectorsErasedTogetherByUniformCommand": true,
+          "pages": [
+            1,
+            2,
+            26
+          ]
+        },
+        "interface": {
+          "configurationPin": {
+            "low": "FWH/LPC",
+            "high": "A/A Mux"
+          },
+          "startFields": {
+            "LPC": "0000",
+            "FWH-read": "1101",
+            "FWH-write": "1110"
+          },
+          "fwhAddressBits": 28,
+          "lpcAddressBits": 32,
+          "fwhMsizeHex": "0",
+          "addressOrder": "Most significant nibble first",
+          "dataOrder": "Least significant nibble first",
+          "transferBytes": 1,
+          "fwhMemoryRegisterSelectBit": 22,
+          "lpcMemoryRegisterSelectBit": 23,
+          "muxRowBits": [
+            0,
+            10
+          ],
+          "muxColumnBits": [
+            11,
+            18
+          ],
+          "pages": [
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            25
+          ]
+        },
+        "sectorProtection": {
+          "fwhRegisterCount": 8,
+          "lpcRegisterCount": 11,
+          "powerUpAndResetHex": "01",
+          "lockMasks": {
+            "writeLock": "01",
+            "lockDown": "02",
+            "readLock": "04"
+          },
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RST",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideRegisterUnlock": true,
+          "hardwareProtectActiveLevel": "low",
+          "pinsSampledAtOperationStart": true,
+          "pages": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "fwhSharedSubsectorRegister": {
+            "sectors": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "address": "FFBF0002"
+          },
+          "lpcSubsectorRegisterAddresses": [
+            "FF7F0002",
+            "FF7F4002",
+            "FF7F6002",
+            "FF7F8002"
+          ],
+          "tblScope": {
+            "FWH": "Top 64 KiB for program and erase.",
+            "LPC": "Top 32 KiB for byte program and 21h erase; top 64 KiB for 20h uniform erase."
+          },
+          "wpScope": "All regions outside the corresponding TBL scope."
+        },
+        "clock": {
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "supportedMaximumHz": 33000000,
+          "minimumNominalHz": 0,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            31
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 30,
+          "byteProgramMaxUs": 50,
+          "sectorEraseTypicalMs": 150,
+          "sectorEraseMaxMs": 500,
+          "systemOverheadIncluded": false,
+          "pages": [
+            33
+          ]
+        },
+        "reset": {
+          "lowPulseMinNs": 100,
+          "highToFrameMinUs": 1,
+          "busyResetLatencyUs": 20,
+          "returnsToReadArray": true,
+          "resetsSectorLocks": true,
+          "activeOperationDataValidAfterAbort": false,
+          "pages": [
+            17,
+            32
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "1F00EE",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model catalog fields and device protocol",
+        "method": "Manufacturer-authored PDF text and coordinate-grouped tables",
+        "manualHosting": "DigiKey mirror of the Atmel manual",
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset; no LPC/FWH executor settings are supplied.",
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc3383.pdf",
+          "result": "HTTP 403; the exact-model Atmel manual is retained from the documented DigiKey mirror."
+        }
+      ]
     },
     {
       "key": "lpc-fwh-at49lh00b4",
       "model": "AT49LH00B4",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "AT49LH00B4",
           "path": "datasheets/atmel-adesto/AT49LH00B4.pdf",
           "url": "https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/AT49LH00B4.pdf",
-          "version": "3379C–FLASH–3/05",
+          "version": "3379C-FLASH-3/05",
           "pageCount": 41,
-          "pages": [
-            1,
-            29
+          "pages": {
+            "geometryAndSupply": [
+              1,
+              2
+            ],
+            "interface": [
+              5,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "sectorProtection": [
+              19,
+              20,
+              21,
+              22
+            ],
+            "muxAddressing": [
+              26
+            ],
+            "commands": [
+              27,
+              28
+            ],
+            "identificationAndStatus": [
+              29
+            ],
+            "clock": [
+              32
+            ],
+            "reset": [
+              33
+            ],
+            "programEraseTiming": [
+              34
+            ],
+            "ordering": [
+              38
+            ]
+          },
+          "versionPages": [
+            1
           ]
         }
       ],
@@ -393568,26 +394190,18 @@
         "voltageOperatingVariantsMv",
         "voltageMv.selected",
         "bus",
-        "idMatch"
+        "idMatch",
+        "manufacturer",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "orderingVariants",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz: unspecified or detailed operating-point timing not checked",
-        "manufacturer ownership label and exact order-code/package variant"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
-        "geometry.capacityBytes": {
-          "value": 524288,
-          "pages": [
-            1
-          ]
-        },
-        "geometry.pageBytes": {
-          "value": 1,
-          "pages": [
-            1
-          ],
-          "assessment": "write unit"
-        },
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1,
         "voltageOperatingVariantsMv": {
           "value": [
             {
@@ -393602,17 +394216,12 @@
         },
         "voltageMv.selected": {
           "value": 3000,
-          "pages": [
-            1
-          ],
-          "valid": true
-        },
-        "bus": {
-          "value": "LPC_FWH",
+          "valid": true,
           "pages": [
             1
           ]
         },
+        "bus": "LPC_FWH",
         "idMatch": {
           "value": [
             {
@@ -393623,10 +394232,257 @@
           "pages": [
             29
           ],
-          "assessment": "parallel/LPC tuple preserves catalog representation of manufacturer byte and device code"
+          "assessment": "Catalog representation concatenates the manufacturer byte and a 16-bit device code; 00 is padding, not a third device response byte."
+        },
+        "manufacturer": "Atmel",
+        "geometry.pageBytesMeaning": "One byte per program operation; erase geometry is recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "AT49LH00B4-33JC",
+              "package": "32-lead PLCC",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": false
+            },
+            {
+              "orderCode": "AT49LH00B4-33TC",
+              "package": "40-lead TSOP",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": false
+            },
+            {
+              "orderCode": "AT49LH00B4-33JX",
+              "package": "32-lead PLCC",
+              "temperatureC": {
+                "min": 0,
+                "max": 85
+              },
+              "greenPackage": true
+            }
+          ],
+          "pages": [
+            38
+          ],
+          "scope": "The catalog base model covers the listed package variants; no individual package is selected."
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "1F",
+          "device": "ED",
+          "addresses": [
+            0,
+            1
+          ],
+          "enterCommand": "90",
+          "exitCommand": "FF",
+          "pages": [
+            27,
+            29
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled"
+        },
+        "byteProgramBytes": 1,
+        "commands": {
+          "readArray": "FF",
+          "byteProgramSetup": [
+            "40",
+            "10"
+          ],
+          "sectorErase": [
+            "21",
+            "D0"
+          ],
+          "uniformSectorErase": [
+            "20",
+            "D0"
+          ],
+          "readStatus": "70",
+          "clearStatus": "50",
+          "productId": "90",
+          "pages": [
+            27,
+            28
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "protectionErrorMask": "02",
+          "clearErrorCommand": "50",
+          "remainsInStatusModeAfterProgramErase": true,
+          "pages": [
+            29
+          ]
+        },
+        "eraseGeometry": {
+          "sectorSizesAscendingAddress": [
+            8192,
+            8192,
+            16384,
+            32768,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536
+          ],
+          "uniformSectorBytes": 65536,
+          "uniformSectorCount": 8,
+          "subsectorsErasedTogetherByUniformCommand": true,
+          "pages": [
+            1,
+            2,
+            27
+          ]
+        },
+        "interface": {
+          "configurationPin": {
+            "low": "FWH/LPC",
+            "high": "A/A Mux"
+          },
+          "startFields": {
+            "LPC": "0000",
+            "FWH-read": "1101",
+            "FWH-write": "1110"
+          },
+          "fwhAddressBits": 28,
+          "lpcAddressBits": 32,
+          "fwhMsizeHex": "0",
+          "addressOrder": "Most significant nibble first",
+          "dataOrder": "Least significant nibble first",
+          "transferBytes": 1,
+          "fwhMemoryRegisterSelectBit": 22,
+          "lpcMemoryRegisterSelectBit": 23,
+          "muxRowBits": [
+            0,
+            10
+          ],
+          "muxColumnBits": [
+            11,
+            18
+          ],
+          "pages": [
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            26
+          ]
+        },
+        "sectorProtection": {
+          "fwhRegisterCount": 11,
+          "lpcRegisterCount": 11,
+          "powerUpAndResetHex": "01",
+          "lockMasks": {
+            "writeLock": "01",
+            "lockDown": "02",
+            "readLock": "04"
+          },
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RST",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideRegisterUnlock": true,
+          "hardwareProtectActiveLevel": "low",
+          "pinsSampledAtOperationStart": true,
+          "pages": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "tblScope": "Top 64 KiB boot sector for program and erase.",
+          "wpScope": "All remaining sectors, including the bottom partitioned 64 KiB region."
+        },
+        "clock": {
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "supportedMaximumHz": 33000000,
+          "minimumNominalHz": 0,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            32
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 30,
+          "byteProgramMaxUs": 50,
+          "sectorEraseTypicalMs": 150,
+          "sectorEraseMaxMs": 500,
+          "systemOverheadIncluded": false,
+          "pages": [
+            34
+          ]
+        },
+        "reset": {
+          "lowPulseMinNs": 100,
+          "highToFrameMinUs": 1,
+          "busyResetLatencyUs": 20,
+          "returnsToReadArray": true,
+          "resetsSectorLocks": true,
+          "activeOperationDataValidAfterAbort": false,
+          "pages": [
+            19,
+            33
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "1F00ED",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model catalog fields and device protocol",
+        "method": "Manufacturer-authored PDF text and coordinate-grouped tables",
+        "manualHosting": "DigiKey mirror of the Atmel manual",
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset; no LPC/FWH executor settings are supplied.",
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc3379.pdf",
+          "result": "HTTP 403; the exact-model Atmel manual is retained from the documented DigiKey mirror."
+        }
+      ]
     },
     {
       "key": "spi-nor-b-25d16a",
