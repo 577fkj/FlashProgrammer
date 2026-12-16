@@ -2629,6 +2629,54 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(lv640["cfiQuery"]["byteWordWriteMaximumUs"], 512)
         self.assertEqual(lv640["cfiQuery"]["sectorEraseMaximumMs"], 16384)
 
+    def test_eon_gl064_uniform_variants_buffer_erratum_and_command_conflicts(self):
+        chip, record = self.chips["EN29GL064H/L"], self.reviews["EN29GL064H/L"]
+        facts = record["protocolFacts"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=8388608, pageBytes=0))
+        self.assertEqual(chip["idMatch"], [dict(value="7F1C7E0C01", mask="FFFFFFFFFF")])
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(facts["geometry"]["sectorBytesAscending"], [65536] * 128)
+        self.assertEqual(facts["geometry"]["pageReadBytes"], 16)
+        self.assertEqual(facts["geometry"]["writeBufferFeatureBytes"], 32)
+        self.assertEqual(facts["identification"]["manufacturerWordOffsetsHex"], ["000", "100"])
+        self.assertEqual(facts["identification"]["manufacturerByteOffsetsHex"], ["000", "200"])
+        self.assertEqual(facts["identification"]["deviceByteOffsetsHex"], ["X02", "X1C", "X1E"])
+        self.assertTrue(facts["identification"]["catalogConcatenatesNoncontiguousReads"])
+        self.assertFalse(facts["identification"]["highVoltageA9AutoselectSupported"])
+        self.assertEqual(facts["commands"]["word"]["program"][:3],
+                         [["555", "AA"], ["2AA", "55"], ["555", "A0"]])
+        self.assertEqual(facts["commands"]["byte"]["program"][:3],
+                         [["AAA", "AA"], ["555", "55"], ["AAA", "A0"]])
+        self.assertEqual(facts["commands"]["byteBufferAbortResetAsPrinted"][-1], ["555", "F0"])
+        self.assertEqual(facts["programPolicy"]["commandTableCountMaximumAsPrinted"], 31)
+        self.assertEqual(facts["protection"]["byteLockRegisterEntryAsPrinted"][1], ["55", "55"])
+        self.assertEqual(facts["protection"]["uniformPpbGroups"], 38)
+        self.assertEqual(facts["protection"]["userWritableLockRegisterBits"], [0])
+        self.assertFalse(facts["protection"]["passwordProtectionSupported"])
+        self.assertFalse(facts["erasePolicy"]["multipleSectorSelectionCommandsSupported"])
+        self.assertEqual(facts["erasePolicy"]["eraseSuspendMaxUs"], 20)
+        self.assertEqual(facts["erasePolicy"]["programSuspendMaxUs"], 15)
+        self.assertTrue(facts["completionPolicy"]["dq5HighRequiresToggleRecheck"])
+        self.assertEqual(facts["writeTiming"]["bufferProgramAddressToCeSetupErratumMinNs"], 5)
+        self.assertEqual(facts["writeTiming"]["bufferProgramErratumIfCeHeldLowStableAddressBits"],
+                         "A[max:12]")
+        self.assertEqual(facts["operationTiming"]["byteOrWordProgramMaxUs"], 200)
+        self.assertEqual(facts["operationTiming"]["chipEraseMaxMs"], 60000)
+        self.assertTrue(facts["operationTiming"]["eraseTimesExcludeInternalPreprogramming"])
+        self.assertEqual(facts["resetTiming"]["embeddedPulseMinUs"], 10)
+        self.assertEqual(facts["resetTiming"]["embeddedReadyMaxUs"], 20)
+        high, low = (record["modelVariantFacts"]["EN29GL064" + suffix] for suffix in "HL")
+        self.assertEqual(high["protectedByteRangeHex"], ["7F0000", "7FFFFF"])
+        self.assertEqual(low["protectedByteRangeHex"], ["000000", "00FFFF"])
+        self.assertEqual(high["deviceByteValuesHex"], low["deviceByteValuesHex"])
+        self.assertEqual(len(record["documents"]), 5)
+        self.assertEqual(record["documents"][0]["version"], "Revision O, July 29, 2016")
+        conflicts = {item["field"] for item in record["verification"]["sourceConflicts"]}
+        self.assertTrue({"writeBufferCount", "byteCommandAddresses", "statusDq5Recheck",
+                         "bufferConfirmAddress", "bgaVccBallMap"} <= conflicts)
+        self.assertNotIn("profile", chip)
+        self.assertNotIn("timeoutsMs", chip)
+
     def test_gigadevice_nand_identification_and_read_only_status(self):
         self.assertEqual(self.chips["GD5F2GQ4RBxx"]["idMatch"], [dict(value="C8C2", mask="FFFF")])
         for density in (1, 2):
