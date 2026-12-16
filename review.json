@@ -177112,58 +177112,1074 @@
     {
       "key": "spi-nor-p25d05h",
       "model": "P25D05H",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "status": "reviewed",
+      "documents": [
+        {
+          "model": "P25D05H",
+          "path": "datasheets/puya/P25D40H_20H_10H_05H_Datasheet_2019-05-16.pdf",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200528/C559186_7FC1A668D40B325733E9894305B4E6B1.pdf",
+          "sourceType": "manufacturer data sheet mirror",
+          "version": "Puya May 16, 2019; last listed revision V1.1 (2019-03-28)",
+          "versionPages": [
+            1,
+            64
+          ],
+          "pageCount": 65,
+          "pages": {
+            "title": 1,
+            "voltage": 4,
+            "geometry": 1,
+            "ordering": [
+              58,
+              60
+            ],
+            "commands": [
+              24,
+              25
+            ],
+            "statusAndProtection": [
+              27,
+              28,
+              29
+            ],
+            "statusWrite": 30,
+            "timing": [
+              10,
+              11
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "protection": 19,
+            "revisionHistory": 64,
+            "eraseAndPageProgram": [
+              36,
+              37,
+              38,
+              39
+            ],
+            "jedec": 48
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "protocolFacts",
+        "statusRegisters",
+        "configuration",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 65536,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "jedecId": "856010",
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "",
+            "SUS2",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS1"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "reserved",
+          "10": "read-only",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only"
+        },
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256,
+        "idMatch": [
+          {
+            "value": "856010",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "statusChange": "S0 is WIP. S9 is reserved and must be written as zero. S11–S13 are one-time security locks. The host displays both status bytes read-only.",
+      "protocolFacts": {
+        "orderCodeExample": "P25D05H-SSH-UT",
+        "temperatureC": [
+          -25,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "readId": "9F",
+        "electronicIdAB": "09",
+        "manufacturerDeviceId90": "8509",
+        "addressBytes": 3,
+        "significantAddressBits": 16,
+        "read": "03",
+        "read03Hz": 70000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 70000000,
+        "readRolloverBytes": 65536,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 20,
+          "sectorErase": 20,
+          "blockErase32K": 20,
+          "blockErase64K": 20,
+          "chipErase": 20
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "SRP1"
+        ],
+        "statusWriteRequiredZeroBits": [
+          9
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            65536
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in the command table.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856010",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Read-only status display. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25d10h",
       "model": "P25D10H",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "status": "reviewed",
+      "documents": [
+        {
+          "model": "P25D10H",
+          "path": "datasheets/puya/P25D40H_20H_10H_05H_Datasheet_2019-05-16.pdf",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200528/C559186_7FC1A668D40B325733E9894305B4E6B1.pdf",
+          "sourceType": "manufacturer data sheet mirror",
+          "version": "Puya May 16, 2019; last listed revision V1.1 (2019-03-28)",
+          "versionPages": [
+            1,
+            64
+          ],
+          "pageCount": 65,
+          "pages": {
+            "title": 1,
+            "voltage": 4,
+            "geometry": 1,
+            "ordering": [
+              58,
+              60
+            ],
+            "commands": [
+              24,
+              25
+            ],
+            "statusAndProtection": [
+              27,
+              28,
+              29
+            ],
+            "statusWrite": 30,
+            "timing": [
+              10,
+              11
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "protection": 18,
+            "revisionHistory": 64,
+            "eraseAndPageProgram": [
+              36,
+              37,
+              38,
+              39
+            ],
+            "jedec": 48
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "protocolFacts",
+        "statusRegisters",
+        "configuration",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 131072,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "jedecId": "856011",
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "",
+            "SUS2",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS1"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "reserved",
+          "10": "read-only",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only"
+        },
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256,
+        "idMatch": [
+          {
+            "value": "856011",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "statusChange": "S0 is WIP. S9 is reserved and must be written as zero. S11–S13 are one-time security locks. The host displays both status bytes read-only.",
+      "protocolFacts": {
+        "orderCodeExample": "P25D10H-SSH-UT",
+        "temperatureC": [
+          -25,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "readId": "9F",
+        "electronicIdAB": "10",
+        "manufacturerDeviceId90": "8510",
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "read": "03",
+        "read03Hz": 70000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 70000000,
+        "readRolloverBytes": 131072,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 20,
+          "sectorErase": 20,
+          "blockErase32K": 20,
+          "blockErase64K": 20,
+          "chipErase": 20
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "SRP1"
+        ],
+        "statusWriteRequiredZeroBits": [
+          9
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            131072,
+            0,
+            65536,
+            131072,
+            131072
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            131072
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in the command table.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856011",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Read-only status display. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25d20h",
       "model": "P25D20H",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "status": "reviewed",
+      "documents": [
+        {
+          "model": "P25D20H",
+          "path": "datasheets/puya/P25D40H_20H_10H_05H_Datasheet_2019-05-16.pdf",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200528/C559186_7FC1A668D40B325733E9894305B4E6B1.pdf",
+          "sourceType": "manufacturer data sheet mirror",
+          "version": "Puya May 16, 2019; last listed revision V1.1 (2019-03-28)",
+          "versionPages": [
+            1,
+            64
+          ],
+          "pageCount": 65,
+          "pages": {
+            "title": 1,
+            "voltage": 4,
+            "geometry": 1,
+            "ordering": [
+              58,
+              59
+            ],
+            "commands": [
+              24,
+              25
+            ],
+            "statusAndProtection": [
+              27,
+              28,
+              29
+            ],
+            "statusWrite": 30,
+            "timing": [
+              10,
+              11
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "protection": 17,
+            "revisionHistory": 64,
+            "eraseAndPageProgram": [
+              36,
+              37,
+              38,
+              39
+            ],
+            "jedec": 48
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "protocolFacts",
+        "statusRegisters",
+        "configuration",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 262144,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "jedecId": "856012",
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "",
+            "SUS2",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS1"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "reserved",
+          "10": "read-only",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only"
+        },
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256,
+        "idMatch": [
+          {
+            "value": "856012",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "statusChange": "S0 is WIP. S9 is reserved and must be written as zero. S11–S13 are one-time security locks. The host displays both status bytes read-only.",
+      "protocolFacts": {
+        "orderCodeExample": "P25D20H-SSH-UT",
+        "temperatureC": [
+          -25,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "readId": "9F",
+        "electronicIdAB": "11",
+        "manufacturerDeviceId90": "8511",
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "read": "03",
+        "read03Hz": 70000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 70000000,
+        "readRolloverBytes": 262144,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 20,
+          "sectorErase": 20,
+          "blockErase32K": 20,
+          "blockErase64K": 20,
+          "chipErase": 20
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "SRP1"
+        ],
+        "statusWriteRequiredZeroBits": [
+          9
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            0,
+            65536,
+            131072,
+            262144
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            262144
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in the command table.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856012",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Read-only status display. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25d40h",
       "model": "P25D40H",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
-      "remainingFields": [
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
-      ]
+      "status": "reviewed",
+      "documents": [
+        {
+          "model": "P25D40H",
+          "path": "datasheets/puya/P25D40H_20H_10H_05H_Datasheet_2019-05-16.pdf",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200528/C559186_7FC1A668D40B325733E9894305B4E6B1.pdf",
+          "sourceType": "manufacturer data sheet mirror",
+          "version": "Puya May 16, 2019; last listed revision V1.1 (2019-03-28)",
+          "versionPages": [
+            1,
+            64
+          ],
+          "pageCount": 65,
+          "pages": {
+            "title": 1,
+            "voltage": 4,
+            "geometry": 1,
+            "ordering": [
+              58,
+              59
+            ],
+            "commands": [
+              24,
+              25
+            ],
+            "statusAndProtection": [
+              27,
+              28,
+              29
+            ],
+            "statusWrite": 30,
+            "timing": [
+              10,
+              11
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "protection": 16,
+            "revisionHistory": 64,
+            "eraseAndPageProgram": [
+              36,
+              37,
+              38,
+              39
+            ],
+            "jedec": 48
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "idMatch",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "protocolFacts",
+        "statusRegisters",
+        "configuration",
+        "selectionSettings"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "capacityBytes": 524288,
+        "pageBytes": 256,
+        "voltageMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "jedecId": "856013",
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "",
+            "SUS2",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS1"
+          ]
+        ],
+        "statusReadCommands": [
+          {
+            "command": "05",
+            "registerIndex": 0
+          },
+          {
+            "command": "35",
+            "registerIndex": 1
+          }
+        ],
+        "statusBitAccess": {
+          "0": "read-only",
+          "1": "read-only",
+          "2": "writable",
+          "3": "writable",
+          "4": "writable",
+          "5": "writable",
+          "6": "writable",
+          "7": "writable",
+          "8": "writable",
+          "9": "reserved",
+          "10": "read-only",
+          "11": "otp",
+          "12": "otp",
+          "13": "otp",
+          "14": "writable",
+          "15": "read-only"
+        },
+        "statusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256,
+        "idMatch": [
+          {
+            "value": "856013",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "statusChange": "S0 is WIP. S9 is reserved and must be written as zero. S11–S13 are one-time security locks. The host displays both status bytes read-only.",
+      "protocolFacts": {
+        "orderCodeExample": "P25D40H-SSH-UT",
+        "temperatureC": [
+          -25,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "readId": "9F",
+        "electronicIdAB": "12",
+        "manufacturerDeviceId90": "8512",
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "read": "03",
+        "read03Hz": 70000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 70000000,
+        "readRolloverBytes": 524288,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 20,
+          "sectorErase": 20,
+          "blockErase32K": 20,
+          "blockErase64K": 20,
+          "chipErase": 20
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "SRP1"
+        ],
+        "statusWriteRequiredZeroBits": [
+          9
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            524288,
+            524288,
+            524288
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            524288
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in the command table.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856013",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Read-only status display. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25d80h",
@@ -177534,7 +178550,7 @@
     {
       "key": "spi-nor-p25q05h",
       "model": "P25Q05H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40H_20H_10H_05H_Datasheet_V2.0.pdf",
@@ -177546,13 +178562,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 51,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              61,
+              65
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              19
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              39,
+              40,
+              41,
+              42
+            ]
           },
           "pageCount": 75,
           "version": "Puya Rev. 2.0, 2021-07-28",
           "versionPages": [
             74
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q05H"
         }
       ],
       "reviewedFields": [
@@ -177560,13 +178606,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 2300,
@@ -177633,13 +178680,137 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q05H-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "09",
+        "manufacturerDeviceId90": "8509",
+        "addressBytes": 3,
+        "significantAddressBits": 16,
+        "read": "03",
+        "read03Hz": 55000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 104000000,
+        "readRolloverBytes": 65536,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            65536
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856010",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q06h",
       "model": "P25Q06H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q21H_11H_06H_Datasheet_V2.3.pdf",
@@ -177654,13 +178825,45 @@
             "jedec": 57,
             "statusWrite": 30,
             "configureRead": 28,
-            "configureWrite": 31
+            "configureWrite": 31,
+            "ordering": [
+              66,
+              67
+            ],
+            "clockAndStatusTiming": 8,
+            "programEraseTiming": 9,
+            "protection": [
+              15,
+              16
+            ],
+            "commands": [
+              21,
+              22
+            ],
+            "statusAndProtection": [
+              26,
+              27
+            ],
+            "readAndFastRead": [
+              32,
+              33
+            ],
+            "eraseAndPageProgram": [
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
           },
           "pageCount": 74,
           "version": "Puya Rev. 2.3, 2025-05-26",
           "versionPages": [
             73
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q06H"
         }
       ],
       "reviewedFields": [
@@ -177668,13 +178871,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 2300,
@@ -177741,13 +178945,152 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q06H-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "09",
+        "manufacturerDeviceId90": "8509",
+        "addressBytes": 3,
+        "significantAddressBits": 16,
+        "read": "03",
+        "read03Hz": 55000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 104000000,
+        "readRolloverBytes": 65536,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 20,
+          "sectorErase": 20,
+          "blockErase32K": 20,
+          "blockErase64K": 20,
+          "chipErase": 20,
+          "writeConfiguration": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            65536
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": {
+          "read": "15",
+          "write": "11",
+          "writeEnable": "06",
+          "dataBytes": 1,
+          "writableMask": "60",
+          "reservedMask": "9F",
+          "drivePercentByDrv1Drv0": [
+            75,
+            100,
+            150,
+            50
+          ],
+          "defaultDrv1Drv0": "01",
+          "hostEditableMask": "00"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "854010",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q10h",
       "model": "P25Q10H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40H_20H_10H_05H_Datasheet_V2.0.pdf",
@@ -177759,13 +179102,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 51,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              61,
+              64
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              18
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              39,
+              40,
+              41,
+              42
+            ]
           },
           "pageCount": 75,
           "version": "Puya Rev. 2.0, 2021-07-28",
           "versionPages": [
             74
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q10H"
         }
       ],
       "reviewedFields": [
@@ -177773,13 +179146,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 2300,
@@ -177846,13 +179220,137 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q10H-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "10",
+        "manufacturerDeviceId90": "8510",
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "read": "03",
+        "read03Hz": 55000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 104000000,
+        "readRolloverBytes": 131072,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            131072,
+            0,
+            65536,
+            131072,
+            131072
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            131072
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856011",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q11h",
       "model": "P25Q11H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q21H_11H_06H_Datasheet_V2.3.pdf",
@@ -177867,13 +179365,45 @@
             "jedec": 57,
             "statusWrite": 30,
             "configureRead": 28,
-            "configureWrite": 31
+            "configureWrite": 31,
+            "ordering": [
+              66,
+              67
+            ],
+            "clockAndStatusTiming": 8,
+            "programEraseTiming": 9,
+            "protection": [
+              14,
+              15
+            ],
+            "commands": [
+              21,
+              22
+            ],
+            "statusAndProtection": [
+              26,
+              27
+            ],
+            "readAndFastRead": [
+              32,
+              33
+            ],
+            "eraseAndPageProgram": [
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
           },
           "pageCount": 74,
           "version": "Puya Rev. 2.3, 2025-05-26",
           "versionPages": [
             73
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q11H"
         }
       ],
       "reviewedFields": [
@@ -177881,13 +179411,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 2300,
@@ -177954,13 +179485,152 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q11H-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "10",
+        "manufacturerDeviceId90": "8510",
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "read": "03",
+        "read03Hz": 55000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 104000000,
+        "readRolloverBytes": 131072,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 20,
+          "sectorErase": 20,
+          "blockErase32K": 20,
+          "blockErase64K": 20,
+          "chipErase": 20,
+          "writeConfiguration": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            131072,
+            0,
+            65536,
+            131072,
+            131072
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            131072
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": {
+          "read": "15",
+          "write": "11",
+          "writeEnable": "06",
+          "dataBytes": 1,
+          "writableMask": "60",
+          "reservedMask": "9F",
+          "drivePercentByDrv1Drv0": [
+            75,
+            100,
+            150,
+            50
+          ],
+          "defaultDrv1Drv0": "01",
+          "hostEditableMask": "00"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "854011",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q20h",
       "model": "P25Q20H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40H_20H_10H_05H_Datasheet_V2.0.pdf",
@@ -177972,13 +179642,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 51,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              61,
+              63
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              17
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              39,
+              40,
+              41,
+              42
+            ]
           },
           "pageCount": 75,
           "version": "Puya Rev. 2.0, 2021-07-28",
           "versionPages": [
             74
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q20H"
         }
       ],
       "reviewedFields": [
@@ -177986,13 +179686,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 2300,
@@ -178059,13 +179760,137 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q20H-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "11",
+        "manufacturerDeviceId90": "8511",
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "read": "03",
+        "read03Hz": 55000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 104000000,
+        "readRolloverBytes": 262144,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            0,
+            65536,
+            131072,
+            262144
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            262144
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856012",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q21h",
       "model": "P25Q21H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q21H_11H_06H_Datasheet_V2.3.pdf",
@@ -178080,13 +179905,45 @@
             "jedec": 57,
             "statusWrite": 30,
             "configureRead": 28,
-            "configureWrite": 31
+            "configureWrite": 31,
+            "ordering": [
+              66,
+              67
+            ],
+            "clockAndStatusTiming": 8,
+            "programEraseTiming": 9,
+            "protection": [
+              13,
+              14
+            ],
+            "commands": [
+              21,
+              22
+            ],
+            "statusAndProtection": [
+              26,
+              27
+            ],
+            "readAndFastRead": [
+              32,
+              33
+            ],
+            "eraseAndPageProgram": [
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
           },
           "pageCount": 74,
           "version": "Puya Rev. 2.3, 2025-05-26",
           "versionPages": [
             73
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q21H"
         }
       ],
       "reviewedFields": [
@@ -178094,13 +179951,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 2300,
@@ -178167,13 +180025,152 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q21H-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "11",
+        "manufacturerDeviceId90": "8511",
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "read": "03",
+        "read03Hz": 55000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 104000000,
+        "readRolloverBytes": 262144,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 20,
+          "sectorErase": 20,
+          "blockErase32K": 20,
+          "blockErase64K": 20,
+          "chipErase": 20,
+          "writeConfiguration": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            0,
+            65536,
+            131072,
+            262144
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            262144
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": {
+          "read": "15",
+          "write": "11",
+          "writeEnable": "06",
+          "dataBytes": 1,
+          "writableMask": "60",
+          "reservedMask": "9F",
+          "drivePercentByDrv1Drv0": [
+            75,
+            100,
+            150,
+            50
+          ],
+          "defaultDrv1Drv0": "01",
+          "hostEditableMask": "00"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "854012",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q40h",
       "model": "P25Q40H",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40H_20H_10H_05H_Datasheet_V2.0.pdf",
@@ -178185,13 +180182,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 51,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              61,
+              62
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              16
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              39,
+              40,
+              41,
+              42
+            ]
           },
           "pageCount": 75,
           "version": "Puya Rev. 2.0, 2021-07-28",
           "versionPages": [
             74
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q40H"
         }
       ],
       "reviewedFields": [
@@ -178199,13 +180226,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 2300,
@@ -178272,8 +180300,132 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q40H-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "12",
+        "manufacturerDeviceId90": "8512",
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "read": "03",
+        "read03Hz": 55000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 104000000,
+        "readRolloverBytes": 524288,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            524288,
+            524288,
+            524288
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            524288
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856013",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q80h",
@@ -178825,7 +180977,7 @@
     {
       "key": "spi-nor-p25q05u",
       "model": "P25Q05U",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40U_20U_10U_05U_Datasheet_V2.2.pdf",
@@ -178837,13 +180989,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 52,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              63,
+              66
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              19
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              40,
+              41,
+              42,
+              43
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 2.2, 2021-02-22",
           "versionPages": [
             76
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q05U"
         }
       ],
       "reviewedFields": [
@@ -178851,13 +181033,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -178924,13 +181107,143 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q05U-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "09",
+        "manufacturerDeviceId90": "8509",
+        "addressBytes": 3,
+        "significantAddressBits": 16,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 65536,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            65536
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "higherSupplyClock": {
+          "minMv": 2300,
+          "maxMv": 3600,
+          "read03Hz": 55000000,
+          "fastReadHz": 104000000
+        },
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856010",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q10u",
       "model": "P25Q10U",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40U_20U_10U_05U_Datasheet_V2.2.pdf",
@@ -178942,13 +181255,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 52,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              63,
+              65
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              18
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              40,
+              41,
+              42,
+              43
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 2.2, 2021-02-22",
           "versionPages": [
             76
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q10U"
         }
       ],
       "reviewedFields": [
@@ -178956,13 +181299,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -179029,13 +181373,143 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q10U-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "10",
+        "manufacturerDeviceId90": "8510",
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 131072,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            131072,
+            0,
+            65536,
+            131072,
+            131072
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            131072
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "higherSupplyClock": {
+          "minMv": 2300,
+          "maxMv": 3600,
+          "read03Hz": 55000000,
+          "fastReadHz": 104000000
+        },
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856011",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q20u",
       "model": "P25Q20U",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40U_20U_10U_05U_Datasheet_V2.2.pdf",
@@ -179047,13 +181521,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 52,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              63,
+              65
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              17
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              40,
+              41,
+              42,
+              43
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 2.2, 2021-02-22",
           "versionPages": [
             76
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q20U"
         }
       ],
       "reviewedFields": [
@@ -179061,13 +181565,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -179134,13 +181639,143 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q20U-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "11",
+        "manufacturerDeviceId90": "8511",
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 262144,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            0,
+            65536,
+            131072,
+            262144
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            262144
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "higherSupplyClock": {
+          "minMv": 2300,
+          "maxMv": 3600,
+          "read03Hz": 55000000,
+          "fastReadHz": 104000000
+        },
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856012",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q40u",
       "model": "P25Q40U",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40U_20U_10U_05U_Datasheet_V2.2.pdf",
@@ -179152,13 +181787,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 52,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              63,
+              64
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              16
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              31,
+              32
+            ],
+            "eraseAndPageProgram": [
+              40,
+              41,
+              42,
+              43
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 2.2, 2021-02-22",
           "versionPages": [
             76
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q40U"
         }
       ],
       "reviewedFields": [
@@ -179166,13 +181831,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -179239,8 +181905,138 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q40U-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "12",
+        "manufacturerDeviceId90": "8512",
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 524288,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            524288,
+            524288,
+            524288
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            524288
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "higherSupplyClock": {
+          "minMv": 2300,
+          "maxMv": 3600,
+          "read03Hz": 55000000,
+          "fastReadHz": 104000000
+        },
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "856013",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; supply unspecified. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q80u",
@@ -179707,7 +182503,7 @@
     {
       "key": "spi-nor-p25q05l",
       "model": "P25Q05L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40L_20L_10L_05L_Datasheet_V1.9.pdf",
@@ -179719,13 +182515,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 55,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              64,
+              67
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              19
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              32,
+              33
+            ],
+            "eraseAndPageProgram": [
+              41,
+              42,
+              43,
+              44
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 1.9, 2020-11-03",
           "versionPages": [
             75
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q05L"
         }
       ],
       "reviewedFields": [
@@ -179733,13 +182559,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -179806,13 +182633,137 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 65536,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q05L-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "09",
+        "manufacturerDeviceId90": "8509",
+        "addressBytes": 3,
+        "significantAddressBits": 16,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 65536,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536,
+            0,
+            65536
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            65536
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "856010",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; 1800 mV. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q10l",
       "model": "P25Q10L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40L_20L_10L_05L_Datasheet_V1.9.pdf",
@@ -179824,13 +182775,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 54,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              64,
+              66
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              18
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              32,
+              33
+            ],
+            "eraseAndPageProgram": [
+              41,
+              42,
+              43,
+              44
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 1.9, 2020-11-03",
           "versionPages": [
             75
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q10L"
         }
       ],
       "reviewedFields": [
@@ -179838,13 +182819,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -179911,13 +182893,137 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q10L-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "10",
+        "manufacturerDeviceId90": "8510",
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 131072,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            131072,
+            0,
+            65536,
+            131072,
+            131072
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            131072
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "856011",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; 1800 mV. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q20l",
       "model": "P25Q20L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40L_20L_10L_05L_Datasheet_V1.9.pdf",
@@ -179929,13 +183035,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 54,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              64,
+              66
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              17
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              32,
+              33
+            ],
+            "eraseAndPageProgram": [
+              41,
+              42,
+              43,
+              44
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 1.9, 2020-11-03",
           "versionPages": [
             75
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q20L"
         }
       ],
       "reviewedFields": [
@@ -179943,13 +183079,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -180016,13 +183153,137 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q20L-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "11",
+        "manufacturerDeviceId90": "8511",
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 262144,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            0,
+            65536,
+            131072,
+            262144
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            262144
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "856012",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; 1800 mV. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q40l",
       "model": "P25Q40L",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/puya/P25Q40L_20L_10L_05L_Datasheet_V1.9.pdf",
@@ -180034,13 +183295,43 @@
             "status": 28,
             "geometry": 1,
             "jedec": 54,
-            "statusWrite": 31
+            "statusWrite": 31,
+            "ordering": [
+              64,
+              65
+            ],
+            "clockAndStatusTiming": 10,
+            "programEraseTiming": 11,
+            "protection": [
+              16
+            ],
+            "commands": [
+              25,
+              26
+            ],
+            "statusAndProtection": [
+              28,
+              29,
+              30
+            ],
+            "readAndFastRead": [
+              32,
+              33
+            ],
+            "eraseAndPageProgram": [
+              41,
+              42,
+              43,
+              44
+            ]
           },
           "pageCount": 76,
           "version": "Puya Rev. 1.9, 2020-11-03",
           "versionPages": [
             75
-          ]
+          ],
+          "sourceType": "manufacturer",
+          "model": "P25Q40L"
         }
       ],
       "reviewedFields": [
@@ -180048,13 +183339,14 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "configuration",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "configure bit access permissions"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "voltageMv": {
           "min": 1650,
@@ -180121,8 +183413,132 @@
               1
             ]
           }
+        ],
+        "manufacturer": "PUYA",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256
+      },
+      "protocolFacts": {
+        "orderCodeExample": "P25Q40L-SSH-IT",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "readId": "9F",
+        "electronicIdAB": "12",
+        "manufacturerDeviceId90": "8512",
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "read": "03",
+        "read03Hz": 33000000,
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "fastReadHz": 85000000,
+        "readRolloverBytes": 524288,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "overlengthKeepsLastBytes": 256,
+        "pageErase": "81",
+        "pageEraseBytes": 256,
+        "sectorErase": "20",
+        "sectorBytes": 4096,
+        "blockEraseByBytes": {
+          "32768": "52",
+          "65536": "D8"
+        },
+        "chipErase": [
+          "60",
+          "C7"
+        ],
+        "chipEraseRequiresNoProtection": true,
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "maxTimeMs": {
+          "writeStatus": 12,
+          "pageProgram": 3,
+          "pageErase": 12,
+          "sectorErase": 12,
+          "blockErase32K": 12,
+          "blockErase64K": 12,
+          "chipErase": 12
+        },
+        "statusWriteDataBytes": [
+          1,
+          2
+        ],
+        "oneByteWriteClears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "srp1Srp0": {
+          "00": "WREN",
+          "01": "WREN and WP# high",
+          "10": "locked until power cycle",
+          "11": "permanent lock (special order only)"
+        },
+        "protection": {
+          "bp3Zero": "top",
+          "bp3One": "bottom",
+          "cmpOne": "complement",
+          "bytesByBp2To0WhenBp4Zero": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            524288,
+            524288,
+            524288
+          ],
+          "bytesByBp2To0WhenBp4One": [
+            0,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            524288
+          ]
+        },
+        "securityLockOtpBits": [
+          11,
+          12,
+          13
+        ],
+        "eraseSuspendBit": 15,
+        "programSuspendBit": 10,
+        "configuration": "No separate RDCR/WRCR in this command list. 01h writes status bits S7:0 and optionally S15:8.",
+        "idScope": "Shared by P25D H and P25Q H/U/L at this density; the response alone does not establish voltage or I/O width."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "856013",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "hostSelectionNote": "468750 Hz; 1800 mV. Status editor: 06h then 01h with both bytes, BP4:0 and CMP only, 05h WIP poll, 1000 ms timeout. No array programming profile or array timeouts selected."
     },
     {
       "key": "spi-nor-p25q80l",
