@@ -5197,6 +5197,41 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertGreaterEqual(len(record["verification"]["sourceConflicts"]), 7)
         self.assertFalse(record["verification"]["executorProfileConfigured"])
 
+    def test_eon_f002_original_a_and_no_reset_variants_remain_distinct(self):
+        for suffix, device, sectors in (
+            ("B", "97", [16384, 8192, 8192, 32768, 65536, 65536, 65536]),
+            ("T", "92", [65536, 65536, 65536, 32768, 8192, 8192, 16384]),
+        ):
+            with self.subTest(boot=suffix):
+                model = f"EN29F002(A)(N){suffix}"
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=262144, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="7F1C7F" + device, mask="FFFFFFFF")])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["geometry"]["sectorBytesAscending"], sectors)
+                self.assertEqual(sum(sectors), 262144)
+                self.assertEqual(facts["identification"]["deviceReadOffsetsHex"], ["001", "101"])
+                self.assertEqual(facts["identification"]["deviceValuesHex"], ["7F", device])
+                self.assertFalse(facts["identification"]["catalogContainsPadding"])
+                self.assertFalse(facts["erasePolicy"]["multipleSectorSelectionCommandsSupported"])
+                self.assertTrue(facts["completionPolicy"]["recheckAfterDq5Required"])
+                self.assertFalse(facts["operationTiming"]["eraseMaxIncludesInternalPreprogram"])
+                variants = record["modelVariantFacts"]
+                self.assertEqual(set(variants), {f"EN29F002{x}{suffix}" for x in ("", "N", "A", "AN")})
+                for variant, value in variants.items():
+                    no_reset = variant.endswith("N" + suffix)
+                    self.assertEqual(value["hardwareResetSupported"], not no_reset)
+                    self.assertEqual(value["temporarySectorUnprotectSupported"], not no_reset)
+                    self.assertEqual(value["commandsAsPrinted"]["tableUnlockHex"], ["555", "AAA"])
+                    self.assertEqual(value["commandsAsPrinted"]["flowUnlockHex"], ["5555", "2AAA"])
+                    self.assertEqual(value["writeTimingBySpeed"]["90"]["dataSetupMinNs"], 45)
+                    self.assertEqual(value["readTimingBySpeed"]["45"]["supplyMv"], [4750, 5250])
+                self.assertIsNone(record["selectionSettings"]["modelVariant"])
+                self.assertGreaterEqual(len(record["verification"]["sourceConflicts"]), 5)
+                self.assertFalse(record["verification"]["executorProfileConfigured"])
+
     def test_integral_spi_eeprom_package_independent_fields(self):
         for model, capacity, address_bytes, address_bits in (
             ("IN25AA020", 256, 1, 8), ("IN25AA040", 512, 1, 9),
