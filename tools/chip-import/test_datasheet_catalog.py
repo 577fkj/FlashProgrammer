@@ -6935,6 +6935,57 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["ST24C32"]["documents"][0]["models"], ["M24C32", "M24C64"])
         self.assertEqual(self.reviews["ST24C64"]["documents"][0]["version"], ["July 1999"])
 
+    def test_macronix_3233f_6435e_6473f_configuration_reads_and_storage(self):
+        for model in ("MX25L3233F", "MX25L6435E", "MX25L6473F"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                registers = chip["statusRegisters"]["registers"]
+                self.assertEqual([r["readCommand"] for r in registers], ["05", "15"])
+                expected = (["", "", "", "TB(OTP)", "", "", "", "DC"]
+                            if model == "MX25L6435E"
+                            else ["ODS", "", "", "TB(OTP)", "", "", "DC", ""])
+                self.assertEqual(registers[1]["bits"], expected)
+                self.assertTrue(all(r["editableMask"] == "00" and r["readOnlyMask"] == "FF"
+                                    for r in registers))
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"],
+                                 chip["statusRegisters"])
+                self.assertEqual(record["protocolFacts"]["statusAccess"]["crOtpMask"], "08")
+                self.assertEqual(record["protocolFacts"]["statusRead"]["opcodes"], ["05", "15"])
+                self.assertEqual(record["protocolFacts"]["statusRead"]["dummyBytes"], 0)
+                self.assertEqual(record["protocolFacts"]["statusWrite"]["documentedDataBytes"], [2])
+                self.assertFalse(record["protocolFacts"]["statusWrite"]["singleByteAcceptanceResolved"])
+                self.assertEqual(record["protocolFacts"]["statusWrite"]["maxClockHz"],
+                                 104000000 if model == "MX25L6435E" else 133000000)
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+                self.assertEqual(record["status"], "fields-reviewed")
+        self.assertTrue(self.reviews["MX25L6473F"]["protocolFacts"]["statusAccess"]["qePermanentlyOne"])
+        self.assertEqual(self.reviews["MX25L6473F"]["protocolFacts"]["statusAccess"]["sr1WritableMask"], "3C")
+
+    def test_macronix_3233f_6435e_6473f_program_erase_time_limits(self):
+        for model, page_us, block32_ms, block64_ms, chip_ms in (
+            ("MX25L3233F", 1200, 600, 1000, 30000),
+            ("MX25L6435E", 3000, 1600, 2000, 80000),
+            ("MX25L6473F", 1200, 600, 1000, 60000),
+        ):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                timing = facts["timing"]
+                self.assertEqual(timing["statusWriteMaxMs"], 40)
+                self.assertEqual(timing["pageProgramMaxUs"], page_us)
+                self.assertEqual(timing["sector4KiBEraseMaxMs"], 200)
+                self.assertEqual(timing["block32KiBEraseMaxMs"], block32_ms)
+                self.assertEqual(timing["block64KiBEraseMaxMs"], block64_ms)
+                self.assertEqual(timing["chipEraseMaxMs"], chip_ms)
+                self.assertEqual(facts["pageProgram"]["addressBytes"], 3)
+                self.assertEqual(facts["pageProgram"]["pageBytes"], 256)
+                self.assertEqual(facts["erase"]["opcodesByBytes"],
+                                 {"4096": "20", "32768": "52", "65536": "D8"})
+                self.assertEqual(facts["reset"]["enableOpcode"], "66")
+                self.assertEqual(facts["reset"]["opcode"], "99")
+                self.assertFalse(record["selectionSettings"]["programEraseExecutorConfigured"])
+                self.assertEqual(self.chips[model]["voltageMv"]["selected"], 0)
+
     def test_spansion_fl128s_fl256s_register_layout_and_ordering_options(self):
         models = [m for m in self.chips if m.startswith(("S25FL128S", "S25FL256S"))]
         self.assertEqual(len(models), 9)
