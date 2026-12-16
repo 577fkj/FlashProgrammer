@@ -6328,6 +6328,77 @@ class DatasheetReviewChecks(unittest.TestCase):
                         self.assertIn("RDID extended-data length", record["remainingFields"])
                         self.assertIn("Initial ESN data and lock state", record["remainingFields"])
 
+    def test_spansion_128k_exact_id_status_and_unresolved_timing(self):
+        chip, record = self.chips["S25FL128K"], self.reviews["S25FL128K"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=16777216, pageBytes=256))
+        self.assertEqual(chip["idMatch"], [dict(value="EF4018", mask="FFFFFF")])
+        self.assertEqual(chip["clockHz"], 468750)
+        self.assertEqual(chip["voltageMv"]["selected"], 0)
+        self.assertNotIn("profile", chip)
+        sr1, sr2 = chip["statusRegisters"]["registers"]
+        self.assertEqual(sr1["bits"], ["BUSY", "WEL", "BP0", "BP1", "BP2", "TB", "SEC", "SRP0"])
+        self.assertEqual((sr1["editableMask"], sr1["readOnlyMask"], sr1["oneTimeMask"]),
+                         ("1C", "E3", "00"))
+        self.assertEqual((sr2["readCommand"], sr2["editableMask"], sr2["readOnlyMask"]),
+                         ("35", "00", "FF"))
+        self.assertEqual(sr2["bits"][3:6], ["LB1(OTP)", "LB2(OTP)", "LB3(OTP)"])
+        self.assertEqual(chip["statusRegisters"]["writeCommands"],
+                         [dict(command="01", registers=[0, 1])])
+        facts = record["protocolFacts"]
+        self.assertTrue(facts["selectionOnly"])
+        self.assertEqual(facts["spiModes"], [0, 3])
+        self.assertEqual(facts["addressBytes"], 3)
+        self.assertEqual((facts["readId"]["opcode"], facts["readId"]["dummyBytes"],
+                          facts["readId"]["responseBytes"], facts["readId"]["responseHex"]),
+                         ("9F", 0, 3, "EF4018"))
+        self.assertEqual(facts["read90"]["addressZeroResponseHex"], "EF17")
+        self.assertEqual(facts["read90"]["addressOneResponseHex"], "17EF")
+        self.assertEqual(facts["electronicSignature"]["responseHex"], "17")
+        self.assertEqual((facts["read"]["opcode"], facts["read"]["dummyBytes"],
+                          facts["read"]["maxClockHz"]), ("03", 0, 33000000))
+        write = facts["statusWrite"]
+        self.assertEqual((write["opcode"], write["dataBytes"], write["registerOrder"]),
+                         ("01", 2, ["SR1", "SR2"]))
+        self.assertEqual(write["nonVolatileWriteEnableOpcode"], "06")
+        self.assertEqual(write["volatileWriteEnableOpcode"], "50")
+        self.assertFalse(write["volatileWriteSetsWel"])
+        self.assertEqual(write["volatileWriteBusy"], 0)
+        self.assertEqual(write["singleByteWriteClearsSr2Mask"], "43")
+        self.assertEqual(write["singleByteWriteClears"], ["CMP", "QE", "SRP1"])
+        self.assertEqual(write["deviceReadOnlyMasks"], ["03", "84"])
+        self.assertEqual(write["documentedOtpMasks"], ["00", "38"])
+        self.assertEqual(write["editorEditableMasks"], ["1C", "00"])
+        self.assertEqual(write["editorPreservedMasks"], ["E3", "FF"])
+        self.assertEqual(facts["pageProgram"]["wrapBoundaryBytes"], 256)
+        self.assertEqual([(e["opcode"], e["sizeBytes"]) for e in facts["erase"]],
+                         [("20", 4096), ("52", 32768), ("D8", 65536)])
+        self.assertEqual(facts["chipErase"]["opcodes"], ["C7", "60"])
+        timing = facts["timing"]
+        self.assertEqual(timing["writeStatusMaxMs"], 15)
+        self.assertEqual(timing["pageProgramMaxMs"], 3)
+        self.assertEqual(timing["sectorEraseMaxMsByCycleCondition"],
+                         {"lessThan50000": 200, "greaterThan50000AndLessThan100000": 400})
+        self.assertFalse(timing["sectorEraseBoundaryMaxSpecified"])
+        self.assertEqual((timing["block32EraseMaxMs"], timing["block64EraseMaxMs"],
+                          timing["chipEraseMaxMs"]), (800, 1000, 40000))
+        self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+        self.assertEqual(facts["hostStatusEditor"]["dataBytes"], 2)
+        self.assertIsNone(facts["protection"]["protectedBytesByBpCodeWhenCmp0Sec1"][6])
+        self.assertFalse(facts["protection"]["sec1Bp110Specified"])
+        self.assertFalse(facts["read94"]["framingResolved"])
+        self.assertFalse(facts["octalWordQuadIoRead"]["dummyClocksResolved"])
+        self.assertEqual(facts["octalWordQuadIoRead"]["initialFigureDummyClocks"], 2)
+        self.assertEqual(facts["octalWordQuadIoRead"]["narrativeDummyClocks"], 0)
+        self.assertEqual(record["orderingInformation"]["modelNumber"], "00")
+        self.assertEqual(record["documents"][0]["version"], ["02"])
+        self.assertEqual(record["documents"][0]["publicationDate"], "2011-04-01")
+        self.assertEqual(record["documents"][0]["pageCount"], 59)
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(record["remainingFields"],
+                         ["Sector-erase endurance boundaries", "SEC=1 BP=110 protection coverage",
+                          "94h ID-read framing", "E3h initial dummy clocks"])
+        self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+
     def test_spansion_040a_explicit_variants_and_sector_tables(self):
         expected = {
             "S25FL040A": ("010212", "00", [65536] * 8, "top",
