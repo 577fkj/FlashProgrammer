@@ -395932,34 +395932,86 @@
         {
           "path": "datasheets/parallel/BM29F040-1162086.pdf",
           "url": "https://datasheet4u.com/pdf/1162086/BM29F040.pdf",
-          "version": "Bright preliminary Rev. A1, June 1999",
+          "version": "Preliminary Revision A1, June 1999",
           "pageCount": 29,
           "pages": {
-            "geometry": [
-              1
-            ],
-            "identification": [
+            "identityAndGeometry": [
+              1,
+              2,
+              3,
+              4,
               6,
-              8
+              7,
+              8,
+              11
             ],
-            "voltage": [
-              16
+            "commandsStatusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              20,
+              24,
+              26
+            ],
+            "electricalAndTiming": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "orderingAndPackages": [
+              2,
+              3,
+              25,
+              27,
+              28,
+              29
             ]
-          }
+          },
+          "publisher": "Bright Microelectronics Inc., a Winbond company",
+          "versionPages": [
+            1,
+            29
+          ],
+          "pageNumbering": "one-based PDF pages"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "readId.manufacturer",
-        "readId.device",
-        "geometry.programUnitBytes",
-        "geometry.eraseSectorBytes",
-        "voltageOperatingVariantsMv"
+        "geometry.pageBytes",
+        "idMatch",
+        "voltageOperatingVariantsMv",
+        "protocolFacts",
+        "selectionSettings",
+        "commands",
+        "protection",
+        "electrical",
+        "readTiming",
+        "writeTiming",
+        "operationTiming",
+        "ordering",
+        "documentedPackages"
       ],
       "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "speed grade and voltage tolerance",
-        "host clock and timeout policy"
+        "Obtain the manufacturer BM29F040 Programmers Guide for the complete sector-protect/unprotect procedure and clarify A6: identification tables require low, while the unprotect-verification prose requires high.",
+        "Resolve latch-edge descriptions, the 80/100 us sector-selection window, and OE#/WE# toggle-read control; command execution remains unconfigured.",
+        "Obtain a labelled maximum byte-program duration and clarify -150 OE# access (60 ns product table, 55 ns AC table) and orderable speed codes/prefix.",
+        "Clarify program-during-erase-suspend support: the operation prose describes reads and autoselect, while the hardware-status table includes auto-programming in erase suspend."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -395976,8 +396028,705 @@
             "min": 4500,
             "max": 5500
           }
+        },
+        "manufacturer": "Bright",
+        "bus": "PARALLEL",
+        "geometry.pageBytes": 1,
+        "idMatch.value": "AD0040",
+        "documentedPackages": [
+          "PDIP32",
+          "PLCC32",
+          "TSOP32"
+        ]
+      },
+      "protocolFacts": {
+        "document": "datasheets/parallel/BM29F040-1162086.pdf",
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressBits": 19,
+          "dataBits": 8,
+          "serialClockNotApplicable": true,
+          "addressLatchEdgeProse": "falling WE#",
+          "dataLatchEdgeProse": "rising WE#",
+          "pages": [
+            3,
+            4,
+            8,
+            9
+          ]
+        },
+        "catalogIdEncoding": {
+          "manufacturer": "AD",
+          "catalogZeroPadding": "00",
+          "device": "40",
+          "wireSpiResponse": false
+        },
+        "identification": {
+          "manufacturer": "AD",
+          "device": "40",
+          "manufacturerOffsetHex": "00",
+          "deviceOffsetHex": "01",
+          "protectionOffsetHex": "02",
+          "autoSelect": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "5555",
+              "90"
+            ]
+          ],
+          "exit": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "hardwareA9VidMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "a6ForId": "low",
+          "pages": [
+            6,
+            7,
+            8,
+            10,
+            17
+          ]
+        },
+        "eraseGeometry": {
+          "sectorCount": 8,
+          "sectorBytes": 65536,
+          "sectorBytesAscending": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536
+          ],
+          "sectorAddressBits": [
+            16,
+            17,
+            18
+          ],
+          "pages": [
+            1,
+            2,
+            4,
+            11
+          ]
+        },
+        "commands": {
+          "readReset": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "unlockedReadReset": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "5555",
+              "F0"
+            ]
+          ],
+          "autoSelect": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "5555",
+              "90"
+            ]
+          ],
+          "program": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "5555",
+              "A0"
+            ],
+            [
+              "PA",
+              "PD"
+            ]
+          ],
+          "chipErase": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "5555",
+              "80"
+            ],
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "5555",
+              "10"
+            ]
+          ],
+          "sectorErase": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "5555",
+              "80"
+            ],
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ],
+            [
+              "SA",
+              "30"
+            ]
+          ],
+          "appendSectorErase": [
+            [
+              "SA",
+              "30"
+            ]
+          ],
+          "eraseSuspend": [
+            [
+              "X",
+              "B0"
+            ]
+          ],
+          "eraseResume": [
+            [
+              "X",
+              "30"
+            ]
+          ],
+          "decodedCommandAddressBits": [
+            0,
+            14
+          ],
+          "commandAddressDontCareBits": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "reduced555And2aaAddressesSupported": false,
+          "pages": [
+            7,
+            8,
+            9,
+            10,
+            14,
+            15,
+            26
+          ]
+        },
+        "programPolicy": {
+          "unitBytes": 1,
+          "transitions": "1 to 0",
+          "zeroToOneRequiresErase": true,
+          "completionReturnsReadMode": true,
+          "pollAtProgramAddress": true,
+          "pages": [
+            9,
+            10,
+            11,
+            14
+          ]
+        },
+        "erasePolicy": {
+          "erasedByteHex": "FF",
+          "preprogrammingRequired": false,
+          "internalPreprogrammingPerformed": false,
+          "sectorSelectionWindowProseUs": 80,
+          "sectorStartDelayProseUs": 100,
+          "suspendSectionSelectionWindowUs": 100,
+          "appendRestartsWindow": true,
+          "selectionOrder": "any",
+          "unselectedSectorsUnchanged": true,
+          "completionReturnsReadMode": true,
+          "chipEraseSuspendSupported": false,
+          "suspendRangeUs": {
+            "min": 0.1,
+            "max": 70
+          },
+          "suspendPollUsesNonErasingSector": true,
+          "readOtherSectorsDuringSuspend": true,
+          "autoSelectAllowedDuringSuspend": true,
+          "resumeStartsImmediately": true,
+          "suspendResumeResetsInternalCounters": true,
+          "pages": [
+            1,
+            2,
+            9,
+            10,
+            11,
+            15
+          ]
+        },
+        "status": {
+          "dataPollingBit": 7,
+          "toggleBit": 6,
+          "errorBit": 5,
+          "eraseTimerBit": 3,
+          "eraseToggleBit": 2,
+          "programDq7Busy": "complement of programmed bit 7",
+          "eraseDq7Busy": 0,
+          "eraseDq7Complete": 1,
+          "programPollRequiresProgramAddress": true,
+          "erasePollRequiresSelectedUnprotectedSector": true,
+          "dq6ToggleControlsProse": [
+            "CE#",
+            "OE#"
+          ],
+          "dq2ToggleControlsProse": [
+            "OE#",
+            "WE#"
+          ],
+          "toggleComparisonNeedsTwoReads": true,
+          "recheckCompletionAfterDq5BeforeFailure": true,
+          "dq2TogglesOnlyInSelectedSector": true,
+          "dq2TogglesDuringEraseSuspend": true,
+          "dq6StableDuringEraseSuspend": true,
+          "dq3OneMeansEraseStarted": true,
+          "checkDq3BeforeAndAfterAppend": true,
+          "protectedProgramToggleApproxUs": 2,
+          "allSectorsProtectedEraseToggleApproxUs": 2,
+          "failureExit": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "pages": [
+            11,
+            12,
+            13,
+            16,
+            24
+          ]
+        },
+        "protection": {
+          "allSectorsUnprotectedAtShipment": true,
+          "protectedProgramAndEraseDisabled": true,
+          "chipEraseSkipsProtectedSectors": true,
+          "autoSelectProtectedHex": "01",
+          "autoSelectUnprotectedHex": "00",
+          "sectorProtectSupported": true,
+          "unprotectAllSectorsTogether": true,
+          "detailedProcedureReference": "BM29F040 Programmers Guide",
+          "detailedProcedureObtained": false,
+          "noProtectionExecutorConfigured": true,
+          "lowVccWriteInhibitThresholdMinMv": 3200,
+          "lowVccWriteInhibitThresholdTypicalMv": 3800,
+          "writePulseGlitchBelowNs": 5,
+          "writeInhibitAnyOf": [
+            "OE# low",
+            "WE# high",
+            "CE# high"
+          ],
+          "pages": [
+            2,
+            6,
+            8,
+            10,
+            12,
+            13,
+            14,
+            20
+          ]
+        },
+        "electrical": {
+          "commercialTemperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "industrialTemperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "supplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "speed75SupplyMv": {
+            "min": 4750,
+            "max": 5250
+          },
+          "selectedSupplyMv": 5000,
+          "readCurrentMaxMa": 40,
+          "programEraseCurrentMaxMa": 60,
+          "cmosStandbyCurrentMaxUa": 100,
+          "ttlStandbyCurrentMaxUa": 1000,
+          "inputLeakageMaxUa": 1,
+          "outputLeakageMaxUa": 10,
+          "inputLowMaxMv": 800,
+          "inputHighMinMv": 2000,
+          "outputLowMaxMv": 450,
+          "outputHighMinMv": 2400,
+          "hardwareIdCurrentMaxUa": 50,
+          "pages": [
+            2,
+            16,
+            17
+          ]
+        },
+        "readTiming": {
+          "speedCodes": [
+            "75",
+            "90",
+            "120",
+            "150"
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120,
+            150
+          ],
+          "addressAccessMaxNs": [
+            70,
+            90,
+            120,
+            150
+          ],
+          "ceAccessMaxNs": [
+            70,
+            90,
+            120,
+            150
+          ],
+          "oeAccessProductSelectionMaxNs": [
+            30,
+            35,
+            50,
+            60
+          ],
+          "oeAccessAcTableMaxNs": [
+            30,
+            35,
+            50,
+            55
+          ],
+          "outputDisableMaxNs": [
+            20,
+            20,
+            30,
+            35
+          ],
+          "outputHoldMinNs": 0,
+          "pages": [
+            2,
+            19
+          ]
+        },
+        "writeTiming": {
+          "speedCodes": [
+            "75",
+            "90",
+            "120",
+            "150"
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120,
+            150
+          ],
+          "addressSetupMinNs": 0,
+          "addressHoldMinNs": [
+            45,
+            45,
+            50,
+            50
+          ],
+          "dataHoldMinNs": 0,
+          "activePulseMinNs": [
+            35,
+            45,
+            50,
+            50
+          ],
+          "inactivePulseMinNs": [
+            20,
+            20,
+            20,
+            25
+          ],
+          "weControlledDataSetupMinNs": [
+            30,
+            45,
+            50,
+            55
+          ],
+          "ceControlledDataSetupMinNs": [
+            30,
+            45,
+            50,
+            50
+          ],
+          "outputEnableSetupMinNs": 0,
+          "outputEnableHoldReadMinNs": 0,
+          "outputEnableHoldPollingMinNs": 10,
+          "supplySetupMinUs": 50,
+          "protectionVoltageTransitionMinUs": 4,
+          "protectPulseMinUs": 100,
+          "unprotectPulseMinMs": 10,
+          "unprotectControlSetupMinUs": 4,
+          "pages": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        "operationTiming": {
+          "programmingOperationTableUs": 16,
+          "programmingOperationLimitClassification": "not labelled minimum, typical or maximum",
+          "eraseTypicalMs": 1500,
+          "eraseMaxMs": 30000,
+          "programMaximumNotSpecified": true,
+          "unifiedHostTimeoutNotConfigured": true,
+          "pages": [
+            1,
+            20,
+            22
+          ]
+        },
+        "ordering": {
+          "speedCodesInProductAndAcTables": [
+            "75",
+            "90",
+            "120",
+            "150"
+          ],
+          "speedCodesInOrderingRows": [
+            "90",
+            "12"
+          ],
+          "packageCodes": {
+            "N": "PDIP32",
+            "A": "PLCC32",
+            "T": "TSOP32"
+          },
+          "temperatureCodes": {
+            "C": {
+              "min": 0,
+              "max": 70
+            },
+            "I": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "partPrefixInOrderingRows": "29F040",
+          "speedGradeSelected": null,
+          "packageSelected": null,
+          "temperatureGradeSelected": null,
+          "pages": [
+            2,
+            25,
+            27,
+            28
+          ]
+        },
+        "reliability": {
+          "minimumEraseProgramCycles": 10000,
+          "typicalEraseProgramCycles": 100000,
+          "pages": [
+            2,
+            25
+          ]
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": [
+          {
+            "value": "AD0040",
+            "mask": "FFFFFF"
+          }
+        ],
+        "speedGrade": null,
+        "package": null,
+        "temperatureGrade": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and electrical tables",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 65536,
+            "verifiedValue": 1,
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              9,
+              14
+            ]
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "latchEdges",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              4,
+              8,
+              9
+            ],
+            "observation": "Pin description says address/data rising WE#; command notes say address/data falling WE#; programming prose says address falling/data rising."
+          },
+          {
+            "field": "sectorSelectionWindowUs",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              9,
+              10
+            ],
+            "values": [
+              80,
+              100
+            ]
+          },
+          {
+            "field": "speed150OeAccessMaxNs",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              2,
+              19
+            ],
+            "values": [
+              60,
+              55
+            ]
+          },
+          {
+            "field": "a6ProtectionVerification",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              6,
+              8,
+              10
+            ],
+            "observation": "Autoselect tables use A6 low; unprotected-sector verification prose uses A6 high."
+          },
+          {
+            "field": "toggleReadControl",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              6,
+              12,
+              13,
+              24
+            ],
+            "observation": "DQ6 prose uses CE#/OE#; DQ2 prose uses OE#/WE#, while read mode requires WE# high."
+          },
+          {
+            "field": "programDuringEraseSuspend",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              10,
+              13
+            ],
+            "observation": "Suspend operation describes reads and autoselect; status table includes auto-programming during erase suspend."
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "programTime",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              20,
+              22
+            ],
+            "observation": "The 16 us programming-operation row has no minimum/typical/maximum heading."
+          },
+          {
+            "field": "ordering",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              2,
+              25
+            ],
+            "observation": "Product/AC tables list -75/-90/-120/-150; ordering rows list 29F040-90 and -12 without the BM prefix."
+          },
+          {
+            "field": "endurance",
+            "document": "datasheets/parallel/BM29F040-1162086.pdf",
+            "pages": [
+              2,
+              25
+            ],
+            "observation": "100000 cycles is typical; ordering rows specify 10000 minimum."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/?q=BM29F040",
+          "result": "Two base-model original-PDF links downloaded and read. Both are June 1999 Preliminary Revision A1 with manufacturer pp. 1-29 and an excluded distributor appendix p. 30; no later edition obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/?q=BM29F040%20Programmer%20Guide",
+          "result": "Search returned no manufacturer document rows; the referenced programming guide remains unavailable."
+        }
+      ]
     },
     {
       "key": "parallel-cat28f512",
