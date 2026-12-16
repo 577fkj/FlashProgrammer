@@ -19881,9 +19881,9 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "MX25V1675E",
-        "match": "id",
+        "source": "Datasheet",
+        "model": "MX25L1675E",
+        "match": "model",
         "regtype": 1,
         "registers": [
           {
@@ -19893,30 +19893,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "",
-              "",
-              "",
+              "BP2",
+              "BP3",
+              "QE",
               "SRWD"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS26/DSA00504238.pdf",
+          "details": "Macronix PM1850 Rev. 1.0, 2012-07-05. SR1, Security, geometry, identification and algorithm-time fields are cited in datasheets/review.json. Status registers are read-only in the catalog."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx25l2005",
@@ -21299,9 +21319,9 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "MX25L3205",
-        "match": "id",
+        "source": "Datasheet",
+        "model": "MX25L3275E",
+        "match": "model",
         "regtype": 1,
         "registers": [
           {
@@ -21311,30 +21331,70 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
               "BP2",
               "BP3",
-              "CP",
+              "QE",
               "SRWD"
             ],
-            "readOnlyMask": "C3",
-            "editableMask": "3C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "TB",
+              "",
+              "",
+              "",
+              "DC"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "",
+              "",
+              "CP",
+              "P_FAIL",
+              "E_FAIL",
+              "WPSEL"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS78/DSAH00369340.pdf",
+          "details": "Macronix PM1830 Rev. 1.1, 2012-09-24. SR1, Security, geometry, identification and algorithm-time fields are cited in datasheets/review.json. Status registers are read-only in the catalog."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx25l4005",
@@ -23294,7 +23354,14 @@
           }
         ],
         "protocol": "catalog-status-v1"
-      }
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.mxic.com.tw/Lists/ApplicationNote/Attachments/1898/AN0218V1%20-%20Serial%20Flash%20Secured%20OTP%20Area%20Introduction.pdf",
+          "details": "Macronix AN-0218 Ver. 01, June 17, 2013, pp. 6-7. MX25L8075E is listed as an 8-Mbit serial flash with 4-Kbit Secured OTP; the reference table identifies datasheet Rev. 1.1 dated November 30, 2012. Operating bounds, identification and status fields remain unverified."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx25r512f",

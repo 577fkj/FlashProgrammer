@@ -7306,6 +7306,68 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["MX25L6473E"]["protocolFacts"]["erase"]["protectionModes"],
                          ["BP[3:0]", "individual lock"])
 
+    def test_macronix_1675e_3275e_exact_sources_and_status_layouts(self):
+        for model, number, revision, date, count, reads in (
+                ("MX25L1675E", "PM1850", "1.0", "2012-07-05", 62, ["05", "2B"]),
+                ("MX25L3275E", "PM1830", "1.1", "2012-09-24", 87, ["05", "15", "2B"])):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                document, = record["documents"]
+                self.assertEqual((document["publicationNumber"], document["version"],
+                                  document["publicationDate"], document["pageCount"]),
+                                 (number, revision, date, count))
+                self.assertEqual(record["status"], "fields-reviewed")
+                status = chip["statusRegisters"]
+                self.assertEqual(status["model"], model)
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertEqual([r["readCommand"] for r in status["registers"]], reads)
+                self.assertEqual(status["registers"][0]["bits"],
+                                 ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "QE", "SRWD"])
+                self.assertEqual(status["writeCommands"], [])
+                self.assertTrue(all((r["readOnlyMask"], r["editableMask"]) == ("FF", "00")
+                                    for r in status["registers"]))
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+                self.assertEqual(record["protocolFacts"]["statusAccess"]["qeFactoryDefault"], 1)
+                self.assertFalse(record["verification"]["statusEditorConfigured"])
+        first = self.reviews["MX25L1675E"]["protocolFacts"]
+        self.assertEqual(first["statusWrite"]["dataBytesByCommandTable"], [1])
+        self.assertEqual(first["statusWrite"]["dataBytesByFigure"], [2])
+        self.assertFalse(first["statusWrite"]["frameLengthResolved"])
+        self.assertFalse(first["statusWrite"]["configurationRegisterDefined"])
+        self.assertNotIn("verifiedWrsrDataByteCounts", first)
+        self.assertEqual(first["securedOtp"]["bytes"], 64)
+        self.assertEqual(first["erase"]["opcodesByBytes"], {"4096": "20", "65536": "D8"})
+        self.assertEqual(first["pageProgram"]["maxClockHz"], 86000000)
+        self.assertEqual(first["timing"]["statusWriteMaxMs"], 100)
+        self.assertEqual(first["timing"]["chipEraseMaxMs"], 30000)
+        second = self.reviews["MX25L3275E"]["protocolFacts"]
+        self.assertEqual(second["statusWrite"]["documentedDataBytes"], [2])
+        self.assertFalse(second["statusWrite"]["singleByteAcceptanceResolved"])
+        self.assertEqual(second["securedOtp"]["bytes"], 512)
+        self.assertEqual(second["timing"]["statusWriteMaxMs"], 40)
+        self.assertEqual(second["timing"]["block32KiBEraseMaxMs"], 2000)
+        self.assertEqual(second["timing"]["chipEraseMaxMs"], 50000)
+        for facts in (first, second):
+            self.assertEqual(facts["timing"]["sector4KiBEraseMaxMs"], 300)
+            self.assertEqual(facts["timing"]["pageProgramMaxUs"], 5000)
+            self.assertEqual(facts["timing"]["byteProgramMaxUs"], 300)
+
+    def test_macronix_8075e_application_note_scope(self):
+        chip, record = self.chips["MX25L8075E"], self.reviews["MX25L8075E"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        document, = record["documents"]
+        self.assertEqual((document["publicationNumber"], document["version"], document["pageCount"]),
+                         ("AN-0218", "01", 8))
+        self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"]["value"], 1048576)
+        self.assertEqual(record["verifiedValues"]["securedOtpBytes"]["value"], 512)
+        self.assertEqual(record["identityResearch"]["referencedDatasheetVersion"], "1.1")
+        self.assertEqual(record["identityResearch"]["referencedDatasheetDate"], "2012-11-30")
+        self.assertFalse(record["identityResearch"]["standaloneDatasheetObtained"])
+        self.assertNotIn("idMatch", record["reviewedFields"])
+        self.assertNotIn("statusRegisters.layout", record["verifiedValues"])
+        self.assertEqual(chip["idMatch"], [dict(value="C22014", mask="FFFFFF")])
+        self.assertEqual(chip["voltageMv"]["selected"], 0)
+
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
         access = record["protocolFacts"]["statusAccess"]
