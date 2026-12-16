@@ -6747,6 +6747,45 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
                                  (["*K"], "2022-07-25", 174))
 
+    def test_spansion_fl512s_uniform_geometry_and_status_fields(self):
+        chip, record = self.chips["S25FL512S"], self.reviews["S25FL512S"]
+        status = chip["statusRegisters"]
+        self.assertEqual(status["registers"][1]["bits"],
+                         ["FREEZE", "QUAD", "", "BPNV(OTP)", "DNU", "TBPROT(OTP)", "LC0", "LC1"])
+        self.assertEqual(chip["geometry"], dict(capacityBytes=67108864, pageBytes=512))
+        self.assertEqual(chip["idMatch"], [dict(value="010220", mask="FFFFFF")])
+        self.assertEqual(status["writeCommands"], [])
+        self.assertEqual(status["protocol"], "datasheet-only")
+        self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+        self.assertEqual(record["verifiedValues"]["geometry.pageBytes"], 512)
+        self.assertEqual(record["protocolFacts"]["geometry"]["uniformSectorBytes"], 262144)
+        self.assertEqual(record["protocolFacts"]["geometry"]["uniformSectorCount"], 256)
+        self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+        self.assertEqual(chip["voltageMv"]["selected"], 0)
+        self.assertEqual(chip["clockHz"], 0)
+
+    def test_spansion_fl512s_register_timeout_and_temperature_grade_limits(self):
+        record = self.reviews["S25FL512S"]
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["statusWrite"]["dataBytesByQuad"], [[1, 2], [2]])
+        self.assertEqual(facts["timing"]["registerWriteMaxMs"], 2000)
+        self.assertEqual(facts["timing"]["pageProgramMaxUsByTemperatureGrade"], {"I": 750, "V": 1300})
+        self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 2600)
+        self.assertEqual(facts["timing"]["bulkEraseMaxMs"], 460000)
+        self.assertEqual(facts["timing"]["maximumConditionTemperatureC"], 90)
+        self.assertEqual(facts["addressing"]["bankAddressMask"], "03")
+        self.assertFalse(facts["addressing"]["writeEnableRequired"])
+        self.assertFalse(facts["bankRegisterAccess"]["deepPowerDownSupported"])
+        self.assertEqual(facts["sectorErase"]["fixed4ByteOpcode"], "DC")
+        self.assertEqual(facts["reset"]["opcode"], "F0")
+        self.assertFalse(facts["reset"]["softwareResetClearsFreeze"])
+        document = next(d for d in record["documents"] if d["path"] == facts["document"])
+        self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                         (["*U"], "2025-04-03", 167))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertIn("CR1 bit 4 DNU and RFU descriptions", record["remainingFields"])
+        self.assertIn("FREEZE bit index in reset description", record["remainingFields"])
+
     def test_spansion_fs128s_fs256s_fs512s_volatile_status_and_publications(self):
         models = ("S25FS128S", "S25FS256S", "S25FS512S",
                   "S25FS128S Large Sectors", "S25FS128S Small Sectors")
