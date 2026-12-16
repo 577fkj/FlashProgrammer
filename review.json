@@ -14962,15 +14962,591 @@
     {
       "key": "spi-nor-en25lf05",
       "model": "EN25LF05",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "id": "EN25LF05-2008-RevisionD",
+          "model": "EN25LF05",
+          "path": "datasheets/eon/EN25LF05-2008-RevisionD.pdf",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-094/DSA0081396.pdf",
+          "publisher": "Eon Silicon Solution Inc.",
+          "version": "Revision D, December 18, 2008",
+          "pageCount": 32,
+          "versionPages": [
+            1,
+            32
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            31,
+            32
+          ]
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "physicalModel",
+        "bus",
+        "idMatch",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "sectorGeometry",
+        "voltageOperatingRangeMv",
+        "pinout",
+        "statusRegisters.normalMode",
+        "statusRegisters.hostAccess",
+        "commands",
+        "otpRestrictions",
+        "protectionTableAsPrinted",
+        "electrical",
+        "operationTiming",
+        "ordering",
+        "reliability",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
+        "Obtain manufacturer clarification of power-up at 2.35-2.7 V: operating/DC/AC ranges begin at 2.35 V, but the power-up table note explicitly uses VCC(min)=2.7 V.",
+        "Confirm the intended protection interpretation for BP=100: Table 3 shows no protected region, while Chip Erase is explicitly accepted only for BP=000. No erase eligibility is inferred from region size."
+      ],
+      "verifiedValues": {
+        "manufacturer": {
+          "value": "EON",
+          "pages": [
+            1,
+            2
+          ]
+        },
+        "physicalModel": {
+          "value": "EN25LF05",
+          "pages": [
+            2,
+            31
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "pages": [
+            2,
+            5,
+            8
+          ]
+        },
+        "geometry.capacityBytes": {
+          "value": 65536,
+          "pages": [
+            2,
+            5
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "pages": [
+            2,
+            5,
+            15
+          ]
+        },
+        "idMatch": {
+          "value": [
+            {
+              "value": "1C3110",
+              "mask": "FFFFFF"
+            }
+          ],
+          "pages": [
+            9,
+            21
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2350,
+            "max": 3600
+          },
+          "pages": [
+            2,
+            4,
+            24,
+            25,
+            27
+          ]
+        },
+        "statusBitsLowFirst": {
+          "value": [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRP"
+          ],
+          "pages": [
+            11,
+            12
+          ]
+        },
+        "statusBit7Role": {
+          "value": {
+            "normalMode": "SRP",
+            "otpMode": "OTP_LOCK"
+          },
+          "pages": [
+            7,
+            11,
+            12,
+            22
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/eon/EN25LF05-2008-RevisionD.pdf",
+        "interface": {
+          "spiModes": [
+            0,
+            3
+          ],
+          "bitOrder": "MSB first",
+          "inputLatchEdge": "rising CLK",
+          "outputChangeEdge": "falling CLK",
+          "pinsByPackage": {
+            "SOP8": {
+              "CS#": 1,
+              "DO": 2,
+              "WP#": 3,
+              "VSS": 4,
+              "DI": 5,
+              "CLK": 6,
+              "HOLD#": 7,
+              "VCC": 8
+            },
+            "VDFN8": {
+              "CS#": 1,
+              "DO": 2,
+              "WP#": 3,
+              "VSS": 4,
+              "DI": 5,
+              "CLK": 6,
+              "HOLD#": 7,
+              "VCC": 8
+            }
+          },
+          "holdEffectiveWhenClockLow": true,
+          "holdDoesNotStopInternalWriteCycle": true,
+          "csHighDuringHoldResetsSerialLogic": true,
+          "pages": [
+            3,
+            4,
+            5,
+            8
+          ]
+        },
+        "geometry": {
+          "capacityBytes": 65536,
+          "pageBytes": 256,
+          "pageCount": 256,
+          "sectorBytes": 4096,
+          "sectorCount": 16,
+          "blockBytes": 32768,
+          "blockCount": 2,
+          "byteAddressRangeHex": [
+            "000000",
+            "00FFFF"
+          ],
+          "pageEraseSupported": false,
+          "pages": [
+            2,
+            5
+          ]
+        },
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "readIdResponseHex": "1C3110",
+        "identification": {
+          "jedec": {
+            "command": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseHex": "1C3110"
+          },
+          "legacy90": {
+            "command": "90",
+            "addressBytes": 3,
+            "addressHex": "000000",
+            "responseHex": "1C05"
+          },
+          "legacy90Reversed": {
+            "command": "90",
+            "addressHex": "000001",
+            "responseHex": "051C"
+          },
+          "legacyAB": {
+            "command": "AB",
+            "dummyBytes": 3,
+            "responseHex": "05"
+          },
+          "pages": [
+            9,
+            19,
+            20,
+            21
+          ]
+        },
+        "readCommand": "03",
+        "fastReadCommand": "0B",
+        "addressBytes": 3,
+        "fastReadDummyBytes": 1,
+        "pageProgramCommand": "02",
+        "maxPageProgramBytes": 256,
+        "sectorEraseCommand": "20",
+        "blockEraseCommands": [
+          "D8",
+          "52"
+        ],
+        "chipEraseCommands": [
+          "C7",
+          "60"
+        ],
+        "writeEnableCommand": "06",
+        "writeDisableCommand": "04",
+        "readStatusCommand": "05",
+        "writeStatusCommand": "01",
+        "statusWriteBytes": 1,
+        "programPolicy": {
+          "minimumDataBytes": 1,
+          "maximumDataBytes": 256,
+          "transitions": "1 to 0",
+          "crossPageInputWrapsWithinCurrentPage": true,
+          "over256BytesRetainsLast256": true,
+          "writeEnableBeforeEachModify": true,
+          "pollWipBit": 0,
+          "welClearsAfterModify": true,
+          "completeByteFramingRequired": true,
+          "arrayReadsWrapAtCapacity": true,
+          "sectorBlockEraseAcceptsAnyAddressWithinRegion": true,
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        "status": {
+          "normalModeBitsLowFirst": [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRP"
+          ],
+          "reservedBitsReadZero": [
+            5,
+            6
+          ],
+          "normalWritableMask": "9C",
+          "normalUnchangedMask": "63",
+          "hardwareWriteBlockCondition": {
+            "SRP": 1,
+            "WP#": "low"
+          },
+          "readAvailableDuringModify": true,
+          "pages": [
+            7,
+            11,
+            12
+          ]
+        },
+        "protection": {
+          "bpOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "tableAsPrinted": [
+            {
+              "bp": "000",
+              "protectedBytes": 0
+            },
+            {
+              "bp": "001",
+              "programSectorBlockErase": "enabled without address check",
+              "bulkErase": "protected"
+            },
+            {
+              "bp": "010",
+              "programSectorBlockErase": "enabled without address check",
+              "bulkErase": "protected"
+            },
+            {
+              "bp": "011",
+              "protectedRangeHex": [
+                "000000",
+                "00FFFF"
+              ],
+              "protectedBytes": 65536
+            },
+            {
+              "bp": "100",
+              "protectedBytes": 0
+            },
+            {
+              "bp": "101",
+              "protectedRangeHex": [
+                "000000",
+                "00DFFF"
+              ],
+              "protectedBytes": 57344
+            },
+            {
+              "bp": "110",
+              "protectedRangeHex": [
+                "000000",
+                "00EFFF"
+              ],
+              "protectedBytes": 61440
+            },
+            {
+              "bp": "111",
+              "protectedRangeHex": [
+                "000000",
+                "00FFFF"
+              ],
+              "protectedBytes": 65536
+            }
+          ],
+          "chipEraseAcceptedBpAsProse": "000",
+          "hostProtectionTableConfigured": false,
+          "pages": [
+            7,
+            12,
+            17
+          ]
+        },
+        "enterOtpModeCommand": "3A",
+        "exitOtpModeCommand": "04",
+        "otpStatusWrite": "Ignores input data and permanently sets OTP_LOCK to 1.",
+        "otp": {
+          "bytes": 256,
+          "mappedSector": 15,
+          "addressRangeHex": [
+            "00F000",
+            "00F0FF"
+          ],
+          "programEraseRequiresOtpLock": 0,
+          "programEraseRequiresBp": "000",
+          "otherSectorProgramEraseRequiresOtpLock": 0,
+          "clearBpBeforeEntering": true,
+          "pages": [
+            7,
+            12,
+            22
+          ]
+        },
+        "hostStatusWrites": false,
+        "writeRestriction": "Generic status access does not establish normal mode before 01h; 01h permanently locks OTP in OTP mode.",
+        "deepPowerDown": {
+          "enterCommand": "B9",
+          "releaseCommand": "AB",
+          "otherCommandsIgnored": true,
+          "entryMaxUs": 3,
+          "releaseOnlyMaxUs": 3,
+          "releaseAndSignatureMaxUs": 1.8,
+          "pages": [
+            18,
+            19,
+            25
+          ]
+        },
+        "timing": {
+          "read03MaxHz": 33000000,
+          "readStatusIdMaxHz": 33000000,
+          "fastReadMaxHz": 75000000,
+          "maxWriteStatusMs": 15,
+          "maxPageProgramMs": 5,
+          "maxSectorEraseMs": 300,
+          "maxBlockEraseMs": 2000,
+          "maxChipEraseMs": 2000,
+          "csHighMinNs": 100,
+          "pages": [
+            25
+          ]
+        },
+        "powerUpAsPrinted": {
+          "vccMinToCsLowMinUs": 10,
+          "writeDelayMinMs": 1,
+          "writeDelayMaxMs": 10,
+          "writeInhibitMv": {
+            "min": 1000,
+            "max": 2200
+          },
+          "tableNoteVccMinMv": 2700,
+          "pages": [
+            23,
+            32
+          ]
+        },
+        "electrical": {
+          "industrialTemperatureC": [
+            -40,
+            85
+          ],
+          "readCurrentMaxMa": 20,
+          "programEraseStatusCurrentMaxMa": 15,
+          "standbyMaxUa": 5,
+          "deepPowerDownMaxUa": 5,
+          "inputLeakageMaxUa": 2,
+          "outputLeakageMaxUa": 2,
+          "inputLowMinMv": -500,
+          "inputLowMaxVccRatio": 0.2,
+          "inputHighMinVccRatio": 0.7,
+          "inputHighMaxAboveVccMv": 400,
+          "outputLowMaxMv": 400,
+          "outputLowTestMa": 1.6,
+          "outputHighMinBelowVccMv": 200,
+          "outputHighTestUa": -100,
+          "pages": [
+            24,
+            27
+          ]
+        },
+        "ordering": {
+          "basePart": "EN25LF05",
+          "speedMHz": 75,
+          "packages": {
+            "G": "SOP8 150 mil",
+            "V": "VDFN8"
+          },
+          "temperatureCode": "I",
+          "rohsCode": "P",
+          "pages": [
+            31
+          ]
+        },
+        "reliability": {
+          "minimumEnduranceCycles": 100000,
+          "retentionYearsByTemperatureC": {
+            "150": 10,
+            "125": 20
+          },
+          "pages": [
+            2,
+            28
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "1C3110",
+            "mask": "FFFFFF"
+          }
+        ],
+        "package": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "reviewerModel": "Current primary agent model; exact model identifier is not exposed by this session.",
+        "method": "Independently extracted manufacturer manual text and inspected cropped pin/protection diagrams, each below 1 MiB.",
+        "fieldDifferences": [
+          {
+            "field": "statusRegisters.registers[0].bits[0]",
+            "catalogValue": "BUSY",
+            "verifiedValue": "WIP",
+            "document": "datasheets/eon/EN25LF05-2008-RevisionD.pdf",
+            "pages": [
+              11
+            ]
+          },
+          {
+            "field": "statusRegisters.hostAccess",
+            "catalogValue": "catalog-status-v1; editable mask 1C; 01h enabled",
+            "verifiedValue": "datasheet-only; editable mask 00; no host write command",
+            "document": "datasheets/eon/EN25LF05-2008-RevisionD.pdf",
+            "pages": [
+              7,
+              12,
+              22
+            ],
+            "reason": "01h has a permanent OTP-lock effect in OTP mode, independent of the supplied data."
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "powerUpSupplyScope",
+            "document": "datasheets/eon/EN25LF05-2008-RevisionD.pdf",
+            "pages": [
+              2,
+              23,
+              24,
+              25,
+              27,
+              32
+            ],
+            "observation": "Operating/DC/AC specifications use 2.35-3.6 V; the power-up note introduced in Revision D uses 2.7-3.6 V. Guaranteed power-up behavior below 2.7 V remains unresolved."
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "bp100ChipErase",
+            "document": "datasheets/eon/EN25LF05-2008-RevisionD.pdf",
+            "pages": [
+              7,
+              12,
+              17
+            ],
+            "observation": "Table 3 reports no protected region for BP=100; Chip Erase prose explicitly accepts only BP=000. The table is retained verbatim without deriving erase eligibility."
+          }
+        ],
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-094/DSA0081396.pdf",
+          "result": "Retrieved exact 32-page manufacturer-authored EN25LF05 Revision D. Public web searches returned no additional resolving manufacturer document."
+        }
       ]
     },
     {
