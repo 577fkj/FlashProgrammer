@@ -5638,5 +5638,81 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertNotIn("LE25F40", self.reviews)
 
 
+    def test_generalplus_exact_manual_protocols_and_selection_settings(self):
+        expected = {
+            "GPR25L005E": (65536, "C22010", "05", 16, 40),
+            "GPR25L020B": (262144, "C22012", "11", 64, 15),
+            "GPR25L161B": (2097152, "C22015", "14", 512, 100),
+        }
+        for model, (capacity, jedec, signature, sectors, status_ms) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertTrue(record["remainingFields"])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["spiModes"], [0, 3])
+                self.assertEqual(facts["addressBytes"], 3)
+                self.assertEqual(facts["readId"], dict(opcode="9F", dummyBytes=0,
+                                                     responseBytes=3, responseHex=jedec))
+                self.assertEqual(facts["electronicSignature"],
+                                 dict(opcode="AB", dummyBytes=3, responseBytes=1, responseHex=signature))
+                self.assertEqual(facts["read"]["opcode"], "03")
+                self.assertEqual(facts["fastRead"]["dummyBytes"], 1)
+                self.assertEqual(facts["pageProgram"]["pageBytes"], 256)
+                self.assertEqual(facts["pageProgram"]["maxDataBytes"], 256)
+                self.assertEqual(facts["pageProgram"]["overflow"], "wrap within the same 256-byte page")
+                self.assertEqual(facts["sectorErase"]["sectorBytes"], 4096)
+                self.assertEqual(facts["sectorErase"]["sectorCount"], sectors)
+                self.assertEqual(facts["timing"]["statusWriteMaxMs"], status_ms)
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                self.assertEqual(record["selectionSettings"]["clockHz"], chip["clockHz"])
+                self.assertEqual(record["selectionSettings"]["supplyMv"], chip["voltageMv"]["selected"])
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+                self.assertNotIn("profile", chip)
+
+    def test_generalplus_161b_four_block_protection_bits_and_security_commands(self):
+        chip, record = self.chips["GPR25L161B"], self.reviews["GPR25L161B"]
+        register = chip["statusRegisters"]["registers"][0]
+        self.assertEqual(register["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "CP", "SRWD"])
+        self.assertEqual((register["editableMask"], register["readOnlyMask"], register["oneTimeMask"]),
+                         ("3C", "C3", "00"))
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["statusWrite"]["deviceWritableMask"], "BC")
+        self.assertEqual(facts["protection"]["bpMask"], "3C")
+        self.assertEqual(len(facts["protection"]["rangesByCode"]), 16)
+        self.assertEqual(facts["protection"]["rangesByCode"][10]["protectedBlocks"], list(range(16)))
+        self.assertEqual(facts["protection"]["rangesByCode"][14]["protectedBlocks"], list(range(31)))
+        self.assertEqual(facts["dualRead"], dict(opcode="BB", commandLines=1, addressLines=2,
+                                               dataLines=2, addressBits=24, dummyBits=8,
+                                               maxClockHz=50000000, pages=[8, 9, 15, 23]))
+        self.assertEqual(facts["continuousProgram"]["initialDataBytes"], 2)
+        self.assertFalse(facts["continuousProgram"]["wraps"])
+        security = facts["security"]
+        self.assertEqual((security["otpBytes"], security["customerOffset"], security["customerBytes"]),
+                         (64, 16, 48))
+        self.assertEqual(security["lockCommand"], dict(opcode="2F", dataBytes=0,
+                                                     writeEnableRequired=False, permanent=True))
+        self.assertEqual(chip["statusRegisters"]["writeCommands"], [dict(command="01", registers=[0])])
+        self.assertIn("RDPR A1 omitted from command table", record["remainingFields"])
+
+    def test_generalplus_document_conditions_and_discrepancies(self):
+        small = self.reviews["GPR25L005E"]
+        self.assertEqual(small["protocolFacts"]["blockErase"]["opcodes"], ["52", "D8"])
+        self.assertEqual(small["protocolFacts"]["dualRead"]["dummyClocks"], 8)
+        self.assertIn("GPR25L005B-HS01x ordering identity", small["remainingFields"])
+        medium = self.reviews["GPR25L020B"]
+        self.assertEqual(medium["protocolFacts"]["statusWrite"]["deviceWritableMask"], "8C")
+        self.assertEqual(medium["protocolFacts"]["timing"]["clockLimits"]["other15PfPrintedMHz"], [70, 85])
+        self.assertIn("70/85 MHz speed-grade conditions", medium["remainingFields"])
+        self.assertEqual(medium["protocolFacts"]["statusWrite"]["enduranceTiming"]["baseMs"], 15)
+        self.assertEqual(medium["protocolFacts"]["timing"]["performanceMaxConditions"],
+                         dict(temperatureC=70, supplyMv=3000))
+        large = self.reviews["GPR25L161B"]
+        self.assertEqual(large["protocolFacts"]["timing"]["clockLimits"]["minClockHz"], 10000)
+        self.assertEqual(large["protocolFacts"]["acceleration"]["supplyMv"], dict(min=11000, max=11500))
+        self.assertIn("ACC input-voltage exception", large["remainingFields"])
+        self.assertTrue(all(record["verification"]["sourceConflicts"] for record in (small, medium, large)))
+
+
 if __name__ == "__main__":
     unittest.main()

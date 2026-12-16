@@ -157,7 +157,7 @@ class DatasheetCatalogTests(unittest.TestCase):
         self.assertEqual([r["readCommand"] for r in status["registers"]], ["05"])
         register = status["registers"][0]
         self.assertEqual(register["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "CP", "SRWD"])
-        self.assertEqual((register["readOnlyMask"], register["editableMask"], register["oneTimeMask"]), ("F3", "0C", "00"))
+        self.assertEqual((register["readOnlyMask"], register["editableMask"], register["oneTimeMask"]), ("C3", "3C", "00"))
         self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
         self.assertEqual([source["location"] for source in chip["source"] if source["kind"] == "datasheet"],
                          ["https://datasheet.datasheetarchive.com/originals/library/Datasheet-076/DSAE0032031.pdf"])
