@@ -3021,6 +3021,65 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(record["documentDiscrepancy"]["wpTableWords"], 256)
         self.assertEqual(record["documentDiscrepancy"]["memoryOrganizationWords"], 2048)
 
+    def test_rohm_base_c02_c04_are_not_signature_series_electrical_limits(self):
+        for model, capacity, page, bank_bits, control in (
+            ("BR24C02", 256, 4, 0, "1010 A2 A1 A0 R/W"),
+            ("BR24C04", 512, 16, 1, "1010 A2 A1 P0 R/W"),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=page))
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(record["documents"][1]["model"], model)
+                self.assertEqual(record["documents"][1]["pageCount"], 13)
+                values, facts = record["verifiedValues"], record["protocolFacts"]
+                self.assertEqual(values["maxClockHz"]["value"], 100000)
+                self.assertEqual(values["voltageWriteOperatingRangeMv"]["value"], dict(min=2700, max=5500))
+                self.assertEqual(values["writeCycleMaxMs"]["value"], 25)
+                self.assertEqual(facts["writeCycleLimitsBySupply"], [
+                    dict(minMv=4500, maxMv=5500, maxWriteCycleMs=10),
+                    dict(minMv=2700, maxMv=4500, maxWriteCycleMs=25),
+                ])
+                self.assertEqual(facts["controlByteBits"], control)
+                self.assertEqual(facts["bankAddressBits"], bank_bits)
+                self.assertEqual(facts["wordAddressBytes"], 1)
+                self.assertEqual(facts["pageWriteBytes"], page)
+                self.assertFalse(facts["wpPinPresent"])
+                self.assertEqual(facts["testPinRequiredConnection"], "GND")
+                self.assertNotIn("ackPolling", facts)
+                self.assertEqual(record["relatedSeriesFacts"]["maxClockHz"], 400000)
+                self.assertIn(model + "-MN6TP", record["relatedSeriesFacts"]["models"])
+                self.assertNotEqual(values["maxClockHz"]["document"], record["relatedSeriesFacts"]["document"])
+                self.assertEqual((chip["clockHz"], chip["voltageMv"]["selected"]), (0, 0))
+                self.assertNotIn("profile", chip)
+        self.assertEqual(self.chips["BR24C01"]["geometry"]["pageBytes"], 0)
+        self.assertEqual(self.reviews["BR24C01"]["status"], "fields-reviewed")
+
+    def test_rohm_c32_c64_page_conflict_is_not_inferred(self):
+        for model, capacity, bits in (("BR24C32", 4096, 12), ("BR24C64", 8192, 13)):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["wordAddressBytes"], 2)
+                self.assertEqual(facts["wordAddressBits"], bits)
+                self.assertEqual(facts["wpHighProtectedBytes"], capacity)
+                self.assertFalse(facts["wpMayFloat"])
+                self.assertEqual(facts["writeCycleMaxMs"], 10)
+                self.assertEqual(facts["maxClockHzBySupply"], [
+                    dict(minMv=4500, maxMv=5500, maxClockHz=400000),
+                    dict(minMv=2700, maxMv=3300, maxClockHz=100000),
+                ])
+                self.assertNotIn("ackPolling", facts)
+        self.assertEqual(self.chips["BR24C32"]["geometry"]["pageBytes"], 32)
+        self.assertEqual(self.reviews["BR24C32"]["status"], "reviewed")
+        record = self.reviews["BR24C64"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(self.chips["BR24C64"]["geometry"]["pageBytes"], 0)
+        self.assertNotIn("geometry.pageBytes", record["verifiedValues"])
+        self.assertNotIn("pageWriteBytes", record["protocolFacts"])
+        self.assertEqual(record["documentDiscrepancy"]["featurePageBytes"], 64)
+        self.assertEqual(record["documentDiscrepancy"]["pageWriteDescriptionBytes"], 32)
+
     def test_exact_manufacturer_searches_preserve_unconfirmed_catalog_identity(self):
         for model in (
             "FM24C01", "FM24C02", "FM24C04", "FM24C08", "FM24C16", "FM24C32", "FM24C512",
