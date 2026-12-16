@@ -6747,6 +6747,74 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
                                  (["*K"], "2022-07-25", 174))
 
+    def test_spansion_fs064s_reads_volatile_registers_and_otp_shadows(self):
+        chip, record = self.chips["S25FS064S"], self.reviews["S25FS064S"]
+        status = chip["statusRegisters"]
+        self.assertEqual([r["name"] for r in status["registers"]], ["SR1V", "CR1V", "SR2V"])
+        self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "07"])
+        self.assertEqual(status["registers"][1]["bits"],
+                         ["FREEZE", "QUAD", "TBPARM", "BPNV", "", "TBPROT", "", ""])
+        self.assertEqual(status["registers"][2]["bits"],
+                         ["PS", "ES", "ESTAT", "", "", "", "", ""])
+        self.assertTrue(all((r["editableMask"], r["readOnlyMask"], r["oneTimeMask"]) ==
+                            ("00", "FF", "00") for r in status["registers"]))
+        self.assertEqual(status["writeCommands"], [])
+        self.assertEqual(status["protocol"], "datasheet-only")
+        self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+        access = record["protocolFacts"]["statusAccess"]
+        self.assertEqual(access["cr1VolatileShadowMask"], "2C")
+        self.assertEqual(access["cr1NonvolatileOtpMask"], "2C")
+        self.assertFalse(access["softwareResetClearsFreeze"])
+        self.assertEqual(access["eraseStatusRequiresPrecedingOpcode"], "D0")
+        self.assertFalse(access["eraseStatusValidDuringSuspend"])
+
+    def test_spansion_fs064s_configuration_commands_and_algorithm_limits(self):
+        chip, record = self.chips["S25FS064S"], self.reviews["S25FS064S"]
+        facts = record["protocolFacts"]
+        self.assertEqual(chip["idMatch"], [dict(value="010217", mask="FFFFFF")])
+        self.assertEqual(chip["geometry"], dict(capacityBytes=8388608, pageBytes=256))
+        configuration = facts["configuration"]
+        self.assertEqual(configuration["pageBytesByCr3Bit4"], [256, 512])
+        self.assertEqual(configuration["eraseBytesByCr3Bit1"], [65536, 262144])
+        self.assertTrue(configuration["cr3Bit3ReadOnlyVolatileCopy"])
+        self.assertEqual(facts["statusRead"]["qpiUnsupportedOpcodes"], ["07", "35"])
+        self.assertEqual(facts["readAnyRegister"]["dummyCyclesRegister"], "CR2V[3:0]")
+        self.assertFalse(facts["readAnyRegister"]["addressAutoIncrement"])
+        self.assertEqual(facts["addressing"]["enter4ByteOpcode"], "B7")
+        self.assertEqual(facts["pageProgram"]["fixed4ByteOpcode"], "12")
+        self.assertEqual(facts["parameterErase"]["fixed4ByteOpcode"], "21")
+        self.assertTrue(facts["parameterErase"]["ignoredWhenCr3Bit3One"])
+        self.assertEqual(facts["sectorErase"]["fixed4ByteOpcode"], "DC")
+        self.assertTrue(facts["sectorErase"]["preservesOverlaidParameterSectors"])
+        self.assertTrue(facts["bulkErase"]["skipsDybPpbProtectedSectors"])
+        self.assertEqual(facts["timing"]["registerWriteMaxMs"], 750)
+        self.assertEqual(facts["timing"]["pageProgramMaxUsByBufferSize"], {"256": 2000, "512": 2000})
+        self.assertEqual(facts["timing"]["physicalSectorEraseMaxMs"], 725)
+        self.assertEqual(facts["timing"]["logical256KiBEraseMaxMs"], 2900)
+        self.assertEqual(facts["timing"]["bulkEraseMaxMs"], 94000)
+        self.assertEqual(facts["reset"]["enableOpcode"], "66")
+        self.assertEqual(facts["reset"]["opcode"], "99")
+        self.assertEqual(facts["deepPowerDown"]["opcode"], "B9")
+        self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+
+    def test_spansion_fs064s_exact_publication_and_unresolved_frames(self):
+        record = self.reviews["S25FS064S"]
+        document = next(d for d in record["documents"] if d["path"] == record["protocolFacts"]["document"])
+        self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                         (["*I"], "2023-06-08", 181))
+        self.assertTrue(document["url"].startswith("https://www.infineon.cn/"))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertIn("WRR data length and figure register sequence", record["remainingFields"])
+        self.assertIn("B7h QPI support", record["remainingFields"])
+        self.assertIn("Configured page-buffer and erase architecture", record["remainingFields"])
+        self.assertEqual(record["protocolFacts"]["statusWrite"]["dataBytesByText"], [1, 2])
+        self.assertEqual(record["protocolFacts"]["statusWrite"]["registerOrderByFigure"],
+                         ["SR1", "CR1", "CR2", "CR3"])
+        self.assertFalse(record["protocolFacts"]["statusWrite"]["frameLengthResolved"])
+        self.assertFalse(record["protocolFacts"]["addressing"]["b7QpiSupportResolved"])
+        self.assertNotIn("geometry.pageBytes", record["reviewedFields"])
+        self.assertNotIn("geometry.pageBytes", record["verifiedValues"])
+
 
 if __name__ == "__main__":
     unittest.main()
