@@ -3643,6 +3643,65 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertIn("powerUpSupplyScope",
                       [conflict["field"] for conflict in record["verification"]["sourceConflicts"]])
 
+    def test_eon_gl064_boot_maps_original_a_and_command_ambiguities(self):
+        for boot, suffix in (("B", "00"), ("T", "01")):
+            model = f"EN29GL064(A){boot}"
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(chip["geometry"], dict(capacityBytes=8388608, pageBytes=0))
+                self.assertEqual(chip["idMatch"], [dict(value="7F1C7E10" + suffix, mask="FFFFFFFFFF")])
+                self.assertEqual((chip["clockHz"], chip["voltageMv"]["selected"]), (0, 2700))
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+                facts = record["protocolFacts"]
+                geometry = facts["geometry"]
+                sectors = geometry["sectorsAscending"]
+                self.assertEqual(len(sectors), 135)
+                self.assertEqual([sector["number"] for sector in sectors], list(range(135)))
+                self.assertEqual(sum(sector["sizeBytes"] for sector in sectors), 8388608)
+                self.assertEqual(len({sector["persistentProtectionGroup"] for sector in sectors}), 42)
+                for previous, current in zip(sectors, sectors[1:]):
+                    self.assertEqual(int(previous["endHex"], 16) + 1, int(current["startHex"], 16))
+                expected = [8192] * 8 + [65536] * 127 if boot == "B" else [65536] * 127 + [8192] * 8
+                self.assertEqual([sector["sizeBytes"] for sector in sectors], expected)
+                self.assertTrue(geometry["independentOriginalMap"]["sameSectorAndGroupMap"])
+                self.assertEqual(facts["identification"]["deviceByteOffsetsHex"], ["002", "01C", "01E"])
+                self.assertEqual(facts["identification"]["deviceWordValuesHex"], ["227E", "2210", "22" + suffix])
+                commands = facts["commandsAsPrinted"]
+                self.assertEqual(commands["lockEntryByteAsPrinted"][1], ["55", "55"])
+                self.assertEqual(commands["ppbLockEntryByteAsPrinted"][1], ["555", "55"])
+                self.assertEqual(commands["bufferAbortByteAsPrinted"][-1], ["555", "F0"])
+                self.assertEqual(commands["wordBufferCountMaxAsLegend"], 31)
+                self.assertEqual(geometry["writeBufferMaxWordsAsProse"], 16)
+                variants = record["modelVariantFacts"]
+                self.assertEqual(set(variants), {f"EN29GL064{boot}", f"EN29GL064A{boot}"})
+                self.assertEqual(variants[f"EN29GL064{boot}"]["facts"]["chipEraseMaxMsExcludingPreprogram"], 140000)
+                self.assertEqual(variants[f"EN29GL064A{boot}"]["facts"]["chipEraseMaxMsExcludingPreprogram"], 60000)
+                self.assertFalse(facts["operationTiming"]["eraseMaxIncludesInternalPreprogram"])
+                self.assertFalse(facts["originalErratum"]["appliedToASilicon"])
+                self.assertEqual(facts["originalErratum"]["addressToCeSetupMinNs"], 5)
+                self.assertFalse(record["verification"]["executorProfileConfigured"])
+                self.assertGreaterEqual(len(record["verification"]["sourceConflicts"]), 7)
+                self.assertTrue(record["verification"]["reviewerModel"])
+
+    def test_eon_d80_support_list_is_limited_to_documented_fields(self):
+        chip, record = self.chips["EN25D80"], self.reviews["EN25D80"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"]["value"], 1048576)
+        self.assertEqual(record["verifiedValues"]["physicalModelBase"]["documentedVariants"],
+                         ["EN25D80-H", "EN25D80-Q"])
+        self.assertFalse(record["verifiedValues"]["nominalVoltageOnly"]["isOperatingRange"])
+        self.assertFalse(record["verification"]["exactDatasheetObtained"])
+        self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+        self.assertNotIn("protocolFacts", record)
+        self.assertTrue(record["remainingFields"])
+        self.assertTrue(record["sourceAttempts"])
+        lf05 = self.reviews["EN25LF05"]
+        revisions = {document["version"] for document in lf05["documents"]}
+        self.assertEqual(revisions, {"Revision D, December 18, 2008", "Revision C, June 23, 2008"})
+        self.assertFalse(lf05["verification"]["sourceConflicts"][0]["earlierReference"]["powerUpTableHas2700MvNote"])
+
     def test_pmc_small_lv_identification_and_protection_by_revision(self):
         groups = (
             ("7B", 65536, ("PM25LV512", "PM25LV512A", "PM25LV512_", "Pm25LV512(A)")),
