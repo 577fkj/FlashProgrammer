@@ -3132,16 +3132,52 @@ class DatasheetReviewChecks(unittest.TestCase):
                     self.assertTrue(facts["eraseBeforeWrite"])
                     self.assertEqual(facts["csLowPulseMs"], dict(min=10, max=30))
 
-    def test_rohm_conflicting_low_voltage_clock_units(self):
-        for model in ("BR93LC46", "BR93LC56", "BR93LC66"):
+    def test_rohm_exact_lc_clock_and_word_write_limits(self):
+        for model, words, address_bits, prefix, timing_page in (
+                ("BR93LC46", 64, 6, "", 5),
+                ("BR93LC56", 128, 8, "0", 5),
+                ("BR93LC66", 256, 8, "", 6)):
             with self.subTest(model=model):
-                row = self.reviews[model]
-                self.assertEqual(row["status"], "fields-reviewed")
-                high, low, read = row["verifiedValues"]["acLimitsByDocument"][0]["limits"]
-                self.assertEqual(high["maxClockHz"], 1000000)
-                self.assertEqual((low["printedClock"], read["printedClock"]), ("250 MHz", "200 MHz"))
-                self.assertNotIn("maxClockHz", low)
-                self.assertNotIn("maxClockHz", read)
+                row, chip = self.reviews[model], self.chips[model]
+                self.assertEqual(row["status"], "reviewed")
+                self.assertFalse(row["remainingFields"])
+                document = row["documents"][-1]
+                self.assertEqual(document["publisher"], "ROHM")
+                self.assertEqual(document["model"], model)
+                self.assertIn("revision and publication date not printed", document["version"])
+                self.assertEqual(document["pages"]["lowVoltageTiming"], [timing_page])
+                limits = row["verifiedValues"]["acLimitsByDocument"][0]
+                self.assertEqual(limits["document"], document["path"])
+                high, low, read = limits["limits"]
+                self.assertEqual([entry["maxClockHz"] for entry in (high, low, read)],
+                                 [1000000, 250000, 200000])
+                self.assertEqual((high["maxWordWriteMs"], low["maxWordWriteMs"]), (10, 25))
+                self.assertNotIn("maxWordWriteMs", read)
+                self.assertEqual(row["verifiedValues"]["bulkWriteWords"]["value"], words)
+                framing = row["verifiedValues"]["readFraming"]["value"]
+                self.assertEqual(framing, dict(startBit=1, opcodeBits="10",
+                                              addressBits=address_bits, addressPrefixBits=prefix,
+                                              dataBits=16, dummyReadBits=1))
+                self.assertEqual(chip["geometry"], dict(capacityBytes=words * 2, pageBytes=2))
+                self.assertEqual(row["selectionSettings"],
+                                 dict(clockHz=chip["clockHz"], supplyMv=5000, idMatch=[]))
+                self.assertNotIn("profile", chip)
+
+    def test_atmel_164_324_source_search_retains_exact_model_scope(self):
+        for model in ("ATmega164", "ATmega324"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                attempts = record["sourceAttempts"]
+                summary = next(attempt for attempt in attempts
+                               if attempt["url"].endswith("/ATMEGA164PA_AT.pdf"))
+                other_model = next(attempt for attempt in attempts
+                                   if attempt["url"].endswith("/ATmega/doc2593.pdf"))
+                self.assertEqual((summary["version"], summary["pageCount"]),
+                                 ("2593AS-AVR-06/05", 23))
+                self.assertEqual((other_model["version"], other_model["pageCount"]),
+                                 ("2593O-AVR-02/12", 376))
+                self.assertIn("exact signature and Flash page size", record["remainingFields"])
 
     def test_historical_winbond_selection_guide_scope(self):
         for model in ("W25Q20NE", "W25Q40NE", "W25Q80NE", "W25M641AV", "W25M641AV_DIE1"):
