@@ -472,7 +472,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(facts["sequentialReadBoundaryBytes"], length)
             self.assertEqual(facts["wpHighProtectedBytes"], length)
         self.assertEqual(self.reviews["HT24LC32"]["protocolFacts"]["maxClockHz"], 1000000)
-        self.assertEqual(self.reviews["HT24LC64"]["status"], "fields-reviewed")
+        self.assertEqual(self.reviews["HT24LC64"]["status"], "reviewed")
         self.assertNotIn("i2cRead", self.chips["HT24LC64"])
 
     def test_issi_parallel_autoselect_and_write_buffer(self):
@@ -6934,6 +6934,42 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertTrue(record["sourceAttempts"])
         self.assertEqual(self.reviews["ST24C32"]["documents"][0]["models"], ["M24C32", "M24C64"])
         self.assertEqual(self.reviews["ST24C64"]["documents"][0]["version"], ["July 1999"])
+
+    def test_holtek_64_rev170_two_word_addresses_and_page_operations(self):
+        chip, record = self.chips["HT24LC64"], self.reviews["HT24LC64"]
+        facts = record["protocolFacts"]
+        self.assertEqual(record["status"], "reviewed")
+        self.assertEqual(record["remainingFields"], [])
+        self.assertEqual(facts["publicationVersion"], "1.70")
+        self.assertEqual(facts["addressing"]["wordAddressBytes"], 2)
+        self.assertEqual(facts["addressing"]["wordAddressBits"], 13)
+        self.assertEqual(facts["addressing"]["firstWordAddressDontCareBits"], 3)
+        self.assertEqual(facts["write"]["pageWriteBytes"], 32)
+        self.assertEqual(facts["write"]["pageCounterBits"], 5)
+        self.assertTrue(facts["write"]["wrapsWithinPage"])
+        self.assertTrue(facts["write"]["ackPolling"])
+        self.assertEqual(facts["read"]["sequentialReadBoundaryBytes"], 8192)
+        self.assertEqual(facts["writeProtection"]["wpHighProtectedBytes"], 8192)
+        self.assertTrue(facts["writeProtection"]["wpFloatingAllowsWrites"])
+        self.assertEqual(chip["geometry"], {"capacityBytes": 8192, "pageBytes": 32})
+        self.assertNotIn("i2cRead", chip)
+
+    def test_holtek_64_rev170_timing_conditions_cover_selected_supply(self):
+        chip, record = self.chips["HT24LC64"], self.reviews["HT24LC64"]
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["writeCycleMaxMs"], 5)
+        self.assertEqual(facts["maxClockHzBySupply"],
+                         [{"minMv": 1800, "maxMv": 5000, "maxClockHz": 400000},
+                          {"minMv": 2500, "maxMv": 5000, "maxClockHz": 1000000}])
+        self.assertEqual(record["verifiedValues"]["voltageOperatingRangeMv"]["value"],
+                         {"min": 1800, "max": 5500})
+        self.assertEqual(chip["voltageMv"]["selected"], 5000)
+        self.assertTrue(record["hostSettings"]["selectedSupplyCoveredByTimingTable"])
+        self.assertFalse(record["hostSettings"]["hostClockConfigured"])
+        self.assertFalse(record["hostSettings"]["i2cExecutorConfigured"])
+        document = next(d for d in record["documents"] if d["path"] == facts["document"])
+        self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                         ("1.70", "2020-07-08", 10))
 
     def test_microchip_1024_identity_candidates_preserve_exact_model_scope(self):
         for model in ("24AA1024", "24FC1024", "24LC1024", "MIC24AA1024"):
