@@ -35004,13 +35004,13 @@
     {
       "key": "spi-nor-qb25f016s33b",
       "model": "QB25F016S33B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/intel/QH25F016S33B.pdf",
           "url": "https://datasheet4u.com/pdf/623629/QH25F016S33B8.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Intel/QH25F016S33B8/623629",
-          "title": "Order Number: 314822-001US August 2006 Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet Product Features \u0000 Architecture — SPI-compatible serial interface — Eight 8-Kbyte parameter blocks; configurable as one 64-Kbyte main memory sector — 64-Kbyte main memory sectors — 16 Mbit (31 sectors) — 32 Mbit (63 sectors) — 64 Mbit (127 sectors) \u0000 Voltage and Power — Vcc = 2.7 V to 3.6 V — Standby current: 15 µA (Typ) — Read current: 3 mA (Typ) at 33.3 MHz; 6 mA (Typ) at 68 MHz \u0000 Performance — 68-MHz fast read; 33.3 MHz standard read — 256-byte program buffer \u0000 Software — Driver and file manager \u0000 Security — One-Time Programmable Space — 64 unique factory device identifier bits — 64 user-programmable OTP bits — Additional 3920 user-programmable OTP bits \u0000 Quality and Reliability — Operating temperature: -40 °C to +85 °C — 100K minimum erase cycles per sector (block) — 0.13 µm ETOX™ VIII process \u0000 Density and Packaging — 16, -32, -64-Mbit densities in SOIC-16 package — 16-Mbit density in SOIC-8 package — Industry standard packaging and pinout www.DataSheet4U.com ",
+          "title": "Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet",
           "version": "Intel 314822-001US, August 2006",
           "pageCount": 42,
           "pages": {
@@ -35029,8 +35029,72 @@
             "id": [
               39,
               42
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "QB25F016S33B8"
         }
       ],
       "reviewedFields": [
@@ -35038,13 +35102,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "statusRegisters.hardwareWritableBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -35081,19 +35146,157 @@
               ]
             }
           ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "manufacturer": "INTEL",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 32,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "orderCodes": [
+          "QB25F016S33B8"
+        ],
+        "orderingScope": "catalog omits speed grade 8",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898911",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 2097152,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 128000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          32
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "898911",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-qb25f160s33b",
       "model": "QB25F160S33B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/intel/QH25F016S33B.pdf",
           "url": "https://datasheet4u.com/pdf/623629/QH25F016S33B8.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Intel/QH25F016S33B8/623629",
-          "title": "Order Number: 314822-001US August 2006 Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet Product Features \u0000 Architecture — SPI-compatible serial interface — Eight 8-Kbyte parameter blocks; configurable as one 64-Kbyte main memory sector — 64-Kbyte main memory sectors — 16 Mbit (31 sectors) — 32 Mbit (63 sectors) — 64 Mbit (127 sectors) \u0000 Voltage and Power — Vcc = 2.7 V to 3.6 V — Standby current: 15 µA (Typ) — Read current: 3 mA (Typ) at 33.3 MHz; 6 mA (Typ) at 68 MHz \u0000 Performance — 68-MHz fast read; 33.3 MHz standard read — 256-byte program buffer \u0000 Software — Driver and file manager \u0000 Security — One-Time Programmable Space — 64 unique factory device identifier bits — 64 user-programmable OTP bits — Additional 3920 user-programmable OTP bits \u0000 Quality and Reliability — Operating temperature: -40 °C to +85 °C — 100K minimum erase cycles per sector (block) — 0.13 µm ETOX™ VIII process \u0000 Density and Packaging — 16, -32, -64-Mbit densities in SOIC-16 package — 16-Mbit density in SOIC-8 package — Industry standard packaging and pinout www.DataSheet4U.com ",
+          "title": "Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet",
           "version": "Intel 314822-001US, August 2006",
           "pageCount": 42,
           "pages": {
@@ -35112,8 +35315,72 @@
             "id": [
               39,
               42
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "QB25F160S33B8"
         }
       ],
       "reviewedFields": [
@@ -35121,13 +35388,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "statusRegisters.hardwareWritableBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -35164,19 +35432,157 @@
               ]
             }
           ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "manufacturer": "INTEL",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 32,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "orderCodes": [
+          "QB25F160S33B8"
+        ],
+        "orderingScope": "catalog omits speed grade 8",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898911",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 2097152,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 128000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          32
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "898911",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-qb25f320s33b",
       "model": "QB25F320S33B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/intel/QH25F016S33B.pdf",
           "url": "https://datasheet4u.com/pdf/623629/QH25F016S33B8.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Intel/QH25F016S33B8/623629",
-          "title": "Order Number: 314822-001US August 2006 Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet Product Features \u0000 Architecture — SPI-compatible serial interface — Eight 8-Kbyte parameter blocks; configurable as one 64-Kbyte main memory sector — 64-Kbyte main memory sectors — 16 Mbit (31 sectors) — 32 Mbit (63 sectors) — 64 Mbit (127 sectors) \u0000 Voltage and Power — Vcc = 2.7 V to 3.6 V — Standby current: 15 µA (Typ) — Read current: 3 mA (Typ) at 33.3 MHz; 6 mA (Typ) at 68 MHz \u0000 Performance — 68-MHz fast read; 33.3 MHz standard read — 256-byte program buffer \u0000 Software — Driver and file manager \u0000 Security — One-Time Programmable Space — 64 unique factory device identifier bits — 64 user-programmable OTP bits — Additional 3920 user-programmable OTP bits \u0000 Quality and Reliability — Operating temperature: -40 °C to +85 °C — 100K minimum erase cycles per sector (block) — 0.13 µm ETOX™ VIII process \u0000 Density and Packaging — 16, -32, -64-Mbit densities in SOIC-16 package — 16-Mbit density in SOIC-8 package — Industry standard packaging and pinout www.DataSheet4U.com ",
+          "title": "Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet",
           "version": "Intel 314822-001US, August 2006",
           "pageCount": 42,
           "pages": {
@@ -35195,8 +35601,72 @@
             "id": [
               39,
               42
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "QB25F320S33B8"
         }
       ],
       "reviewedFields": [
@@ -35204,13 +35674,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "statusRegisters.hardwareWritableBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -35247,19 +35718,157 @@
               ]
             }
           ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "manufacturer": "INTEL",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 22,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 64,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "orderCodes": [
+          "QB25F320S33B8"
+        ],
+        "orderingScope": "catalog omits speed grade 8",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898912",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 4194304,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 256000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "898912",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-qb25f640s33b",
       "model": "QB25F640S33B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/intel/QH25F016S33B.pdf",
           "url": "https://datasheet4u.com/pdf/623629/QH25F016S33B8.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Intel/QH25F016S33B8/623629",
-          "title": "Order Number: 314822-001US August 2006 Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet Product Features \u0000 Architecture — SPI-compatible serial interface — Eight 8-Kbyte parameter blocks; configurable as one 64-Kbyte main memory sector — 64-Kbyte main memory sectors — 16 Mbit (31 sectors) — 32 Mbit (63 sectors) — 64 Mbit (127 sectors) \u0000 Voltage and Power — Vcc = 2.7 V to 3.6 V — Standby current: 15 µA (Typ) — Read current: 3 mA (Typ) at 33.3 MHz; 6 mA (Typ) at 68 MHz \u0000 Performance — 68-MHz fast read; 33.3 MHz standard read — 256-byte program buffer \u0000 Software — Driver and file manager \u0000 Security — One-Time Programmable Space — 64 unique factory device identifier bits — 64 user-programmable OTP bits — Additional 3920 user-programmable OTP bits \u0000 Quality and Reliability — Operating temperature: -40 °C to +85 °C — 100K minimum erase cycles per sector (block) — 0.13 µm ETOX™ VIII process \u0000 Density and Packaging — 16, -32, -64-Mbit densities in SOIC-16 package — 16-Mbit density in SOIC-8 package — Industry standard packaging and pinout www.DataSheet4U.com ",
+          "title": "Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet",
           "version": "Intel 314822-001US, August 2006",
           "pageCount": 42,
           "pages": {
@@ -35278,8 +35887,72 @@
             "id": [
               39,
               42
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "QB25F640S33B8"
         }
       ],
       "reviewedFields": [
@@ -35287,13 +35960,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "statusRegisters.hardwareWritableBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
         "geometry.pageBytes": 256,
@@ -35330,19 +36004,157 @@
               ]
             }
           ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "manufacturer": "INTEL",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 23,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 128,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "orderCodes": [
+          "QB25F640S33B8"
+        ],
+        "orderingScope": "catalog omits speed grade 8",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898913",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 8388608,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 512000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "898913",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-qh25f016s33b",
       "model": "QH25F016S33B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/intel/QH25F016S33B.pdf",
           "url": "https://datasheet4u.com/pdf/623629/QH25F016S33B8.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Intel/QH25F016S33B8/623629",
-          "title": "Order Number: 314822-001US August 2006 Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet Product Features \u0000 Architecture — SPI-compatible serial interface — Eight 8-Kbyte parameter blocks; configurable as one 64-Kbyte main memory sector — 64-Kbyte main memory sectors — 16 Mbit (31 sectors) — 32 Mbit (63 sectors) — 64 Mbit (127 sectors) \u0000 Voltage and Power — Vcc = 2.7 V to 3.6 V — Standby current: 15 µA (Typ) — Read current: 3 mA (Typ) at 33.3 MHz; 6 mA (Typ) at 68 MHz \u0000 Performance — 68-MHz fast read; 33.3 MHz standard read — 256-byte program buffer \u0000 Software — Driver and file manager \u0000 Security — One-Time Programmable Space — 64 unique factory device identifier bits — 64 user-programmable OTP bits — Additional 3920 user-programmable OTP bits \u0000 Quality and Reliability — Operating temperature: -40 °C to +85 °C — 100K minimum erase cycles per sector (block) — 0.13 µm ETOX™ VIII process \u0000 Density and Packaging — 16, -32, -64-Mbit densities in SOIC-16 package — 16-Mbit density in SOIC-8 package — Industry standard packaging and pinout www.DataSheet4U.com ",
+          "title": "Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet",
           "version": "Intel 314822-001US, August 2006",
           "pageCount": 42,
           "pages": {
@@ -35361,8 +36173,72 @@
             "id": [
               39,
               42
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "QH25F016S33B8"
         }
       ],
       "reviewedFields": [
@@ -35370,13 +36246,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "statusRegisters.hardwareWritableBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -35413,7 +36290,145 @@
               ]
             }
           ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "manufacturer": "INTEL",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 32,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "orderCodes": [
+          "QH25F016S33B8"
+        ],
+        "orderingScope": "catalog omits speed grade 8",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898911",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 2097152,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 128000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          32
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "898911",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -35425,7 +36440,7 @@
           "path": "datasheets/intel/QH25F016S33B.pdf",
           "url": "https://datasheet4u.com/pdf/623629/QH25F016S33B8.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Intel/QH25F016S33B8/623629",
-          "title": "Order Number: 314822-001US August 2006 Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet Product Features \u0000 Architecture — SPI-compatible serial interface — Eight 8-Kbyte parameter blocks; configurable as one 64-Kbyte main memory sector — 64-Kbyte main memory sectors — 16 Mbit (31 sectors) — 32 Mbit (63 sectors) — 64 Mbit (127 sectors) \u0000 Voltage and Power — Vcc = 2.7 V to 3.6 V — Standby current: 15 µA (Typ) — Read current: 3 mA (Typ) at 33.3 MHz; 6 mA (Typ) at 68 MHz \u0000 Performance — 68-MHz fast read; 33.3 MHz standard read — 256-byte program buffer \u0000 Software — Driver and file manager \u0000 Security — One-Time Programmable Space — 64 unique factory device identifier bits — 64 user-programmable OTP bits — Additional 3920 user-programmable OTP bits \u0000 Quality and Reliability — Operating temperature: -40 °C to +85 °C — 100K minimum erase cycles per sector (block) — 0.13 µm ETOX™ VIII process \u0000 Density and Packaging — 16, -32, -64-Mbit densities in SOIC-16 package — 16-Mbit density in SOIC-8 package — Industry standard packaging and pinout www.DataSheet4U.com ",
+          "title": "Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet",
           "version": "Intel 314822-001US, August 2006",
           "pageCount": 42,
           "pages": {
@@ -35444,10 +36459,72 @@
             "id": [
               39,
               42
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
           },
-          "model": "QH25F016S33B8",
-          "identityScope": "Table 22 prints QH25F016S33B8/QB25F160S33B8. The catalog QH + 160 spelling is not listed; only the matching 16-Mbit S33 bottom-boot ID and common parameters are used."
+          "identityScope": "Table 22 prints QH25F016S33B8/QB25F160S33B8. The catalog QH + 160 spelling is not listed; only the matching 16-Mbit S33 bottom-boot ID and common parameters are used.",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -35455,13 +36532,15 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "statusRegisters.hardwareWritableBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "exact QH ordering code; 160 appears under QB in Table 22",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "exact QH ordering code; 160 appears under QB in Table 22"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -35499,19 +36578,150 @@
               ]
             }
           ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "manufacturer": "INTEL",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 32,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "00"
+        },
+        "orderCodes": [],
+        "orderingScope": "16-Mbit bottom-boot family only; the QH + 160 order code is not listed",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898911",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 2097152,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 128000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          32
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "898911",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-qh25f320s33b",
       "model": "QH25F320S33B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/intel/QH25F016S33B.pdf",
           "url": "https://datasheet4u.com/pdf/623629/QH25F016S33B8.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Intel/QH25F016S33B8/623629",
-          "title": "Order Number: 314822-001US August 2006 Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet Product Features \u0000 Architecture — SPI-compatible serial interface — Eight 8-Kbyte parameter blocks; configurable as one 64-Kbyte main memory sector — 64-Kbyte main memory sectors — 16 Mbit (31 sectors) — 32 Mbit (63 sectors) — 64 Mbit (127 sectors) \u0000 Voltage and Power — Vcc = 2.7 V to 3.6 V — Standby current: 15 µA (Typ) — Read current: 3 mA (Typ) at 33.3 MHz; 6 mA (Typ) at 68 MHz \u0000 Performance — 68-MHz fast read; 33.3 MHz standard read — 256-byte program buffer \u0000 Software — Driver and file manager \u0000 Security — One-Time Programmable Space — 64 unique factory device identifier bits — 64 user-programmable OTP bits — Additional 3920 user-programmable OTP bits \u0000 Quality and Reliability — Operating temperature: -40 °C to +85 °C — 100K minimum erase cycles per sector (block) — 0.13 µm ETOX™ VIII process \u0000 Density and Packaging — 16, -32, -64-Mbit densities in SOIC-16 package — 16-Mbit density in SOIC-8 package — Industry standard packaging and pinout www.DataSheet4U.com ",
+          "title": "Intel® Serial Flash Memory (S33) 16-, 32-, and 64-Mbit Datasheet",
           "version": "Intel 314822-001US, August 2006",
           "pageCount": 42,
           "pages": {
@@ -35530,8 +36740,72 @@
             "id": [
               39,
               42
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ],
+          "model": "QH25F320S33B8"
         }
       ],
       "reviewedFields": [
@@ -35539,13 +36813,14 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "statusRegisters.hardwareWritableBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -35582,7 +36857,145 @@
               ]
             }
           ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "manufacturer": "INTEL",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 22,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 64,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "orderCodes": [
+          "QH25F320S33B8"
+        ],
+        "orderingScope": "catalog omits speed grade 8",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898912",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 4194304,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 256000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "898912",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -70663,26 +72076,68 @@
           "url": "https://datasheet4u.com/pdf/566783/NX25P10.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/NexFlash/NX25P10/566783",
           "title": "www.DataSheet4U.com NexFlash Technologies, Inc. 1 PRELIMINARY MKP-0009 Rev 6 NXSF040I-0405 04/04/05 © PRELIMINARY APRIL 2005 1M-BIT, 2M-BIT AND 4M-BIT Serial Flash Memory with 40MHz SPI NX25P10, NX25P20 AND NX25P40",
-          "version": [
-            "6"
-          ],
+          "version": "NexFlash Preliminary MKP-0009 Rev 6, NXSF040I-0405, April 4, 2005",
           "pageCount": 28,
           "pages": {
             "geometry": [
-              4
+              4,
+              5,
+              9,
+              10,
+              16
             ],
             "voltage": [
-              4
+              4,
+              22
             ],
             "id": [
-              10
+              10,
+              20,
+              21
             ],
             "statusRegisters": [
               8,
+              9,
               10,
+              11,
+              12,
               13
+            ],
+            "ordering": [
+              27
+            ],
+            "spi": [
+              7,
+              10
+            ],
+            "read": [
+              10,
+              14,
+              15
+            ],
+            "program": [
+              10,
+              16
+            ],
+            "erase": [
+              10,
+              17,
+              18
+            ],
+            "power": [
+              19,
+              20,
+              22
+            ],
+            "timing": [
+              22,
+              24
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            28
+          ]
         }
       ],
       "reviewedFields": [
@@ -70691,13 +72146,17 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "statusRegisters.hardwareWritableBits",
-        "readId.90h"
+        "readId.90h",
+        "geometry.programUnitBytes",
+        "geometry.programAlignmentBytes",
+        "readId.ABh",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Document defines 90h/ABh identification; current three-byte 9Fh match is not confirmed and must not be replaced with a 90h identifier",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Table 3 lists 90h and ABh, not 9Fh. No manufacturer confirmation of the legacy 9Fh response 9D7F7C; excluded from automatic matching."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
@@ -70745,13 +72204,120 @@
         "readId.90h": {
           "manufacturer": "EF",
           "device": "10"
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.programAlignmentBytes": 1,
+        "readId.ABh": "10",
+        "manufacturer": "NEXFLASH",
+        "bus": "SPI_NOR"
+      },
+      "unverifiedLegacyIdMatch": [
+        {
+          "value": "9D7F7C",
+          "mask": "FFFFFF"
         }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 2,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "0C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "manufacturerDeviceId90": "EF10",
+        "deviceIdAB": "10",
+        "deviceIdABDummyBytes": 3,
+        "manufacturerFirst90Address": "000000",
+        "deviceFirst90Address": "000001",
+        "read03Hz": 20000000,
+        "fastReadHz": 33000000,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "programAlignmentBytes": 1,
+        "maxPageProgramMs": 5,
+        "maxSectorEraseMs": 3000,
+        "maxChipEraseMs": 6000,
+        "powerUpToSelectMinUs": 10,
+        "powerUpWriteDelayMaxMs": 10,
+        "powerDownMaxUs": 3,
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.8,
+        "maxStatusWriteMs": 15,
+        "nonvolatileStatusBits": [
+          2,
+          3,
+          7
+        ],
+        "statusWriteBlockedBy": "SRP=1 and WP low",
+        "upperSectorsByBP": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "eraseD8LowZeroBits": 16,
+        "higherSupplyClocks": [
+          {
+            "minMv": 3000,
+            "maxMv": 3600,
+            "read03Hz": 33000000,
+            "fastReadHz": 40000000
+          }
+        ],
+        "unusedHighAddressBitsMustBeZero": true
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-nor-nx25p16",
       "model": "NX25P16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/nexflash/NX25P16.pdf",
@@ -70763,26 +72329,75 @@
           "pages": {
             "geometry": [
               4,
+              5,
+              9,
               10,
               16
             ],
             "voltage": [
-              4
+              4,
+              27
             ],
             "id": [
               10,
-              11
+              11,
+              20,
+              21,
+              22
             ],
             "statusRegisters": [
               8,
+              9,
               10,
+              11,
+              12,
               13
             ],
             "program": [
               10,
               16
+            ],
+            "ordering": [
+              35
+            ],
+            "spi": [
+              7,
+              10
+            ],
+            "read": [
+              10,
+              14,
+              15
+            ],
+            "erase": [
+              10,
+              17,
+              18
+            ],
+            "power": [
+              19,
+              20,
+              27
+            ],
+            "timing": [
+              27,
+              29
+            ],
+            "parameterPage": [
+              5,
+              9,
+              10,
+              23,
+              24,
+              25,
+              26,
+              29
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            36
+          ]
         }
       ],
       "reviewedFields": [
@@ -70800,14 +72415,15 @@
         "program.02h.addressAlignmentBytes",
         "program.02h.dataUnitBytes",
         "program.02h.addressBytes",
-        "program.02h.pageWrapBytes"
+        "program.02h.pageWrapBytes",
+        "readId.90h",
+        "readId.ABh",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Page Program operates in two-byte word increments from an even address; execution compatibility requires review",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -70861,7 +72477,128 @@
         "program.02h.addressAlignmentBytes": 2,
         "program.02h.dataUnitBytes": 2,
         "program.02h.addressBytes": 3,
-        "program.02h.pageWrapBytes": 256
+        "program.02h.pageWrapBytes": 256,
+        "readId.90h": {
+          "manufacturer": "EF",
+          "device": "14"
+        },
+        "readId.ABh": "14",
+        "manufacturer": "NEXFLASH",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 32,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "manufacturerDeviceId90": "EF14",
+        "deviceIdAB": "14",
+        "deviceIdABDummyBytes": 3,
+        "manufacturerFirst90Address": "000000",
+        "deviceFirst90Address": "000001",
+        "read03Hz": 20000000,
+        "fastReadHz": 50000000,
+        "minProgramBytes": 2,
+        "programUnitBytes": 2,
+        "programAlignmentBytes": 2,
+        "maxPageProgramMs": 5,
+        "maxSectorEraseMs": 3000,
+        "maxChipEraseMs": 40000,
+        "powerUpToSelectMinUs": 10,
+        "powerUpWriteDelayMaxMs": 10,
+        "powerDownMaxUs": 3,
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.8,
+        "maxStatusWriteMs": 15,
+        "nonvolatileStatusBits": [
+          2,
+          3,
+          4,
+          7
+        ],
+        "statusWriteBlockedBy": "SRP=1 and WP low",
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          32
+        ],
+        "readId": "9F",
+        "jedecId": "EF2015",
+        "parameterPage": {
+          "separateFromArray": true,
+          "sizeBytes": 256,
+          "read": "53",
+          "fastRead": "5B",
+          "fastReadDummyBytes": 1,
+          "addressBytes": 3,
+          "significantAddressBits": 8,
+          "program": "52",
+          "programUnitBytes": 2,
+          "programAlignmentBytes": 2,
+          "erase": "D5",
+          "eraseAddressBytes": 0,
+          "maxEraseMs": 200,
+          "protectedFromBP": 6
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF2015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -70874,26 +72611,68 @@
           "url": "https://datasheet4u.com/pdf/566784/NX25P20.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/NexFlash/NX25P20/566784",
           "title": "www.DataSheet4U.com NexFlash Technologies, Inc. 1 PRELIMINARY MKP-0009 Rev 6 NXSF040I-0405 04/04/05 © PRELIMINARY APRIL 2005 1M-BIT, 2M-BIT AND 4M-BIT Serial Flash Memory with 40MHz SPI NX25P10, NX25P20 AND NX25P40",
-          "version": [
-            "6"
-          ],
+          "version": "NexFlash Preliminary MKP-0009 Rev 6, NXSF040I-0405, April 4, 2005",
           "pageCount": 28,
           "pages": {
             "geometry": [
-              4
+              4,
+              5,
+              9,
+              10,
+              16
             ],
             "voltage": [
-              4
+              4,
+              22
             ],
             "id": [
-              10
+              10,
+              20,
+              21
             ],
             "statusRegisters": [
               8,
+              9,
               10,
+              11,
+              12,
               13
+            ],
+            "ordering": [
+              27
+            ],
+            "spi": [
+              7,
+              10
+            ],
+            "read": [
+              10,
+              14,
+              15
+            ],
+            "program": [
+              10,
+              16
+            ],
+            "erase": [
+              10,
+              17,
+              18
+            ],
+            "power": [
+              19,
+              20,
+              22
+            ],
+            "timing": [
+              22,
+              24
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            28
+          ]
         }
       ],
       "reviewedFields": [
@@ -70902,13 +72681,17 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "statusRegisters.hardwareWritableBits",
-        "readId.90h"
+        "readId.90h",
+        "geometry.programUnitBytes",
+        "geometry.programAlignmentBytes",
+        "readId.ABh",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Document defines 90h/ABh identification; current three-byte 9Fh match is not confirmed and must not be replaced with a 90h identifier",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Table 3 lists 90h and ABh, not 9Fh. No manufacturer confirmation of the legacy 9Fh response 9D7F7D; excluded from automatic matching."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -70956,13 +72739,119 @@
         "readId.90h": {
           "manufacturer": "EF",
           "device": "11"
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.programAlignmentBytes": 1,
+        "readId.ABh": "11",
+        "manufacturer": "NEXFLASH",
+        "bus": "SPI_NOR"
+      },
+      "unverifiedLegacyIdMatch": [
+        {
+          "value": "9D7F7D",
+          "mask": "FFFFFF"
         }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 4,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "0C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "manufacturerDeviceId90": "EF11",
+        "deviceIdAB": "11",
+        "deviceIdABDummyBytes": 3,
+        "manufacturerFirst90Address": "000000",
+        "deviceFirst90Address": "000001",
+        "read03Hz": 20000000,
+        "fastReadHz": 33000000,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "programAlignmentBytes": 1,
+        "maxPageProgramMs": 5,
+        "maxSectorEraseMs": 3000,
+        "maxChipEraseMs": 6000,
+        "powerUpToSelectMinUs": 10,
+        "powerUpWriteDelayMaxMs": 10,
+        "powerDownMaxUs": 3,
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.8,
+        "maxStatusWriteMs": 15,
+        "nonvolatileStatusBits": [
+          2,
+          3,
+          7
+        ],
+        "statusWriteBlockedBy": "SRP=1 and WP low",
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "eraseD8LowZeroBits": 16,
+        "higherSupplyClocks": [
+          {
+            "minMv": 3000,
+            "maxMv": 3600,
+            "read03Hz": 33000000,
+            "fastReadHz": 40000000
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-nor-nx25p32",
       "model": "NX25P32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/nexflash/NX25P32.pdf",
@@ -70974,26 +72863,75 @@
           "pages": {
             "geometry": [
               4,
+              5,
+              9,
               10,
               16
             ],
             "voltage": [
-              4
+              4,
+              27
             ],
             "id": [
               10,
-              11
+              11,
+              20,
+              21,
+              22
             ],
             "statusRegisters": [
               8,
+              9,
               10,
+              11,
+              12,
               13
             ],
             "program": [
               10,
               16
+            ],
+            "ordering": [
+              35
+            ],
+            "spi": [
+              7,
+              10
+            ],
+            "read": [
+              10,
+              14,
+              15
+            ],
+            "erase": [
+              10,
+              17,
+              18
+            ],
+            "power": [
+              19,
+              20,
+              27
+            ],
+            "timing": [
+              27,
+              29
+            ],
+            "parameterPage": [
+              5,
+              9,
+              10,
+              23,
+              24,
+              25,
+              26,
+              29
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            36
+          ]
         }
       ],
       "reviewedFields": [
@@ -71011,14 +72949,15 @@
         "program.02h.addressAlignmentBytes",
         "program.02h.dataUnitBytes",
         "program.02h.addressBytes",
-        "program.02h.pageWrapBytes"
+        "program.02h.pageWrapBytes",
+        "readId.90h",
+        "readId.ABh",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Page Program operates in two-byte word increments from an even address; execution compatibility requires review",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -71072,7 +73011,129 @@
         "program.02h.addressAlignmentBytes": 2,
         "program.02h.dataUnitBytes": 2,
         "program.02h.addressBytes": 3,
-        "program.02h.pageWrapBytes": 256
+        "program.02h.pageWrapBytes": 256,
+        "readId.90h": {
+          "manufacturer": "EF",
+          "device": "15"
+        },
+        "readId.ABh": "15",
+        "manufacturer": "NEXFLASH",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 22,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 64,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "manufacturerDeviceId90": "EF15",
+        "deviceIdAB": "15",
+        "deviceIdABDummyBytes": 3,
+        "manufacturerFirst90Address": "000000",
+        "deviceFirst90Address": "000001",
+        "read03Hz": 20000000,
+        "fastReadHz": 50000000,
+        "minProgramBytes": 2,
+        "programUnitBytes": 2,
+        "programAlignmentBytes": 2,
+        "maxPageProgramMs": 5,
+        "maxSectorEraseMs": 3000,
+        "maxChipEraseMs": 80000,
+        "powerUpToSelectMinUs": 10,
+        "powerUpWriteDelayMaxMs": 10,
+        "powerDownMaxUs": 3,
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.8,
+        "maxStatusWriteMs": 15,
+        "nonvolatileStatusBits": [
+          2,
+          3,
+          4,
+          7
+        ],
+        "statusWriteBlockedBy": "SRP=1 and WP low",
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "readId": "9F",
+        "jedecId": "EF2016",
+        "parameterPage": {
+          "separateFromArray": true,
+          "sizeBytes": 256,
+          "read": "53",
+          "fastRead": "5B",
+          "fastReadDummyBytes": 1,
+          "addressBytes": 3,
+          "significantAddressBits": 8,
+          "program": "52",
+          "programUnitBytes": 2,
+          "programAlignmentBytes": 2,
+          "erase": "D5",
+          "eraseAddressBytes": 0,
+          "maxEraseMs": 200,
+          "protectedFromBP": 7
+        },
+        "sectorCountEvidence": "Figure 1 and Table 2 show sectors 0–63; p. 4 lists only the smaller devices’ counts but specifies 16,384 pages for NX25P32."
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF2016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -71085,26 +73146,68 @@
           "url": "https://datasheet4u.com/pdf/566785/NX25P40.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/NexFlash/NX25P40/566785",
           "title": "www.DataSheet4U.com NexFlash Technologies, Inc. 1 PRELIMINARY MKP-0009 Rev 6 NXSF040I-0405 04/04/05 © PRELIMINARY APRIL 2005 1M-BIT, 2M-BIT AND 4M-BIT Serial Flash Memory with 40MHz SPI NX25P10, NX25P20 AND NX25P40",
-          "version": [
-            "6"
-          ],
+          "version": "NexFlash Preliminary MKP-0009 Rev 6, NXSF040I-0405, April 4, 2005",
           "pageCount": 28,
           "pages": {
             "geometry": [
-              4
+              4,
+              5,
+              9,
+              10,
+              16
             ],
             "voltage": [
-              4
+              4,
+              22
             ],
             "id": [
-              10
+              10,
+              20,
+              21
             ],
             "statusRegisters": [
               8,
+              9,
               10,
+              11,
+              12,
               13
+            ],
+            "ordering": [
+              27
+            ],
+            "spi": [
+              7,
+              10
+            ],
+            "read": [
+              10,
+              14,
+              15
+            ],
+            "program": [
+              10,
+              16
+            ],
+            "erase": [
+              10,
+              17,
+              18
+            ],
+            "power": [
+              19,
+              20,
+              22
+            ],
+            "timing": [
+              22,
+              24
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            28
+          ]
         }
       ],
       "reviewedFields": [
@@ -71113,13 +73216,17 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "statusRegisters.hardwareWritableBits",
-        "readId.90h"
+        "readId.90h",
+        "geometry.programUnitBytes",
+        "geometry.programAlignmentBytes",
+        "readId.ABh",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Document defines 90h/ABh identification; current three-byte 9Fh match is not confirmed and must not be replaced with a 90h identifier",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Table 3 lists 90h and ABh, not 9Fh. No manufacturer confirmation of the legacy 9Fh response 9D7F7E; excluded from automatic matching."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -71168,13 +73275,124 @@
         "readId.90h": {
           "manufacturer": "EF",
           "device": "12"
+        },
+        "geometry.programUnitBytes": 1,
+        "geometry.programAlignmentBytes": 1,
+        "readId.ABh": "12",
+        "manufacturer": "NEXFLASH",
+        "bus": "SPI_NOR"
+      },
+      "unverifiedLegacyIdMatch": [
+        {
+          "value": "9D7F7E",
+          "mask": "FFFFFF"
         }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 8,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "manufacturerDeviceId90": "EF12",
+        "deviceIdAB": "12",
+        "deviceIdABDummyBytes": 3,
+        "manufacturerFirst90Address": "000000",
+        "deviceFirst90Address": "000001",
+        "read03Hz": 20000000,
+        "fastReadHz": 33000000,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "programAlignmentBytes": 1,
+        "maxPageProgramMs": 5,
+        "maxSectorEraseMs": 3000,
+        "maxChipEraseMs": 10000,
+        "powerUpToSelectMinUs": 10,
+        "powerUpWriteDelayMaxMs": 10,
+        "powerDownMaxUs": 3,
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.8,
+        "maxStatusWriteMs": 15,
+        "nonvolatileStatusBits": [
+          2,
+          3,
+          4,
+          7
+        ],
+        "statusWriteBlockedBy": "SRP=1 and WP low",
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          8,
+          8,
+          8
+        ],
+        "eraseD8LowZeroBits": 16,
+        "higherSupplyClocks": [
+          {
+            "minMv": 3000,
+            "maxMv": 3600,
+            "read03Hz": 33000000,
+            "fastReadHz": 40000000
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": []
       }
     },
     {
       "key": "spi-nor-nx25p80",
       "model": "NX25P80",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/nexflash/NX25P80.pdf",
@@ -71186,26 +73404,75 @@
           "pages": {
             "geometry": [
               4,
+              5,
+              9,
               10,
               16
             ],
             "voltage": [
-              4
+              4,
+              27
             ],
             "id": [
               10,
-              11
+              11,
+              20,
+              21,
+              22
             ],
             "statusRegisters": [
               8,
+              9,
               10,
+              11,
+              12,
               13
             ],
             "program": [
               10,
               16
+            ],
+            "ordering": [
+              35
+            ],
+            "spi": [
+              7,
+              10
+            ],
+            "read": [
+              10,
+              14,
+              15
+            ],
+            "erase": [
+              10,
+              17,
+              18
+            ],
+            "power": [
+              19,
+              20,
+              27
+            ],
+            "timing": [
+              27,
+              29
+            ],
+            "parameterPage": [
+              5,
+              9,
+              10,
+              23,
+              24,
+              25,
+              26,
+              29
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            36
+          ]
         }
       ],
       "reviewedFields": [
@@ -71223,14 +73490,15 @@
         "program.02h.addressAlignmentBytes",
         "program.02h.dataUnitBytes",
         "program.02h.addressBytes",
-        "program.02h.pageWrapBytes"
+        "program.02h.pageWrapBytes",
+        "readId.90h",
+        "readId.ABh",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Page Program operates in two-byte word increments from an even address; execution compatibility requires review",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -71284,7 +73552,128 @@
         "program.02h.addressAlignmentBytes": 2,
         "program.02h.dataUnitBytes": 2,
         "program.02h.addressBytes": 3,
-        "program.02h.pageWrapBytes": 256
+        "program.02h.pageWrapBytes": 256,
+        "readId.90h": {
+          "manufacturer": "EF",
+          "device": "13"
+        },
+        "readId.ABh": "13",
+        "manufacturer": "NEXFLASH",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 20,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 16,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "unspecified",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "catalog-status-v1",
+          "editableMask": "1C",
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "pollStatus": "05",
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "manufacturerDeviceId90": "EF13",
+        "deviceIdAB": "13",
+        "deviceIdABDummyBytes": 3,
+        "manufacturerFirst90Address": "000000",
+        "deviceFirst90Address": "000001",
+        "read03Hz": 20000000,
+        "fastReadHz": 50000000,
+        "minProgramBytes": 2,
+        "programUnitBytes": 2,
+        "programAlignmentBytes": 2,
+        "maxPageProgramMs": 5,
+        "maxSectorEraseMs": 3000,
+        "maxChipEraseMs": 20000,
+        "powerUpToSelectMinUs": 10,
+        "powerUpWriteDelayMaxMs": 10,
+        "powerDownMaxUs": 3,
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.8,
+        "maxStatusWriteMs": 15,
+        "nonvolatileStatusBits": [
+          2,
+          3,
+          4,
+          7
+        ],
+        "statusWriteBlockedBy": "SRP=1 and WP low",
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          16,
+          16
+        ],
+        "readId": "9F",
+        "jedecId": "EF2014",
+        "parameterPage": {
+          "separateFromArray": true,
+          "sizeBytes": 256,
+          "read": "53",
+          "fastRead": "5B",
+          "fastReadDummyBytes": 1,
+          "addressBytes": 3,
+          "significantAddressBits": 8,
+          "program": "52",
+          "programUnitBytes": 2,
+          "programAlignmentBytes": 2,
+          "erase": "D5",
+          "eraseAddressBytes": 0,
+          "maxEraseMs": 200,
+          "protectedFromBP": 5
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "EF2014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -392755,7 +395144,7 @@
     {
       "key": "spi-nor-25f160s33b8",
       "model": "25F160S33B8",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S33",
@@ -392797,6 +395186,66 @@
               29,
               32,
               33
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
           },
           "pageCount": 42,
@@ -392804,7 +395253,11 @@
           "publisher": "Intel",
           "orderNumber": "314822-001US",
           "pageReferences": "1-based PDF pages",
-          "pageNumbering": "one-based PDF pages"
+          "pageNumbering": "one-based PDF pages",
+          "version": "Intel 314822-001US, August 2006",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -392815,14 +395268,12 @@
         "voltageOperatingRangeMv",
         "idMatch",
         "readId.transaction",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host policy",
-        "transfer and timeout host policy",
-        "host support for volatile status writes and failure flag clearing",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_NOR",
@@ -392946,7 +395397,131 @@
             32,
             33
           ]
+        },
+        "manufacturer": "Intel"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 32,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "within operating range",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "datasheet-only",
+          "editableMask": "00"
+        },
+        "orderCodes": [
+          "QB25F160S33B8"
+        ],
+        "orderingScope": "catalog omits package prefix",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898911",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 2097152,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 128000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          32
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "898911",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -392962,7 +395537,7 @@
     {
       "key": "spi-nor-25f320s33b8",
       "model": "25F320S33B8",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S33",
@@ -393004,6 +395579,66 @@
               29,
               32,
               33
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
           },
           "pageCount": 42,
@@ -393011,7 +395646,11 @@
           "publisher": "Intel",
           "orderNumber": "314822-001US",
           "pageReferences": "1-based PDF pages",
-          "pageNumbering": "one-based PDF pages"
+          "pageNumbering": "one-based PDF pages",
+          "version": "Intel 314822-001US, August 2006",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -393022,14 +395661,12 @@
         "voltageOperatingRangeMv",
         "idMatch",
         "readId.transaction",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host policy",
-        "transfer and timeout host policy",
-        "host support for volatile status writes and failure flag clearing",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_NOR",
@@ -393153,7 +395790,132 @@
             32,
             33
           ]
+        },
+        "manufacturer": "Intel"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 22,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 64,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "within operating range",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "datasheet-only",
+          "editableMask": "00"
+        },
+        "orderCodes": [
+          "QB25F320S33B8",
+          "QH25F320S33B8"
+        ],
+        "orderingScope": "catalog omits package prefix",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898912",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 4194304,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 256000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "898912",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -393169,7 +395931,7 @@
     {
       "key": "spi-nor-25f640s33b8",
       "model": "25F640S33B8",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "S33",
@@ -393211,6 +395973,66 @@
               29,
               32,
               33
+            ],
+            "ordering": [
+              42
+            ],
+            "arrayMap": [
+              10
+            ],
+            "supply": [
+              1,
+              15
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "spi": [
+              24,
+              25,
+              26,
+              27
+            ],
+            "read": [
+              28,
+              29,
+              33,
+              34
+            ],
+            "program": [
+              26,
+              27,
+              28,
+              35,
+              36
+            ],
+            "erase": [
+              26,
+              27,
+              29,
+              30,
+              31
+            ],
+            "statusAndProtection": [
+              26,
+              27,
+              28,
+              29,
+              32,
+              33
+            ],
+            "otp": [
+              26,
+              29,
+              30,
+              37,
+              38
+            ],
+            "identification": [
+              26,
+              30,
+              39
             ]
           },
           "pageCount": 42,
@@ -393218,7 +396040,11 @@
           "publisher": "Intel",
           "orderNumber": "314822-001US",
           "pageReferences": "1-based PDF pages",
-          "pageNumbering": "one-based PDF pages"
+          "pageNumbering": "one-based PDF pages",
+          "version": "Intel 314822-001US, August 2006",
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -393229,14 +396055,12 @@
         "voltageOperatingRangeMv",
         "idMatch",
         "readId.transaction",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host policy",
-        "transfer and timeout host policy",
-        "host support for volatile status writes and failure flag clearing",
-        "hardware operation"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "SPI_NOR",
@@ -393360,7 +396184,132 @@
             32,
             33
           ]
+        },
+        "manufacturer": "Intel"
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 23,
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": "05",
+        "writeStatus": "01",
+        "statusWriteDataBytes": 1,
+        "busyBit": 0,
+        "welBit": 1,
+        "chipSelectHighMinNs": 100,
+        "pageProgram": "02",
+        "pageWrapBytes": 256,
+        "maxProgramBytes": 256,
+        "sectorErase": "D8",
+        "sectorBytes": 65536,
+        "sectorCount": 128,
+        "chipErase": "C7",
+        "chipEraseRequiresUnprotectedArray": true,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "supplySelection": "within operating range",
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "statusProtocol": "datasheet-only",
+          "editableMask": "00"
+        },
+        "orderCodes": [
+          "QB25F640S33B8",
+          "QH25F640S33B8"
+        ],
+        "orderingScope": "catalog omits package prefix",
+        "temperatureC": [
+          -40,
+          85
+        ],
+        "supplyMv": [
+          2700,
+          3600
+        ],
+        "readId": "9F",
+        "jedecId": "898913",
+        "idBytes": 3,
+        "read03Hz": 33300000,
+        "fastReadHz": 68000000,
+        "readRolloverBytes": 8388608,
+        "minProgramBytes": 1,
+        "programUnitBytes": 1,
+        "parameterBlockErase": "40",
+        "parameterBlockBytes": 8192,
+        "parameterBlockCount": 8,
+        "parameterRangeHex": [
+          "000000",
+          "00FFFF"
+        ],
+        "eraseD8AtSectorZero": "all eight parameter blocks",
+        "erase40OutsideParameterRange": "no erase; with WEL set, E_FAIL is set and WEL clears (section 8.2.9)",
+        "maxPageProgramMs": 10,
+        "maxParameterBlockEraseMs": 2500,
+        "maxSectorEraseMs": 4000,
+        "maxChipEraseMs": 512000,
+        "powerUpToSelectMinUs": 60,
+        "releasePowerDownMinUs": 60,
+        "statusVolatileMask": "FF",
+        "statusPowerUp": "1C",
+        "statusHardwareWriteMask": "9C",
+        "statusWriteClocks": 16,
+        "statusWriteCompletion": "within tSHSL after S# rises",
+        "statusWriteBlockedBy": "SRWD=1 and W# low",
+        "failBits": {
+          "erase": 5,
+          "program": 6
+        },
+        "clearFailFlags": "30",
+        "clearRequiresWriteEnable": false,
+        "clearPreservesWel": true,
+        "upperSectorsByBP": [
+          0,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "otp": {
+          "read": "4B",
+          "dummyBytes": 1,
+          "program": "42",
+          "programBytes": 1,
+          "maxProgramUs": 175,
+          "factoryIdRangeHex": [
+            "0102",
+            "0109"
+          ],
+          "user16ByteRegionCount": 30,
+          "finalUserRegionBytes": 10,
+          "firstUserRegionBytes": 8
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "898913",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
