@@ -4537,6 +4537,44 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertFalse(record["verification"]["executorProfileConfigured"])
                 self.assertNotIn("profile", chip)
 
+    def test_mosel_v29lc_byte_program_and_model_specific_limits(self):
+        for model, capacity, device, status in (
+            ("V29LC51000", 65536, "20", "fields-reviewed"),
+            ("V29LC51001", 131072, "60", "fields-reviewed"),
+            ("V29LC51002", 262144, "82", "reviewed"),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                largest = model.endswith("002")
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="4000" + device, mask="FFFFFF")])
+                self.assertEqual(record["status"], status)
+                self.assertEqual(facts["eraseGeometry"]["sectorBytes"], 512)
+                self.assertEqual(facts["eraseGeometry"]["sectorCount"], capacity // 512)
+                self.assertEqual(facts["commands"]["program"],
+                                 [["5555", "AA"], ["2AAA", "55"], ["5555", "A0"], ["PA", "PD"]])
+                self.assertEqual(facts["commands"]["incompleteSequenceRecovery"], [["5555", "FF"]])
+                self.assertFalse(facts["commands"]["incompleteSequenceResetFeatureDocumented"])
+                self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 30)
+                self.assertEqual(facts["operationTiming"]["sectorEraseMaxMs"], 10)
+                self.assertEqual(facts["readTiming"]["oeAccessMaxNs"], 45 if largest else 40)
+                self.assertEqual(facts["readTiming"]["outputDisableMaxNs"], 40 if largest else 20)
+                self.assertEqual(facts["writeTiming"]["wePulseHighMinNs"], 30 if largest else 35)
+                self.assertTrue(facts["completionPolicy"]["dataPollingOrToggleStatusNotSpecified"])
+                self.assertFalse(record["verification"]["executorProfileConfigured"])
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+                if largest:
+                    self.assertEqual(facts["operationTiming"]["chipEraseProseMaxMs"], 3000)
+                    self.assertFalse(record["remainingFields"])
+                else:
+                    self.assertEqual(facts["operationTiming"]["chipEraseProseDurationMs"], 500)
+                    self.assertEqual(facts["operationTiming"]["chipEraseAcTableTypicalMs"], 2000)
+                    self.assertEqual(facts["protection"]["lowVccProgramInhibitFeatureMv"], 3200)
+                    self.assertEqual(facts["protection"]["lowVccProgramInhibitProseMv"], 2500)
+                    self.assertEqual(len(record["verification"]["sourceConflicts"]), 2)
+
     def test_bright_bm29f040_full_unlock_address_and_partial_review(self):
         chip, record = self.chips["BM29F040"], self.reviews["BM29F040"]
         facts = record["protocolFacts"]
