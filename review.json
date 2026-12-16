@@ -179145,36 +179145,880 @@
     {
       "key": "spi-nand-zd35q1ga",
       "model": "ZD35Q1GA",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "url": "http://www.zettadevice.com/upload/file/pdf/ZD35X1GAXXX_revA_SPI.pdf",
+          "publisher": "ZettaDevice Electronics Technology",
+          "model": "ZD35Q1GA",
+          "version": "revA in manufacturer filename; publication revision and date not printed",
+          "pageCount": 39,
+          "pages": {
+            "title": [
+              1
+            ],
+            "modelAndGeneration": [
+              3,
+              5,
+              19
+            ],
+            "geometry": [
+              2,
+              4,
+              19,
+              25
+            ],
+            "voltage": [
+              5
+            ],
+            "commands": [
+              8,
+              11,
+              12,
+              13,
+              17,
+              18,
+              20,
+              23,
+              25
+            ],
+            "registers": [
+              12,
+              26,
+              27,
+              28,
+              29
+            ],
+            "id": [
+              17,
+              18
+            ],
+            "operationTiming": [
+              19,
+              31,
+              32
+            ],
+            "protection": [
+              26
+            ],
+            "otp": [
+              27
+            ],
+            "ecc": [
+              2,
+              4,
+              28,
+              29
+            ],
+            "badBlocks": [
+              30,
+              34,
+              35,
+              36
+            ],
+            "packages": [
+              3,
+              5,
+              37,
+              38,
+              39
+            ]
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "nand.spareBytesPerPage",
+        "nand.pagesPerBlock",
+        "nand.blockCount",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "maxClockHz",
+        "maxTimeUs",
+        "protocolFacts",
+        "selectionSettings",
+        "driverStrength.layout"
+      ],
       "remainingFields": [
-        "datasheet field review"
+        "ECC metadata: PDF p. 29 describes Metadata1 as 4 bytes but Table 3.7 labels each M1 field as 2 bytes. The ECC-enabled partial-program payload is unresolved.",
+        "Host clock, transfer and completion timeout policy, and NAND execution profile have not been selected.",
+        "The host supply voltage remains unspecified."
       ],
       "sourceAttempts": [
         {
           "date": "2026-12-17",
           "url": "https://www.datasheetarchive.com/?q=ZD35Q1GA",
           "result": "HTTP 404; no exact-model publication was retrieved."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.zettadevice.com/upload/file/pdf/ZD35X1GAXXX_revA_SPI.pdf",
+          "result": "TLS certificate validation failed with a self-signed certificate."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/pdf/ZD35X1GAXXX_revA_SPI.pdf",
+          "result": "Retrieved the manufacturer-hosted 39-page ZD35X1GAXXX publication."
         }
-      ]
+      ],
+      "verifiedValues": {
+        "manufacturer": "Zetta",
+        "bus": "SPI_NAND",
+        "geometry.capacityBytes": 134217728,
+        "geometry.pageBytes": 2048,
+        "nand.spareBytesPerPage": {
+          "value": 64,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            19
+          ]
+        },
+        "nand.pagesPerBlock": {
+          "value": 64,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            19,
+            25
+          ]
+        },
+        "nand.blockCount": {
+          "value": 1024,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            19
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            5
+          ]
+        },
+        "idMatch.value": "BA71",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 1,
+            "responseHex": "BA71"
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            8,
+            17,
+            18
+          ]
+        },
+        "statusRegisters.layout": {
+          "value": {
+            "registers": [
+              {
+                "index": 0,
+                "name": "Block lock",
+                "readCommand": "0FA0",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "",
+                  "CMP",
+                  "INV",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "",
+                  "BRWD"
+                ]
+              },
+              {
+                "index": 1,
+                "name": "OTP",
+                "readCommand": "0FB0",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "QE",
+                  "",
+                  "",
+                  "",
+                  "ECC_EN",
+                  "",
+                  "OTP_EN",
+                  "OTP_PRT"
+                ]
+              },
+              {
+                "index": 2,
+                "name": "Status",
+                "readCommand": "0FC0",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "OIP",
+                  "WEL",
+                  "E_FAIL",
+                  "P_FAIL",
+                  "ECC_S0",
+                  "ECC_S1",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "writeCommands": []
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            12,
+            26,
+            27,
+            28
+          ]
+        },
+        "maxClockHz": {
+          "value": 104000000,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            32
+          ]
+        },
+        "maxTimeUs": {
+          "value": {
+            "pageRead": 25,
+            "pageReadWithEcc": 70,
+            "pageProgram": 700,
+            "pageProgramWithEcc": 700,
+            "blockErase": 10000
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            19,
+            31
+          ]
+        },
+        "driverStrength.layout": {
+          "value": {
+            "readCommand": "0FD0",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "DS_IO0",
+              "DS_IO1",
+              ""
+            ]
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            12
+          ]
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "generation": "A",
+        "mainBytesPerPage": 2048,
+        "spareBytesPerPage": 64,
+        "cacheBytes": 2112,
+        "pagesPerBlock": 64,
+        "blockCount": 1024,
+        "mainBytesPerBlock": 131072,
+        "getFeature": {
+          "opcode": "0F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "dataBytes": 1
+        },
+        "setFeature": {
+          "opcode": "1F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "dataBytes": 1
+        },
+        "statusAddress": "C0",
+        "statusReadOnly": true,
+        "busyMask": "01",
+        "welMask": "02",
+        "eraseFailMask": "04",
+        "programFailMask": "08",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pageRead": {
+          "opcode": "13",
+          "rowBytes": 3
+        },
+        "cacheRead": {
+          "opcodes": [
+            "03",
+            "0B"
+          ],
+          "columnBytes": 2,
+          "dummyBytes": 1
+        },
+        "programLoad": {
+          "opcode": "02",
+          "columnBytes": 2,
+          "cacheBytes": 2112
+        },
+        "programExecute": {
+          "opcode": "10",
+          "rowBytes": 3
+        },
+        "blockErase": {
+          "opcode": "D8",
+          "rowBytes": 3,
+          "mainBytes": 131072
+        },
+        "reset": "FF",
+        "maxTimeUs": {
+          "pageRead": 25,
+          "pageReadWithEcc": 70,
+          "pageProgram": 700,
+          "pageProgramWithEcc": 700,
+          "blockErase": 10000,
+          "resetWhenReady": 5,
+          "resetDuringRead": 5,
+          "resetDuringProgram": 10,
+          "resetDuringErase": 500
+        },
+        "maxClockHz": 104000000,
+        "ecc": {
+          "strengthBitsPer512Bytes": 4,
+          "defaultEnabled": true,
+          "enableFeatureAddress": "B0",
+          "enableMask": "10",
+          "statusMask": "30",
+          "statusShift": 4,
+          "statusCodes": {
+            "00": "no bit errors",
+            "01": "one to four corrected errors",
+            "10": "more than four uncorrected errors",
+            "11": "reserved"
+          }
+        },
+        "badBlocks": {
+          "markerArea": "spare",
+          "markerOffset": 0,
+          "markerBytes": 1,
+          "candidatePagesWithinBlock": [
+            0,
+            1
+          ],
+          "documentRule": "First spare byte of the first page or second page (if the first page is bad) is not FFh.",
+          "minimumValidBlocks": 1004,
+          "maximumValidBlocks": 1024,
+          "block0GuaranteedAtShipment": true
+        },
+        "otp": {
+          "firstPage": 2,
+          "lastPage": 31,
+          "pageCount": 30,
+          "bytesPerPage": 2112,
+          "enableFeatureAddress": "B0",
+          "enableMask": "40",
+          "protectionMask": "80"
+        },
+        "protection": {
+          "featureAddress": "A0",
+          "bpMask": "38",
+          "invertMask": "04",
+          "complementMask": "02",
+          "powerUpBpBits": "111",
+          "bp000": "all unlocked",
+          "bp111": "all locked",
+          "bp110WithComplementOne": {
+            "invertValues": [
+              0,
+              1
+            ],
+            "protectedRegion": "Block0"
+          }
+        },
+        "hostStatusEditableMask": "00"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "BA71",
+            "mask": "FFFF"
+          }
+        ]
+      },
+      "documentDiscrepancy": {
+        "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+        "pages": [
+          29
+        ],
+        "field": "eccMetadata1Bytes",
+        "proseBytes": 4,
+        "tableBytes": 2,
+        "image": "datasheets/zetta/ZD35X1GA-ECC-page29.jpg"
+      }
     },
     {
       "key": "spi-nand-zd35m1ga",
       "model": "ZD35M1GA",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "url": "http://www.zettadevice.com/upload/file/pdf/ZD35X1GAXXX_revA_SPI.pdf",
+          "publisher": "ZettaDevice Electronics Technology",
+          "model": "ZD35M1GA",
+          "version": "revA in manufacturer filename; publication revision and date not printed",
+          "pageCount": 39,
+          "pages": {
+            "title": [
+              1
+            ],
+            "modelAndGeneration": [
+              3,
+              5,
+              19
+            ],
+            "geometry": [
+              2,
+              4,
+              19,
+              25
+            ],
+            "voltage": [
+              5
+            ],
+            "commands": [
+              8,
+              11,
+              12,
+              13,
+              17,
+              18,
+              20,
+              23,
+              25
+            ],
+            "registers": [
+              12,
+              26,
+              27,
+              28,
+              29
+            ],
+            "id": [
+              17,
+              18
+            ],
+            "operationTiming": [
+              19,
+              31,
+              32
+            ],
+            "protection": [
+              26
+            ],
+            "otp": [
+              27
+            ],
+            "ecc": [
+              2,
+              4,
+              28,
+              29
+            ],
+            "badBlocks": [
+              30,
+              34,
+              35,
+              36
+            ],
+            "packages": [
+              3,
+              5,
+              37,
+              38,
+              39
+            ]
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "nand.spareBytesPerPage",
+        "nand.pagesPerBlock",
+        "nand.blockCount",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "maxClockHz",
+        "maxTimeUs",
+        "protocolFacts",
+        "selectionSettings",
+        "voltageMv.selected",
+        "driverStrength.layout"
+      ],
       "remainingFields": [
-        "datasheet field review"
+        "ECC metadata: PDF p. 29 describes Metadata1 as 4 bytes but Table 3.7 labels each M1 field as 2 bytes. The ECC-enabled partial-program payload is unresolved.",
+        "Host clock, transfer and completion timeout policy, and NAND execution profile have not been selected."
       ],
       "sourceAttempts": [
         {
           "date": "2026-12-17",
           "url": "https://www.datasheetarchive.com/?q=ZD35M1GA",
           "result": "HTTP 404; no exact-model publication was retrieved."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.zettadevice.com/upload/file/pdf/ZD35X1GAXXX_revA_SPI.pdf",
+          "result": "TLS certificate validation failed with a self-signed certificate."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/pdf/ZD35X1GAXXX_revA_SPI.pdf",
+          "result": "Retrieved the manufacturer-hosted 39-page ZD35X1GAXXX publication."
         }
-      ]
+      ],
+      "verifiedValues": {
+        "manufacturer": "Zetta",
+        "bus": "SPI_NAND",
+        "geometry.capacityBytes": 134217728,
+        "geometry.pageBytes": 2048,
+        "nand.spareBytesPerPage": {
+          "value": 64,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            19
+          ]
+        },
+        "nand.pagesPerBlock": {
+          "value": 64,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            19,
+            25
+          ]
+        },
+        "nand.blockCount": {
+          "value": 1024,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            19
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 1700,
+            "max": 1950
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            5
+          ]
+        },
+        "idMatch.value": "BA21",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 1,
+            "responseHex": "BA21"
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            8,
+            17,
+            18
+          ]
+        },
+        "statusRegisters.layout": {
+          "value": {
+            "registers": [
+              {
+                "index": 0,
+                "name": "Block lock",
+                "readCommand": "0FA0",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "",
+                  "CMP",
+                  "INV",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "",
+                  "BRWD"
+                ]
+              },
+              {
+                "index": 1,
+                "name": "OTP",
+                "readCommand": "0FB0",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "QE",
+                  "",
+                  "",
+                  "",
+                  "ECC_EN",
+                  "",
+                  "OTP_EN",
+                  "OTP_PRT"
+                ]
+              },
+              {
+                "index": 2,
+                "name": "Status",
+                "readCommand": "0FC0",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "OIP",
+                  "WEL",
+                  "E_FAIL",
+                  "P_FAIL",
+                  "ECC_S0",
+                  "ECC_S1",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "writeCommands": []
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            12,
+            26,
+            27,
+            28
+          ]
+        },
+        "maxClockHz": {
+          "value": 104000000,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            2,
+            32
+          ]
+        },
+        "maxTimeUs": {
+          "value": {
+            "pageRead": 25,
+            "pageReadWithEcc": 70,
+            "pageProgram": 700,
+            "pageProgramWithEcc": 700,
+            "blockErase": 10000
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            19,
+            31
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 1800,
+          "valid": true,
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            5
+          ]
+        },
+        "driverStrength.layout": {
+          "value": {
+            "readCommand": "0FD0",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "DS_IO0",
+              "DS_IO1",
+              ""
+            ]
+          },
+          "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+          "pages": [
+            12
+          ]
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "generation": "A",
+        "mainBytesPerPage": 2048,
+        "spareBytesPerPage": 64,
+        "cacheBytes": 2112,
+        "pagesPerBlock": 64,
+        "blockCount": 1024,
+        "mainBytesPerBlock": 131072,
+        "getFeature": {
+          "opcode": "0F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "dataBytes": 1
+        },
+        "setFeature": {
+          "opcode": "1F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "dataBytes": 1
+        },
+        "statusAddress": "C0",
+        "statusReadOnly": true,
+        "busyMask": "01",
+        "welMask": "02",
+        "eraseFailMask": "04",
+        "programFailMask": "08",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pageRead": {
+          "opcode": "13",
+          "rowBytes": 3
+        },
+        "cacheRead": {
+          "opcodes": [
+            "03",
+            "0B"
+          ],
+          "columnBytes": 2,
+          "dummyBytes": 1
+        },
+        "programLoad": {
+          "opcode": "02",
+          "columnBytes": 2,
+          "cacheBytes": 2112
+        },
+        "programExecute": {
+          "opcode": "10",
+          "rowBytes": 3
+        },
+        "blockErase": {
+          "opcode": "D8",
+          "rowBytes": 3,
+          "mainBytes": 131072
+        },
+        "reset": "FF",
+        "maxTimeUs": {
+          "pageRead": 25,
+          "pageReadWithEcc": 70,
+          "pageProgram": 700,
+          "pageProgramWithEcc": 700,
+          "blockErase": 10000,
+          "resetWhenReady": 5,
+          "resetDuringRead": 5,
+          "resetDuringProgram": 10,
+          "resetDuringErase": 500
+        },
+        "maxClockHz": 104000000,
+        "ecc": {
+          "strengthBitsPer512Bytes": 4,
+          "defaultEnabled": true,
+          "enableFeatureAddress": "B0",
+          "enableMask": "10",
+          "statusMask": "30",
+          "statusShift": 4,
+          "statusCodes": {
+            "00": "no bit errors",
+            "01": "one to four corrected errors",
+            "10": "more than four uncorrected errors",
+            "11": "reserved"
+          }
+        },
+        "badBlocks": {
+          "markerArea": "spare",
+          "markerOffset": 0,
+          "markerBytes": 1,
+          "candidatePagesWithinBlock": [
+            0,
+            1
+          ],
+          "documentRule": "First spare byte of the first page or second page (if the first page is bad) is not FFh.",
+          "minimumValidBlocks": 1004,
+          "maximumValidBlocks": 1024,
+          "block0GuaranteedAtShipment": true
+        },
+        "otp": {
+          "firstPage": 2,
+          "lastPage": 31,
+          "pageCount": 30,
+          "bytesPerPage": 2112,
+          "enableFeatureAddress": "B0",
+          "enableMask": "40",
+          "protectionMask": "80"
+        },
+        "protection": {
+          "featureAddress": "A0",
+          "bpMask": "38",
+          "invertMask": "04",
+          "complementMask": "02",
+          "powerUpBpBits": "111",
+          "bp000": "all unlocked",
+          "bp111": "all locked",
+          "bp110WithComplementOne": {
+            "invertValues": [
+              0,
+              1
+            ],
+            "protectedRegion": "Block0"
+          }
+        },
+        "hostStatusEditableMask": "00"
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "BA21",
+            "mask": "FFFF"
+          }
+        ]
+      },
+      "documentDiscrepancy": {
+        "document": "datasheets/zetta/ZD35X1GAXXX-revA-SPI.pdf",
+        "pages": [
+          29
+        ],
+        "field": "eccMetadata1Bytes",
+        "proseBytes": 4,
+        "tableBytes": 2,
+        "image": "datasheets/zetta/ZD35X1GA-ECC-page29.jpg"
+      }
     },
     {
       "key": "spi-nand-zd35q2ga",
