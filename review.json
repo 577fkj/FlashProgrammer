@@ -398557,122 +398557,5502 @@
     {
       "key": "parallel-en29f002-a-n-b",
       "model": "EN29F002(A)(N)B",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "EN29F002B",
           "path": "datasheets/eon/EN29F002-505365.pdf",
           "url": "https://datasheet4u.com/pdf/505365/EN29F002.pdf",
-          "pages": {
-            "geometry": 1,
-            "voltage": 1
-          },
+          "models": [
+            "EN29F002B",
+            "EN29F002NB",
+            "EN29F002T",
+            "EN29F002NT"
+          ],
+          "publisher": "Eon Silicon Devices Inc.",
+          "version": "Revision C, July 5, 2001",
           "pageCount": 32,
-          "version": "Rev. C, Issue Date: 2001/07/05",
           "versionPages": [
-            1
-          ]
+            1,
+            32
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "identityGeometryAndPins": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "commandsStatusAndProtection": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electricalAndTiming": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "orderingAndRevision": [
+              31,
+              32
+            ]
+          }
         },
         {
-          "model": "EN29F002NB",
-          "path": "datasheets/eon/EN29F002-505365.pdf",
-          "url": "https://datasheet4u.com/pdf/505365/EN29F002.pdf",
-          "pages": {
-            "geometry": 1,
-            "voltage": 1
-          },
-          "pageCount": 32,
-          "version": "Rev. C, Issue Date: 2001/07/05",
+          "path": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+          "url": "https://tvsat.com.pl/PDF/E/en29f002a_eon.pdf",
+          "models": [
+            "EN29F002AB",
+            "EN29F002ANB",
+            "EN29F002AT",
+            "EN29F002ANT"
+          ],
+          "publisher": "Eon Silicon Solution Inc.",
+          "version": "Revision A, March 26, 2003 (initial draft)",
+          "pageCount": 35,
           "versionPages": [
-            1
-          ]
+            1,
+            35
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "identityGeometryAndPins": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "commandsStatusAndProtection": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electricalAndTiming": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "orderingPackagesAndRevision": [
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          }
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "read/program/erase command profile",
-        "host clock and timeouts",
-        "identification-command mapping",
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
         "geometry.pageBytes",
-        "EN29F002AB exact-model datasheet",
-        "EN29F002ANB exact-model datasheet"
+        "idMatch",
+        "voltageOperatingVariantsMv",
+        "modelVariants",
+        "sectorGeometry",
+        "commandsAsPrinted",
+        "statusPolling",
+        "protectionLimitations",
+        "readTiming",
+        "writeTiming",
+        "operationTiming",
+        "electrical",
+        "ordering",
+        "documentedPackages",
+        "reliability"
       ],
-      "modelVariantFields": {
-        "capacityBytesByModel": {
-          "EN29F002B": 262144,
-          "EN29F002NB": 262144
+      "remainingFields": [
+        "Resolve conflicting unlock addresses: Table 5 and timing waveforms use 555/AAA but command flowcharts use 5555/2AAA in both original and A manuals.",
+        "Resolve erase-suspend programming support: feature/status sections permit it but suspend operation prose rejects commands except hardware reset and resume.",
+        "Obtain manufacturer protection/unprotection supplement including high-voltage pulse sequences and verification; clarify original A9 voltage conflict and RESET# absolute-maximum omission.",
+        "Clarify sector-protect SA & 02h notation and source typical-time/DQ6 representations; no command/protection executor configured.",
+        "Obtain complete sector/chip erase maxima including automatic all-zero preprogramming before execution timeouts are configured.",
+        "Select original/A and RESET#/N model, speed, package and temperature; 4500 mV selected value does not satisfy -45/-55 read timing conditions."
+      ],
+      "protocolFacts": {
+        "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+        "independentlyComparedOriginalDocument": "datasheets/eon/EN29F002-505365.pdf",
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressPins": "A0-A17",
+          "addressBits": 18,
+          "dataBits": 8,
+          "serialClockNotApplicable": true,
+          "readyBusyPinDocumented": false,
+          "readControls": {
+            "CE#": "low",
+            "OE#": "low",
+            "WE#": "high"
+          },
+          "writeControls": {
+            "CE#": "low",
+            "OE#": "high",
+            "WE#": "low"
+          },
+          "addressLatchEdge": "later falling edge of CE# or WE#",
+          "dataLatchEdge": "earlier rising edge of CE# or WE#",
+          "pinoutByPackage": {
+            "PDIP32": {
+              "supply": 32,
+              "ground": 16,
+              "resetOrNc": 1,
+              "writeEnable": 31
+            },
+            "PLCC32": {
+              "supply": 32,
+              "ground": 16,
+              "resetOrNc": 1,
+              "writeEnable": 31
+            },
+            "TSOP32": {
+              "supply": 8,
+              "ground": 24,
+              "resetOrNc": 9,
+              "writeEnable": 7
+            }
+          },
+          "pages": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ]
         },
-        "voltageMvByModel": {
-          "EN29F002B": {
+        "geometry": {
+          "capacityBytes": 262144,
+          "organization": "256K x8",
+          "programUnitBytes": 1,
+          "sectorCount": 7,
+          "bootArchitecture": "B",
+          "sectorBytesAscending": [
+            16384,
+            8192,
+            8192,
+            32768,
+            65536,
+            65536,
+            65536
+          ],
+          "sectorsAscending": [
+            {
+              "number": 0,
+              "startHex": "00000",
+              "endHex": "03FFF",
+              "sizeBytes": 16384
+            },
+            {
+              "number": 1,
+              "startHex": "04000",
+              "endHex": "05FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "number": 2,
+              "startHex": "06000",
+              "endHex": "07FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "number": 3,
+              "startHex": "08000",
+              "endHex": "0FFFF",
+              "sizeBytes": 32768
+            },
+            {
+              "number": 4,
+              "startHex": "10000",
+              "endHex": "1FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "number": 5,
+              "startHex": "20000",
+              "endHex": "2FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "number": 6,
+              "startHex": "30000",
+              "endHex": "3FFFF",
+              "sizeBytes": 65536
+            }
+          ],
+          "byteAddressRangeHex": [
+            "00000",
+            "3FFFF"
+          ],
+          "sectorAddressBits": "A17-A13",
+          "programPageBufferDocumented": false,
+          "pages": [
+            1,
+            2,
+            8
+          ]
+        },
+        "identification": {
+          "manufacturerReadOffsetsHex": [
+            "000",
+            "100"
+          ],
+          "manufacturerValuesHex": [
+            "7F",
+            "1C"
+          ],
+          "deviceReadOffsetsHex": [
+            "001",
+            "101"
+          ],
+          "deviceValuesHex": [
+            "7F",
+            "97"
+          ],
+          "catalogValue": "7F1C7F97",
+          "catalogContainsPadding": false,
+          "both7fValuesAreReadResults": true,
+          "wireSpiResponse": false,
+          "idReadRequiresA6Low": true,
+          "aRevisionRecommendsA8HighIdReads": true,
+          "allFourRevisionAndResetVariantsShareId": true,
+          "sectorProtectReadOffsetHex": "sector address plus 002 (table prints SA & 02h)",
+          "protectedHex": "01",
+          "unprotectedHex": "00",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            13
+          ]
+        },
+        "commandsAsPrinted": {
+          "table": {
+            "reset": [
+              [
+                "X",
+                "F0"
+              ]
+            ],
+            "resetWithUnlock": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "F0"
+              ]
+            ],
+            "autoselect": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "chipErase": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "80"
+              ],
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "10"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "80"
+              ],
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "eraseSuspend": [
+              [
+                "X",
+                "B0"
+              ]
+            ],
+            "eraseResume": [
+              [
+                "X",
+                "30"
+              ]
+            ]
+          },
+          "tablePages": [
+            8
+          ],
+          "flow": {
+            "program": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "chipErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "10"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ]
+          },
+          "flowPages": [
+            14,
+            16
+          ],
+          "selectedCommandAddressInterpretation": null
+        },
+        "programPolicy": {
+          "unitBytes": 1,
+          "transitions": "1 to 0",
+          "zeroToOneRequiresErase": true,
+          "zeroToOneSetsDq5AfterInternalLimit": true,
+          "commandsIgnoredDuringByteProgram": true,
+          "completionReturnsReadMode": true,
+          "hardwareResetDuringProgramMayCorruptData": true,
+          "internalAlgorithmNoAdditionalHostPulses": true,
+          "pages": [
+            7,
+            8,
+            11,
+            14
+          ]
+        },
+        "erasePolicy": {
+          "erasedByteHex": "FF",
+          "internalPreprogramAllZero": true,
+          "hostPreprogramNotRequired": true,
+          "multipleSectorSelectionCommandsSupported": false,
+          "waitForSectorCompletionBeforeNextErase": true,
+          "dq3ImmediatelyOneAfterFirst30Command": true,
+          "extra30IgnoredExceptSuspendResume": true,
+          "chipEraseSuspendSupported": false,
+          "sectorEraseSuspendSupported": true,
+          "suspendMinUs": 0.1,
+          "suspendMaxUs": 15,
+          "suspendAndResumeAddressesDontCare": true,
+          "readOtherSectorsDuringSuspend": true,
+          "suspendProseAcceptsOnlyHardwareResetOrResume": true,
+          "programOtherSectorsDuringSuspendUnresolved": true,
+          "completionReturnsReadMode": true,
+          "pages": [
+            8,
+            9,
+            11,
+            12
+          ]
+        },
+        "completionPolicy": {
+          "dataPollingBit": 7,
+          "toggleBit": 6,
+          "failureBit": 5,
+          "eraseTimerBit": 3,
+          "eraseToggleBit": 2,
+          "programBusyDq7": "complement of last written bit 7",
+          "programCompleteDq7": "true last written bit 7",
+          "eraseBusyDq7": 0,
+          "eraseCompleteDq7": 1,
+          "dq7PollRequiresAddressInSelectedUnprotectedSector": true,
+          "dq6TogglesOnCeOrOeReads": true,
+          "dq6StopsAtCompletionOrSuspend": true,
+          "dq2IdentifiesErasingOrSuspendedSector": true,
+          "chipEraseDq2AnyAddress": true,
+          "recheckAfterDq5Required": true,
+          "dq5FlowRechecksDq7OrDq6BeforeFailure": true,
+          "arrayDataNeedsAdditionalReadAfterStatusCompletion": true,
+          "protectedProgramToggleApproxUs": 2,
+          "protectedEraseToggleApproxUs": 100,
+          "protectedOperationMayReturnWithoutChangingData": true,
+          "verifyContentsAndProtectionBeyondBusyStatusRequired": true,
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            17,
+            18
+          ]
+        },
+        "protection": {
+          "allSectorsUnprotectedAtShipment": true,
+          "individualSectorProtect": true,
+          "sectorUnprotectActsOnAllSectors": true,
+          "allSectorsMustFirstBeProtectedBeforeUnprotect": true,
+          "hardwareAlgorithmRequiresSeparateManufacturerSupplement": true,
+          "supplementObtained": false,
+          "highVoltageOnA9AndControlPins": true,
+          "temporaryUnprotectAvailableOnlyOnResetEquippedModels": true,
+          "resetVidTemporarilyUnprotectsAllSectors": true,
+          "removingVidRestoresPreviousProtection": true,
+          "noHighVoltageProtectionExecutorConfigured": true,
+          "powerUpResetsToReadAndInhibitsWrites": true,
+          "lockoutThresholdMv": {
+            "min": 3200,
+            "max": 4200
+          },
+          "noisePulsesLessThanNs": 5,
+          "pages": [
+            5,
+            7,
+            9,
+            13,
+            19,
+            21
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 7,
+          "byteProgramMaxUs": 200,
+          "sectorEraseTypicalMs": 300,
+          "sectorEraseMaxMs": 5000,
+          "chipEraseTypicalMs": 3000,
+          "chipEraseMaxMs": 35000,
+          "eraseMaxIncludesInternalPreprogram": false,
+          "programTimeExcludesSystemOverhead": true,
+          "chipProgramTypicalMs": 2000,
+          "chipProgramMaxMs": 5000,
+          "coverTypicalValues": {
+            "byteProgramUs": 10,
+            "sectorEraseMs": 500,
+            "chipEraseMs": 3500
+          },
+          "notConfiguredAsCompleteEraseTimeout": true,
+          "pages": [
+            1,
+            8,
+            9,
+            23,
+            24,
+            25
+          ]
+        },
+        "electrical": {
+          "generalSupplyMv": {
             "min": 4500,
             "max": 5500
           },
-          "EN29F002NB": {
+          "fastGradesSupplyMv": {
+            "min": 4750,
+            "max": 5250
+          },
+          "fastGradeCodes": [
+            "45",
+            "55"
+          ],
+          "readCurrentMaxMa": 30,
+          "readCurrentTestMHz": 6,
+          "readCurrentTestOe": "high as printed",
+          "programEraseCurrentMaxMa": 30,
+          "ttlStandbyMaxMa": 1,
+          "cmosStandbyTypicalUa": 1,
+          "cmosStandbyMaxUa": 5,
+          "cmosStandbyDcCondition": "CE#/RESET# at VCC +/-0.2 V; RESET# not present on N/AN",
+          "inputLeakageMaxUa": 5,
+          "outputLeakageMaxUa": 5,
+          "vilMv": {
+            "min": -500,
+            "max": 800
+          },
+          "vihMinMv": 2000,
+          "vihMaxAsPrinted": "VCC +/-0.5 V",
+          "volMaxMv": 450,
+          "volTestCurrentMa": 2,
+          "vohTtlMinMv": 2400,
+          "vohTtlTestCurrentMa": -2.5,
+          "vohCmosMin": "VCC -0.4 V at -100 uA",
+          "vidMv": {
+            "min": 10500,
+            "max": 11500
+          },
+          "vidInputCurrentMaxUa": 100,
+          "pages": [
+            6,
+            20,
+            21,
+            22
+          ]
+        },
+        "reliability": {
+          "enduranceMinCycles": 100000,
+          "retention": [
+            {
+              "yearsMin": 10,
+              "temperatureC": 150
+            },
+            {
+              "yearsMin": 20,
+              "temperatureC": 125
+            }
+          ],
+          "pages": [
+            1,
+            25,
+            26
+          ]
+        }
+      },
+      "modelVariantFacts": {
+        "EN29F002B": {
+          "document": "datasheets/eon/EN29F002-505365.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "B",
+          "deviceValuesHex": [
+            "7F",
+            "97"
+          ],
+          "hardwareResetSupported": true,
+          "temporarySectorUnprotectSupported": true,
+          "resetPinIsNc": false,
+          "technology": "0.4 um double-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": {
+            "pulseMinNs": 500,
+            "lowToReadMaxUs": 20,
+            "setupMinUs": 4
+          },
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 11500,
+            "max": 12500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": false,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "blank": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {},
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        },
+        "EN29F002NB": {
+          "document": "datasheets/eon/EN29F002-505365.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "B",
+          "deviceValuesHex": [
+            "7F",
+            "97"
+          ],
+          "hardwareResetSupported": false,
+          "temporarySectorUnprotectSupported": false,
+          "resetPinIsNc": true,
+          "technology": "0.4 um double-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": null,
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 11500,
+            "max": 12500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": false,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "blank": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {},
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        },
+        "EN29F002AB": {
+          "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "B",
+          "deviceValuesHex": [
+            "7F",
+            "97"
+          ],
+          "hardwareResetSupported": true,
+          "temporarySectorUnprotectSupported": true,
+          "resetPinIsNc": false,
+          "technology": "0.23 um triple-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": {
+            "pulseMinNs": 500,
+            "lowToReadMaxUs": 20,
+            "setupMinUs": 4
+          },
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 10500,
+            "max": 11500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": true,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "C": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {
+              "blank": "conventional",
+              "P": "Pb free"
+            },
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        },
+        "EN29F002ANB": {
+          "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "B",
+          "deviceValuesHex": [
+            "7F",
+            "97"
+          ],
+          "hardwareResetSupported": false,
+          "temporarySectorUnprotectSupported": false,
+          "resetPinIsNc": true,
+          "technology": "0.23 um triple-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": null,
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 10500,
+            "max": 11500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": true,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "C": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {
+              "blank": "conventional",
+              "P": "Pb free"
+            },
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        }
+      },
+      "verifiedValues": {
+        "manufacturer": "Eon",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1,
+        "geometry.programUnitBytes": 1,
+        "geometry.sectorBytesAscending": [
+          16384,
+          8192,
+          8192,
+          32768,
+          65536,
+          65536,
+          65536
+        ],
+        "idMatch.value": "7F1C7F97",
+        "readId.manufacturer": [
+          "7F",
+          "1C"
+        ],
+        "readId.device": [
+          "7F",
+          "97"
+        ],
+        "voltageOperatingVariantsMv": {
+          "45/55 speed": {
+            "min": 4750,
+            "max": 5250
+          },
+          "70/90 speed": {
             "min": 4500,
             "max": 5500
           }
+        },
+        "documentedPackagesByModel": {
+          "EN29F002B": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ],
+          "EN29F002NB": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ],
+          "EN29F002AB": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ],
+          "EN29F002ANB": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ]
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "7F1C7F97",
+            "mask": "FFFFFFFF"
+          }
+        ],
+        "modelVariant": null,
+        "package": null,
+        "speedGrade": null,
+        "temperatureGrade": null,
+        "commandAddressInterpretation": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Independently read original Revision C and A/AN Revision A manufacturer-authored manuals, text, tables and sub-1-MiB images",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 256,
+            "verifiedValue": 1,
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              8,
+              14
+            ],
+            "reason": "All four original/A and RESET#/N variants program one byte; no 256-byte page program documented"
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "unlockAddresses",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              8,
+              14,
+              16,
+              27,
+              30
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                8,
+                14,
+                16,
+                27,
+                30
+              ]
+            },
+            "observation": "Both variants print 555/AAA in Table 5 and timing waveforms, but 5555/2AAA in program/erase flowcharts. Those second addresses are not the same low address pattern; no aliasing or correction is inferred."
+          },
+          {
+            "field": "programDuringEraseSuspend",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              9,
+              12
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                1,
+                9,
+                12
+              ]
+            },
+            "observation": "Feature list and DQ2 status table mention programming another sector during suspend, but operation prose accepts only RESET# assertion or Resume. Read of another sector is confirmed; suspend-program execution is unresolved."
+          },
+          {
+            "field": "typicalOperationTimes",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              23,
+              24,
+              25
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                1,
+                23,
+                24,
+                25
+              ]
+            },
+            "observation": "Cover typical byte/sector/chip times are 10 us/500 ms/3.5 s, while electrical/performance tables give 7 us/300 ms/3 s. Typical values are not execution maxima."
+          },
+          {
+            "field": "originalHardwareAutoselectVoltage",
+            "document": "datasheets/eon/EN29F002-505365.pdf",
+            "pages": [
+              5,
+              6,
+              20,
+              21,
+              32
+            ],
+            "observation": "Original prose says 12.0 V +/-0.5 V on A9; operating/DC tables and revision C change say 11.0 V +/-0.5 V and absolute maximum is 11.5 V. A/AN prose uses 11.0 V +/-0.5 V; no original high-voltage executor is selected."
+          },
+          {
+            "field": "resetHighVoltageAbsoluteMaximum",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              7,
+              19,
+              20,
+              21,
+              25
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                7,
+                19,
+                20,
+                21,
+                25
+              ]
+            },
+            "observation": "Both specify 10.5-11.5 V on RESET# for temporary unprotect, but absolute-maximum section exempts only A9/OE# from VCC+0.5 V all-other-pins limit. Latch-up ratings are not operating authorization. Manufacturer clarification/supplement is required."
+          },
+          {
+            "field": "sectorProtectReadAddress",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              8,
+              13
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                8,
+                13
+              ]
+            },
+            "observation": "Table prints SA & 02h, while prose says location 02h with A17-A13 selecting sector. Literal bitwise AND would remove sector selection; no expression is configured as executable address arithmetic."
+          },
+          {
+            "field": "dq6CompletionRepresentation",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              10,
+              12
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                10,
+                12
+              ]
+            },
+            "observation": "Status table depicts constant ones for erase completion; prose and table notes say no toggling and next reads return array data. Completion test uses cessation of toggle conceptually, not fixed DQ6=1."
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "eraseMaximumScope",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              9,
+              25
+            ],
+            "observation": "5 s sector/35 s chip maxima explicitly exclude internal all-zero preprogramming. Neither is used as a complete operation timeout."
+          },
+          {
+            "field": "catalogIdEncoding",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              5,
+              8
+            ],
+            "observation": "Manufacturer 7F/1C and device 7F/97 or 7F/92 come from four separate autoselect offsets. Both 7F bytes are actual read values, not padding."
+          },
+          {
+            "field": "fastGradesAndSupply",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              20,
+              22,
+              31
+            ],
+            "observation": "General 4.5-5.5 V range is narrowed to 4.75-5.25 V in -45/-55 read timing notes. No speed inferred from generic family selection or asynchronous access time."
+          },
+          {
+            "field": "aRevisionStatus",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              35
+            ],
+            "observation": "Retained A/AN manual calls Revision A initial draft. No later resolving edition obtained; not asserted to be current production documentation."
+          },
+          {
+            "field": "logicLevelsAndWriteInhibit",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              7,
+              13,
+              21
+            ],
+            "observation": "VIH max literally VCC +/-0.5 V. All CE#/WE#/OE# low is explicitly treated as write despite recommended write control OE# high. Neither malformed level notation nor unusual control condition is silently normalized."
+          },
+          {
+            "field": "pinTextExtraction",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              4
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                4
+              ]
+            },
+            "observation": "PDF text retains stale VPP/PGM/NC labels, but rendered diagrams show RESET#/WE#/A17. Pin fields follow rendered drawings; N/AN RESET# position is NC."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://tvsat.com.pl/PDF/E/en29f002a_eon.pdf",
+          "result": "Obtained 35-page manufacturer A/AN Revision A. Ordering diagram confirms A version plus optional N before T/B boot suffix."
+        },
+        {
+          "date": "2026-12-16",
+          "query": "EN29F002 supplement / EN29F002A protection unprotection supplement",
+          "result": "No manufacturer detailed protection supplement obtained from public search; both main manuals explicitly require a separate supplement."
+        }
+      ]
     },
     {
       "key": "parallel-en29f002-a-n-t",
       "model": "EN29F002(A)(N)T",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
-          "model": "EN29F002T",
           "path": "datasheets/eon/EN29F002-505365.pdf",
           "url": "https://datasheet4u.com/pdf/505365/EN29F002.pdf",
-          "pages": {
-            "geometry": 1,
-            "voltage": 1
-          },
+          "models": [
+            "EN29F002B",
+            "EN29F002NB",
+            "EN29F002T",
+            "EN29F002NT"
+          ],
+          "publisher": "Eon Silicon Devices Inc.",
+          "version": "Revision C, July 5, 2001",
           "pageCount": 32,
-          "version": "Rev. C, Issue Date: 2001/07/05",
           "versionPages": [
-            1
-          ]
+            1,
+            32
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "identityGeometryAndPins": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "commandsStatusAndProtection": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electricalAndTiming": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "orderingAndRevision": [
+              31,
+              32
+            ]
+          }
         },
         {
-          "model": "EN29F002NT",
-          "path": "datasheets/eon/EN29F002-505365.pdf",
-          "url": "https://datasheet4u.com/pdf/505365/EN29F002.pdf",
-          "pages": {
-            "geometry": 1,
-            "voltage": 1
-          },
-          "pageCount": 32,
-          "version": "Rev. C, Issue Date: 2001/07/05",
+          "path": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+          "url": "https://tvsat.com.pl/PDF/E/en29f002a_eon.pdf",
+          "models": [
+            "EN29F002AB",
+            "EN29F002ANB",
+            "EN29F002AT",
+            "EN29F002ANT"
+          ],
+          "publisher": "Eon Silicon Solution Inc.",
+          "version": "Revision A, March 26, 2003 (initial draft)",
+          "pageCount": 35,
           "versionPages": [
-            1
-          ]
+            1,
+            35
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "identityGeometryAndPins": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "commandsStatusAndProtection": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electricalAndTiming": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "orderingPackagesAndRevision": [
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          }
         }
       ],
-      "reviewedFields": [],
-      "remainingFields": [
-        "read/program/erase command profile",
-        "host clock and timeouts",
-        "identification-command mapping",
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
         "geometry.pageBytes",
-        "EN29F002AT exact-model datasheet",
-        "EN29F002ANT exact-model datasheet"
+        "idMatch",
+        "voltageOperatingVariantsMv",
+        "modelVariants",
+        "sectorGeometry",
+        "commandsAsPrinted",
+        "statusPolling",
+        "protectionLimitations",
+        "readTiming",
+        "writeTiming",
+        "operationTiming",
+        "electrical",
+        "ordering",
+        "documentedPackages",
+        "reliability"
       ],
-      "modelVariantFields": {
-        "capacityBytesByModel": {
-          "EN29F002T": 262144,
-          "EN29F002NT": 262144
+      "remainingFields": [
+        "Resolve conflicting unlock addresses: Table 5 and timing waveforms use 555/AAA but command flowcharts use 5555/2AAA in both original and A manuals.",
+        "Resolve erase-suspend programming support: feature/status sections permit it but suspend operation prose rejects commands except hardware reset and resume.",
+        "Obtain manufacturer protection/unprotection supplement including high-voltage pulse sequences and verification; clarify original A9 voltage conflict and RESET# absolute-maximum omission.",
+        "Clarify sector-protect SA & 02h notation and source typical-time/DQ6 representations; no command/protection executor configured.",
+        "Obtain complete sector/chip erase maxima including automatic all-zero preprogramming before execution timeouts are configured.",
+        "Select original/A and RESET#/N model, speed, package and temperature; 4500 mV selected value does not satisfy -45/-55 read timing conditions."
+      ],
+      "protocolFacts": {
+        "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+        "independentlyComparedOriginalDocument": "datasheets/eon/EN29F002-505365.pdf",
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressPins": "A0-A17",
+          "addressBits": 18,
+          "dataBits": 8,
+          "serialClockNotApplicable": true,
+          "readyBusyPinDocumented": false,
+          "readControls": {
+            "CE#": "low",
+            "OE#": "low",
+            "WE#": "high"
+          },
+          "writeControls": {
+            "CE#": "low",
+            "OE#": "high",
+            "WE#": "low"
+          },
+          "addressLatchEdge": "later falling edge of CE# or WE#",
+          "dataLatchEdge": "earlier rising edge of CE# or WE#",
+          "pinoutByPackage": {
+            "PDIP32": {
+              "supply": 32,
+              "ground": 16,
+              "resetOrNc": 1,
+              "writeEnable": 31
+            },
+            "PLCC32": {
+              "supply": 32,
+              "ground": 16,
+              "resetOrNc": 1,
+              "writeEnable": 31
+            },
+            "TSOP32": {
+              "supply": 8,
+              "ground": 24,
+              "resetOrNc": 9,
+              "writeEnable": 7
+            }
+          },
+          "pages": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ]
         },
-        "voltageMvByModel": {
-          "EN29F002T": {
+        "geometry": {
+          "capacityBytes": 262144,
+          "organization": "256K x8",
+          "programUnitBytes": 1,
+          "sectorCount": 7,
+          "bootArchitecture": "T",
+          "sectorBytesAscending": [
+            65536,
+            65536,
+            65536,
+            32768,
+            8192,
+            8192,
+            16384
+          ],
+          "sectorsAscending": [
+            {
+              "number": 0,
+              "startHex": "00000",
+              "endHex": "0FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "number": 1,
+              "startHex": "10000",
+              "endHex": "1FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "number": 2,
+              "startHex": "20000",
+              "endHex": "2FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "number": 3,
+              "startHex": "30000",
+              "endHex": "37FFF",
+              "sizeBytes": 32768
+            },
+            {
+              "number": 4,
+              "startHex": "38000",
+              "endHex": "39FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "number": 5,
+              "startHex": "3A000",
+              "endHex": "3BFFF",
+              "sizeBytes": 8192
+            },
+            {
+              "number": 6,
+              "startHex": "3C000",
+              "endHex": "3FFFF",
+              "sizeBytes": 16384
+            }
+          ],
+          "byteAddressRangeHex": [
+            "00000",
+            "3FFFF"
+          ],
+          "sectorAddressBits": "A17-A13",
+          "programPageBufferDocumented": false,
+          "pages": [
+            1,
+            2,
+            8
+          ]
+        },
+        "identification": {
+          "manufacturerReadOffsetsHex": [
+            "000",
+            "100"
+          ],
+          "manufacturerValuesHex": [
+            "7F",
+            "1C"
+          ],
+          "deviceReadOffsetsHex": [
+            "001",
+            "101"
+          ],
+          "deviceValuesHex": [
+            "7F",
+            "92"
+          ],
+          "catalogValue": "7F1C7F92",
+          "catalogContainsPadding": false,
+          "both7fValuesAreReadResults": true,
+          "wireSpiResponse": false,
+          "idReadRequiresA6Low": true,
+          "aRevisionRecommendsA8HighIdReads": true,
+          "allFourRevisionAndResetVariantsShareId": true,
+          "sectorProtectReadOffsetHex": "sector address plus 002 (table prints SA & 02h)",
+          "protectedHex": "01",
+          "unprotectedHex": "00",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            13
+          ]
+        },
+        "commandsAsPrinted": {
+          "table": {
+            "reset": [
+              [
+                "X",
+                "F0"
+              ]
+            ],
+            "resetWithUnlock": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "F0"
+              ]
+            ],
+            "autoselect": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "chipErase": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "80"
+              ],
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "10"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "555",
+                "80"
+              ],
+              [
+                "555",
+                "AA"
+              ],
+              [
+                "AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "eraseSuspend": [
+              [
+                "X",
+                "B0"
+              ]
+            ],
+            "eraseResume": [
+              [
+                "X",
+                "30"
+              ]
+            ]
+          },
+          "tablePages": [
+            8
+          ],
+          "flow": {
+            "program": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "chipErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "10"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ]
+          },
+          "flowPages": [
+            14,
+            16
+          ],
+          "selectedCommandAddressInterpretation": null
+        },
+        "programPolicy": {
+          "unitBytes": 1,
+          "transitions": "1 to 0",
+          "zeroToOneRequiresErase": true,
+          "zeroToOneSetsDq5AfterInternalLimit": true,
+          "commandsIgnoredDuringByteProgram": true,
+          "completionReturnsReadMode": true,
+          "hardwareResetDuringProgramMayCorruptData": true,
+          "internalAlgorithmNoAdditionalHostPulses": true,
+          "pages": [
+            7,
+            8,
+            11,
+            14
+          ]
+        },
+        "erasePolicy": {
+          "erasedByteHex": "FF",
+          "internalPreprogramAllZero": true,
+          "hostPreprogramNotRequired": true,
+          "multipleSectorSelectionCommandsSupported": false,
+          "waitForSectorCompletionBeforeNextErase": true,
+          "dq3ImmediatelyOneAfterFirst30Command": true,
+          "extra30IgnoredExceptSuspendResume": true,
+          "chipEraseSuspendSupported": false,
+          "sectorEraseSuspendSupported": true,
+          "suspendMinUs": 0.1,
+          "suspendMaxUs": 15,
+          "suspendAndResumeAddressesDontCare": true,
+          "readOtherSectorsDuringSuspend": true,
+          "suspendProseAcceptsOnlyHardwareResetOrResume": true,
+          "programOtherSectorsDuringSuspendUnresolved": true,
+          "completionReturnsReadMode": true,
+          "pages": [
+            8,
+            9,
+            11,
+            12
+          ]
+        },
+        "completionPolicy": {
+          "dataPollingBit": 7,
+          "toggleBit": 6,
+          "failureBit": 5,
+          "eraseTimerBit": 3,
+          "eraseToggleBit": 2,
+          "programBusyDq7": "complement of last written bit 7",
+          "programCompleteDq7": "true last written bit 7",
+          "eraseBusyDq7": 0,
+          "eraseCompleteDq7": 1,
+          "dq7PollRequiresAddressInSelectedUnprotectedSector": true,
+          "dq6TogglesOnCeOrOeReads": true,
+          "dq6StopsAtCompletionOrSuspend": true,
+          "dq2IdentifiesErasingOrSuspendedSector": true,
+          "chipEraseDq2AnyAddress": true,
+          "recheckAfterDq5Required": true,
+          "dq5FlowRechecksDq7OrDq6BeforeFailure": true,
+          "arrayDataNeedsAdditionalReadAfterStatusCompletion": true,
+          "protectedProgramToggleApproxUs": 2,
+          "protectedEraseToggleApproxUs": 100,
+          "protectedOperationMayReturnWithoutChangingData": true,
+          "verifyContentsAndProtectionBeyondBusyStatusRequired": true,
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            17,
+            18
+          ]
+        },
+        "protection": {
+          "allSectorsUnprotectedAtShipment": true,
+          "individualSectorProtect": true,
+          "sectorUnprotectActsOnAllSectors": true,
+          "allSectorsMustFirstBeProtectedBeforeUnprotect": true,
+          "hardwareAlgorithmRequiresSeparateManufacturerSupplement": true,
+          "supplementObtained": false,
+          "highVoltageOnA9AndControlPins": true,
+          "temporaryUnprotectAvailableOnlyOnResetEquippedModels": true,
+          "resetVidTemporarilyUnprotectsAllSectors": true,
+          "removingVidRestoresPreviousProtection": true,
+          "noHighVoltageProtectionExecutorConfigured": true,
+          "powerUpResetsToReadAndInhibitsWrites": true,
+          "lockoutThresholdMv": {
+            "min": 3200,
+            "max": 4200
+          },
+          "noisePulsesLessThanNs": 5,
+          "pages": [
+            5,
+            7,
+            9,
+            13,
+            19,
+            21
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 7,
+          "byteProgramMaxUs": 200,
+          "sectorEraseTypicalMs": 300,
+          "sectorEraseMaxMs": 5000,
+          "chipEraseTypicalMs": 3000,
+          "chipEraseMaxMs": 35000,
+          "eraseMaxIncludesInternalPreprogram": false,
+          "programTimeExcludesSystemOverhead": true,
+          "chipProgramTypicalMs": 2000,
+          "chipProgramMaxMs": 5000,
+          "coverTypicalValues": {
+            "byteProgramUs": 10,
+            "sectorEraseMs": 500,
+            "chipEraseMs": 3500
+          },
+          "notConfiguredAsCompleteEraseTimeout": true,
+          "pages": [
+            1,
+            8,
+            9,
+            23,
+            24,
+            25
+          ]
+        },
+        "electrical": {
+          "generalSupplyMv": {
             "min": 4500,
             "max": 5500
           },
-          "EN29F002NT": {
+          "fastGradesSupplyMv": {
+            "min": 4750,
+            "max": 5250
+          },
+          "fastGradeCodes": [
+            "45",
+            "55"
+          ],
+          "readCurrentMaxMa": 30,
+          "readCurrentTestMHz": 6,
+          "readCurrentTestOe": "high as printed",
+          "programEraseCurrentMaxMa": 30,
+          "ttlStandbyMaxMa": 1,
+          "cmosStandbyTypicalUa": 1,
+          "cmosStandbyMaxUa": 5,
+          "cmosStandbyDcCondition": "CE#/RESET# at VCC +/-0.2 V; RESET# not present on N/AN",
+          "inputLeakageMaxUa": 5,
+          "outputLeakageMaxUa": 5,
+          "vilMv": {
+            "min": -500,
+            "max": 800
+          },
+          "vihMinMv": 2000,
+          "vihMaxAsPrinted": "VCC +/-0.5 V",
+          "volMaxMv": 450,
+          "volTestCurrentMa": 2,
+          "vohTtlMinMv": 2400,
+          "vohTtlTestCurrentMa": -2.5,
+          "vohCmosMin": "VCC -0.4 V at -100 uA",
+          "vidMv": {
+            "min": 10500,
+            "max": 11500
+          },
+          "vidInputCurrentMaxUa": 100,
+          "pages": [
+            6,
+            20,
+            21,
+            22
+          ]
+        },
+        "reliability": {
+          "enduranceMinCycles": 100000,
+          "retention": [
+            {
+              "yearsMin": 10,
+              "temperatureC": 150
+            },
+            {
+              "yearsMin": 20,
+              "temperatureC": 125
+            }
+          ],
+          "pages": [
+            1,
+            25,
+            26
+          ]
+        }
+      },
+      "modelVariantFacts": {
+        "EN29F002T": {
+          "document": "datasheets/eon/EN29F002-505365.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "T",
+          "deviceValuesHex": [
+            "7F",
+            "92"
+          ],
+          "hardwareResetSupported": true,
+          "temporarySectorUnprotectSupported": true,
+          "resetPinIsNc": false,
+          "technology": "0.4 um double-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": {
+            "pulseMinNs": 500,
+            "lowToReadMaxUs": 20,
+            "setupMinUs": 4
+          },
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 11500,
+            "max": 12500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": false,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "blank": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {},
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        },
+        "EN29F002NT": {
+          "document": "datasheets/eon/EN29F002-505365.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "T",
+          "deviceValuesHex": [
+            "7F",
+            "92"
+          ],
+          "hardwareResetSupported": false,
+          "temporarySectorUnprotectSupported": false,
+          "resetPinIsNc": true,
+          "technology": "0.4 um double-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": null,
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 11500,
+            "max": 12500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": false,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "blank": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {},
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        },
+        "EN29F002AT": {
+          "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "T",
+          "deviceValuesHex": [
+            "7F",
+            "92"
+          ],
+          "hardwareResetSupported": true,
+          "temporarySectorUnprotectSupported": true,
+          "resetPinIsNc": false,
+          "technology": "0.23 um triple-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": {
+            "pulseMinNs": 500,
+            "lowToReadMaxUs": 20,
+            "setupMinUs": 4
+          },
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 10500,
+            "max": 11500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": true,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "C": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {
+              "blank": "conventional",
+              "P": "Pb free"
+            },
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        },
+        "EN29F002ANT": {
+          "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+          "capacityBytes": 262144,
+          "dataBits": 8,
+          "bootArchitecture": "T",
+          "deviceValuesHex": [
+            "7F",
+            "92"
+          ],
+          "hardwareResetSupported": false,
+          "temporarySectorUnprotectSupported": false,
+          "resetPinIsNc": true,
+          "technology": "0.23 um triple-metal double-poly triple-well CMOS",
+          "commandsAsPrinted": {
+            "tableUnlockHex": [
+              "555",
+              "AAA"
+            ],
+            "flowUnlockHex": [
+              "5555",
+              "2AAA"
+            ],
+            "table": {
+              "reset": [
+                [
+                  "X",
+                  "F0"
+                ]
+              ],
+              "resetWithUnlock": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "F0"
+                ]
+              ],
+              "autoselect": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "90"
+                ]
+              ],
+              "program": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "555",
+                  "80"
+                ],
+                [
+                  "555",
+                  "AA"
+                ],
+                [
+                  "AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ],
+              "eraseSuspend": [
+                [
+                  "X",
+                  "B0"
+                ]
+              ],
+              "eraseResume": [
+                [
+                  "X",
+                  "30"
+                ]
+              ]
+            },
+            "flow": {
+              "program": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "A0"
+                ],
+                [
+                  "PA",
+                  "PD"
+                ]
+              ],
+              "chipErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "10"
+                ]
+              ],
+              "sectorErase": [
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "5555",
+                  "80"
+                ],
+                [
+                  "5555",
+                  "AA"
+                ],
+                [
+                  "2AAA",
+                  "55"
+                ],
+                [
+                  "SA",
+                  "30"
+                ]
+              ]
+            },
+            "pages": [
+              8,
+              14,
+              16
+            ]
+          },
+          "readTimingBySpeed": {
+            "45": {
+              "cycleMinNs": 45,
+              "addressAccessMaxNs": 45,
+              "ceAccessMaxNs": 45,
+              "oeAccessMaxNs": 25,
+              "outputHighZMaxNs": 10,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "55": {
+              "cycleMinNs": 55,
+              "addressAccessMaxNs": 55,
+              "ceAccessMaxNs": 55,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 15,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4750,
+                5250
+              ],
+              "outputLoadPf": 30,
+              "inputRiseFallNs": 5
+            },
+            "70": {
+              "cycleMinNs": 70,
+              "addressAccessMaxNs": 70,
+              "ceAccessMaxNs": 70,
+              "oeAccessMaxNs": 30,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            },
+            "90": {
+              "cycleMinNs": 90,
+              "addressAccessMaxNs": 90,
+              "ceAccessMaxNs": 90,
+              "oeAccessMaxNs": 35,
+              "outputHighZMaxNs": 20,
+              "outputHoldMinNs": 0,
+              "supplyMv": [
+                4500,
+                5500
+              ],
+              "outputLoadPf": 100,
+              "inputRiseFallNs": 20
+            }
+          },
+          "readTimingPages": [
+            22
+          ],
+          "writeTimingBySpeed": {
+            "45": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 45,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 35,
+              "dataSetupMinNs": 20,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 25,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "55": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 55,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 25,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 30,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "70": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 70,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 30,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 35,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            },
+            "90": {
+              "controlSchemes": [
+                "WE#",
+                "CE#"
+              ],
+              "cycleMinNs": 90,
+              "addressSetupMinNs": 0,
+              "addressHoldMinNs": 45,
+              "dataSetupMinNs": 45,
+              "dataHoldMinNs": 0,
+              "activePulseMinNs": 45,
+              "inactivePulseMinNs": 20,
+              "outputEnableSetupMinNs": 0,
+              "outputEnableHoldReadMinNs": 0,
+              "outputEnableHoldPollingMinNs": 10,
+              "readRecoveryBeforeWriteMinNs": 0,
+              "controlSetupMinNs": 0,
+              "controlHoldMinNs": 0,
+              "supplySetupMinUs": 50,
+              "highVoltageRiseMinNs": 500
+            }
+          },
+          "writeTimingPages": [
+            23,
+            24
+          ],
+          "resetTiming": null,
+          "resetTimingPages": [
+            7,
+            22,
+            23,
+            24,
+            30
+          ],
+          "a9HardwareAutoselectMvAsProse": {
+            "min": 10500,
+            "max": 11500
+          },
+          "a9HardwareAutoselectMvAsTable": {
+            "min": 10500,
+            "max": 11500
+          },
+          "aRevisionDraft": true,
+          "ordering": {
+            "packageCodes": {
+              "P": "PDIP32",
+              "J": "PLCC32",
+              "T": "TSOP32 Type I"
+            },
+            "speedCodes": [
+              "45",
+              "55",
+              "70",
+              "90"
+            ],
+            "temperatureCodes": {
+              "C": [
+                0,
+                70
+              ],
+              "I": [
+                -40,
+                85
+              ]
+            },
+            "contentCodes": {
+              "blank": "conventional",
+              "P": "Pb free"
+            },
+            "pages": [
+              31
+            ]
+          },
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31
+          ]
+        }
+      },
+      "verifiedValues": {
+        "manufacturer": "Eon",
+        "bus": "PARALLEL",
+        "geometry.capacityBytes": 262144,
+        "geometry.pageBytes": 1,
+        "geometry.programUnitBytes": 1,
+        "geometry.sectorBytesAscending": [
+          65536,
+          65536,
+          65536,
+          32768,
+          8192,
+          8192,
+          16384
+        ],
+        "idMatch.value": "7F1C7F92",
+        "readId.manufacturer": [
+          "7F",
+          "1C"
+        ],
+        "readId.device": [
+          "7F",
+          "92"
+        ],
+        "voltageOperatingVariantsMv": {
+          "45/55 speed": {
+            "min": 4750,
+            "max": 5250
+          },
+          "70/90 speed": {
             "min": 4500,
             "max": 5500
           }
+        },
+        "documentedPackagesByModel": {
+          "EN29F002T": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ],
+          "EN29F002NT": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ],
+          "EN29F002AT": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ],
+          "EN29F002ANT": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 Type I"
+          ]
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "7F1C7F92",
+            "mask": "FFFFFFFF"
+          }
+        ],
+        "modelVariant": null,
+        "package": null,
+        "speedGrade": null,
+        "temperatureGrade": null,
+        "commandAddressInterpretation": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Independently read original Revision C and A/AN Revision A manufacturer-authored manuals, text, tables and sub-1-MiB images",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 256,
+            "verifiedValue": 1,
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              8,
+              14
+            ],
+            "reason": "All four original/A and RESET#/N variants program one byte; no 256-byte page program documented"
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "unlockAddresses",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              8,
+              14,
+              16,
+              27,
+              30
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                8,
+                14,
+                16,
+                27,
+                30
+              ]
+            },
+            "observation": "Both variants print 555/AAA in Table 5 and timing waveforms, but 5555/2AAA in program/erase flowcharts. Those second addresses are not the same low address pattern; no aliasing or correction is inferred."
+          },
+          {
+            "field": "programDuringEraseSuspend",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              9,
+              12
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                1,
+                9,
+                12
+              ]
+            },
+            "observation": "Feature list and DQ2 status table mention programming another sector during suspend, but operation prose accepts only RESET# assertion or Resume. Read of another sector is confirmed; suspend-program execution is unresolved."
+          },
+          {
+            "field": "typicalOperationTimes",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              23,
+              24,
+              25
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                1,
+                23,
+                24,
+                25
+              ]
+            },
+            "observation": "Cover typical byte/sector/chip times are 10 us/500 ms/3.5 s, while electrical/performance tables give 7 us/300 ms/3 s. Typical values are not execution maxima."
+          },
+          {
+            "field": "originalHardwareAutoselectVoltage",
+            "document": "datasheets/eon/EN29F002-505365.pdf",
+            "pages": [
+              5,
+              6,
+              20,
+              21,
+              32
+            ],
+            "observation": "Original prose says 12.0 V +/-0.5 V on A9; operating/DC tables and revision C change say 11.0 V +/-0.5 V and absolute maximum is 11.5 V. A/AN prose uses 11.0 V +/-0.5 V; no original high-voltage executor is selected."
+          },
+          {
+            "field": "resetHighVoltageAbsoluteMaximum",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              7,
+              19,
+              20,
+              21,
+              25
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                7,
+                19,
+                20,
+                21,
+                25
+              ]
+            },
+            "observation": "Both specify 10.5-11.5 V on RESET# for temporary unprotect, but absolute-maximum section exempts only A9/OE# from VCC+0.5 V all-other-pins limit. Latch-up ratings are not operating authorization. Manufacturer clarification/supplement is required."
+          },
+          {
+            "field": "sectorProtectReadAddress",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              8,
+              13
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                8,
+                13
+              ]
+            },
+            "observation": "Table prints SA & 02h, while prose says location 02h with A17-A13 selecting sector. Literal bitwise AND would remove sector selection; no expression is configured as executable address arithmetic."
+          },
+          {
+            "field": "dq6CompletionRepresentation",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              10,
+              12
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                10,
+                12
+              ]
+            },
+            "observation": "Status table depicts constant ones for erase completion; prose and table notes say no toggling and next reads return array data. Completion test uses cessation of toggle conceptually, not fixed DQ6=1."
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "eraseMaximumScope",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              9,
+              25
+            ],
+            "observation": "5 s sector/35 s chip maxima explicitly exclude internal all-zero preprogramming. Neither is used as a complete operation timeout."
+          },
+          {
+            "field": "catalogIdEncoding",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              5,
+              8
+            ],
+            "observation": "Manufacturer 7F/1C and device 7F/97 or 7F/92 come from four separate autoselect offsets. Both 7F bytes are actual read values, not padding."
+          },
+          {
+            "field": "fastGradesAndSupply",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              1,
+              20,
+              22,
+              31
+            ],
+            "observation": "General 4.5-5.5 V range is narrowed to 4.75-5.25 V in -45/-55 read timing notes. No speed inferred from generic family selection or asynchronous access time."
+          },
+          {
+            "field": "aRevisionStatus",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              35
+            ],
+            "observation": "Retained A/AN manual calls Revision A initial draft. No later resolving edition obtained; not asserted to be current production documentation."
+          },
+          {
+            "field": "logicLevelsAndWriteInhibit",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              7,
+              13,
+              21
+            ],
+            "observation": "VIH max literally VCC +/-0.5 V. All CE#/WE#/OE# low is explicitly treated as write despite recommended write control OE# high. Neither malformed level notation nor unusual control condition is silently normalized."
+          },
+          {
+            "field": "pinTextExtraction",
+            "document": "datasheets/eon/EN29F002A-2003-RevisionA.pdf",
+            "pages": [
+              4
+            ],
+            "originalReference": {
+              "document": "datasheets/eon/EN29F002-505365.pdf",
+              "pages": [
+                4
+              ]
+            },
+            "observation": "PDF text retains stale VPP/PGM/NC labels, but rendered diagrams show RESET#/WE#/A17. Pin fields follow rendered drawings; N/AN RESET# position is NC."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://tvsat.com.pl/PDF/E/en29f002a_eon.pdf",
+          "result": "Obtained 35-page manufacturer A/AN Revision A. Ordering diagram confirms A version plus optional N before T/B boot suffix."
+        },
+        {
+          "date": "2026-12-16",
+          "query": "EN29F002 supplement / EN29F002A protection unprotection supplement",
+          "result": "No manufacturer detailed protection supplement obtained from public search; both main manuals explicitly require a separate supplement."
+        }
+      ]
     },
     {
       "key": "parallel-en29f010",
