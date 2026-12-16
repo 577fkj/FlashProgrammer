@@ -4505,6 +4505,33 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(facts["parallelIdentification"]["value"]["transport"], "parallel software-ID bus cycles")
             self.assertFalse(record["reviewedFields"])
 
+    def test_amic_a29040b_byte_program_and_speed_conditions(self):
+        chip, record = self.chips["A29040B"], self.reviews["A29040B"]
+        facts = record["protocolFacts"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="370086", mask="FFFFFF")])
+        self.assertEqual(facts["identification"]["continuation"], "7F")
+        self.assertEqual(facts["commands"]["autoSelect"], [["555", "AA"], ["2AA", "55"], ["555", "90"]])
+        self.assertEqual(facts["eraseGeometry"]["sectorBytesAscending"], [65536] * 8)
+        self.assertEqual(facts["erasePolicy"]["eraseSuspendMaxUs"], 30)
+        self.assertEqual(facts["erasePolicy"]["sectorSelectionWindowUs"], 50)
+        self.assertTrue(facts["status"]["recheckCompletionAfterDq5BeforeFailure"])
+        self.assertEqual(facts["operationTiming"]["maximumConditions"]["speed55SupplyMv"], 4750)
+        self.assertEqual(chip["voltageMv"]["selected"], 4500)
+        self.assertEqual(facts["operationTiming"]["performanceTable"]["byteProgramMaxUs"], 300)
+        self.assertEqual(facts["operationTiming"]["performanceTable"]["chipEraseMaxMs"], 64000)
+        self.assertEqual(facts["operationTiming"]["performanceTable"]["chipEraseTypicalMs"], 16000)
+        self.assertEqual(facts["operationTiming"]["typicalConditions"]["enduranceCycles"], 10000)
+        self.assertEqual(facts["ordering"]["speedCodes"], ["55", "70"])
+        self.assertEqual(facts["status"]["toggleReadControl"], "OE# and CE#")
+        self.assertEqual(record["historicalVersionFacts"]["eraseSuspendMaxUs"], 20)
+        self.assertEqual(facts["identification"]["hardwareA9VidDcTableMv"], dict(min=10500, max=12500))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(len(record["remainingFields"]), 3)
+        self.assertEqual(record["verification"]["sourceConflicts"][0]["field"], "hardwareVidMinimumMv")
+        self.assertFalse(record["verification"]["executorProfileConfigured"])
+        self.assertNotIn("profile", chip)
+
     def test_sharp_lh28_bottom_boot_and_permanent_lock(self):
         model = "LH28F008BJT-BTLZ1"
         chip, record = self.chips[model], self.reviews[model]
