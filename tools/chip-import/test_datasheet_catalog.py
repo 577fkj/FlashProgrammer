@@ -3596,6 +3596,53 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(ambiguous["status"], "pending")
         self.assertEqual(list(ambiguous["modelVariantFacts"]), ["EN25Q80A"])
 
+    def test_eon_lf05_exact_geometry_otp_and_power_up_scope(self):
+        chip, record = self.chips["EN25LF05"], self.reviews["EN25LF05"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(chip["idMatch"], [dict(value="1C3110", mask="FFFFFF")])
+        self.assertEqual(chip["geometry"], dict(capacityBytes=65536, pageBytes=256))
+        self.assertEqual((chip["voltageMv"]["selected"], chip["clockHz"]), (0, 468750))
+        self.assertNotIn("profile", chip)
+        document = record["documents"][0]
+        self.assertEqual((document["version"], document["pageCount"]),
+                         ("Revision D, December 18, 2008", 32))
+        self.assertTrue(record["verification"]["reviewerModel"])
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["geometry"]["blockBytes"], 32768)
+        self.assertEqual(facts["blockEraseCommands"], ["D8", "52"])
+        self.assertEqual(facts["identification"]["jedec"],
+                         dict(command="9F", addressBytes=0, dummyBytes=0, responseHex="1C3110"))
+        self.assertEqual(facts["identification"]["legacy90"]["responseHex"], "1C05")
+        self.assertEqual(facts["identification"]["legacy90Reversed"]["responseHex"], "051C")
+        self.assertEqual(facts["otp"]["addressRangeHex"], ["00F000", "00F0FF"])
+        self.assertEqual((facts["enterOtpModeCommand"], facts["exitOtpModeCommand"]), ("3A", "04"))
+        self.assertEqual(facts["status"]["normalWritableMask"], "9C")
+        status = chip["statusRegisters"]
+        self.assertEqual(status["protocol"], "datasheet-only")
+        self.assertEqual(status["registers"][0]["bits"],
+                         ["WIP", "WEL", "BP0", "BP1", "BP2", "", "", "SRP"])
+        self.assertEqual((status["registers"][0]["readOnlyMask"],
+                          status["registers"][0]["editableMask"]), ("FF", "00"))
+        self.assertEqual(status["writeCommands"], [])
+        self.assertFalse(facts["hostStatusWrites"])
+        self.assertEqual(facts["interface"]["pinsByPackage"]["SOP8"],
+                         facts["interface"]["pinsByPackage"]["VDFN8"])
+        self.assertEqual(facts["timing"]["read03MaxHz"], 33_000_000)
+        self.assertEqual(facts["timing"]["fastReadMaxHz"], 75_000_000)
+        self.assertEqual(facts["timing"]["maxChipEraseMs"], 2000)
+        table = {row["bp"]: row for row in facts["protection"]["tableAsPrinted"]}
+        self.assertEqual(table["100"]["protectedBytes"], 0)
+        self.assertEqual(table["101"]["protectedBytes"], 57344)
+        self.assertEqual(table["110"]["protectedBytes"], 61440)
+        self.assertEqual(facts["protection"]["chipEraseAcceptedBpAsProse"], "000")
+        self.assertFalse(facts["protection"]["hostProtectionTableConfigured"])
+        self.assertEqual(record["verifiedValues"]["voltageOperatingRangeMv"]["value"],
+                         dict(min=2350, max=3600))
+        self.assertEqual(facts["powerUpAsPrinted"]["tableNoteVccMinMv"], 2700)
+        self.assertEqual(len(record["remainingFields"]), 2)
+        self.assertIn("powerUpSupplyScope",
+                      [conflict["field"] for conflict in record["verification"]["sourceConflicts"]])
+
     def test_pmc_small_lv_identification_and_protection_by_revision(self):
         groups = (
             ("7B", 65536, ("PM25LV512", "PM25LV512A", "PM25LV512_", "Pm25LV512(A)")),

@@ -6938,9 +6938,9 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
+        "source": "Datasheet",
+        "model": "EN25LF05",
+        "match": "model",
         "regtype": 1,
         "registers": [
           {
@@ -6950,7 +6950,7 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
@@ -6959,21 +6959,21 @@
               "",
               "SRP"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-094/DSA0081396.pdf",
+          "details": "EN25LF05 Revision D, December 18, 2008; one-based PDF pages: identity/geometry 2,5; pin diagrams 3; ID 9,20,21; status/protection 7,11,12; array commands 9,13-17; OTP 22; power-up 23; electrical/timing 24-28; ordering/revision 31,32. SR1 bit 7 is SRP in normal mode and OTP_LOCK in OTP mode. No generic status write is configured; 01h in OTP mode permanently locks OTP regardless of input data."
+        }
+      ]
     },
     {
       "key": "spi-nor-en25lf10",
