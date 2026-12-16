@@ -3325,8 +3325,6 @@ class DatasheetReviewChecks(unittest.TestCase):
     def test_st_parallel_program_units_and_electronic_signatures(self):
         for model, capacity, page in (
             ("M29F002B", 262144, 1), ("M29F002T/NT", 262144, 1),
-            ("M29F400BB", 524288, 0),
-            ("M29F400BT", 524288, 0),
         ):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
@@ -3380,6 +3378,32 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(record["verifiedValues"]["orderingScheme"]["packageCodes"]["P"], "PDIP32")
         self.assertEqual(record["status"], "reviewed")
         self.assertEqual(record["remainingFields"], [])
+
+    def test_st_m29f400b_byte_word_addresses_and_boot_geometry(self):
+        for suffix, device, sizes in (
+            ("BB", "D6", [16384, 8192, 8192, 32768] + [65536] * 7),
+            ("BT", "D5", [65536] * 7 + [32768, 8192, 8192, 16384]),
+        ):
+            with self.subTest(suffix=suffix):
+                chip, record = self.chips["M29F400" + suffix], self.reviews["M29F400" + suffix]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=0))
+                self.assertEqual(chip["idMatch"], [dict(value="2000" + device, mask="FFFFFF")])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["eraseGeometry"]["blockBytesAscending"], sizes)
+                self.assertEqual(facts["commandsByBusWidth"]["8"]["program"][:3],
+                                 [["AAA", "AA"], ["555", "55"], ["AAA", "A0"]])
+                self.assertEqual(facts["commandsByBusWidth"]["16"]["program"][:3],
+                                 [["555", "AA"], ["2AA", "55"], ["555", "A0"]])
+                self.assertEqual(facts["programPolicy"]["unitBytesByBusWidth"], {"8": 1, "16": 2})
+                self.assertEqual(facts["reset"]["pulseLowMinNs"], 500)
+                self.assertEqual(facts["reset"]["lowToReadModeMaxUs"], 10)
+                self.assertEqual(facts["operationTiming"]["chipProgramWordMaxMs"], 9000)
+                procedure = facts["protection"]["programmerProcedure"]
+                self.assertTrue(procedure["inSystemTechniqueAvailable"])
+                self.assertTrue(procedure["temporaryUnprotectionAvailable"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(len(record["remainingFields"]), 1)
+                self.assertIsNone(record["selectionSettings"]["busWidthBits"])
 
     def test_st_m29w_uniform_blocks_and_protection_status(self):
         for model, capacity, block_size, erase_ms in (
