@@ -2991,6 +2991,54 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["ER59256_16bits"]["verifiedValues"]["eraseWritePulseMs"]["max"], 30)
         self.assertTrue(self.reviews["ER59256_16bits"]["protocolFacts"]["eraseBeforeWrite"])
 
+    def test_holtek_exact_c08_c16_addressing_and_wp_table_scope(self):
+        for model, capacity, bank_bits, pin_bits, control in (
+            ("HT24C08", 1024, 2, 1, "1010 A2 P1 P0 R/W"),
+            ("HT24C16", 2048, 3, 0, "1010 P2 P1 P0 R/W"),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=16))
+                self.assertEqual(record["documents"][0]["model"], model)
+                self.assertIn("31 August 1998", record["documents"][0]["version"])
+                self.assertEqual(record["verifiedValues"]["voltageMv.selected"]["value"], 5000)
+                self.assertEqual(record["verifiedValues"]["maxClockHz"]["value"], 400000)
+                self.assertEqual(record["verifiedValues"]["writeCycleMaxMs"]["value"], 10)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["controlByteBits"], control)
+                self.assertEqual(facts["wordAddressBytes"], 1)
+                self.assertEqual(facts["bankAddressBits"], bank_bits)
+                self.assertEqual(facts["pinAddressBits"], pin_bits)
+                self.assertEqual(facts["wpHighProtectedBytes"], capacity)
+                self.assertEqual(facts["sequentialReadBoundaryBytes"], capacity)
+                self.assertEqual(facts["pageWriteRolloverBoundaryBytes"], 16)
+                self.assertTrue(facts["ackPollingMayStartImmediately"])
+                self.assertNotIn("profile", chip)
+        self.assertEqual(self.reviews["HT24C08"]["status"], "reviewed")
+        record = self.reviews["HT24C16"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertTrue(record["remainingFields"])
+        self.assertEqual(record["documentDiscrepancy"]["wpTableWords"], 256)
+        self.assertEqual(record["documentDiscrepancy"]["memoryOrganizationWords"], 2048)
+
+    def test_exact_manufacturer_searches_preserve_unconfirmed_catalog_identity(self):
+        for model in (
+            "FM24C01", "FM24C02", "FM24C04", "FM24C08", "FM24C16", "FM24C32", "FM24C512",
+            "FM24CL08", "FM24CL128", "FM24CL256", "CAT24WC512", "CAT24WC1024", "CAT24C1024",
+            "HT24C32", "HT24C64", "HT24C128", "CAT33C201_8bits", "CAT33C201_16bits",
+        ):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "pending")
+                self.assertEqual(record["reviewedFields"], [])
+                self.assertTrue(record["sourceAttempts"])
+                self.assertFalse(record.get("verifiedValues"))
+        self.assertEqual(self.chips["FM24C512"]["manufacturer"], "FAIRCHILD")
+        self.assertEqual(self.reviews["FM24C512"]["documents"][0]["publisher"], "Ramtron International")
+        for model in ("CAT33C201_8bits", "CAT33C201_16bits"):
+            self.assertEqual(self.reviews[model]["documents"][0]["model"], "MSM16931")
+            self.assertEqual(self.chips[model]["geometry"]["pageBytes"], 0)
+
     def test_er5912_organization_and_separate_write(self):
         for bits, address in ((8, 8), (16, 7)):
             model = f"ER5912_{bits}bits"
