@@ -2137,6 +2137,49 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(sr3["bitsLowFirst"][2:], status["registers"][2]["bits"][2:])
         self.assertEqual(sr3["bitsLowFirst"][7], "HRSW")
 
+    def test_eon_parallel_byte_programming_and_mode_specific_ids(self):
+        for model, identifier, supply, sectors, sector_ms, chip_ms in (
+            ("EN29F010", "7F1C0020", 5000, [16384] * 8, 5000, 35000),
+            ("EN29LV640B", "7F1C00CB", 3300, [8192] * 8 + [65536] * 127, 2000, 140000),
+        ):
+            with self.subTest(model=model):
+                chip, review = self.chips[model], self.reviews[model]
+                facts = review["protocolFacts"]
+                self.assertEqual(chip["geometry"]["pageBytes"], 1)
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFFFF")])
+                self.assertEqual(chip["voltageMv"]["selected"], supply)
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+                self.assertEqual(review["status"], "reviewed")
+                self.assertEqual(review["remainingFields"], [])
+                self.assertEqual(review["verifiedValues"]["sectorBytesInAddressOrder"], sectors)
+                self.assertEqual(sum(sectors), chip["geometry"]["capacityBytes"])
+                self.assertEqual(facts["byteProgramBytes"], 1)
+                self.assertFalse(facts["pageProgramSupported"])
+                self.assertFalse(facts["multipleSectorEraseSupported"])
+                self.assertEqual(facts["byteProgramMaxUs"], 200)
+                self.assertEqual(facts["sectorEraseMaxMs"], sector_ms)
+                self.assertEqual(facts["chipEraseMaxMs"], chip_ms)
+                for voltage in review["verifiedValues"]["voltageBySpeedGradeMv"].values():
+                    self.assertLessEqual(voltage["min"], supply)
+                    self.assertLessEqual(supply, voltage["max"])
+        f010 = self.reviews["EN29F010"]["protocolFacts"]
+        self.assertEqual(f010["unlockAddresses"], ["555", "2AA"])
+        self.assertEqual(f010["manufacturerAddresses"], ["000", "100"])
+        self.assertEqual(f010["deviceAddress"], "001")
+        lv640 = self.reviews["EN29LV640B"]["protocolFacts"]
+        self.assertEqual(lv640["byteMode"]["unlockAddresses"], ["AAA", "555"])
+        self.assertEqual(lv640["byteMode"]["manufacturerAddresses"], ["000", "200"])
+        self.assertEqual(lv640["byteMode"]["deviceAddress"], "002")
+        self.assertEqual(lv640["byteMode"]["deviceId"], "CB")
+        self.assertEqual(lv640["wordMode"]["deviceId"], "22CB")
+        self.assertEqual(lv640["wordMode"]["programUnitBytes"], 2)
+        self.assertFalse(lv640["cfiQuery"]["multiByteWriteSupported"])
+        self.assertFalse(lv640["cfiQuery"]["pageModeSupported"])
+        self.assertEqual(lv640["cfiQuery"]["byteWordWriteMaximumUs"], 512)
+        self.assertEqual(lv640["cfiQuery"]["sectorEraseMaximumMs"], 16384)
+
     def test_gigadevice_nand_identification_and_read_only_status(self):
         self.assertEqual(self.chips["GD5F2GQ4RBxx"]["idMatch"], [dict(value="C8C2", mask="FFFF")])
         for density in (1, 2):
