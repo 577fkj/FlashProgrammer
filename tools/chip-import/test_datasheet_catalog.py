@@ -180,6 +180,25 @@ class DatasheetReviewChecks(unittest.TestCase):
                                 bits = feature.get("serialReadLockBits", feature.get("serialReadLockFuseBits"))
                             self.assertEqual(reg["bits"], bits)
 
+    def test_avr_exact_revisions_and_extended_fuse_write_scope(self):
+        chip, record = self.chips["ATmega162"], self.reviews["ATmega162"]
+        ext = next(register for register in chip["features"]["avr"]["registers"] if register["name"] == "ext")
+        self.assertFalse(ext["writable"])
+        self.assertEqual(ext["bits"], ["", "BODLEVEL0", "BODLEVEL1", "BODLEVEL2", "M161C", "", "", ""])
+        self.assertNotIn("ext", record["protocolFacts"]["isp"]["writeRegister"])
+        self.assertEqual(record["protocolFacts"]["isp"]["readRegister"]["ext"], "5008")
+        table = record["protocolFacts"]["extendedFuseSpecification"]
+        self.assertEqual(table["inputByte4AsPrinted"], "xxxx xxii")
+        self.assertEqual(table["layoutBits"], [1, 2, 3, 4])
+        self.assertFalse(table["hostWritable"])
+        self.assertIn("2513L-AVR-03/2013", [document["version"] for document in record["documents"]])
+        self.assertEqual(record["status"], "fields-reviewed")
+        tiny = self.reviews["ATtiny15"]
+        self.assertEqual(tiny["candidateModelFacts"]["ATtiny15L"]["facts"]["physicalModel"]["value"], "ATtiny15L")
+        self.assertEqual(tiny["status"], "fields-reviewed")
+        self.assertEqual(self.chips["ATtiny15"]["model"], "ATtiny15")
+        self.assertNotIn("ATtiny15L", tiny["reviewedFields"])
+
     def test_reviewed_serial_selections_match_device_and_host_settings(self):
         for chip, record in zip(self.catalog["chips"], self.review["chips"]):
             if record["status"] != "reviewed" or chip.get("profile"):
