@@ -6935,6 +6935,19 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["ST24C32"]["documents"][0]["models"], ["M24C32", "M24C64"])
         self.assertEqual(self.reviews["ST24C64"]["documents"][0]["version"], ["July 1999"])
 
+    def test_holtek_128_hxy_publication_keeps_manufacturer_scope(self):
+        record = self.reviews["HT24LC128"]
+        attempt = next(a for a in record["sourceAttempts"] if a.get("titleModel") == "AT24C128")
+        self.assertEqual(attempt["bodyModelMention"], "HT24LC128")
+        self.assertFalse(attempt["appliedToCatalog"])
+        self.assertFalse(attempt["versionSpecified"])
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(self.chips["HT24LC128"]["geometry"]["pageBytes"], 0)
+        self.assertTrue(all(d["path"] != attempt["savedFile"] for d in record["documents"]))
+        index = json.loads((ROOT / "datasheets/document-review.json").read_text(encoding="utf-8"))
+        source = next(d for d in index if d["path"] == attempt["savedFile"])
+        self.assertEqual((source["pageCount"], source["role"]), (11, "excluded"))
+
     def test_holtek_64_rev170_two_word_addresses_and_page_operations(self):
         chip, record = self.chips["HT24LC64"], self.reviews["HT24LC64"]
         facts = record["protocolFacts"]
