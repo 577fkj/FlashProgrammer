@@ -4537,6 +4537,35 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertFalse(record["verification"]["executorProfileConfigured"])
                 self.assertNotIn("profile", chip)
 
+    def test_hyundai_hy29f040a_revision_specific_limits(self):
+        chip, record = self.chips["HY29F040A"], self.reviews["HY29F040A"]
+        facts = record["protocolFacts"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="AD00A4", mask="FFFFFF")])
+        self.assertEqual(facts["eraseGeometry"]["sectorBytesAscending"], [65536] * 8)
+        self.assertEqual(facts["commands"]["program"][:3],
+                         [["555", "AA"], ["2AA", "55"], ["555", "A0"]])
+        self.assertTrue(facts["erasePolicy"]["internalPreprogramAllZero"])
+        self.assertEqual(facts["erasePolicy"]["sectorSelectionWindowTypicalUs"], 50)
+        self.assertEqual(facts["erasePolicy"]["eraseSuspendMaxUs"], 20)
+        self.assertEqual(facts["protection"]["unprotectPulseMinMs"], 100)
+        self.assertEqual(facts["electrical"]["supplyMv"], dict(min=4500, max=5500))
+        self.assertEqual(facts["electrical"]["cmosStandbyCurrentMaxUa"], 5)
+        self.assertEqual(facts["readTiming"]["speedCodes"], ["55", "70", "90", "12"])
+        self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 300)
+        self.assertEqual(facts["operationTiming"]["chipEraseMaxMs"], 64000)
+        self.assertTrue(facts["operationTiming"]["eraseTimesExcludeInternalPreprogramming"])
+        historical = record["historicalVersionFacts"]
+        self.assertEqual(historical["speed55SupplyMv"], dict(min=4750, max=5250))
+        self.assertEqual(historical["cmosStandbyCurrentMaxMa"], 5)
+        self.assertEqual(historical["operationTimingAsPrinted"]["chipEraseMaxMs"], 120000)
+        self.assertEqual(record["documents"][1]["pageCount"], 37)
+        self.assertEqual(record["documents"][1]["version"], "Revision 2.1, October 2000")
+        self.assertEqual(record["verification"]["sourceConflicts"][0]["field"], "ceHighVoltageUnprotect")
+        self.assertNotIn("profile", chip)
+        self.assertNotIn("timeoutsMs", chip)
+
     def test_mosel_v29lc_byte_program_and_model_specific_limits(self):
         for model, capacity, device, status in (
             ("V29LC51000", 65536, "20", "fields-reviewed"),
