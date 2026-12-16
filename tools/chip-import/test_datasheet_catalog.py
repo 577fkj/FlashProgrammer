@@ -6586,5 +6586,98 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(len(record["documents"]), 3)
 
 
+    def test_spansion_l_volatile_status_names_and_read_only_catalog(self):
+        for model in ("S25FL064L", "S25FL128L", "S25FL256L"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                status = chip["statusRegisters"]
+                self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "07"])
+                self.assertEqual(status["registers"][1]["bits"],
+                                 ["SRP1", "QUAD", "LB0", "LB1", "LB2", "LB3", "CMP", "SUS"])
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertEqual(status["writeCommands"], [])
+                self.assertTrue(all((r["editableMask"], r["readOnlyMask"], r["oneTimeMask"]) ==
+                                    ("00", "FF", "00") for r in status["registers"]))
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+                access = record["protocolFacts"]["statusAccess"]
+                self.assertEqual(access["srp1Storage"], "volatile")
+                self.assertEqual(access["srp1DefaultStorage"], "OTP in CR1NV[0]")
+                self.assertEqual(access["securityLockReadStorage"], "read-only volatile copies of CR1NV[5:2]")
+                self.assertFalse(access["softwareResetClearsSrp1"])
+                self.assertFalse(record["verification"]["statusEditorConfigured"])
+
+    def test_spansion_l_address_commands_and_distinct_time_limits(self):
+        expected = (("S25FL064L", "016017", 8388608, 1200, 1350, 320, 600, 1150, 150000),
+                    ("S25FL128L", "016018", 16777216, 750, 1200, 250, 363, 725, 180000),
+                    ("S25FL256L", "016019", 33554432, 750, 1200, 250, 363, 725, 360000))
+        for model, identifier, capacity, register_ms, program_us, sector_ms, half_ms, block_ms, chip_ms in expected:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
+                self.assertEqual(facts["readId"]["responseHex"], identifier)
+                self.assertEqual(facts["addressing"]["defaultAddressBytes"], 3)
+                self.assertEqual(facts["addressing"]["enter4ByteOpcode"], "B7")
+                self.assertEqual(facts["addressing"]["exit4ByteOpcode"], "E9")
+                self.assertEqual(facts["read"]["fixed4ByteOpcode"], "13")
+                self.assertEqual(facts["pageProgram"]["fixed4ByteOpcode"], "12")
+                self.assertEqual([(e["opcode"], e["fixed4ByteOpcode"], e["sizeBytes"]) for e in facts["erase"]],
+                                 [("20", "21", 4096), ("52", "53", 32768), ("D8", "DC", 65536)])
+                timing = facts["timing"]
+                self.assertEqual((timing["registerWriteMaxMs"], timing["pageProgramMaxUs"],
+                                  timing["sectorEraseMaxMs"], timing["halfBlockEraseMaxMs"],
+                                  timing["blockEraseMaxMs"], timing["chipEraseMaxMs"]),
+                                 (register_ms, program_us, sector_ms, half_ms, block_ms, chip_ms))
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+                self.assertEqual(chip["voltageMv"]["selected"], 0)
+                self.assertEqual(record["selectionSettings"]["clockHz"], chip["clockHz"])
+                self.assertTrue(record["selectionSettings"]["supplyUnspecified"])
+
+    def test_spansion_l_register_frames_and_error_recovery(self):
+        for model in ("S25FL064L", "S25FL128L", "S25FL256L"):
+            with self.subTest(model=model):
+                facts = self.reviews[model]["protocolFacts"]
+                direct = facts["statusRead"]
+                self.assertEqual(direct["opcodes"], ["05", "07", "35", "15", "33"])
+                self.assertEqual((direct["addressBytes"], direct["dummyBytes"]), (0, 0))
+                self.assertTrue(direct["availableWhileBusy"])
+                self.assertEqual(direct["qpiUnsupportedOpcodes"], ["07", "35", "15", "33"])
+                write = facts["statusWrite"]
+                self.assertEqual(write["registerOrder"], ["SR1", "CR1", "CR2", "CR3"])
+                self.assertEqual((write["dataBytesMin"], write["dataBytesMax"]), (1, 4))
+                self.assertTrue(write["singleBytePreservesConfiguration"])
+                self.assertFalse(write["volatileEnableSetsWel"])
+                self.assertTrue(write["errorKeepsWipSet"])
+                self.assertEqual(write["clearStatusOpcode"], "30")
+                self.assertTrue(write["resetIgnoredDuringNonvolatileWrite"])
+                any_read = facts["readAnyRegister"]
+                self.assertEqual(any_read["opcode"], "65")
+                self.assertEqual(any_read["addressBytesByAds"], [3, 4])
+                self.assertEqual(any_read["dummyCyclesRegister"], "CR3V[3:0]")
+                self.assertFalse(any_read["addressAutoIncrement"])
+                self.assertTrue(any_read["nonvolatileRegisterAddressesReturnVolatileCopies"])
+
+    def test_spansion_l_current_publications_and_unresolved_manual_fields(self):
+        for model, revision, date, count in (("S25FL064L", "*H", "2023-04-17", 172),
+                                             ("S25FL128L", "*N", "2025-09-17", 184),
+                                             ("S25FL256L", "*N", "2025-09-17", 184)):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                document = next(d for d in record["documents"] if d["path"] == record["protocolFacts"]["document"])
+                self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                                 ([revision], date, count))
+                self.assertTrue(document["url"].startswith("https://www.infineon.cn/"))
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("PRL NVLOCK footnote conflict", record["remainingFields"])
+                if model == "S25FL064L":
+                    self.assertIn("SEC=1 BP=110 protection range", record["remainingFields"])
+                    self.assertIn("CMP=1 BP=101 protected-density conflict", record["remainingFields"])
+                    self.assertEqual(record["protocolFacts"]["timing"]["registerWriteMaxMs"], 1200)
+                else:
+                    self.assertIn("Multi-byte programming-time formula", record["remainingFields"])
+                    self.assertFalse(record["protocolFacts"]["timing"]["multiByteFormulaResolved"])
+
+
 if __name__ == "__main__":
     unittest.main()
