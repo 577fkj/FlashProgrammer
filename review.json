@@ -24961,25 +24961,31 @@
           "path": "datasheets/generalplus/GPR25L005E.pdf",
           "url": "https://datasheet4u.com/pdf/1275878/GPR25L005E.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Generalplus/GPR25L005E/1275878",
-          "title": "GENERALPLUS TECHNOLOGY INC. reserves the right to change this documentation without prior notice. Information provided by GENERALPLUS TECHNOLOGY INC. is believed to be accurate and reliable. However, GENERALPLUS TECHNOLOGY INC. makes no warranty for any errors which may appear in this document. Contact GENERALPLUS TECHNOLOGY INC. to obtain the latest version of device specifications before placing your order. No responsibility is assumed by GENERALPLUS TECHNOLOGY INC. for any infringement of patent or other rights of third parties which may result from its use. In addition, GENERALPLUS products are not authorized for use as critical components in life support devices/systems or aviation devices/systems, where a malfunction or failure of the product may reasonably be expected to result in significant injury to the user, without the express written approval of Generalplus. Aug. 08, 2011 Version 1.0 GPR25L005E 512K-Bit [x 1/x 2] CMOS Serial Flash",
+          "title": "GPR25L005E CMOS Serial Flash",
           "version": "Generalplus Version 1.0, August 8, 2011",
           "pageCount": 38,
-          "pages": {
-            "geometry": [
-              4
-            ],
-            "voltage": [
-              4
-            ],
-            "id": [
-              12
-            ],
-            "statusRegisters": [
-              10,
-              12,
-              13
-            ]
-          }
+          "pages": [
+            1,
+            4,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            21,
+            22,
+            27,
+            33,
+            35
+          ],
+          "publisher": "Generalplus Technology Inc.",
+          "model": "GPR25L005E",
+          "identityScope": "Exact model is named throughout the manufacturer-authored specification; ordering-table differences are recorded separately."
         }
       ],
       "reviewedFields": [
@@ -24988,12 +24994,19 @@
         "idMatch.value",
         "readId.command",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "GPR25L005B-HS01x ordering identity",
+        "DREAD command-table dummy-byte omission"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
@@ -25032,8 +25045,319 @@
               ]
             }
           ]
+        },
+        "manufacturer": "Generalplus",
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22010"
+          },
+          "pages": [
+            12
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "8C",
+            "editorEditableMask": "0C",
+            "editorReadOnlyMask": "F3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            13
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed setting checked against the READ limit and specified clock-high/low minima",
+          "pages": [
+            21
+          ]
+        },
+        "orderingInformation": {
+          "value": "GPR25L005B-HS01x",
+          "pages": [
+            35
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "commandPages": [
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "readId": {
+          "opcode": "9F",
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22010"
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "05"
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C205",
+          "address01ResponseHex": "05C2",
+          "repeatsAlternating": true
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02"
+        },
+        "writeDisable": {
+          "opcode": "04"
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "8C",
+          "ignoredMask": "73",
+          "protectionBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedAfterCompletion": true
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "rolloverToAddress": 0,
+          "boundaryBytes": 65536
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "rolloverToAddress": 0,
+          "boundaryBytes": 65536
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "wrap within the same 256-byte page",
+          "oversizeInput": "only the last 256 data bytes are retained",
+          "writeEnableRequired": true,
+          "start": "CS# rising at the byte boundary",
+          "welClearedAfterCompletion": true
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "addressBytes": 3,
+          "sectorBytes": 4096,
+          "sectorCount": 16,
+          "writeEnableRequired": true
+        },
+        "blockErase": {
+          "opcodes": [
+            "52",
+            "D8"
+          ],
+          "addressBytes": 3,
+          "blockBytes": 65536,
+          "blockCount": 1,
+          "writeEnableRequired": true,
+          "scopeNote": "Table 2 states that BE may erase the entire 512 Kbit chip."
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ]
+        },
+        "powerOn": {
+          "wel": 0,
+          "mode": "standby",
+          "arrayByteHex": "FF",
+          "statusHex": "00",
+          "pages": [
+            17,
+            22
+          ]
+        },
+        "timing": {
+          "statusWriteMaxMs": 40,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxMs": 300,
+          "blockEraseMaxMs": 2000,
+          "chipEraseMaxMs": 2000,
+          "pages": [
+            21,
+            22,
+            33
+          ],
+          "byteProgramMaxUs": 300,
+          "deepPowerDownEntryMaxUs": 10,
+          "releaseWithoutSignatureMaxUs": 8.8,
+          "releaseWithSignatureMaxUs": 8.8,
+          "vccMinToCsLowMinUs": 200,
+          "performanceMaxConditions": {
+            "temperatureC": 85,
+            "supplyMv": 2700
+          },
+          "clockLimits": {
+            "minClockHz": 0,
+            "read03MaxHz": 33000000,
+            "otherMaxHz": 104000000,
+            "dualReadMaxHz": 80000000
+          },
+          "minHighLowNsByFrequency": [
+            {
+              "frequencyHz": 33000000,
+              "minHighNs": 13,
+              "minLowNs": 13
+            },
+            {
+              "frequencyHz": 104000000,
+              "minHighNs": 4.7,
+              "minLowNs": 4.7
+            }
+          ],
+          "csDeselectReadMinNs": 15,
+          "csDeselectWriteMinNs": 40
+        },
+        "organizationPages": [
+          4,
+          10
+        ],
+        "dualRead": {
+          "opcode": "3B",
+          "commandLines": 1,
+          "addressLines": 1,
+          "dataLines": 2,
+          "addressBits": 24,
+          "dummyClocks": 8,
+          "maxClockHz": 80000000,
+          "pages": [
+            9,
+            14,
+            21,
+            27
+          ],
+          "framingSource": "Figure 18 explicitly shows eight dummy clocks; Table 2 leaves the fifth-byte cell blank."
+        },
+        "protection": {
+          "bpMask": "0C",
+          "bpBits": [
+            2,
+            3
+          ],
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBytes": 0
+            },
+            {
+              "code": 1,
+              "protectedBytes": 65536
+            },
+            {
+              "code": 2,
+              "protectedBytes": 65536
+            },
+            {
+              "code": 3,
+              "protectedBytes": 65536
+            }
+          ],
+          "pages": [
+            7,
+            12,
+            13
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22010",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog settings and documented SPI protocol, protection, timing and ordering",
+        "method": "Manufacturer-authored PDF text, with cropped image checks of ordering, AC-table and status-write details; GPR25L005E Figure 18 checked for dummy clocks.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "sourceConflicts": [
+          {
+            "field": "ordering identity",
+            "pages": [
+              1,
+              4,
+              35
+            ],
+            "description": "The specification names GPR25L005E, but the ordering table lists GPR25L005B-HS01x. An E-model order code is not established."
+          },
+          {
+            "field": "DREAD dummy clocks",
+            "pages": [
+              9,
+              27
+            ],
+            "description": "Table 2 leaves the fifth-byte cell for 3B blank; Figure 18 explicitly includes eight dummy clocks after the 24-bit address. The waveform framing is recorded without adding a programming executor."
+          }
+        ],
+        "supplySelectionMeaning": "0 means unspecified, not a physical supply voltage.",
+        "editorMaskMeaning": "Read-only mask is an editor permission policy; SRWD is physically writable but preserved by this editor."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/1275878/GPR25L005E.pdf",
+          "result": "Read the complete stored manufacturer manual; recorded protocol and timing facts with PDF page references and retained unresolved document inconsistencies."
+        }
+      ]
     },
     {
       "key": "spi-nor-gpr25l161b",
@@ -25044,27 +25368,35 @@
           "path": "datasheets/generalplus/GPR25L161B.pdf",
           "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-076/DSAE0032031.pdf",
           "landingUrl": null,
-          "title": "GENERALPLUS TECHNOLOGY INC. reserves the right to change this documentation without prior notice. Information provided by GENERALPLUS TECHNOLOGY INC. is believed to be accurate and reliable. However, GENERALPLUS TECHNOLOGY INC. makes no warranty for any errors which may appear in this document. Contact GENERALPLUS TECHNOLOGY INC. to obtain the latest version of device specifications before placing your order. No responsibility is assumed by GENERALPLUS TECHNOLOGY INC. for any infringement of patent or other rights of third parties which may result from its use. GPR25L161B 16M-BIT [x 1 / x 2] CMOS SERIAL FLASH AUG. 17, 2009 Version 1.3 In addition, GENERALPLUS products are not authorized for use as critical components in life support devices/ systems or aviation devices/systems, where a malfunction or failure of the product may reasonably be expected to result in significant injury to the user, without the express written approval of Generalplus.",
+          "title": "GPR25L161B CMOS Serial Flash",
           "version": "Generalplus Version 1.3, August 17, 2009",
           "pageCount": 32,
           "reusedLocalPath": "datasheets/spi-nor/GPR25L161B-v1.3-20090817.pdf",
-          "pages": {
-            "geometry": [
-              4
-            ],
-            "voltage": [
-              4
-            ],
-            "id": [
-              5,
-              12
-            ],
-            "statusRegisters": [
-              11,
-              12,
-              13
-            ]
-          }
+          "pages": [
+            1,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24,
+            27,
+            29
+          ],
+          "publisher": "Generalplus Technology Inc.",
+          "model": "GPR25L161B",
+          "identityScope": "Exact model is named throughout the manufacturer-authored specification; ordering-table differences are recorded separately."
         }
       ],
       "reviewedFields": [
@@ -25074,11 +25406,20 @@
         "readId.command",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "RDPR A1 omitted from command table",
+        "ACC input-voltage exception",
+        "Fast-read clock-high/clock-low minimum timing"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -25118,8 +25459,815 @@
             }
           ]
         },
-        "voltageMv.selectedValid": true
-      }
+        "voltageMv.selectedValid": true,
+        "manufacturer": "Generalplus",
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22015"
+          },
+          "pages": [
+            12
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "BC",
+            "editorEditableMask": "3C",
+            "editorReadOnlyMask": "C3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            13
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed setting checked against the READ limit and specified clock-high/low minima",
+          "pages": [
+            23
+          ]
+        },
+        "orderingInformation": {
+          "value": "GPR25L161B-QS01x",
+          "pages": [
+            29
+          ]
+        }
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "3C",
+            "readOnlyMask": "C3"
+          },
+          "pages": [
+            7,
+            13,
+            14
+          ],
+          "reason": "The nonvolatile BP0-BP3 fields occupy bits 2-5; CP and SRWD remain noneditable in the catalog editor."
+        }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "commandPages": [
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "readId": {
+          "opcode": "9F",
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22015"
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "14"
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C214",
+          "address01ResponseHex": "14C2",
+          "repeatsAlternating": true,
+          "alternateOpcode": "EF"
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02"
+        },
+        "writeDisable": {
+          "opcode": "04"
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "BC",
+          "ignoredMask": "43",
+          "protectionBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedAfterCompletion": true
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "rolloverToAddress": 0,
+          "boundaryBytes": 2097152
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "rolloverToAddress": 0,
+          "boundaryBytes": 2097152
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "wrap within the same 256-byte page",
+          "oversizeInput": "only the last 256 data bytes are retained",
+          "writeEnableRequired": true,
+          "start": "CS# rising at the byte boundary",
+          "welClearedAfterCompletion": true
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "addressBytes": 3,
+          "sectorBytes": 4096,
+          "sectorCount": 512,
+          "writeEnableRequired": true
+        },
+        "blockErase": {
+          "opcodes": [
+            "D8"
+          ],
+          "addressBytes": 3,
+          "blockBytes": 65536,
+          "blockCount": 32,
+          "writeEnableRequired": true
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ]
+        },
+        "powerOn": {
+          "wel": 0,
+          "mode": "standby",
+          "arrayByteHex": "FF",
+          "statusHex": "00",
+          "pages": [
+            19,
+            24
+          ]
+        },
+        "timing": {
+          "statusWriteMaxMs": 100,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxMs": 300,
+          "blockEraseMaxMs": 2000,
+          "chipEraseMaxMs": 30000,
+          "pages": [
+            23,
+            24,
+            27
+          ],
+          "byteProgramMaxUs": 300,
+          "deepPowerDownEntryMaxUs": 10,
+          "releaseWithoutSignatureMaxUs": 8.8,
+          "releaseWithSignatureMaxUs": 8.8,
+          "vccMinToCsLowMinUs": 200,
+          "powerUpWriteDelayMinMs": 1,
+          "powerUpWriteDelayMaxMs": 10,
+          "writeInhibitVoltageMv": {
+            "min": 1500,
+            "max": 2500
+          },
+          "performanceMaxConditions": {
+            "temperatureC": 85,
+            "supplyMv": 2700
+          },
+          "clockLimits": {
+            "minClockHz": 10000,
+            "read03MaxHz": 33000000,
+            "other15PfMaxHz": 86000000,
+            "other30PfMaxHz": 66000000,
+            "dualRead15PfMaxHz": 50000000
+          },
+          "minClockHighNs": 7,
+          "minClockLowNs": 7,
+          "fastReadFootnoteHighNs": 5.5,
+          "fastReadFootnoteLowNs": 5.5,
+          "csDeselectMinNs": 100,
+          "supplyRiseTimeUsPerV": {
+            "min": 20,
+            "max": 500000
+          }
+        },
+        "organizationPages": [
+          4,
+          10,
+          11
+        ],
+        "protection": {
+          "bpMask": "3C",
+          "bpBits": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBlocks": []
+            },
+            {
+              "code": 1,
+              "protectedBlocks": [
+                31
+              ]
+            },
+            {
+              "code": 2,
+              "protectedBlocks": [
+                30,
+                31
+              ]
+            },
+            {
+              "code": 3,
+              "protectedBlocks": [
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "code": 4,
+              "protectedBlocks": [
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "code": 5,
+              "protectedBlocks": [
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "code": 6,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "code": 7,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "code": 8,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "code": 9,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "code": 10,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            {
+              "code": 11,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ]
+            },
+            {
+              "code": 12,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ]
+            },
+            {
+              "code": 13,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ]
+            },
+            {
+              "code": 14,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            },
+            {
+              "code": 15,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            }
+          ],
+          "pages": [
+            7,
+            13,
+            14
+          ]
+        },
+        "dualRead": {
+          "opcode": "BB",
+          "commandLines": 1,
+          "addressLines": 2,
+          "dataLines": 2,
+          "addressBits": 24,
+          "dummyBits": 8,
+          "maxClockHz": 50000000,
+          "pages": [
+            8,
+            9,
+            15,
+            23
+          ]
+        },
+        "continuousProgram": {
+          "opcode": "AD",
+          "writeEnableRequired": true,
+          "initialAddressBytes": 3,
+          "initialDataBytes": 2,
+          "pairAddressBits": [
+            0,
+            1
+          ],
+          "shortInput": "one data byte does not start programming",
+          "excessInput": "additional bytes after the first pair are ignored",
+          "requiresErasedBytes": true,
+          "wraps": false,
+          "exits": [
+            "highest unprotected address reached",
+            "04 after WIP=0"
+          ],
+          "modeMask": "40",
+          "verifyExitOpcode": "05",
+          "enableSoReadyBusyOpcode": "70",
+          "disableSoReadyBusyOpcode": "80",
+          "pages": [
+            9,
+            16,
+            17
+          ]
+        },
+        "security": {
+          "otpBytes": 64,
+          "factoryEsnOffset": 0,
+          "factoryEsnBytes": 16,
+          "customerOffset": 16,
+          "customerBytes": 48,
+          "enterOpcode": "B1",
+          "exitOpcode": "C1",
+          "readRegisterOpcode": "2B",
+          "factoryLockMask": "01",
+          "customerLockMask": "02",
+          "reservedMask": "FC",
+          "lockCommand": {
+            "opcode": "2F",
+            "dataBytes": 0,
+            "writeEnableRequired": false,
+            "permanent": true
+          },
+          "access": "standard read/program procedures after B1; main array is unavailable in OTP mode",
+          "statusWritesAllowedInOtp": false,
+          "pages": [
+            7,
+            8,
+            9,
+            18,
+            19
+          ]
+        },
+        "acceleration": {
+          "pin": "WP#/ACC",
+          "supplyMv": {
+            "min": 11000,
+            "max": 11500
+          },
+          "afterPowerReadyMinMs": 10,
+          "riseFallMinNs": 250,
+          "chipEraseMaxMs": 18000,
+          "pageProgramMaxMs": 5,
+          "configured": false,
+          "pages": [
+            8,
+            23,
+            27
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "C22015",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog settings and documented SPI protocol, protection, timing and ordering",
+        "method": "Manufacturer-authored PDF text, with cropped image checks of ordering, AC-table and status-write details; GPR25L005E Figure 18 checked for dummy clocks.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "sourceConflicts": [
+          {
+            "field": "RDPR instruction definition",
+            "pages": [
+              9,
+              16,
+              17
+            ],
+            "description": "The CP-mode text permits RDPR A1, but the command-definition table contains neither A1 nor an RDPR register definition."
+          },
+          {
+            "field": "ACC absolute-maximum exception",
+            "pages": [
+              8,
+              21,
+              23
+            ],
+            "description": "ACC operation explicitly requires 11.0-11.5 V on WP#/ACC, while the unqualified applied-input absolute maximum is 4.6 V. A pin-specific exception is not printed in the absolute-maximum table; acceleration remains unconfigured."
+          },
+          {
+            "field": "fast-read high/low timing",
+            "pages": [
+              23,
+              24
+            ],
+            "description": "The AC table gives tCH and tCL minima of 7 ns; footnote 1 gives 5.5/5.5 ns for Fast Read. The frequency maxima of 86 MHz at 15 pF and 66 MHz at 30 pF are retained separately from this inconsistency."
+          }
+        ],
+        "supplySelectionMeaning": "3300 mV is inside the documented 2700-3600 mV range.",
+        "editorMaskMeaning": "Read-only mask is an editor permission policy; SRWD is physically writable but preserved by this editor."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-076/DSAE0032031.pdf",
+          "result": "Read the complete stored manufacturer manual; recorded protocol and timing facts with PDF page references and retained unresolved document inconsistencies."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.generalplus.com/pLVfLN661SVpfSNnormal_download",
+          "landingUrl": "https://www.generalplus.com/GPR25L162B-flRP2h-phLV9qUeLN258SVpnSNproduct_detail",
+          "result": "Manufacturer product page lists GPR25L161B-162BV11-19.pdf. Its download endpoint returned an answer-entry challenge instead of PDF content; no combined revision was adopted."
+        }
+      ]
     },
     {
       "key": "spi-nor-gpr25l020b",
@@ -25130,25 +26278,30 @@
           "path": "datasheets/generalplus/GPR25L020B.pdf",
           "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-076/DSAE0034007.pdf",
           "landingUrl": "https://www.datasheetarchive.com/datasheet/9d2f0002b1687ffa?term=GPR25L020B",
-          "title": "GENERALPLUS TECHNOLOGY INC. reserves the right to change this documentation without prior notice. Information provided by GENERALPLUS TECHNOLOGY INC. is believed to be accurate and reliable. However, GENERALPLUS TECHNOLOGY INC. makes no warranty for any errors which may appear in this document. Contact GENERALPLUS TECHNOLOGY INC. to obtain the latest version of device specifications before placing your order. No responsibility is assumed by GENERALPLUS TECHNOLOGY INC. for any infringement of patent or other rights of third parties which may result from its use. GPR25L020B 2M-BIT [x 1] CMOS SERIAL FLASH AUG. 13, 2009 Version 1.3 In addition, GENERALPLUS products are not authorized for use as critical components in life support devices/systems or aviation devices/systems, where a malfunction or failure of the product may reasonably be expected to result in significant injury to the user, without the express written approval of Generalplus.",
+          "title": "GPR25L020B CMOS Serial Flash",
           "version": "Generalplus Version 1.3, August 13, 2009",
           "pageCount": 32,
-          "pages": {
-            "geometry": [
-              4
-            ],
-            "voltage": [
-              4
-            ],
-            "id": [
-              11
-            ],
-            "statusRegisters": [
-              7,
-              11,
-              12
-            ]
-          }
+          "pages": [
+            1,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            28,
+            29
+          ],
+          "publisher": "Generalplus Technology Inc.",
+          "model": "GPR25L020B",
+          "identityScope": "Exact model is named throughout the manufacturer-authored specification; ordering-table differences are recorded separately."
         }
       ],
       "reviewedFields": [
@@ -25157,12 +26310,21 @@
         "idMatch.value",
         "readId.command",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "70/85 MHz speed-grade conditions",
+        "BP0-BP2 references versus two-bit status layout",
+        "Deep-power-down release maximum timing",
+        "Program/erase maximum limits over the full industrial voltage/temperature range"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -25201,8 +26363,329 @@
               ]
             }
           ]
+        },
+        "manufacturer": "Generalplus",
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22012"
+          },
+          "pages": [
+            11
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "8C",
+            "editorEditableMask": "0C",
+            "editorReadOnlyMask": "F3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            12
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed setting checked against the READ limit and specified clock-high/low minima",
+          "pages": [
+            19
+          ]
+        },
+        "orderingInformation": {
+          "value": "GPR25L020B-HS011",
+          "pages": [
+            29
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "commandPages": [
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "readId": {
+          "opcode": "9F",
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22012"
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "11"
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C211",
+          "address01ResponseHex": "11C2",
+          "repeatsAlternating": true
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02"
+        },
+        "writeDisable": {
+          "opcode": "04"
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "busyMask": "01",
+          "welMask": "02"
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "8C",
+          "ignoredMask": "73",
+          "protectionBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedAfterCompletion": true,
+          "enduranceTiming": {
+            "afterCycles": 10000,
+            "baseMs": 15,
+            "printedRule": "tW = N x 15 ms; N is the number of 10000-cycle multiples, for example N=2 at 20000 cycles",
+            "pages": [
+              12
+            ]
+          }
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "rolloverToAddress": 0,
+          "boundaryBytes": 262144
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "rolloverToAddress": 0,
+          "boundaryBytes": 262144
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "wrap within the same 256-byte page",
+          "oversizeInput": "only the last 256 data bytes are retained",
+          "writeEnableRequired": true,
+          "start": "CS# rising at the byte boundary",
+          "welClearedAfterCompletion": true
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "addressBytes": 3,
+          "sectorBytes": 4096,
+          "sectorCount": 64,
+          "writeEnableRequired": true
+        },
+        "blockErase": {
+          "opcodes": [
+            "D8"
+          ],
+          "addressBytes": 3,
+          "blockBytes": 65536,
+          "blockCount": 4,
+          "writeEnableRequired": true
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ]
+        },
+        "powerOn": {
+          "wel": 0,
+          "mode": "standby"
+        },
+        "timing": {
+          "statusWriteMaxMs": 15,
+          "pageProgramMaxMs": 5,
+          "sectorEraseMaxMs": 120,
+          "blockEraseMaxMs": 2000,
+          "chipEraseMaxMs": 3800,
+          "pages": [
+            19,
+            20,
+            28
+          ],
+          "deepPowerDownEntryMaxUs": 3,
+          "releaseWithoutSignatureMaxUs": null,
+          "releaseWithSignatureMaxUs": null,
+          "vccMinToCsLowMinUs": 10,
+          "powerUpWriteDelayMinMs": 1,
+          "powerUpWriteDelayMaxMs": 10,
+          "writeInhibitVoltageMv": {
+            "min": 1500,
+            "max": 2500
+          },
+          "performanceMaxConditions": {
+            "temperatureC": 70,
+            "supplyMv": 3000
+          },
+          "clockLimits": {
+            "minClockHz": 0,
+            "read03MaxHz": 33000000,
+            "other15PfPrintedMHz": [
+              70,
+              85
+            ],
+            "other30PfMaxHz": 66000000
+          },
+          "minClockHighNs": 7,
+          "minClockLowNs": 7,
+          "csDeselectMinNs": 100,
+          "supplyRiseTimeUsPerV": {
+            "min": 0.5,
+            "max": 500000
+          }
+        },
+        "organizationPages": [
+          4,
+          9
+        ],
+        "protection": {
+          "bpMask": "0C",
+          "bpBits": [
+            2,
+            3
+          ],
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBlocks": []
+            },
+            {
+              "code": 1,
+              "protectedBlocks": [
+                3
+              ]
+            },
+            {
+              "code": 2,
+              "protectedBlocks": [
+                2,
+                3
+              ]
+            },
+            {
+              "code": 3,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "pages": [
+            7,
+            11,
+            12
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22012",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog settings and documented SPI protocol, protection, timing and ordering",
+        "method": "Manufacturer-authored PDF text, with cropped image checks of ordering, AC-table and status-write details; GPR25L005E Figure 18 checked for dummy clocks.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "sourceConflicts": [
+          {
+            "field": "70/85 MHz speed grade",
+            "pages": [
+              19
+            ],
+            "description": "The 15 pF maximum-frequency cell prints 70 & 85 MHz without mapping them to temperature or order-code conditions; 30 pF is separately specified as 66 MHz."
+          },
+          {
+            "field": "block-protection bit count",
+            "pages": [
+              7,
+              11,
+              12
+            ],
+            "description": "General protection text and Table 4 refer to BP0-BP2. The protected-area table, status-byte layout and WRSR description define only BP1:BP0, and WRSR explicitly does not affect bit 4."
+          },
+          {
+            "field": "deep-power-down release timing",
+            "pages": [
+              14,
+              19
+            ],
+            "description": "The release description requires tRES2(max); both tRES1 and tRES2 have blank/dash maximum limits in the AC table."
+          },
+          {
+            "field": "program/erase maximum conditions",
+            "pages": [
+              19,
+              28
+            ],
+            "description": "The AC table is headed -40 to +85 C industrial / 0 to +70 C commercial, 2.7-3.6 V; the performance table qualifies maximum times by 70 C and 3.0 V. Both attributions are retained."
+          }
+        ],
+        "supplySelectionMeaning": "0 means unspecified, not a physical supply voltage.",
+        "editorMaskMeaning": "Read-only mask is an editor permission policy; SRWD is physically writable but preserved by this editor."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-076/DSAE0034007.pdf",
+          "result": "Read the complete stored manufacturer manual; recorded protocol and timing facts with PDF page references and retained unresolved document inconsistencies."
+        }
+      ]
     },
     {
       "key": "spi-nor-ac25lv512",
