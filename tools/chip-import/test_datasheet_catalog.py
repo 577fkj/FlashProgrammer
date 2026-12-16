@@ -4505,6 +4505,38 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(facts["parallelIdentification"]["value"]["transport"], "parallel software-ID bus cycles")
             self.assertFalse(record["reviewedFields"])
 
+    def test_ti_tms29f002_boot_variants_and_source_conflicts(self):
+        for model, code, layout in [
+            ("TMS29F002RB", "34", [16384, 8192, 8192, 32768] + [65536] * 3),
+            ("TMS29F002RT", "B0", [65536] * 3 + [32768, 8192, 8192, 16384]),
+        ]:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=262144, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="0100" + code, mask="FFFFFF")])
+                self.assertEqual(facts["identification"]["deviceEquivalentCode"], code)
+                self.assertEqual(facts["eraseGeometry"]["sectorBytesAscending"], layout)
+                self.assertEqual(sum(layout), 262144)
+                self.assertEqual(facts["erasePolicy"]["sectorSelectionWindowUs"], 50)
+                self.assertEqual(facts["erasePolicy"]["eraseSuspendMaxUs"], 15)
+                self.assertTrue(facts["commands"]["sectorEraseOtherCommandsAbortAndInvalidateSelectedSectors"])
+                self.assertTrue(facts["status"]["recheckCompletionAfterDq5BeforeFailure"])
+                self.assertEqual(facts["writeTiming"]["ceControlled"]["dataHoldMinNs"], [45, 50, 50])
+                self.assertEqual(facts["operationTiming"]["ceControlledTable"]["sectorEraseMinMs"], 1000)
+                self.assertEqual(facts["operationTiming"]["weControlledTable"]["chipEraseMaxMs"], 30000)
+                self.assertEqual(facts["operationTiming"]["ceControlledTable"]["chipEraseMaxMs"], 60000)
+                self.assertEqual(facts["operationTiming"]["performanceTable"]["programMaxUs"], 3600)
+                self.assertEqual(facts["protection"]["protect"]["maxPulseCount"], 25)
+                self.assertEqual(facts["protection"]["unprotect"]["maxPulseCount"], 1000)
+                self.assertTrue(facts["protection"]["unprotect"]["allSectorsMustBeProtectedFirst"])
+                self.assertEqual(facts["ordering"]["enduranceCodes"], dict(C=100000, B=10000))
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(len(record["remainingFields"]), 2)
+                self.assertEqual(len(record["verification"]["sourceConflicts"]), 3)
+                self.assertFalse(record["verification"]["executorProfileConfigured"])
+                self.assertNotIn("profile", chip)
+
     def test_amic_a29040b_byte_program_and_speed_conditions(self):
         chip, record = self.chips["A29040B"], self.reviews["A29040B"]
         facts = record["protocolFacts"]
