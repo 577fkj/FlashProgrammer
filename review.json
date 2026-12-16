@@ -155183,20 +155183,90 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              9,
+              42
             ],
             "voltage": [
               58
             ],
             "id": [
-              17
+              17,
+              35,
+              40
             ],
             "statusRegisters": [
               13,
               14,
-              25
+              25,
+              26
+            ],
+            "spi": [
+              10
+            ],
+            "ordering": [
+              70,
+              71
+            ],
+            "commands": [
+              19,
+              20
+            ],
+            "read": [
+              26,
+              27
+            ],
+            "program": [
+              42,
+              43,
+              44
+            ],
+            "erase": [
+              45,
+              46,
+              47,
+              48,
+              49
+            ],
+            "protection": [
+              15,
+              16
+            ],
+            "suspend": [
+              50,
+              51,
+              52
+            ],
+            "security": [
+              53,
+              54
+            ],
+            "uniqueId": [
+              41
+            ],
+            "reset": [
+              56
+            ],
+            "sfdp": [
+              57
+            ],
+            "powerDown": [
+              35,
+              36
+            ],
+            "powerUp": [
+              59
+            ],
+            "acTiming": [
+              62,
+              63
             ]
-          }
+          },
+          "publicationDate": "2024-07-19",
+          "versionPages": [
+            1,
+            72
+          ]
         }
       ],
       "reviewedFields": [
@@ -155208,12 +155278,15 @@
         "statusRegisters.layout",
         "statusRegisters.singleByteWriteEffect",
         "programAlgorithms",
-        "statusRegisters.oneTimeBits"
+        "statusRegisters.oneTimeBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 58 lists FR=108 MHz, fR=50 MHz, unlike the voltage-dependent limits on p. 62. Only the low host clock is assessed. One-byte 01h clears CMP, QE and SRP1 per p. 25.",
+        "PDF pp. 13–14 place erase SUS1 at S15 and program SUS2 at S10. The 75h text on p. 50 reverses these bit positions. The display follows the register table. No suspend logic is selected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -155286,7 +155359,166 @@
             4,
             5
           ]
+        },
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q40AWTIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "readId": "9F",
+        "jedecId": "681013",
+        "manufacturerDeviceId90": "6812",
+        "deviceIdAB": "12",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 512,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              512,
+              512,
+              512
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              512
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "dualPageProgram": "A2",
+        "pageErase": [
+          "81",
+          "DB"
+        ],
+        "activeStatusInterrupt": "25",
+        "maxMsThrough85C": {
+          "statusWrite": 12,
+          "pageProgram": 3,
+          "sectorErase": 12,
+          "block32Erase": 12,
+          "block64Erase": 12,
+          "chipErase": 12,
+          "pageErase": 12
+        },
+        "readAcMHzByMinMv": {
+          "1650": {
+            "03": 33,
+            "0B": 50
+          },
+          "2300": {
+            "03": 55,
+            "0B": 85
+          }
+        },
+        "singleByte01Clears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "unspecified",
+          "statusEditableMasks": [
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "681013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -155306,21 +155538,93 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              9,
+              15,
+              43,
+              46
             ],
             "voltage": [
               59
             ],
             "id": [
-              18
+              18,
+              36,
+              41
             ],
             "statusRegisters": [
               13,
               14,
               15,
-              26
+              26,
+              27
+            ],
+            "spi": [
+              10
+            ],
+            "ordering": [
+              73,
+              74
+            ],
+            "commands": [
+              20,
+              21
+            ],
+            "read": [
+              27,
+              28
+            ],
+            "program": [
+              43,
+              44,
+              45
+            ],
+            "erase": [
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "protection": [
+              16,
+              17
+            ],
+            "suspend": [
+              51,
+              52,
+              53
+            ],
+            "security": [
+              54,
+              55
+            ],
+            "uniqueId": [
+              42
+            ],
+            "reset": [
+              57
+            ],
+            "sfdp": [
+              58
+            ],
+            "powerDown": [
+              36,
+              37
+            ],
+            "powerUp": [
+              60
+            ],
+            "acTiming": [
+              63,
+              64
             ]
-          }
+          },
+          "publicationDate": "2025-04-14",
+          "versionPages": [
+            1,
+            78
+          ]
         }
       ],
       "reviewedFields": [
@@ -155331,13 +155635,14 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "statusRegisters.oneTimeBits"
+        "statusRegisters.oneTimeBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF pp. 13–14 place erase SUS1 at S15 and program SUS2 at S10. The 75h text on p. 51 reverses these bit positions. The display follows the register table. No suspend logic is selected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -155428,8 +155733,16 @@
           {
             "command": "02",
             "name": "Page Program",
+            "condition": "DP=0",
             "maxBytes": 256,
             "physicalPageBoundaryBytes": 256
+          },
+          {
+            "command": "02",
+            "name": "Page Program",
+            "condition": "DP=1",
+            "maxBytes": 512,
+            "physicalPageBoundaryBytes": 512
           }
         ],
         "statusRegisters.oneTimeBits": {
@@ -155438,7 +155751,186 @@
             4,
             5
           ]
+        },
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q80AWSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 20,
+        "readId": "9F",
+        "jedecId": "681014",
+        "manufacturerDeviceId90": "6813",
+        "deviceIdAB": "13",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 50,
+        "security": {
+          "registers": 3,
+          "bytesEach": 512,
+          "program": "42",
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ],
+          "maxProgramBytesByDP": {
+            "0": 256,
+            "1": 512
+          }
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              1024,
+              1024
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              1024,
+              1024
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "dualPageProgram": "A2",
+        "pageErase": [
+          "81",
+          "DB"
+        ],
+        "activeStatusInterrupt": "25",
+        "maxMsThrough85C": {
+          "statusWrite": 12,
+          "pageProgram": 3,
+          "sectorErase": 12,
+          "block32Erase": 12,
+          "block64Erase": 12,
+          "chipErase": 12,
+          "pageErase": 12
+        },
+        "readAcMHzByMinMv": {
+          "1650": {
+            "03": 65,
+            "0B": 100,
+            "6B/BB/EB": 80
+          },
+          "2300": {
+            "03": 85,
+            "0B": 120,
+            "6B/BB/EB": 100
+          }
+        },
+        "pageConfiguration": {
+          "register": "SR3",
+          "bit": 7,
+          "defaultDP": 0,
+          "nonvolatile": true,
+          "pageBytesByDP": {
+            "0": 256,
+            "1": 512
+          },
+          "appliesTo": [
+            "02",
+            "A2",
+            "32",
+            "81",
+            "DB"
+          ],
+          "volatileWriteAllowed": false
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "unspecified",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "681014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -155458,21 +155950,92 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              9,
+              43
             ],
             "voltage": [
               59
             ],
             "id": [
-              17
+              17,
+              36,
+              41
             ],
             "statusRegisters": [
               13,
               14,
+              25,
+              26
+            ],
+            "spi": [
+              10
+            ],
+            "ordering": [
+              75,
+              76
+            ],
+            "commands": [
+              19,
+              20
+            ],
+            "read": [
+              27,
+              28
+            ],
+            "program": [
+              43,
+              44,
+              45
+            ],
+            "erase": [
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "protection": [
               15,
-              25
+              16
+            ],
+            "suspend": [
+              51,
+              52,
+              53
+            ],
+            "security": [
+              54,
+              55
+            ],
+            "uniqueId": [
+              42
+            ],
+            "reset": [
+              57
+            ],
+            "sfdp": [
+              58
+            ],
+            "powerDown": [
+              36,
+              37
+            ],
+            "powerUp": [
+              60
+            ],
+            "acTiming": [
+              64,
+              65,
+              66,
+              67
             ]
-          }
+          },
+          "publicationDate": "2024-11-27",
+          "versionPages": [
+            1,
+            78
+          ]
         }
       ],
       "reviewedFields": [
@@ -155483,13 +156046,14 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "statusRegisters.oneTimeBits"
+        "statusRegisters.oneTimeBits",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF pp. 13–14 place erase SUS1 at S15 and program SUS2 at S10. The 75h text on p. 51 reverses these bit positions. The display follows the register table. No suspend logic is selected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -155590,7 +156154,184 @@
             4,
             5
           ]
+        },
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q16AWSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "readId": "9F",
+        "jedecId": "681015",
+        "manufacturerDeviceId90": "6814",
+        "deviceIdAB": "14",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 512,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              2048
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              2048,
+              2048
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "dualPageProgram": "A2",
+        "pageErase": [
+          "81",
+          "DB"
+        ],
+        "activeStatusInterrupt": "25",
+        "maxMsThrough85C": {
+          "statusWrite": 12,
+          "pageProgram": 3,
+          "sectorErase": 12,
+          "block32Erase": 12,
+          "block64Erase": 12,
+          "chipErase": 12,
+          "pageErase": 12
+        },
+        "readAcMHzByMinMv": {
+          "1650": {
+            "03": 65,
+            "0B": 100
+          },
+          "2300": {
+            "03": 85,
+            "0B": 100
+          }
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 18,
+          "pageProgram": 3,
+          "sectorErase": 15,
+          "block32Erase": 15,
+          "block64Erase": 15,
+          "chipErase": 15,
+          "pageErase": 15
+        },
+        "readAcMHzByMinMvThrough105C": {
+          "1650": {
+            "03": 65,
+            "0B": 65
+          },
+          "2300": {
+            "03": 85,
+            "0B": 100
+          }
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "unspecified",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "681015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -155610,20 +156351,90 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              9,
+              42
             ],
             "voltage": [
               58
             ],
             "id": [
-              17
+              17,
+              35,
+              40
             ],
             "statusRegisters": [
               13,
               14,
-              25
+              25,
+              26
+            ],
+            "spi": [
+              10
+            ],
+            "ordering": [
+              70,
+              71
+            ],
+            "commands": [
+              19,
+              20
+            ],
+            "read": [
+              26,
+              27
+            ],
+            "program": [
+              42,
+              43,
+              44
+            ],
+            "erase": [
+              45,
+              46,
+              47,
+              48,
+              49
+            ],
+            "protection": [
+              15,
+              16
+            ],
+            "suspend": [
+              50,
+              51,
+              52
+            ],
+            "security": [
+              53,
+              54
+            ],
+            "uniqueId": [
+              41
+            ],
+            "reset": [
+              56
+            ],
+            "sfdp": [
+              57
+            ],
+            "powerDown": [
+              35,
+              36
+            ],
+            "powerUp": [
+              59
+            ],
+            "acTiming": [
+              62,
+              63
             ]
-          }
+          },
+          "publicationDate": "2023-07-19",
+          "versionPages": [
+            1,
+            72
+          ]
         }
       ],
       "reviewedFields": [
@@ -155636,11 +156447,16 @@
         "statusRegisters.singleByteWriteEffect",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 16 CMP=1 has five size/address discrepancies. For example, 000000h–03FFFFh is labelled 512 KB, but the complete p. 9 array is 256 KiB.",
+        "PDF p. 58 lists FR=108 MHz, fR=50 MHz, unlike the voltage-dependent limits on p. 62. Only the low host clock is assessed. One-byte 01h clears CMP, QE and SRP1 per p. 25.",
+        "PDF pp. 13–14 place erase SUS1 at S15 and program SUS2 at S10. The 75h text on p. 50 reverses these bit positions. The display follows the register table. No suspend logic is selected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -155714,7 +156530,162 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q20ALTIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "readId": "9F",
+        "jedecId": "686012",
+        "manufacturerDeviceId90": "6811",
+        "deviceIdAB": "11",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 512,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              0,
+              64,
+              128,
+              256
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              256
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "dualPageProgram": "A2",
+        "pageErase": [
+          "81",
+          "DB"
+        ],
+        "activeStatusInterrupt": "25",
+        "maxMsThrough85C": {
+          "statusWrite": 12,
+          "pageProgram": 3,
+          "sectorErase": 12,
+          "block32Erase": 12,
+          "block64Erase": 12,
+          "chipErase": 12,
+          "pageErase": 12
+        },
+        "readAcMHzByMinMv": {
+          "1650": {
+            "03": 33,
+            "0B": 85
+          }
+        },
+        "singleByte01Clears": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "686012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -155762,21 +156733,93 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              9,
+              15,
+              43,
+              46
             ],
             "voltage": [
               59
             ],
             "id": [
-              18
+              18,
+              36,
+              41
             ],
             "statusRegisters": [
               13,
               14,
               15,
-              26
+              26,
+              27
+            ],
+            "spi": [
+              10
+            ],
+            "ordering": [
+              72,
+              73
+            ],
+            "commands": [
+              20,
+              21
+            ],
+            "read": [
+              27,
+              28
+            ],
+            "program": [
+              43,
+              44,
+              45
+            ],
+            "erase": [
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "protection": [
+              16,
+              17
+            ],
+            "suspend": [
+              51,
+              52,
+              53
+            ],
+            "security": [
+              54,
+              55
+            ],
+            "uniqueId": [
+              42
+            ],
+            "reset": [
+              57
+            ],
+            "sfdp": [
+              58
+            ],
+            "powerDown": [
+              36,
+              37
+            ],
+            "powerUp": [
+              60
+            ],
+            "acTiming": [
+              63,
+              64
             ]
-          }
+          },
+          "publicationDate": "2023-07-19",
+          "versionPages": [
+            1,
+            75
+          ]
         }
       ],
       "reviewedFields": [
@@ -155788,12 +156831,14 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF pp. 13–14 place erase SUS1 at S15 and program SUS2 at S10. The 75h text on p. 51 reverses these bit positions. The display follows the register table. No suspend logic is selected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -155884,8 +156929,16 @@
           {
             "command": "02",
             "name": "Page Program",
+            "condition": "DP=0",
             "maxBytes": 256,
             "physicalPageBoundaryBytes": 256
+          },
+          {
+            "command": "02",
+            "name": "Page Program",
+            "condition": "DP=1",
+            "maxBytes": 512,
+            "physicalPageBoundaryBytes": 512
           }
         ],
         "statusRegisters.oneTimeBits": {
@@ -155895,7 +156948,181 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q80ALSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 20,
+        "readId": "9F",
+        "jedecId": "681014",
+        "manufacturerDeviceId90": "6813",
+        "deviceIdAB": "13",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 50,
+        "security": {
+          "registers": 3,
+          "bytesEach": 512,
+          "program": "42",
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ],
+          "maxProgramBytesByDP": {
+            "0": 256,
+            "1": 512
+          }
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              1024,
+              1024
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              1024,
+              1024
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "dualPageProgram": "A2",
+        "pageErase": [
+          "81",
+          "DB"
+        ],
+        "activeStatusInterrupt": "25",
+        "maxMsThrough85C": {
+          "statusWrite": 12,
+          "pageProgram": 3,
+          "sectorErase": 12,
+          "block32Erase": 12,
+          "block64Erase": 12,
+          "chipErase": 12,
+          "pageErase": 12
+        },
+        "readAcMHzByMinMv": {
+          "1650": {
+            "03": 65,
+            "0B": 100,
+            "6B/BB/EB": 80
+          }
+        },
+        "pageConfiguration": {
+          "register": "SR3",
+          "bit": 7,
+          "defaultDP": 0,
+          "nonvolatile": true,
+          "pageBytesByDP": {
+            "0": 256,
+            "1": 512
+          },
+          "appliesTo": [
+            "02",
+            "A2",
+            "32",
+            "81",
+            "DB"
+          ],
+          "volatileWriteAllowed": false
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "681014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -155915,21 +157142,92 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              9,
+              43
             ],
             "voltage": [
               59
             ],
             "id": [
-              17
+              17,
+              36,
+              41
             ],
             "statusRegisters": [
               13,
               14,
+              25,
+              26
+            ],
+            "spi": [
+              10
+            ],
+            "ordering": [
+              75,
+              76
+            ],
+            "commands": [
+              19,
+              20
+            ],
+            "read": [
+              27,
+              28
+            ],
+            "program": [
+              43,
+              44,
+              45
+            ],
+            "erase": [
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "protection": [
               15,
-              25
+              16
+            ],
+            "suspend": [
+              51,
+              52,
+              53
+            ],
+            "security": [
+              54,
+              55
+            ],
+            "uniqueId": [
+              42
+            ],
+            "reset": [
+              57
+            ],
+            "sfdp": [
+              58
+            ],
+            "powerDown": [
+              36,
+              37
+            ],
+            "powerUp": [
+              60
+            ],
+            "acTiming": [
+              64,
+              65,
+              66,
+              67
             ]
-          }
+          },
+          "publicationDate": "2023-07-19",
+          "versionPages": [
+            1,
+            77
+          ]
         }
       ],
       "reviewedFields": [
@@ -155941,12 +157239,14 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF pp. 13–14 place erase SUS1 at S15 and program SUS2 at S10. The 75h text on p. 51 reverses these bit positions. The display follows the register table. No suspend logic is selected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -156048,13 +157348,182 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q16ALSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "readId": "9F",
+        "jedecId": "681015",
+        "manufacturerDeviceId90": "6814",
+        "deviceIdAB": "14",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 512,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              2048
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              2048,
+              2048
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "dualPageProgram": "A2",
+        "pageErase": [
+          "81",
+          "DB"
+        ],
+        "activeStatusInterrupt": "25",
+        "maxMsThrough85C": {
+          "statusWrite": 12,
+          "pageProgram": 3,
+          "sectorErase": 12,
+          "block32Erase": 12,
+          "block64Erase": 12,
+          "chipErase": 12,
+          "pageErase": 12
+        },
+        "readAcMHzByMinMv": {
+          "1650": {
+            "03": 65,
+            "0B": 100
+          }
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 18,
+          "pageProgram": 3,
+          "sectorErase": 15,
+          "block32Erase": 15,
+          "block64Erase": 15,
+          "chipErase": 15,
+          "pageErase": 15
+        },
+        "readAcMHzByMinMvThrough105C": {
+          "1650": {
+            "03": 65,
+            "0B": 65
+          }
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "681015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-by25q32al",
       "model": "BY25Q32AL",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25Q32AL.pdf",
@@ -156068,21 +157537,97 @@
           "pages": {
             "geometry": [
               2,
-              6
+              6,
+              10,
+              54
             ],
             "voltage": [
               78
             ],
             "id": [
-              21
+              21,
+              47,
+              53
             ],
             "statusRegisters": [
               15,
               16,
               17,
-              30
+              18,
+              30,
+              31
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              90,
+              91
+            ],
+            "commands": [
+              23,
+              24,
+              25
+            ],
+            "read": [
+              32,
+              33
+            ],
+            "program": [
+              54,
+              55,
+              56
+            ],
+            "erase": [
+              57,
+              58,
+              59,
+              60
+            ],
+            "protection": [
+              19,
+              20
+            ],
+            "suspend": [
+              61,
+              62
+            ],
+            "security": [
+              63,
+              64
+            ],
+            "uniqueId": [
+              52
+            ],
+            "reset": [
+              72
+            ],
+            "sfdp": [
+              73
+            ],
+            "powerDown": [
+              47,
+              48
+            ],
+            "powerUp": [
+              79
+            ],
+            "acTiming": [
+              82,
+              83
+            ],
+            "individualLocks": [
+              68,
+              69,
+              70,
+              71
             ]
-          }
+          },
+          "publicationDate": "2023-07-20",
+          "versionPages": [
+            1,
+            92
+          ]
         }
       ],
       "reviewedFields": [
@@ -156094,13 +157639,13 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -156201,7 +157746,161 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q32ALSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 22,
+        "readId": "9F",
+        "jedecId": "686016",
+        "manufacturerDeviceId90": "6815",
+        "deviceIdAB": "15",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 30,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              4096
+            ]
+          ],
+          "rowsBy": "SEC",
+          "directionBit": "TB",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true,
+          "mapRequiresWPS": 0,
+          "individualLockWPS": 1,
+          "individualLock": "36",
+          "individualUnlock": "39",
+          "readLock": "3D",
+          "lockAll": "7E",
+          "unlockAll": "98",
+          "volatileLocksSetAtReset": true
+        },
+        "suspendBitSR2": 7,
+        "reservedBitSR2": 2,
+        "read03AcHz": 50000000,
+        "fastReadAcHz": 104000000,
+        "maxMs": {
+          "statusWrite": 15,
+          "pageProgram": 3,
+          "sectorErase": 300,
+          "block32Erase": 800,
+          "block64Erase": 1200,
+          "chipErase": 30000
+        },
+        "powerUpWriteDelayMaxMs": 10,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "686016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -156221,21 +157920,100 @@
           "pages": {
             "geometry": [
               2,
-              6
+              6,
+              10,
+              54
             ],
             "voltage": [
               79
             ],
             "id": [
-              22
+              22,
+              46,
+              53
             ],
             "statusRegisters": [
               15,
               16,
               17,
-              29
+              18,
+              19,
+              29,
+              30
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              88,
+              89
+            ],
+            "commands": [
+              23,
+              24,
+              25,
+              26
+            ],
+            "read": [
+              31,
+              32
+            ],
+            "program": [
+              54,
+              55,
+              56
+            ],
+            "erase": [
+              57,
+              58,
+              59,
+              60
+            ],
+            "protection": [
+              20,
+              21
+            ],
+            "suspend": [
+              61,
+              62
+            ],
+            "security": [
+              63,
+              64
+            ],
+            "uniqueId": [
+              52
+            ],
+            "reset": [
+              72
+            ],
+            "sfdp": [
+              74
+            ],
+            "powerDown": [
+              46,
+              47
+            ],
+            "powerUp": [
+              80
+            ],
+            "acTiming": [
+              83,
+              84
+            ],
+            "individualLocks": [
+              22,
+              68,
+              69,
+              70,
+              71
             ]
-          }
+          },
+          "publicationDate": "2023-07-20",
+          "versionPages": [
+            1,
+            90
+          ]
         }
       ],
       "reviewedFields": [
@@ -156247,12 +158025,14 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF p. 10 maps sector 2040 to 3F8000h–3F8FFFh, inconsistent with 4 KiB sectors and the last sector 2047 ending at 7FFFFFh. No special mapping assumed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -156354,13 +158134,168 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q64ALSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 23,
+        "readId": "9F",
+        "jedecId": "686017",
+        "manufacturerDeviceId90": "6816",
+        "deviceIdAB": "16",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              8192
+            ]
+          ],
+          "rowsBy": "SEC",
+          "directionBit": "TB",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true,
+          "mapRequiresWPS": 0,
+          "individualLockWPS": 1,
+          "individualLock": "36",
+          "individualUnlock": "39",
+          "readLock": "3D",
+          "lockAll": "7E",
+          "unlockAll": "98",
+          "volatileLocksSetAtReset": true,
+          "endBlockSectorBytes": 4096,
+          "interiorBlockBytes": 65536
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "read03AcHz": 50000000,
+        "fastReadAcHz": 108000000,
+        "maxMs": {
+          "statusWrite": 15,
+          "pageProgram": 3,
+          "sectorErase": 300,
+          "block32Erase": 800,
+          "block64Erase": 1200,
+          "chipErase": 60000
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "686017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-by25q128bl",
       "model": "BY25Q128BL",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25Q128BL.pdf",
@@ -156374,21 +158309,99 @@
           "pages": {
             "geometry": [
               2,
-              6
+              6,
+              10,
+              57
             ],
             "voltage": [
               82
             ],
             "id": [
-              23
+              23,
+              49,
+              56
             ],
             "statusRegisters": [
               15,
               16,
               17,
-              32
+              18,
+              19,
+              32,
+              33
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              91,
+              92
+            ],
+            "commands": [
+              25,
+              26,
+              27
+            ],
+            "read": [
+              34,
+              35
+            ],
+            "program": [
+              57,
+              58,
+              59
+            ],
+            "erase": [
+              60,
+              61,
+              62,
+              63
+            ],
+            "protection": [
+              20,
+              21
+            ],
+            "suspend": [
+              64,
+              65
+            ],
+            "security": [
+              66,
+              67
+            ],
+            "uniqueId": [
+              55
+            ],
+            "reset": [
+              75
+            ],
+            "sfdp": [
+              77
+            ],
+            "powerDown": [
+              49,
+              50
+            ],
+            "powerUp": [
+              83
+            ],
+            "acTiming": [
+              86,
+              87
+            ],
+            "individualLocks": [
+              22,
+              71,
+              72,
+              73,
+              74
             ]
-          }
+          },
+          "publicationDate": "2023-07-20",
+          "versionPages": [
+            1,
+            93
+          ]
         }
       ],
       "reviewedFields": [
@@ -156400,13 +158413,13 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
         "geometry.pageBytes": 256,
@@ -156507,7 +158520,162 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q128BLSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 24,
+        "readId": "9F",
+        "jedecId": "686018",
+        "manufacturerDeviceId90": "6817",
+        "deviceIdAB": "17",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              16384
+            ]
+          ],
+          "rowsBy": "SEC",
+          "directionBit": "TB",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true,
+          "mapRequiresWPS": 0,
+          "individualLockWPS": 1,
+          "individualLock": "36",
+          "individualUnlock": "39",
+          "readLock": "3D",
+          "lockAll": "7E",
+          "unlockAll": "98",
+          "volatileLocksSetAtReset": true,
+          "endBlockSectorBytes": 4096,
+          "interiorBlockBytes": 65536
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "read03AcHz": 50000000,
+        "fastReadAcHz": 100000000,
+        "maxMs": {
+          "statusWrite": 15,
+          "pageProgram": 3,
+          "sectorErase": 300,
+          "block32Erase": 800,
+          "block64Erase": 1200,
+          "chipErase": 120000
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "686018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -294125,20 +296293,92 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              10,
+              59
             ],
             "voltage": [
               69
             ],
             "id": [
-              18
+              18,
+              49,
+              52
             ],
             "statusRegisters": [
               14,
               15,
-              26
+              16,
+              26,
+              27
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              83,
+              84
+            ],
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              30,
+              31
+            ],
+            "program": [
+              59,
+              60,
+              61
+            ],
+            "erase": [
+              62,
+              63,
+              64,
+              65
+            ],
+            "protection": [
+              17
+            ],
+            "suspend": [
+              66,
+              67,
+              68
+            ],
+            "security": [
+              55,
+              56
+            ],
+            "uniqueId": [
+              50
+            ],
+            "reset": [
+              57
+            ],
+            "sfdp": [
+              58
+            ],
+            "powerDown": [
+              51,
+              52
+            ],
+            "powerUp": [
+              70
+            ],
+            "acTiming": [
+              73,
+              74,
+              75,
+              76
             ]
-          }
+          },
+          "publicationDate": "2023-04-23",
+          "versionPages": [
+            1,
+            86
+          ]
         }
       ],
       "reviewedFields": [
@@ -294150,12 +296390,14 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF p. 17 omits four CMP=1 combinations with BP4=1 and BP2:0=110 or 111. The documented rows match the complement but the missing ones are not assumed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -294234,7 +296476,163 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q80BSSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 20,
+        "readId": "9F",
+        "jedecId": "684014",
+        "manufacturerDeviceId90": "6813",
+        "deviceIdAB": "13",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              1024,
+              1024
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              1024,
+              1024
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "missingCmp1Bp4to0": [
+            "10110",
+            "10111",
+            "11110",
+            "11111"
+          ]
+        },
+        "fastPageProgram": "F2",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "maxMsThrough85C": {
+          "statusWrite": 30,
+          "pageProgram": 2.4,
+          "sectorErase": 300,
+          "block32Erase": 700,
+          "block64Erase": 800,
+          "chipErase": 10000
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 30,
+          "pageProgram": 4,
+          "sectorErase": 400,
+          "block32Erase": 1600,
+          "block64Erase": 3000,
+          "chipErase": 10000
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -294532,20 +296930,93 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              9,
+              58
             ],
             "voltage": [
               68
             ],
             "id": [
-              18
+              18,
+              48,
+              51
             ],
             "statusRegisters": [
               13,
               14,
-              26
+              15,
+              26,
+              27
+            ],
+            "spi": [
+              10
+            ],
+            "ordering": [
+              81,
+              82
+            ],
+            "commands": [
+              20,
+              21,
+              22
+            ],
+            "read": [
+              30,
+              31
+            ],
+            "program": [
+              58,
+              59,
+              60
+            ],
+            "erase": [
+              61,
+              62,
+              63,
+              64
+            ],
+            "protection": [
+              16,
+              17
+            ],
+            "suspend": [
+              65,
+              66,
+              67
+            ],
+            "security": [
+              54,
+              55
+            ],
+            "uniqueId": [
+              49
+            ],
+            "reset": [
+              56
+            ],
+            "sfdp": [
+              57
+            ],
+            "powerDown": [
+              50,
+              51
+            ],
+            "powerUp": [
+              69
+            ],
+            "acTiming": [
+              72,
+              73,
+              74,
+              75
             ]
-          }
+          },
+          "publicationDate": "2024-02-23",
+          "versionPages": [
+            1,
+            84
+          ]
         }
       ],
       "reviewedFields": [
@@ -294557,12 +297028,14 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF p. 17 CMP=1, BP4=0, BP2:0=100 gives 1534 KB in both directions. The two address spans each contain 1536 KiB."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -294664,7 +297137,161 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q16BSSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "readId": "9F",
+        "jedecId": "684015",
+        "manufacturerDeviceId90": "6814",
+        "deviceIdAB": "14",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              2048
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              2048,
+              2048
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "fastPageProgram": "F2",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "maxMsThrough85C": {
+          "statusWrite": 30,
+          "pageProgram": 2.4,
+          "sectorErase": 300,
+          "block32Erase": 1600,
+          "block64Erase": 2000,
+          "chipErase": 20000
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 30,
+          "pageProgram": 4,
+          "sectorErase": 400,
+          "block32Erase": 1600,
+          "block64Erase": 3000,
+          "chipErase": 35000
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -294698,7 +297325,7 @@
     {
       "key": "spi-nor-by25q32bs",
       "model": "BY25Q32BS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25Q32BS.pdf",
@@ -294712,20 +297339,91 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              10,
+              54
             ],
             "voltage": [
               63
             ],
             "id": [
-              19
+              19,
+              41,
+              44
             ],
             "statusRegisters": [
               14,
               15,
-              25
+              16,
+              25,
+              26
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              76,
+              77
+            ],
+            "commands": [
+              21,
+              22
+            ],
+            "read": [
+              27,
+              28
+            ],
+            "program": [
+              54,
+              55,
+              56
+            ],
+            "erase": [
+              57,
+              58,
+              59,
+              60
+            ],
+            "protection": [
+              17,
+              18
+            ],
+            "suspend": [
+              61,
+              62
+            ],
+            "security": [
+              46,
+              47
+            ],
+            "uniqueId": [
+              42
+            ],
+            "reset": [
+              48
+            ],
+            "sfdp": [
+              49
+            ],
+            "powerDown": [
+              43,
+              44
+            ],
+            "powerUp": [
+              64
+            ],
+            "acTiming": [
+              67,
+              68,
+              69,
+              70
             ]
-          }
+          },
+          "publicationDate": "2023-07-20",
+          "versionPages": [
+            1,
+            79
+          ]
         }
       ],
       "reviewedFields": [
@@ -294737,12 +297435,13 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -294842,13 +297541,182 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q32BSSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 22,
+        "readId": "9F",
+        "jedecId": "684016",
+        "manufacturerDeviceId90": "6815",
+        "deviceIdAB": "15",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              4096
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "fastPageProgram": "F2",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "maxMsThrough85C": {
+          "statusWrite": 30,
+          "pageProgram": 2.4,
+          "sectorErase": 300,
+          "block32Erase": 1600,
+          "block64Erase": 2000,
+          "chipErase": 30000
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 30,
+          "pageProgram": 4,
+          "sectorErase": 400,
+          "block32Erase": 1600,
+          "block64Erase": 3000,
+          "chipErase": 35000
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "7C",
+            "40",
+            "00"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "31",
+              "registers": [
+                1
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-by25q32cs",
       "model": "BY25Q32CS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25Q32CS.pdf",
@@ -294862,20 +297730,94 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              10,
+              62
             ],
             "voltage": [
               75
             ],
             "id": [
-              19
+              19,
+              47,
+              50
             ],
             "statusRegisters": [
               14,
               15,
-              27
+              16,
+              27,
+              28
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              89,
+              90
+            ],
+            "commands": [
+              21,
+              22,
+              23
+            ],
+            "read": [
+              30,
+              31
+            ],
+            "program": [
+              62,
+              63,
+              64,
+              65
+            ],
+            "erase": [
+              66,
+              67,
+              68,
+              69
+            ],
+            "protection": [
+              17,
+              18
+            ],
+            "suspend": [
+              70,
+              71,
+              72
+            ],
+            "security": [
+              53,
+              54
+            ],
+            "uniqueId": [
+              48
+            ],
+            "reset": [
+              55
+            ],
+            "sfdp": [
+              56
+            ],
+            "powerDown": [
+              49,
+              50
+            ],
+            "powerUp": [
+              76
+            ],
+            "acTiming": [
+              79,
+              80,
+              81,
+              82
             ]
-          }
+          },
+          "publicationDate": "2023-07-20",
+          "versionPages": [
+            1,
+            92
+          ]
         }
       ],
       "reviewedFields": [
@@ -294887,13 +297829,13 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
         "geometry.pageBytes": 256,
@@ -294994,7 +297936,177 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q32CSSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 22,
+        "readId": "9F",
+        "jedecId": "684016",
+        "manufacturerDeviceId90": "6815",
+        "deviceIdAB": "15",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              4096
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "fastPageProgram": "F2",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "maxMsThrough85C": {
+          "statusWrite": 30,
+          "pageProgram": 2.4,
+          "sectorErase": 300,
+          "block32Erase": 1600,
+          "block64Erase": 2000,
+          "chipErase": 30000
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 30,
+          "pageProgram": 4,
+          "sectorErase": 400,
+          "block32Erase": 1600,
+          "block64Erase": 3000,
+          "chipErase": 35000
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "7C",
+            "40",
+            "00"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            },
+            {
+              "command": "31",
+              "registers": [
+                1
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684016",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -295014,20 +298126,90 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              10,
+              53
             ],
             "voltage": [
               62
             ],
             "id": [
-              19
+              19,
+              40,
+              43
             ],
             "statusRegisters": [
               14,
               15,
-              24
+              16,
+              24,
+              25
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              74,
+              75
+            ],
+            "commands": [
+              21,
+              22
+            ],
+            "read": [
+              26,
+              27
+            ],
+            "program": [
+              53,
+              54,
+              55
+            ],
+            "erase": [
+              56,
+              57,
+              58,
+              59
+            ],
+            "protection": [
+              17,
+              18
+            ],
+            "suspend": [
+              60,
+              61
+            ],
+            "security": [
+              45,
+              46
+            ],
+            "uniqueId": [
+              41
+            ],
+            "reset": [
+              47
+            ],
+            "sfdp": [
+              48
+            ],
+            "powerDown": [
+              42,
+              43
+            ],
+            "powerUp": [
+              63
+            ],
+            "acTiming": [
+              66,
+              67,
+              68
             ]
-          }
+          },
+          "revisionDateAsPrinted": "2.24-1-30",
+          "versionPages": [
+            1,
+            77
+          ]
         }
       ],
       "reviewedFields": [
@@ -295039,11 +298221,14 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 10 maps sector 2040 to 3F8000h–3F8FFFh, inconsistent with 4 KiB sectors and the last sector 2047 ending at 7FFFFFh. No special mapping assumed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -295144,7 +298329,160 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q64ASSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 23,
+        "readId": "9F",
+        "jedecId": "684017",
+        "manufacturerDeviceId90": "6816",
+        "deviceIdAB": "16",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              8192
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "fastPageProgram": "F2",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "maxMsThrough85C": {
+          "statusWrite": 30,
+          "pageProgram": 2.4,
+          "sectorErase": 300,
+          "block32Erase": 1600,
+          "block64Erase": 2000,
+          "chipErase": 60000
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 30,
+          "pageProgram": 4,
+          "sectorErase": 400,
+          "block32Erase": 1600,
+          "block64Erase": 3000,
+          "chipErase": 65000
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -295164,20 +298502,91 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              10,
+              54
             ],
             "voltage": [
               63
             ],
             "id": [
-              19
+              19,
+              41,
+              44
             ],
             "statusRegisters": [
               14,
               15,
-              25
+              16,
+              25,
+              26
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              77,
+              78
+            ],
+            "commands": [
+              21,
+              22
+            ],
+            "read": [
+              27,
+              28
+            ],
+            "program": [
+              54,
+              55,
+              56
+            ],
+            "erase": [
+              57,
+              58,
+              59,
+              60
+            ],
+            "protection": [
+              17,
+              18
+            ],
+            "suspend": [
+              61,
+              62
+            ],
+            "security": [
+              46,
+              47
+            ],
+            "uniqueId": [
+              42
+            ],
+            "reset": [
+              48
+            ],
+            "sfdp": [
+              49
+            ],
+            "powerDown": [
+              43,
+              44
+            ],
+            "powerUp": [
+              64
+            ],
+            "acTiming": [
+              68,
+              69,
+              70,
+              71
             ]
-          }
+          },
+          "publicationDate": "2024-12-19",
+          "versionPages": [
+            1,
+            80
+          ]
         }
       ],
       "reviewedFields": [
@@ -295189,11 +298598,14 @@
         "statusRegisters.layout",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 18 CMP=1, BP4=0, BP2:0=011 lists 15 KB for both 15 MiB address spans. The unit conflicts with the addresses and block counts."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -295294,7 +298706,160 @@
             5
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q128ASSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 24,
+        "readId": "9F",
+        "jedecId": "684018",
+        "manufacturerDeviceId90": "6817",
+        "deviceIdAB": "17",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 256,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "protection": {
+          "cmp0KiBByBP2to0": [
+            [
+              0,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384
+            ],
+            [
+              0,
+              4,
+              8,
+              16,
+              32,
+              32,
+              32,
+              16384
+            ]
+          ],
+          "rowsBy": "BP4",
+          "directionBit": "BP3",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp1ComplementsCmp0": true
+        },
+        "fastPageProgram": "F2",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "maxMsThrough85C": {
+          "statusWrite": 30,
+          "pageProgram": 2.4,
+          "sectorErase": 300,
+          "block32Erase": 1600,
+          "block64Erase": 2000,
+          "chipErase": 120000
+        },
+        "maxMsThrough105C": {
+          "statusWrite": 30,
+          "pageProgram": 4,
+          "sectorErase": 400,
+          "block32Erase": 1600,
+          "block64Erase": 3000,
+          "chipErase": 120000
+        },
+        "eraseSuspendBitSR2": 7,
+        "programSuspendBitSR2": 2,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -313880,22 +317445,131 @@
           "pages": {
             "geometry": [
               2,
-              6
+              6,
+              10,
+              120
             ],
             "voltage": [
               158
             ],
             "id": [
-              31
+              31,
+              99,
+              103
             ],
             "statusRegisters": [
               18,
               19,
               20,
               21,
-              46
+              46,
+              47
+            ],
+            "spi": [
+              11
+            ],
+            "ordering": [
+              169,
+              170
+            ],
+            "commands": [
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            "read": [
+              54,
+              55,
+              56,
+              57,
+              60
+            ],
+            "program": [
+              120,
+              121,
+              122,
+              123,
+              124,
+              125
+            ],
+            "erase": [
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135
+            ],
+            "protection": [
+              22,
+              23
+            ],
+            "suspend": [
+              135,
+              136,
+              137,
+              138,
+              139
+            ],
+            "security": [
+              108,
+              109
+            ],
+            "uniqueId": [
+              100
+            ],
+            "reset": [
+              53
+            ],
+            "sfdp": [
+              111
+            ],
+            "powerDown": [
+              102,
+              103
+            ],
+            "powerUp": [
+              159
+            ],
+            "acTiming": [
+              161,
+              162
+            ],
+            "addressing": [
+              18,
+              20,
+              21,
+              30,
+              48,
+              49,
+              50,
+              51
+            ],
+            "individualLocks": [
+              24,
+              27,
+              148,
+              149,
+              150,
+              153,
+              154
             ]
-          }
+          },
+          "publicationDate": "2023-07-20",
+          "versionPages": [
+            1,
+            172
+          ]
         }
       ],
       "reviewedFields": [
@@ -313909,13 +317583,15 @@
         "statusRegisters.readOnlyBits",
         "programAlgorithms",
         "statusRegisters.oneTimeBits",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "WPS writable behavior differs between the status definition and write-command prose; retain editing restrictions pending another revision",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "alternative status-write commands are retained in the document facts"
+        "PDF pp. 18–20 place erase SUS1 at S15 and program SUS2 at S10. The 75h text on p. 136 reverses these bit positions. The display follows the register table. No suspend logic is selected.",
+        "PDF pp. 20–21 identify ADS as read-only and WPS as OTP. Page 46 lists ADS as writable and omits WPS. No SR3 update is selected. SPI and QPI 9Fh responses are distinct on p. 31."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -314029,7 +317705,181 @@
             2
           ]
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingExample": "BY25Q256FSSIG",
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2,
+          4
+        ],
+        "addressBytes": [
+          3,
+          4
+        ],
+        "significantAddressBits": 25,
+        "readId": "9F",
+        "jedecId": "684919",
+        "manufacturerDeviceId90": "6818",
+        "deviceIdAB": "18",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": [
+            4,
+            5
+          ],
+          "bits": 128
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "sfdpRead": "5A",
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "volatileStatusEnable": "50",
+        "readStatus": [
+          "05",
+          "35",
+          "15"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite01DataBits": [
+          8,
+          16
+        ],
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "suspend": "75",
+        "resume": "7A",
+        "reset": [
+          "66",
+          "99"
+        ],
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "powerUpToSelectMinUs": 300,
+        "security": {
+          "registers": 3,
+          "bytesEach": 512,
+          "program": "42",
+          "maxProgramBytes": 256,
+          "otpLockBitsSR2": [
+            3,
+            4,
+            5
+          ]
+        },
+        "statusWriteSR2": "31",
+        "statusWriteSR3": "11",
+        "qpiJedecId": "684819",
+        "addressing": {
+          "defaultBytes": 3,
+          "powerUpModeBit": "ADP",
+          "currentModeBit": "ADS",
+          "enter4Byte": "B7",
+          "exit4Byte": "E9",
+          "readExtended": "C8",
+          "writeExtended": "C5",
+          "bankAddressBit": 24,
+          "read4Byte": "13",
+          "fastRead4Byte": "0C",
+          "pageProgram4Byte": "12",
+          "quadProgram4Byte": "34",
+          "erase4ByteBytes": {
+            "21": 4096,
+            "5C": 32768,
+            "DC": 65536
+          }
+        },
+        "protection": {
+          "mapRequiresWPS": 0,
+          "directionBit": "BP4",
+          "directionByBit": [
+            "upper",
+            "lower"
+          ],
+          "cmp0KiBByBP3to0": [
+            0,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096,
+            8192,
+            16384,
+            32768,
+            32768,
+            32768,
+            32768,
+            32768,
+            32768
+          ],
+          "cmp1ComplementsCmp0": true,
+          "individualLockWPS": 1,
+          "endBlockSectorBytes": 4096,
+          "interiorBlockBytes": 65536
+        },
+        "read03AcHz": 55000000,
+        "read13AcHz": 55000000,
+        "dtrAcHz": 54000000,
+        "fastReadAcMHzBySupply": {
+          "2.7–2.9V": 80,
+          "3.0–3.6V": 100
+        },
+        "maxMs": {
+          "statusWrite": 30,
+          "pageProgram": 2.4,
+          "sectorErase": 300,
+          "block32Erase": 1600,
+          "block64Erase": 2000,
+          "chipErase": 120000
+        },
+        "host": {
+          "clockHz": 0,
+          "statusDefaultClockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00",
+            "00",
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684919",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
