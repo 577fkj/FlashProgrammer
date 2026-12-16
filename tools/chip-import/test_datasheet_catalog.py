@@ -4537,6 +4537,36 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertFalse(record["verification"]["executorProfileConfigured"])
                 self.assertNotIn("profile", chip)
 
+    def test_bright_bm29f040_full_unlock_address_and_partial_review(self):
+        chip, record = self.chips["BM29F040"], self.reviews["BM29F040"]
+        facts = record["protocolFacts"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="AD0040", mask="FFFFFF")])
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(facts["eraseGeometry"]["sectorBytesAscending"], [65536] * 8)
+        self.assertEqual(facts["commands"]["program"],
+                         [["5555", "AA"], ["2AAA", "55"], ["5555", "A0"], ["PA", "PD"]])
+        self.assertEqual(facts["commands"]["decodedCommandAddressBits"], [0, 14])
+        self.assertFalse(facts["commands"]["reduced555And2aaAddressesSupported"])
+        self.assertFalse(facts["erasePolicy"]["internalPreprogrammingPerformed"])
+        self.assertEqual(facts["erasePolicy"]["sectorSelectionWindowProseUs"], 80)
+        self.assertEqual(facts["erasePolicy"]["sectorStartDelayProseUs"], 100)
+        self.assertEqual(facts["erasePolicy"]["suspendRangeUs"], dict(min=0.1, max=70))
+        self.assertEqual(facts["readTiming"]["cycleMinNs"], [70, 90, 120, 150])
+        self.assertEqual(facts["writeTiming"]["weControlledDataSetupMinNs"], [30, 45, 50, 55])
+        self.assertEqual(facts["writeTiming"]["ceControlledDataSetupMinNs"], [30, 45, 50, 50])
+        self.assertEqual(facts["operationTiming"]["eraseMaxMs"], 30000)
+        self.assertTrue(facts["operationTiming"]["programMaximumNotSpecified"])
+        self.assertFalse(facts["protection"]["detailedProcedureObtained"])
+        self.assertEqual(facts["reliability"]["minimumEraseProgramCycles"], 10000)
+        self.assertEqual(facts["reliability"]["typicalEraseProgramCycles"], 100000)
+        self.assertFalse(record["verification"]["executorProfileConfigured"])
+        self.assertNotIn("profile", chip)
+        self.assertNotIn("timeoutsMs", chip)
+        self.assertEqual(record["documents"][0]["versionPages"], [1, 29])
+        self.assertEqual(len(record["verification"]["sourceConflicts"]), 6)
+        self.assertTrue(any("Programmers Guide" in field for field in record["remainingFields"]))
+
     def test_amic_a29040b_byte_program_and_speed_conditions(self):
         chip, record = self.chips["A29040B"], self.reviews["A29040B"]
         facts = record["protocolFacts"]
