@@ -4505,6 +4505,56 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(facts["parallelIdentification"]["value"]["transport"], "parallel software-ID bus cycles")
             self.assertFalse(record["reviewedFields"])
 
+    def test_sharp_lh28_bottom_boot_and_permanent_lock(self):
+        model = "LH28F008BJT-BTLZ1"
+        chip, record = self.chips[model], self.reviews[model]
+        facts = record["protocolFacts"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=1048576, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="B000ED", mask="FFFFFF")])
+        self.assertEqual((record["status"], record["remainingFields"]), ("reviewed", []))
+        self.assertEqual(facts["eraseGeometry"]["blockBytesAscending"], [8192] * 8 + [65536] * 15)
+        self.assertEqual(sum(facts["eraseGeometry"]["blockBytesAscending"]), 1048576)
+        self.assertEqual(facts["commands"]["setPermanentLock"], [["X", "60"], ["X", "F1"]])
+        self.assertTrue(facts["protection"]["permanentLockCannotClear"])
+        self.assertTrue(facts["protection"]["wpDoesNotProtectParameterOrMainBlocks"])
+        self.assertEqual(facts["protection"]["wpBootProtectedBytes"], 16384)
+        self.assertTrue(facts["erasePolicy"]["fullChipErasesUnlockedBlocksOnly"])
+        self.assertFalse(facts["erasePolicy"]["fullChipSuspendSupported"])
+        self.assertTrue(facts["erasePolicy"]["reissueReadStatusAfterSuspendRequired"])
+        self.assertTrue(facts["programPolicy"]["zeroToZeroReprogramProhibited"])
+        timing = facts["operationTiming"]
+        self.assertEqual(timing["lowVccw"]["chipEraseMaxMs"], 114000)
+        self.assertEqual(timing["lowVccw"]["byteProgramMaxUs"], 200)
+        self.assertTrue(timing["highVccw"]["maximumOperationTimesNotSpecified"])
+        self.assertFalse(facts["electrical"]["highVccwSelected"])
+        self.assertEqual(facts["reset"]["activeOperationResetMaxUs"], 30)
+        self.assertNotIn("profile", chip)
+
+    def test_sharp_lhf_firmware_cycles_and_lock_commands(self):
+        model = "LHF00L04"
+        chip, record = self.chips[model], self.reviews[model]
+        facts = record["protocolFacts"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=1048576, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="B000CF", mask="FFFFFF")])
+        self.assertEqual(facts["eraseGeometry"]["blockBytesAscending"], [65536] * 15 + [8192] * 8)
+        self.assertEqual(sum(facts["eraseGeometry"]["blockBytesAscending"]), 1048576)
+        self.assertEqual(facts["interface"]["multiByteReadSizeBinary"],
+                         {"0000": 1, "1000": 2, "1001": 8, "1010": 32, "1011": 128})
+        self.assertEqual(facts["commands"]["setWholeBlockLock"], [["X", "60"], ["X", "BB"]])
+        self.assertEqual(facts["commands"]["clearWholeBlockLock"], [["X", "60"], ["X", "DB"]])
+        self.assertEqual(facts["commands"]["fullChipEraseInterface"], "A/A only")
+        self.assertTrue(facts["protection"]["resetRestoresWholeDeviceLock"])
+        self.assertEqual(facts["protection"]["bootSectorLockAddressesHex"],
+                         ["F0002", "F2002", "F4002", "F6002", "F8002", "FA002", "FC002", "FE002"])
+        self.assertEqual(facts["abort"]["assertFwh4MinClocks"], 4)
+        self.assertEqual(facts["operationTiming"]["aaFullChipEraseMaxMs"], 200000)
+        self.assertEqual(facts["operationTiming"]["wholeLockSetClearMaxUs"], 8)
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(len(record["remainingFields"]), 3)
+        self.assertEqual({c["field"] for c in record["verification"]["sourceConflicts"]},
+                         {"fwhRegisterAddressA22", "tblBootLockInteraction", "aaResetReleaseToWriteRowAddressUs"})
+        self.assertNotIn("profile", chip)
+
     def test_sst49lf_ab_variant_program_units_and_interfaces(self):
         chip = self.chips["SST49LF004A/B"]
         record = self.reviews["SST49LF004A/B"]
