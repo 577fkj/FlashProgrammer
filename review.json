@@ -386652,8 +386652,57 @@
           "path": "datasheets/amic/A49LF040A-598730.pdf",
           "url": "https://datasheet4u.com/pdf/598730/A49LF040A.pdf",
           "pages": {
-            "geometry": 2,
-            "voltage": 2
+            "geometryAndSupply": [
+              2,
+              6,
+              15,
+              16
+            ],
+            "pinsAndInterface": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13
+            ],
+            "identification": [
+              11,
+              13,
+              14
+            ],
+            "commands": [
+              13,
+              15
+            ],
+            "protection": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "completion": [
+              9,
+              13,
+              14
+            ],
+            "clock": [
+              17
+            ],
+            "reset": [
+              19,
+              21
+            ],
+            "timing": [
+              17,
+              19,
+              21
+            ],
+            "ordering": [
+              30
+            ]
           },
           "pageCount": 32,
           "version": "June, 2007, Version 1.0",
@@ -386664,22 +386713,352 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "orderingVariants"
       ],
       "remainingFields": [
-        "read/program/erase instruction profile",
-        "host clock and timeouts",
-        "ordering-option identification mapping where not explicit",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
+        "Confirm fixed upper address field: PDF p. 10 Table 4 overlaps A31:A23 with the separate A23 ID field; no manufacturer correction obtained."
       ],
       "verifiedValues": {
         "capacityBytes": 524288,
         "voltageMv": {
           "min": 3000,
           "max": 3600
+        },
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "A49LF040ATL-33",
+              "package": "32-pin PLCC",
+              "clockMaximumHz": 33000000,
+              "ambientTemperatureC": {
+                "min": 0,
+                "max": 85
+              }
+            },
+            {
+              "orderCode": "A49LF040ATL-33F",
+              "package": "32-pin Pb-Free PLCC",
+              "clockMaximumHz": 33000000,
+              "ambientTemperatureC": {
+                "min": 0,
+                "max": 85
+              }
+            },
+            {
+              "orderCode": "A49LF040ATY-33",
+              "package": "32-pin sTSOP",
+              "clockMaximumHz": 33000000,
+              "ambientTemperatureC": {
+                "min": 0,
+                "max": 85
+              }
+            },
+            {
+              "orderCode": "A49LF040ATY-33F",
+              "package": "32-pin Pb-Free sTSOP",
+              "clockMaximumHz": 33000000,
+              "ambientTemperatureC": {
+                "min": 0,
+                "max": 85
+              }
+            }
+          ],
+          "pages": [
+            30
+          ]
+        },
+        "manufacturer": "AMIC",
+        "bus": "LPC",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; 64 KiB erase blocks are recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "37009D",
+        "readId.method": "Software product identification and mapped JEDEC ID registers"
+      },
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "37",
+          "device": "9D",
+          "addresses": [
+            0,
+            1
+          ],
+          "pages": [
+            11,
+            13
+          ],
+          "registerAddresses": [
+            "FFBC0000",
+            "FFBC0001"
+          ],
+          "continuationAddress": 3,
+          "continuationHex": "7F",
+          "continuationRegisterAddress": "FFBC0003"
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "transferBytes": {
+          "read": [
+            1
+          ],
+          "write": [
+            1
+          ]
+        },
+        "eraseGeometry": {
+          "blockBytes": 65536,
+          "blockCount": 8,
+          "sectorEraseDocumented": false,
+          "pages": [
+            2,
+            15
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "pages": [
+            2,
+            17
+          ]
+        },
+        "blockProtection": {
+          "registerCount": 8,
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RST#",
+            "INIT#",
+            "power-cycle"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL#",
+          "remainingMemoryPin": "WP#",
+          "activeLevel": "low",
+          "pages": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "interface": {
+          "addressBits": 32,
+          "memoryRegisterSelectBit": 22,
+          "memorySelectValue": 1,
+          "registerSelectValue": 0,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "configurationPin": {
+            "pin": "MODE",
+            "low": "LPC",
+            "high": "A/A Mux"
+          },
+          "alternateExecutorConfigured": false,
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13
+          ],
+          "start": "0000",
+          "cycleType": {
+            "read": "010X",
+            "write": "011X"
+          },
+          "deviceIdAddressBits": [
+            23,
+            21,
+            20,
+            19
+          ],
+          "addressIdsAreInverseOfStrapping": true,
+          "aaMuxRow": "A10-A0",
+          "aaMuxColumn": "A18-A11"
+        },
+        "commands": {
+          "unlock": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ]
+          ],
+          "programSetup": [
+            "5555",
+            "A0"
+          ],
+          "eraseSetup": [
+            "5555",
+            "80"
+          ],
+          "eraseRequiresRepeatedUnlock": true,
+          "blockEraseFinal": [
+            "30",
+            "50"
+          ],
+          "chipEraseFinal": [
+            "5555",
+            "10"
+          ],
+          "chipEraseSupportedModes": [
+            "A/A Mux"
+          ],
+          "identifySetup": [
+            "5555",
+            "90"
+          ],
+          "identificationExit": "F0",
+          "identificationExitSupportsSingleOrUnlockedWrite": true,
+          "pages": [
+            13,
+            15
+          ]
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "toggleBit": 6,
+          "dataPollingDuringProgram": "Complement of programmed bit 7 while busy",
+          "dataPollingDuringErase": 0,
+          "dataPollingAfterErase": 1,
+          "aaMuxReadyBusyPin": "R/B#",
+          "pages": [
+            9,
+            13,
+            14
+          ]
+        },
+        "registers": {
+          "gpiBootAddress": "FFBC0100",
+          "busyRead": "Ignored",
+          "busyWrite": "Ignored",
+          "pages": [
+            10,
+            11
+          ]
+        },
+        "operationTiming": {
+          "documentedMode": "A/A Mux",
+          "byteProgramMaxUs": 300,
+          "blockEraseMaxMs": 8000,
+          "chipEraseMaxMs": 10000,
+          "lpcMaximumSpecified": false,
+          "pages": [
+            17,
+            19,
+            21
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetDuringWriteMaxUs": 10,
+          "pages": [
+            19,
+            21
+          ]
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "37009D",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-grouped tables",
+        "sourceConflicts": [
+          {
+            "field": "constantUpperAddressFieldWidth",
+            "pages": [
+              10,
+              11
+            ],
+            "statements": [
+              "PDF p. 10 Table 4 labels the fixed upper field A31:A23 and separately labels A23 as ID[3].",
+              "The same fixed field contains only eight printed 1 bits; PDF p. 11 Table 6 independently assigns A23 to ID[3]."
+            ],
+            "resolution": "Unresolved printed overlap; no inferred replacement label or executable LPC address decoder is configured."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false,
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 65536,
+            "verifiedValue": 1,
+            "pages": [
+              2,
+              13,
+              15
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.amictechnology.com/datasheets/A49LF040A.pdf",
+          "result": "Candidate manufacturer URL returned HTTP 403; no usable PDF received."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.amictechnology.com/",
+          "result": "Candidate manufacturer URL returned HTTP 200; no usable PDF received."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/598730/A49LF040A.pdf",
+          "version": "June, 2007, Version 1.0",
+          "pageCount": 32,
+          "result": "Retained manufacturer-authored PDF mirror; title, version and page count checked."
+        },
+        {
+          "date": "2026-12-16",
+          "method": "Web search for exact model and manufacturer PDF / ordering identity",
+          "result": "Search tool returned no usable results; no manufacturer clarification obtained."
+        }
+      ]
     },
     {
       "key": "spi-nor-at25df641-a",
@@ -415588,17 +415967,71 @@
           "version": "Intel 290658-004, November 2000",
           "pageCount": 53,
           "pages": {
-            "geometry": [
+            "geometryAndSupply": [
               7,
-              11
+              11,
+              16,
+              33,
+              35
             ],
-            "voltage": [
-              33
+            "pins": [
+              13,
+              14,
+              15,
+              16
             ],
-            "id": [
+            "commands": [
+              19,
+              21,
+              22,
+              23
+            ],
+            "status": [
+              20,
               21
+            ],
+            "protection": [
+              15,
+              17,
+              18,
+              24,
+              25,
+              26
+            ],
+            "peripherals": [
+              24,
+              26,
+              27,
+              28
+            ],
+            "interface": [
+              40,
+              41,
+              42,
+              43,
+              44,
+              47,
+              48
+            ],
+            "clock": [
+              37
+            ],
+            "timing": [
+              38,
+              39,
+              40,
+              44,
+              49,
+              51
+            ],
+            "packages": [
+              7,
+              13
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -415607,12 +416040,20 @@
         "voltageMv.operatingRange",
         "readId.manufacturer",
         "readId.device",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages"
       ],
       "remainingFields": [
-        "Catalog pageBytes retained as application geometry",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Confirm RNG data register reset/default: PDF p. 24 lists N/A while p. 28 lists 40h; neither value is applied.",
+        "Confirm catalog AT82802AB ordering-prefix identity: the retained Intel manual names 82802AB but provides no AT-prefixed ordering-code table."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -415623,8 +416064,316 @@
         },
         "readId.manufacturer": "89",
         "readId.device": "AD",
-        "voltageMv.selectedValid": true
-      }
+        "voltageMv.selectedValid": true,
+        "catalogModelMapping": {
+          "baseModel": "82802AB",
+          "prefix": "AT",
+          "prefixVerified": false,
+          "capacityAndIdMatchBaseModel": true,
+          "pages": [
+            7,
+            21
+          ]
+        },
+        "documentedPackages": {
+          "value": [
+            "32-lead PLCC",
+            "40-lead TSOP"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            7,
+            13
+          ]
+        },
+        "manufacturer": "Intel",
+        "bus": "FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; 64 KiB erase blocks are recorded separately.",
+        "idMatch.value": "8900AD",
+        "readId.method": "Read Identifier Codes command 90h"
+      },
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "89",
+          "device": "AD",
+          "addresses": [
+            0,
+            1
+          ],
+          "pages": [
+            19,
+            21
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "transferBytes": {
+          "read": [
+            1
+          ],
+          "write": [
+            1
+          ]
+        },
+        "eraseGeometry": {
+          "blockBytes": 65536,
+          "blockCount": 8,
+          "sectorEraseDocumented": false,
+          "pages": [
+            7,
+            11,
+            19,
+            22
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "pages": [
+            7,
+            37
+          ]
+        },
+        "blockProtection": {
+          "registerCount": 8,
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RST#",
+            "INIT#",
+            "power-cycle"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL#",
+          "remainingMemoryPin": "WP#",
+          "activeLevel": "low",
+          "pages": [
+            15,
+            17,
+            18,
+            24,
+            25,
+            26
+          ]
+        },
+        "interface": {
+          "addressBits": 28,
+          "memoryRegisterSelectBit": 22,
+          "memorySelectValue": 1,
+          "registerSelectValue": 0,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "configurationPin": {
+            "pin": "IC",
+            "low": "FWH",
+            "high": "A/A Mux"
+          },
+          "alternateExecutorConfigured": false,
+          "pages": [
+            14,
+            15,
+            40,
+            41,
+            42,
+            43,
+            44,
+            47,
+            48
+          ],
+          "startFields": {
+            "read": "1101",
+            "write": "1110"
+          },
+          "sizeField": "0000",
+          "idSelectionBits": 4,
+          "idSelectionMatchesStrappingDirectly": true,
+          "aaMuxRow": "A0-A10",
+          "aaMuxColumn": "A11-A18",
+          "abortDoesNotCancelInternalProgramErase": true
+        },
+        "commands": {
+          "readArray": "FF",
+          "identify": "90",
+          "readStatus": "70",
+          "clearStatus": "50",
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "lowerStatusBitsValidOnlyWhenReady": true,
+          "vppAndProtectionFlagsContinuous": false,
+          "pages": [
+            20,
+            21
+          ]
+        },
+        "operationTiming": {
+          "vpp3V3": {
+            "byteProgramMaxUs": 300,
+            "blockProgramMaxMs": 4000,
+            "blockEraseMaxMs": 6000
+          },
+          "vpp12": {
+            "byteProgramMaxUs": 125,
+            "blockProgramMaxMs": 1500,
+            "blockEraseMaxMs": 4000
+          },
+          "excludesSystemOverhead": true,
+          "pages": [
+            40
+          ]
+        },
+        "programmingSupply": {
+          "vppRangesMv": [
+            {
+              "min": 3000,
+              "max": 3600
+            },
+            {
+              "min": 11400,
+              "max": 12600
+            }
+          ],
+          "highVoltageCumulativeMaximumHours": 80,
+          "configured": false,
+          "pages": [
+            7,
+            16,
+            35
+          ]
+        },
+        "suspendPolicy": {
+          "eraseSuspendAllowsReadAndProgramOtherBlocks": true,
+          "programSuspendAllowsReadOtherLocations": true,
+          "eraseResumeRequiresOutstandingProgramComplete": true,
+          "pages": [
+            23
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetDuringWriteMaxUs": 20,
+          "pages": [
+            17,
+            39,
+            49
+          ]
+        },
+        "peripherals": {
+          "gpiBootAddress": "FFBC0100",
+          "rngHardwareStatusAddress": "FFBC015F",
+          "rngDataStatusAddress": "FFBC0160",
+          "rngDataAddress": "FFBC0161",
+          "rngExecutorConfigured": false,
+          "rngDefaultNotSelected": true,
+          "pages": [
+            24,
+            26,
+            27,
+            28
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "8900AD",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-grouped tables",
+        "sourceConflicts": [
+          {
+            "field": "rngDataRegisterDefault",
+            "pages": [
+              24,
+              28
+            ],
+            "statements": [
+              "PDF p. 24 Table 5 lists RNG Data Register FFBC0161h default as N/A.",
+              "PDF p. 28 section 4.9.3.3 lists the same register default as 40h for a typical component out of reset."
+            ],
+            "resolution": "Unresolved peripheral default; neither value is selected and no RNG executor is configured."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false,
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 65536,
+            "verifiedValue": 1,
+            "pages": [
+              7,
+              19,
+              22
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/82802ab-82802ac-firmware-hub-datasheet.pdf",
+          "result": "Candidate manufacturer URL returned HTTP 404; no usable PDF received."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.intel.com/design/chipsets/datashts/290658.htm",
+          "result": "Candidate manufacturer URL returned HTTP 200; no usable PDF received."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/45368/82802AC.pdf",
+          "version": "Intel 290658-004, November 2000",
+          "pageCount": 53,
+          "result": "Retained manufacturer-authored PDF mirror; title, version and page count checked."
+        },
+        {
+          "date": "2026-12-16",
+          "method": "Web search for exact model and manufacturer PDF / ordering identity",
+          "result": "Search tool returned no usable results; no manufacturer clarification obtained."
+        }
+      ]
     },
     {
       "key": "fwh-82802ac",
@@ -415639,17 +416388,71 @@
           "version": "Intel 290658-004, November 2000",
           "pageCount": 53,
           "pages": {
-            "geometry": [
+            "geometryAndSupply": [
               7,
-              11
+              11,
+              16,
+              33,
+              35
             ],
-            "voltage": [
-              33
+            "pins": [
+              13,
+              14,
+              15,
+              16
             ],
-            "id": [
+            "commands": [
+              19,
+              21,
+              22,
+              23
+            ],
+            "status": [
+              20,
               21
+            ],
+            "protection": [
+              15,
+              17,
+              18,
+              24,
+              25,
+              26
+            ],
+            "peripherals": [
+              24,
+              26,
+              27,
+              28
+            ],
+            "interface": [
+              40,
+              41,
+              42,
+              43,
+              44,
+              47,
+              48
+            ],
+            "clock": [
+              37
+            ],
+            "timing": [
+              38,
+              39,
+              40,
+              44,
+              49,
+              51
+            ],
+            "packages": [
+              7,
+              13
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -415658,12 +416461,19 @@
         "voltageMv.operatingRange",
         "readId.manufacturer",
         "readId.device",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages"
       ],
       "remainingFields": [
-        "Catalog pageBytes retained as application geometry",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Confirm RNG data register reset/default: PDF p. 24 lists N/A while p. 28 lists 40h; neither value is applied."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -415674,8 +416484,314 @@
         },
         "readId.manufacturer": "89",
         "readId.device": "AC",
-        "voltageMv.selectedValid": true
-      }
+        "voltageMv.selectedValid": true,
+        "catalogModelMapping": {
+          "baseModel": "82802AC",
+          "exactModelVerified": true,
+          "pages": [
+            7,
+            21
+          ]
+        },
+        "documentedPackages": {
+          "value": [
+            "32-lead PLCC",
+            "40-lead TSOP"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            7,
+            13
+          ]
+        },
+        "manufacturer": "Intel",
+        "bus": "FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; 64 KiB erase blocks are recorded separately.",
+        "idMatch.value": "8900AC",
+        "readId.method": "Read Identifier Codes command 90h"
+      },
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "89",
+          "device": "AC",
+          "addresses": [
+            0,
+            1
+          ],
+          "pages": [
+            19,
+            21
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "transferBytes": {
+          "read": [
+            1
+          ],
+          "write": [
+            1
+          ]
+        },
+        "eraseGeometry": {
+          "blockBytes": 65536,
+          "blockCount": 16,
+          "sectorEraseDocumented": false,
+          "pages": [
+            7,
+            11,
+            19,
+            22
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "pages": [
+            7,
+            37
+          ]
+        },
+        "blockProtection": {
+          "registerCount": 16,
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RST#",
+            "INIT#",
+            "power-cycle"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL#",
+          "remainingMemoryPin": "WP#",
+          "activeLevel": "low",
+          "pages": [
+            15,
+            17,
+            18,
+            24,
+            25,
+            26
+          ]
+        },
+        "interface": {
+          "addressBits": 28,
+          "memoryRegisterSelectBit": 22,
+          "memorySelectValue": 1,
+          "registerSelectValue": 0,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "configurationPin": {
+            "pin": "IC",
+            "low": "FWH",
+            "high": "A/A Mux"
+          },
+          "alternateExecutorConfigured": false,
+          "pages": [
+            14,
+            15,
+            40,
+            41,
+            42,
+            43,
+            44,
+            47,
+            48
+          ],
+          "startFields": {
+            "read": "1101",
+            "write": "1110"
+          },
+          "sizeField": "0000",
+          "idSelectionBits": 4,
+          "idSelectionMatchesStrappingDirectly": true,
+          "aaMuxRow": "A0-A10",
+          "aaMuxColumn": "A11-A19",
+          "abortDoesNotCancelInternalProgramErase": true
+        },
+        "commands": {
+          "readArray": "FF",
+          "identify": "90",
+          "readStatus": "70",
+          "clearStatus": "50",
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "lowerStatusBitsValidOnlyWhenReady": true,
+          "vppAndProtectionFlagsContinuous": false,
+          "pages": [
+            20,
+            21
+          ]
+        },
+        "operationTiming": {
+          "vpp3V3": {
+            "byteProgramMaxUs": 300,
+            "blockProgramMaxMs": 4000,
+            "blockEraseMaxMs": 6000
+          },
+          "vpp12": {
+            "byteProgramMaxUs": 125,
+            "blockProgramMaxMs": 1500,
+            "blockEraseMaxMs": 4000
+          },
+          "excludesSystemOverhead": true,
+          "pages": [
+            40
+          ]
+        },
+        "programmingSupply": {
+          "vppRangesMv": [
+            {
+              "min": 3000,
+              "max": 3600
+            },
+            {
+              "min": 11400,
+              "max": 12600
+            }
+          ],
+          "highVoltageCumulativeMaximumHours": 80,
+          "configured": false,
+          "pages": [
+            7,
+            16,
+            35
+          ]
+        },
+        "suspendPolicy": {
+          "eraseSuspendAllowsReadAndProgramOtherBlocks": true,
+          "programSuspendAllowsReadOtherLocations": true,
+          "eraseResumeRequiresOutstandingProgramComplete": true,
+          "pages": [
+            23
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetDuringWriteMaxUs": 20,
+          "pages": [
+            17,
+            39,
+            49
+          ]
+        },
+        "peripherals": {
+          "gpiBootAddress": "FFBC0100",
+          "rngHardwareStatusAddress": "FFBC015F",
+          "rngDataStatusAddress": "FFBC0160",
+          "rngDataAddress": "FFBC0161",
+          "rngExecutorConfigured": false,
+          "rngDefaultNotSelected": true,
+          "pages": [
+            24,
+            26,
+            27,
+            28
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "8900AC",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-grouped tables",
+        "sourceConflicts": [
+          {
+            "field": "rngDataRegisterDefault",
+            "pages": [
+              24,
+              28
+            ],
+            "statements": [
+              "PDF p. 24 Table 5 lists RNG Data Register FFBC0161h default as N/A.",
+              "PDF p. 28 section 4.9.3.3 lists the same register default as 40h for a typical component out of reset."
+            ],
+            "resolution": "Unresolved peripheral default; neither value is selected and no RNG executor is configured."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false,
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 65536,
+            "verifiedValue": 1,
+            "pages": [
+              7,
+              19,
+              22
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/82802ab-82802ac-firmware-hub-datasheet.pdf",
+          "result": "Candidate manufacturer URL returned HTTP 404; no usable PDF received."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.intel.com/design/chipsets/datashts/290658.htm",
+          "result": "Candidate manufacturer URL returned HTTP 200; no usable PDF received."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/45368/82802AC.pdf",
+          "version": "Intel 290658-004, November 2000",
+          "pageCount": 53,
+          "result": "Retained manufacturer-authored PDF mirror; title, version and page count checked."
+        },
+        {
+          "date": "2026-12-16",
+          "method": "Web search for exact model and manufacturer PDF / ordering identity",
+          "result": "Search tool returned no usable results; no manufacturer clarification obtained."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx23l12854",
