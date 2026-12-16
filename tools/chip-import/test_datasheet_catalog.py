@@ -2967,7 +2967,34 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(status["registers"][2]["bits"], ["", "", "", "", "", "", "", "DP"])
                 self.assertEqual(record["verifiedValues"]["pageSizeByConfiguration"]["value"],
                                  {"DP=0": 256, "DP=1": 512})
+                self.assertEqual(record["protocolFacts"]["configuration"]["write"], "31")
+                self.assertEqual(record["protocolFacts"]["statusWriteRequiredZeroBits"], [9])
+                self.assertEqual(record["documents"][1]["pages"]["jedec"], 42 if model == "P25D80H" else 46)
                 self.assertEqual(record["status"], "fields-reviewed")
+
+    def test_puya_q80_and_q16_configurable_page_and_status_frames(self):
+        for density, capacity, identifier in (("80", 1048576, "856014"), ("16", 2097152, "856015")):
+            for suffix, supply, read_mhz in (("H", (2300, 3600), 55), ("U", (1650, 3600), 33),
+                                              ("L", (1650, 2000), 33)):
+                model = f"P25Q{density}{suffix}"
+                with self.subTest(model=model):
+                    chip, record = self.chips[model], self.reviews[model]
+                    self.assertEqual(record["status"], "reviewed")
+                    self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                    self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
+                    self.assertEqual(record["verifiedValues"]["voltageMv"], dict(min=supply[0], max=supply[1]))
+                    status = chip["statusRegisters"]
+                    self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
+                    self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "15"])
+                    self.assertEqual([r["editableMask"] for r in status["registers"]], ["7C", "40", "00"])
+                    self.assertEqual(status["registers"][2]["bits"], [""] * 7 + ["DP"])
+                    facts = record["protocolFacts"]
+                    self.assertEqual(facts["configuration"]["write"], "31")
+                    self.assertEqual(facts["programWrapAndEraseBytesByDP"], {"0": 256, "1": 512})
+                    self.assertEqual(facts["oneByteWriteClears"], ["CMP", "QE", "SRP1"])
+                    self.assertEqual(facts["read03Hz"], read_mhz * 1000000)
+                    self.assertEqual(facts["maxTimeMs"]["chipErase"], 20)
+                    self.assertEqual(facts["protection"]["bytesByBp2To0WhenBp4One"][6], capacity)
 
     def test_puya_h_u_l_and_p25d_low_density_manual_identity(self):
         shared = ("856010", "856011", "856012", "856013")
