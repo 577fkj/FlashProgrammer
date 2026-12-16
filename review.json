@@ -314540,6 +314540,22 @@
             "Exact base-model summary covers capacities but omits programming geometry, signatures, and fuse tables."
           ]
         }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mantech.co.za/Datasheets/Products/ATMEGA164PA_AT.pdf",
+          "result": "Retrieved 23-page Atmel 2593AS-AVR-06/05 summary covering ATmega164/V, ATmega324/V and ATmega644/V. It has no complete programming chapter, signature table or Flash/EEPROM page geometry.",
+          "version": "2593AS-AVR-06/05",
+          "pageCount": 23
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://extranet.mandieselturbo.com/electronics/datasheets/MicroChip/ATmega/doc2593.pdf",
+          "result": "Retrieved 376-page Atmel 2593O-AVR-02/12 full publication. Its named devices are ATmega644 and ATmega644V; it does not establish ATmega164 or ATmega324 programming parameters.",
+          "version": "2593O-AVR-02/12",
+          "pageCount": 376
+        }
       ]
     },
     {
@@ -316314,6 +316330,22 @@
           "observations": [
             "Exact base-model summary covers capacities but omits programming geometry, signatures, and fuse tables."
           ]
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mantech.co.za/Datasheets/Products/ATMEGA164PA_AT.pdf",
+          "result": "Retrieved 23-page Atmel 2593AS-AVR-06/05 summary covering ATmega164/V, ATmega324/V and ATmega644/V. It has no complete programming chapter, signature table or Flash/EEPROM page geometry.",
+          "version": "2593AS-AVR-06/05",
+          "pageCount": 23
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://extranet.mandieselturbo.com/electronics/datasheets/MicroChip/ATmega/doc2593.pdf",
+          "result": "Retrieved 376-page Atmel 2593O-AVR-02/12 full publication. Its named devices are ATmega644 and ATmega644V; it does not establish ATmega164 or ATmega324 programming parameters.",
+          "version": "2593O-AVR-02/12",
+          "pageCount": 376
         }
       ]
     },
@@ -380442,7 +380474,7 @@
     {
       "key": "microwire-br93lc46",
       "model": "BR93LC46",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "bitsavers_rohm1992RoICsDataBook_29247450",
@@ -380459,6 +380491,39 @@
             413,
             414
           ]
+        },
+        {
+          "path": "datasheets/rohm/BR93LC46-four-package-undated.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-27/DSA-523213.pdf?h=8aea315bed3c4b292d1a10f007818d92%3A17b83854a31ce466d1aa1ff105bd7033e22df764ebc789400a097121%3A8ee41f7e6645d884dbb4d4eb4a6f9477",
+          "publisher": "ROHM",
+          "model": "BR93LC46",
+          "version": "ROHM four-package edition; revision and publication date not printed",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 13,
+          "manufacturerPageCount": 12,
+          "pages": {
+            "identityAndOrganization": [
+              1
+            ],
+            "supply": [
+              2
+            ],
+            "commandsAndHighVoltageTiming": [
+              4
+            ],
+            "lowVoltageTiming": [
+              5
+            ],
+            "readAndWriteTransactions": [
+              7,
+              8
+            ],
+            "bulkWrite": [
+              8
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -380472,11 +380537,14 @@
         "addressBitsByOrganization",
         "geometry.pageBytes",
         "acLimitsByDocument",
-        "protocolFacts"
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "readFraming",
+        "bulkWriteWords",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "PDF pp. 412-413: printed 250 MHz and 200 MHz limits conflict with minimum high and low times of 1 us and 2 us respectively. Low-voltage clock units unresolved."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "MICROWIRE",
@@ -380545,33 +380613,60 @@
         },
         "acLimitsByDocument": [
           {
-            "document": "datasheets/eeprom-fram/bitsavers_rohm1992RoICsDataBook_29247450.pdf",
+            "document": "datasheets/rohm/BR93LC46-four-package-undated.pdf",
             "pages": [
-              412,
-              413
+              4,
+              5
             ],
             "limits": [
               {
-                "condition": "VCC = 5 V +/- 10%",
+                "condition": "VCC = 5 V +/-10%, -40 to +85 C",
                 "maxClockHz": 1000000,
+                "minHighNs": 450,
+                "minLowNs": 450,
                 "maxWordWriteMs": 10
               },
               {
-                "condition": "VCC = 3 V +/- 10%",
-                "printedClock": "250 MHz",
+                "condition": "VCC = 3 V +/-10%, -40 to +85 C",
+                "maxClockHz": 250000,
                 "minHighUs": 1,
                 "minLowUs": 1,
                 "maxWordWriteMs": 25
               },
               {
-                "condition": "VCC = 2.0 V, read only",
-                "printedClock": "200 MHz",
+                "condition": "VCC = 2.0 V, read only, -40 to +85 C",
+                "maxClockHz": 200000,
                 "minHighUs": 2,
                 "minLowUs": 2
               }
             ]
           }
-        ]
+        ],
+        "manufacturer": "ROHM",
+        "idMatch": [],
+        "bulkWriteWords": {
+          "value": 64,
+          "document": "datasheets/rohm/BR93LC46-four-package-undated.pdf",
+          "pages": [
+            8
+          ]
+        },
+        "readFraming": {
+          "document": "datasheets/rohm/BR93LC46-four-package-undated.pdf",
+          "pages": [
+            4,
+            7,
+            8
+          ],
+          "value": {
+            "startBit": 1,
+            "opcodeBits": "10",
+            "addressBits": 6,
+            "addressPrefixBits": "",
+            "dataBits": 16,
+            "dummyReadBits": 1
+          }
+        }
       },
       "protocolFacts": {
         "readDummyBits": 1,
@@ -380579,7 +380674,7 @@
         "writeUnitCondition": "fixed x16 organization",
         "readOpcodeBits": "10",
         "eraseInstructions": "ERASE/ERAL listed as optional modes; manufacturer consultation required",
-        "writeCompletion": "CS falling edge starts programming; after minimum CS-low interval, CS high exposes DO=0 busy, DO=1 ready",
+        "writeCompletion": "CS falling after the complete WRITE frame starts programming. After tCS, CS high exposes DO=0 busy and DO=1 ready.",
         "csActiveLevel": 1,
         "organizationBits": 16,
         "significantAddressBits": 6,
@@ -380591,7 +380686,34 @@
         "writeEnablePrefixBits": "10011",
         "writeDisablePrefixBits": "10000",
         "writeEnableRequired": true,
-        "powerUpWritesDisabled": true
+        "powerUpWritesDisabled": true,
+        "manufacturer": "ROHM",
+        "wordCount": 64,
+        "readAutoIncrement": true,
+        "dataBits": 16,
+        "automaticEraseBeforeWrite": true,
+        "bulkWriteWords": 64,
+        "bulkWritePrefixBits": "10001",
+        "writeEnablePersistsUntil": [
+          "write-disable command",
+          "power off"
+        ],
+        "supportedDefaultCommands": [
+          "READ",
+          "WEN",
+          "WRITE",
+          "WRAL",
+          "WDS"
+        ],
+        "optionalEraseCommands": [
+          "ERASE",
+          "ERAL"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
@@ -380668,7 +380790,7 @@
     {
       "key": "microwire-br93lc56",
       "model": "BR93LC56",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "bitsavers_rohm1992RoICsDataBook_29247450",
@@ -380685,6 +380807,39 @@
             436,
             437
           ]
+        },
+        {
+          "path": "datasheets/rohm/BR93LC56-four-package-undated.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-308/12883.pdf?h=57ba8661ef8e107f71fb1817c0efd1f7%3Aa5af2c7c62ecb64f7a3dfbcb290a75de9870dbaea78bcdf4064d62%3Af82f0389bb3639e5a4c7776410f3275b",
+          "publisher": "ROHM",
+          "model": "BR93LC56",
+          "version": "ROHM four-package edition; revision and publication date not printed",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 13,
+          "manufacturerPageCount": 12,
+          "pages": {
+            "identityAndOrganization": [
+              1
+            ],
+            "supply": [
+              2
+            ],
+            "commandsAndHighVoltageTiming": [
+              4
+            ],
+            "lowVoltageTiming": [
+              5
+            ],
+            "readAndWriteTransactions": [
+              7,
+              8
+            ],
+            "bulkWrite": [
+              8
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -380698,11 +380853,14 @@
         "addressBitsByOrganization",
         "geometry.pageBytes",
         "acLimitsByDocument",
-        "protocolFacts"
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "readFraming",
+        "bulkWriteWords",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "PDF pp. 435-436: printed 250 MHz and 200 MHz limits conflict with minimum high and low times of 1 us and 2 us respectively. Low-voltage clock units unresolved."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "MICROWIRE",
@@ -380771,33 +380929,60 @@
         },
         "acLimitsByDocument": [
           {
-            "document": "datasheets/eeprom-fram/bitsavers_rohm1992RoICsDataBook_29247450.pdf",
+            "document": "datasheets/rohm/BR93LC56-four-package-undated.pdf",
             "pages": [
-              435,
-              436
+              4,
+              5
             ],
             "limits": [
               {
-                "condition": "VCC = 5 V +/- 10%",
+                "condition": "VCC = 5 V +/-10%, -40 to +85 C",
                 "maxClockHz": 1000000,
+                "minHighNs": 450,
+                "minLowNs": 450,
                 "maxWordWriteMs": 10
               },
               {
-                "condition": "VCC = 3 V +/- 10%",
-                "printedClock": "250 MHz",
+                "condition": "VCC = 3 V +/-10%, -40 to +85 C",
+                "maxClockHz": 250000,
                 "minHighUs": 1,
                 "minLowUs": 1,
                 "maxWordWriteMs": 25
               },
               {
-                "condition": "VCC = 2.0 V, read only",
-                "printedClock": "200 MHz",
+                "condition": "VCC = 2.0 V, read only, -40 to +85 C",
+                "maxClockHz": 200000,
                 "minHighUs": 2,
                 "minLowUs": 2
               }
             ]
           }
-        ]
+        ],
+        "manufacturer": "ROHM",
+        "idMatch": [],
+        "bulkWriteWords": {
+          "value": 128,
+          "document": "datasheets/rohm/BR93LC56-four-package-undated.pdf",
+          "pages": [
+            8
+          ]
+        },
+        "readFraming": {
+          "document": "datasheets/rohm/BR93LC56-four-package-undated.pdf",
+          "pages": [
+            4,
+            7,
+            8
+          ],
+          "value": {
+            "startBit": 1,
+            "opcodeBits": "10",
+            "addressBits": 8,
+            "addressPrefixBits": "0",
+            "dataBits": 16,
+            "dummyReadBits": 1
+          }
+        }
       },
       "protocolFacts": {
         "readDummyBits": 1,
@@ -380806,7 +380991,7 @@
         "mostSignificantAddressBit": "one fixed-zero address bit precedes A6-A0; transmit all eight address bits",
         "readOpcodeBits": "10",
         "eraseInstructions": "ERASE/ERAL listed as optional modes; manufacturer consultation required",
-        "writeCompletion": "CS falling edge starts programming; after minimum CS-low interval, CS high exposes DO=0 busy, DO=1 ready",
+        "writeCompletion": "CS falling after the complete WRITE frame starts programming. After tCS, CS high exposes DO=0 busy and DO=1 ready.",
         "csActiveLevel": 1,
         "organizationBits": 16,
         "significantAddressBits": 7,
@@ -380818,7 +381003,34 @@
         "writeEnablePrefixBits": "10011",
         "writeDisablePrefixBits": "10000",
         "writeEnableRequired": true,
-        "powerUpWritesDisabled": true
+        "powerUpWritesDisabled": true,
+        "manufacturer": "ROHM",
+        "wordCount": 128,
+        "readAutoIncrement": true,
+        "dataBits": 16,
+        "automaticEraseBeforeWrite": true,
+        "bulkWriteWords": 128,
+        "bulkWritePrefixBits": "10001",
+        "writeEnablePersistsUntil": [
+          "write-disable command",
+          "power off"
+        ],
+        "supportedDefaultCommands": [
+          "READ",
+          "WEN",
+          "WRITE",
+          "WRAL",
+          "WDS"
+        ],
+        "optionalEraseCommands": [
+          "ERASE",
+          "ERAL"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
@@ -380895,7 +381107,7 @@
     {
       "key": "microwire-br93lc66",
       "model": "BR93LC66",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "bitsavers_rohm1992RoICsDataBook_29247450",
@@ -380912,6 +381124,40 @@
             447,
             448
           ]
+        },
+        {
+          "path": "datasheets/rohm/BR93LC66-six-package-undated.pdf",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheet-011/DSA00196616.pdf",
+          "publisher": "ROHM",
+          "model": "BR93LC66",
+          "version": "ROHM six-package edition; revision and publication date not printed",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 12,
+          "manufacturerPageCount": 12,
+          "pages": {
+            "identityAndOrganization": [
+              1
+            ],
+            "supply": [
+              2
+            ],
+            "commandsAndHighVoltageTiming": [
+              5
+            ],
+            "lowVoltageTiming": [
+              6
+            ],
+            "readAndWriteTransactions": [
+              7,
+              8,
+              9
+            ],
+            "bulkWrite": [
+              9
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -380925,11 +381171,14 @@
         "addressBitsByOrganization",
         "geometry.pageBytes",
         "acLimitsByDocument",
-        "protocolFacts"
+        "protocolFacts",
+        "manufacturer",
+        "idMatch",
+        "readFraming",
+        "bulkWriteWords",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "PDF pp. 446-447: printed 250 MHz and 200 MHz limits conflict with minimum high and low times of 1 us and 2 us respectively. Low-voltage clock units unresolved."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "bus": {
           "value": "MICROWIRE",
@@ -380998,33 +381247,61 @@
         },
         "acLimitsByDocument": [
           {
-            "document": "datasheets/eeprom-fram/bitsavers_rohm1992RoICsDataBook_29247450.pdf",
+            "document": "datasheets/rohm/BR93LC66-six-package-undated.pdf",
             "pages": [
-              446,
-              447
+              5,
+              6
             ],
             "limits": [
               {
-                "condition": "VCC = 5 V +/- 10%",
+                "condition": "VCC = 5 V +/-10%, -40 to +85 C",
                 "maxClockHz": 1000000,
+                "minHighNs": 450,
+                "minLowNs": 450,
                 "maxWordWriteMs": 10
               },
               {
-                "condition": "VCC = 3 V +/- 10%",
-                "printedClock": "250 MHz",
+                "condition": "VCC = 3 V +/-10%, -40 to +85 C",
+                "maxClockHz": 250000,
                 "minHighUs": 1,
                 "minLowUs": 1,
                 "maxWordWriteMs": 25
               },
               {
-                "condition": "VCC = 2.0 V, read only",
-                "printedClock": "200 MHz",
+                "condition": "VCC = 2.0 V, read only, -40 to +85 C",
+                "maxClockHz": 200000,
                 "minHighUs": 2,
                 "minLowUs": 2
               }
             ]
           }
-        ]
+        ],
+        "manufacturer": "ROHM",
+        "idMatch": [],
+        "bulkWriteWords": {
+          "value": 256,
+          "document": "datasheets/rohm/BR93LC66-six-package-undated.pdf",
+          "pages": [
+            9
+          ]
+        },
+        "readFraming": {
+          "document": "datasheets/rohm/BR93LC66-six-package-undated.pdf",
+          "pages": [
+            5,
+            7,
+            8,
+            9
+          ],
+          "value": {
+            "startBit": 1,
+            "opcodeBits": "10",
+            "addressBits": 8,
+            "addressPrefixBits": "",
+            "dataBits": 16,
+            "dummyReadBits": 1
+          }
+        }
       },
       "protocolFacts": {
         "readDummyBits": 1,
@@ -381032,7 +381309,7 @@
         "writeUnitCondition": "fixed x16 organization",
         "readOpcodeBits": "10",
         "eraseInstructions": "ERASE/ERAL listed as optional modes; manufacturer consultation required",
-        "writeCompletion": "CS falling edge starts programming; after minimum CS-low interval, CS high exposes DO=0 busy, DO=1 ready",
+        "writeCompletion": "CS falling after the complete WRITE frame starts programming. After tCS, CS high exposes DO=0 busy and DO=1 ready.",
         "csActiveLevel": 1,
         "organizationBits": 16,
         "significantAddressBits": 8,
@@ -381044,7 +381321,34 @@
         "writeEnablePrefixBits": "10011",
         "writeDisablePrefixBits": "10000",
         "writeEnableRequired": true,
-        "powerUpWritesDisabled": true
+        "powerUpWritesDisabled": true,
+        "manufacturer": "ROHM",
+        "wordCount": 256,
+        "readAutoIncrement": true,
+        "dataBits": 16,
+        "automaticEraseBeforeWrite": true,
+        "bulkWriteWords": 256,
+        "bulkWritePrefixBits": "10001",
+        "writeEnablePersistsUntil": [
+          "write-disable command",
+          "power off"
+        ],
+        "supportedDefaultCommands": [
+          "READ",
+          "WEN",
+          "WRITE",
+          "WRAL",
+          "WDS"
+        ],
+        "optionalEraseCommands": [
+          "ERASE",
+          "ERAL"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 5000,
+        "idMatch": []
       }
     },
     {
