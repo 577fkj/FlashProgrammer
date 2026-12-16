@@ -154520,6 +154520,12 @@
       },
       "referenceModels": [
         "BY25D05AS"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact BY25D05 row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -154570,6 +154576,12 @@
       },
       "referenceModels": [
         "BY25D10AS"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact BY25D10 row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -154620,6 +154632,12 @@
       },
       "referenceModels": [
         "BY25D20AS"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact BY25D20 row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -154634,20 +154652,72 @@
           "pageCount": 43,
           "pages": {
             "geometry": [
-              1
+              1,
+              7,
+              25
             ],
             "voltage": [
-              1
+              30
             ],
-            "identification": [
-              12,
-              21
+            "spi": [
+              8
             ],
-            "status": [
-              10,
+            "ordering": [
+              41,
+              42
+            ],
+            "commands": [
+              13,
               14
+            ],
+            "read": [
+              17,
+              18,
+              19
+            ],
+            "statusRegisters": [
+              10,
+              15,
+              16
+            ],
+            "protection": [
+              11
+            ],
+            "uniqueId": [
+              22
+            ],
+            "powerDown": [
+              23,
+              24
+            ],
+            "program": [
+              25
+            ],
+            "erase": [
+              26,
+              27,
+              28,
+              29
+            ],
+            "powerUp": [
+              31
+            ],
+            "acTiming": [
+              33,
+              34
+            ],
+            "id": [
+              12,
+              20,
+              21,
+              24
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            43
+          ],
+          "publicationDate": "2017-08-05"
         }
       ],
       "reviewedFields": [
@@ -154657,11 +154727,14 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "statusRegisters.writeEnableCommand"
+        "statusRegisters.writeEnableCommand",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "PDF p. 14 still lists F2h, but the revision history on p. 43 removes it in Rev. 1.7 and pp. 25–26 provide only 02h before sector erase. The p. 42 ordering list covers AS only. No F2h or other revision is selected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -154701,7 +154774,123 @@
             }
           ]
         },
-        "statusRegisters.writeEnableCommand": "06"
+        "statusRegisters.writeEnableCommand": "06",
+        "manufacturer": "BoyaMicro",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D40ASSIG",
+          "BY25D40ASTIG",
+          "BY25D40ASOIG",
+          "BY25D40ASMIG"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "readId": "9F",
+        "jedecId": "684013",
+        "manufacturerDeviceId90": "6812",
+        "deviceIdAB": "12",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 600,
+        "maxBlock64EraseMs": 1000,
+        "maxChipEraseMs": 7500,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "protection": {
+          "retention": "nonvolatile",
+          "protectedLowerKiBByBP": [
+            0,
+            504,
+            496,
+            480,
+            448,
+            384,
+            256,
+            512
+          ],
+          "srpWpLowInhibitsWrite": true,
+          "reservedReadZeroMask": "60"
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "unspecified",
+          "statusEditableMasks": [
+            "0C"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "684013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -154752,6 +154941,12 @@
       },
       "referenceModels": [
         "BY25D16AS"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact BY25D16 row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -154823,6 +155018,12 @@
       "referenceModels": [
         "BY25Q32BS",
         "BY25Q32CS"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact BY25Q32 row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -154873,6 +155074,12 @@
       },
       "referenceModels": [
         "BY25Q64AS"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact BY25Q64 row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -154923,6 +155130,12 @@
       },
       "referenceModels": [
         "BY25Q128AS"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact BY25Q128 row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -154932,7 +155145,25 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Original manual for the exact BY25D20AW designation and revision. Legacy ID 681012 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The SPI NOR selector has no BY25D20AW row. Related names only: BY25D20AS, BY25D20EW, BY25D20FV, BY25D20HW."
+        },
+        {
+          "url": "https://www.boyamicro.com/?en/products/2",
+          "result": "The English selector also has no exact match. Family and suffix alternatives are not transferable."
+        },
+        {
+          "url": "https://www.boyamicro.com/storage/upload/pdf/BY25D20AW.pdf",
+          "result": "HTML response, not a datasheet."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=BY25D20AW",
+          "result": "No matching datasheet."
+        }
       ]
     },
     {
@@ -155493,7 +155724,25 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Original manual for the exact BY25Q40AL designation and revision. Legacy ID 686013 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The SPI NOR selector has no BY25Q40AL row. Related names only: BY25Q40BS, BY25Q40BU, BY25Q40GL, BY25Q40GW."
+        },
+        {
+          "url": "https://www.boyamicro.com/?en/products/2",
+          "result": "The English selector also has no exact match. Family and suffix alternatives are not transferable."
+        },
+        {
+          "url": "https://www.boyamicro.com/storage/upload/pdf/BY25Q40AL.pdf",
+          "result": "HTML response, not a datasheet."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=BY25Q40AL",
+          "result": "No matching datasheet."
+        }
       ]
     },
     {
@@ -156268,7 +156517,25 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Original manual for the exact BY25Q128AL designation and revision. Legacy ID E06018 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The SPI NOR selector has no BY25Q128AL row. Related names only: BY25Q128AS, BY25Q128ES, BY25Q128FS."
+        },
+        {
+          "url": "https://www.boyamicro.com/?en/products/2",
+          "result": "The English selector also has no exact match. Family and suffix alternatives are not transferable."
+        },
+        {
+          "url": "https://www.boyamicro.com/storage/upload/pdf/BY25Q128AL.pdf",
+          "result": "HTML response, not a datasheet."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=BY25Q128AL",
+          "result": "No matching datasheet."
+        }
       ]
     },
     {
@@ -283263,6 +283530,12 @@
       },
       "referenceModels": [
         "BY25Q32AL"
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The selector has no exact 25Q32AL row. The named PDF references remain member-specific."
+        }
       ]
     },
     {
@@ -292166,19 +292439,72 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              8,
+              26
             ],
             "voltage": [
               31
             ],
             "id": [
-              13
+              13,
+              21,
+              22,
+              25
             ],
             "statusRegisters": [
               11,
+              16,
               17
+            ],
+            "spi": [
+              9
+            ],
+            "ordering": [
+              40,
+              41
+            ],
+            "commands": [
+              14,
+              15
+            ],
+            "read": [
+              18,
+              19,
+              20
+            ],
+            "protection": [
+              12
+            ],
+            "uniqueId": [
+              23
+            ],
+            "powerDown": [
+              24,
+              25
+            ],
+            "program": [
+              26
+            ],
+            "erase": [
+              27,
+              28,
+              29,
+              30
+            ],
+            "powerUp": [
+              32
+            ],
+            "acTiming": [
+              34,
+              35
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            42
+          ],
+          "publicationDate": "2023-07-21"
         }
       ],
       "reviewedFields": [
@@ -292189,11 +292515,14 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 12 lists sectors 0–29, 0–27 and 0–23 for BP=001/010/011. Page 8 ends at sector 15. Only the address and density columns agree (56/48/32 KiB). Do not select a protection range from the sector labels."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
@@ -292241,13 +292570,118 @@
             "physicalPageBoundaryBytes": 256
           }
         ],
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D05ASTIG",
+          "BY25D05ASOIG",
+          "BY25D05ASMIG"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 16,
+        "readId": "9F",
+        "jedecId": "684010",
+        "manufacturerDeviceId90": "6805",
+        "deviceIdAB": "05",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 600,
+        "maxBlock64EraseMs": 1000,
+        "maxChipEraseMs": 1000,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "protection": {
+          "retention": "nonvolatile",
+          "protectedLowerKiBByBP": [
+            0,
+            56,
+            48,
+            32,
+            64,
+            64,
+            64,
+            64
+          ],
+          "srpWpLowInhibitsWrite": true,
+          "reservedReadZeroMask": "60"
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684010",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-by25d10as",
       "model": "BY25D10AS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25D10AS.pdf",
@@ -292261,19 +292695,72 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              8,
+              26
             ],
             "voltage": [
               31
             ],
             "id": [
-              13
+              13,
+              21,
+              22,
+              25
             ],
             "statusRegisters": [
               11,
+              16,
               17
+            ],
+            "spi": [
+              9
+            ],
+            "ordering": [
+              41,
+              42
+            ],
+            "commands": [
+              14,
+              15
+            ],
+            "read": [
+              18,
+              19,
+              20
+            ],
+            "protection": [
+              12
+            ],
+            "uniqueId": [
+              23
+            ],
+            "powerDown": [
+              24,
+              25
+            ],
+            "program": [
+              26
+            ],
+            "erase": [
+              27,
+              28,
+              29,
+              30
+            ],
+            "powerUp": [
+              32
+            ],
+            "acTiming": [
+              34,
+              35
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            43
+          ],
+          "publicationDate": "2023-07-21"
         }
       ],
       "reviewedFields": [
@@ -292284,12 +292771,13 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
         "geometry.pageBytes": 256,
@@ -292336,13 +292824,128 @@
             "physicalPageBoundaryBytes": 256
           }
         ],
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D10ASTIG",
+          "BY25D10ASLIG"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 17,
+        "readId": "9F",
+        "jedecId": "684011",
+        "manufacturerDeviceId90": "6810",
+        "deviceIdAB": "10",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 600,
+        "maxBlock64EraseMs": 1000,
+        "maxChipEraseMs": 2000,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "protection": {
+          "retention": "nonvolatile",
+          "protectedLowerKiBByBP": [
+            0,
+            120,
+            112,
+            96,
+            64,
+            128,
+            128,
+            128
+          ],
+          "srpWpLowInhibitsWrite": true,
+          "reservedReadZeroMask": "60"
+        },
+        "orderingScope": "Only the AS codes from p. 42. BSOIG and BSMIG are distinct BS codes.",
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "1C"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684011",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
       "key": "spi-nor-by25d20as",
       "model": "BY25D20AS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25D20AS.pdf",
@@ -292356,19 +292959,72 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              8,
+              26
             ],
             "voltage": [
               31
             ],
             "id": [
-              13
+              13,
+              21,
+              22,
+              25
             ],
             "statusRegisters": [
               11,
+              16,
               17
+            ],
+            "spi": [
+              9
+            ],
+            "ordering": [
+              40,
+              41
+            ],
+            "commands": [
+              14,
+              15
+            ],
+            "read": [
+              18,
+              19,
+              20
+            ],
+            "protection": [
+              12
+            ],
+            "uniqueId": [
+              23
+            ],
+            "powerDown": [
+              24,
+              25
+            ],
+            "program": [
+              26
+            ],
+            "erase": [
+              27,
+              28,
+              29,
+              30
+            ],
+            "powerUp": [
+              32
+            ],
+            "acTiming": [
+              34,
+              35
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            42
+          ],
+          "publicationDate": "2023-07-21"
         }
       ],
       "reviewedFields": [
@@ -292379,12 +293035,13 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -292431,7 +293088,122 @@
             "physicalPageBoundaryBytes": 256
           }
         ],
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D20ASTIG",
+          "BY25D20ASOIG",
+          "BY25D20ASMIG"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 18,
+        "readId": "9F",
+        "jedecId": "684012",
+        "manufacturerDeviceId90": "6811",
+        "deviceIdAB": "11",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 600,
+        "maxBlock64EraseMs": 1000,
+        "maxChipEraseMs": 5000,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "protection": {
+          "retention": "nonvolatile",
+          "protectedLowerKiBByBP": [
+            0,
+            248,
+            240,
+            224,
+            192,
+            128,
+            256,
+            256
+          ],
+          "srpWpLowInhibitsWrite": true,
+          "reservedReadZeroMask": "60"
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "1C"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -292441,7 +293213,25 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Original manual for the exact BY25Q20AS designation and revision. Legacy ID E04012 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The SPI NOR selector has no BY25Q20AS row. Related names only: BY25Q20AW, BY25Q20BL."
+        },
+        {
+          "url": "https://www.boyamicro.com/?en/products/2",
+          "result": "The English selector also has no exact match. Family and suffix alternatives are not transferable."
+        },
+        {
+          "url": "https://www.boyamicro.com/storage/upload/pdf/BY25Q20AS.pdf",
+          "result": "HTML response, not a datasheet."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=BY25Q20AS",
+          "result": "No matching datasheet."
+        }
       ]
     },
     {
@@ -292451,13 +293241,31 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Original manual for the exact BY25Q40AS designation and revision. Legacy ID E04013 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The SPI NOR selector has no BY25Q40AS row. Related names only: BY25Q40BS, BY25Q40BU, BY25Q40GL, BY25Q40GW."
+        },
+        {
+          "url": "https://www.boyamicro.com/?en/products/2",
+          "result": "The English selector also has no exact match. Family and suffix alternatives are not transferable."
+        },
+        {
+          "url": "https://www.boyamicro.com/storage/upload/pdf/BY25Q40AS.pdf",
+          "result": "HTML response, not a datasheet."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=BY25Q40AS",
+          "result": "No matching datasheet."
+        }
       ]
     },
     {
       "key": "spi-nor-by25d40as",
       "model": "BY25D40AS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25D40AS.pdf",
@@ -292471,19 +293279,72 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              8,
+              26
             ],
             "voltage": [
               31
             ],
             "id": [
-              13
+              13,
+              21,
+              22,
+              25
             ],
             "statusRegisters": [
               11,
+              16,
               17
+            ],
+            "spi": [
+              9
+            ],
+            "ordering": [
+              42,
+              43
+            ],
+            "commands": [
+              14,
+              15
+            ],
+            "read": [
+              18,
+              19,
+              20
+            ],
+            "protection": [
+              12
+            ],
+            "uniqueId": [
+              23
+            ],
+            "powerDown": [
+              24,
+              25
+            ],
+            "program": [
+              26
+            ],
+            "erase": [
+              27,
+              28,
+              29,
+              30
+            ],
+            "powerUp": [
+              32
+            ],
+            "acTiming": [
+              34,
+              35
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            44
+          ],
+          "publicationDate": "2024-04-23"
         }
       ],
       "reviewedFields": [
@@ -292494,12 +293355,13 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -292546,7 +293408,125 @@
             "physicalPageBoundaryBytes": 256
           }
         ],
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D40ASSIG",
+          "BY25D40ASTIG",
+          "BY25D40ASOIG",
+          "BY25D40ASMIG",
+          "BY25D40ASUIG",
+          "BY25D40ASTIE"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "readId": "9F",
+        "jedecId": "684013",
+        "manufacturerDeviceId90": "6812",
+        "deviceIdAB": "12",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 600,
+        "maxBlock64EraseMs": 1000,
+        "maxChipEraseMs": 7500,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "protection": {
+          "retention": "nonvolatile",
+          "protectedLowerKiBByBP": [
+            0,
+            504,
+            496,
+            480,
+            448,
+            384,
+            256,
+            512
+          ],
+          "srpWpLowInhibitsWrite": true,
+          "reservedReadZeroMask": "60"
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "1C"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -292566,19 +293546,77 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              7,
+              29
             ],
             "voltage": [
               35
             ],
             "id": [
-              16
+              16,
+              24,
+              26,
+              28
             ],
             "statusRegisters": [
               10,
+              11,
+              12,
+              19,
               20
+            ],
+            "spi": [
+              8
+            ],
+            "ordering": [
+              45,
+              46
+            ],
+            "commands": [
+              17,
+              18
+            ],
+            "read": [
+              21,
+              22,
+              23
+            ],
+            "protection": [
+              13,
+              14,
+              15
+            ],
+            "uniqueId": [
+              25
+            ],
+            "powerDown": [
+              27,
+              28
+            ],
+            "program": [
+              29,
+              30
+            ],
+            "erase": [
+              31,
+              32,
+              33,
+              34
+            ],
+            "powerUp": [
+              36
+            ],
+            "acTiming": [
+              38,
+              39
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            47
+          ],
+          "publicationDate": "2023-07-21"
         }
       ],
       "reviewedFields": [
@@ -292589,12 +293627,14 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "BP3/BP4 are defined as writable in the status section, while the write-command prose calls S5/S6 unchanged; retain editing restrictions pending another revision",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF pp. 10–15 define volatile BP3/BP4 and individual unprotection including a separate SRP change. Page 20 says S5/S6 always read zero and ignore 01h. The host cannot resolve this or perform the special BP4 sequence. Status is read-only."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -292642,7 +293682,132 @@
             "physicalPageBoundaryBytes": 256
           }
         ],
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D40CSTIG"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 19,
+        "readId": "9F",
+        "jedecId": "684013",
+        "manufacturerDeviceId90": "6812",
+        "deviceIdAB": "12",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 2500,
+        "maxBlock64EraseMs": 3000,
+        "maxChipEraseMs": 7500,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "fastPageProgram": "F2",
+        "protection": {
+          "retention": "volatile",
+          "powerOnBitsSet": [
+            "SRP",
+            "BP4",
+            "BP3",
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "sectorsByBit": {
+            "BP0": [
+              127,
+              127
+            ],
+            "BP1": [
+              126,
+              126
+            ],
+            "BP2": [
+              124,
+              125
+            ],
+            "BP3": [
+              122,
+              123
+            ],
+            "BP4": [
+              0,
+              121
+            ]
+          },
+          "separateSrpClearRequired": true,
+          "bp4SpecialSequenceRequired": true
+        },
+        "operatingRangeRead03ConditionHz": 50000000,
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "00"
+          ],
+          "statusWriteCommands": []
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -292652,13 +293817,31 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Original manual for the exact BY25D40DS designation and revision. Legacy ID 684013 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The SPI NOR selector has no BY25D40DS row. Related names only: BY25D40AS, BY25D40ES, BY25D40HW."
+        },
+        {
+          "url": "https://www.boyamicro.com/?en/products/2",
+          "result": "The English selector also has no exact match. Family and suffix alternatives are not transferable."
+        },
+        {
+          "url": "https://www.boyamicro.com/storage/upload/pdf/BY25D40DS.pdf",
+          "result": "HTML response, not a datasheet."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=BY25D40DS",
+          "result": "No matching datasheet."
+        }
       ]
     },
     {
       "key": "spi-nor-by25d80as",
       "model": "BY25D80AS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25D80AS.pdf",
@@ -292672,19 +293855,73 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              8,
+              26
             ],
             "voltage": [
               31
             ],
             "id": [
-              13
+              13,
+              21,
+              22,
+              25
             ],
             "statusRegisters": [
               11,
+              16,
               17
+            ],
+            "spi": [
+              9
+            ],
+            "ordering": [
+              44,
+              45
+            ],
+            "commands": [
+              14,
+              15
+            ],
+            "read": [
+              18,
+              19,
+              20
+            ],
+            "protection": [
+              12
+            ],
+            "uniqueId": [
+              23
+            ],
+            "powerDown": [
+              24,
+              25
+            ],
+            "program": [
+              26
+            ],
+            "erase": [
+              27,
+              28,
+              29,
+              30
+            ],
+            "powerUp": [
+              32
+            ],
+            "acTiming": [
+              35,
+              36,
+              37
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            47
+          ],
+          "publicationDate": "2024-04-23"
         }
       ],
       "reviewedFields": [
@@ -292695,12 +293932,13 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -292747,7 +293985,127 @@
             "physicalPageBoundaryBytes": 256
           }
         ],
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D80ASSIG",
+          "BY25D80ASTIG",
+          "BY25D80ASOIG",
+          "BY25D80ASMIG",
+          "BY25D80ASUIG",
+          "BY25D80ASTJG"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 20,
+        "readId": "9F",
+        "jedecId": "684014",
+        "manufacturerDeviceId90": "6813",
+        "deviceIdAB": "13",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 2500,
+        "maxBlock64EraseMs": 3000,
+        "maxChipEraseMs": 30000,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "read03AcHzAt105C": 55000000,
+        "read03AcHzScope": "through 85 °C",
+        "protection": {
+          "retention": "nonvolatile",
+          "protectedLowerKiBByBP": [
+            0,
+            1016,
+            1008,
+            992,
+            960,
+            896,
+            768,
+            1024
+          ],
+          "srpWpLowInhibitsWrite": true,
+          "reservedReadZeroMask": "60"
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "1C"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -292882,7 +294240,7 @@
     {
       "key": "spi-nor-by25d16as",
       "model": "BY25D16AS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/boya/BY25D16AS.pdf",
@@ -292896,19 +294254,73 @@
           "pages": {
             "geometry": [
               2,
-              5
+              5,
+              8,
+              26
             ],
             "voltage": [
               31
             ],
             "id": [
-              13
+              13,
+              21,
+              22,
+              25
             ],
             "statusRegisters": [
               11,
+              16,
               17
+            ],
+            "spi": [
+              9
+            ],
+            "ordering": [
+              45,
+              46,
+              47
+            ],
+            "commands": [
+              14,
+              15
+            ],
+            "read": [
+              18,
+              19,
+              20
+            ],
+            "protection": [
+              12
+            ],
+            "uniqueId": [
+              23
+            ],
+            "powerDown": [
+              24,
+              25
+            ],
+            "program": [
+              26
+            ],
+            "erase": [
+              27,
+              28,
+              29,
+              30
+            ],
+            "powerUp": [
+              32
+            ],
+            "acTiming": [
+              36,
+              37
             ]
-          }
+          },
+          "versionPages": [
+            1,
+            49
+          ],
+          "publicationDate": "2025-01-18"
         }
       ],
       "reviewedFields": [
@@ -292919,12 +294331,13 @@
         "voltageMv.operatingRange",
         "statusRegisters.layout",
         "programAlgorithms",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
@@ -292971,7 +294384,135 @@
             "physicalPageBoundaryBytes": 256
           }
         ],
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "BOYA",
+        "bus": "SPI_NOR"
+      },
+      "protocolFacts": {
+        "orderingCodes": [
+          "BY25D16ASTIG",
+          "BY25D16ASSIG",
+          "BY25D16ASOIG",
+          "BY25D16ASMIG",
+          "BY25D16ASUIG",
+          "BY25D16ASNIG",
+          "BY25D16ASTJG",
+          "BY25D16ASSJG",
+          "BY25D16ASOJG",
+          "BY25D16ASMJG",
+          "BY25D16ASUJG",
+          "BY25D16ASNJG",
+          "BY25D16ASSIP",
+          "BY25D16ASSIE"
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "ioWidths": [
+          1,
+          2
+        ],
+        "addressBytes": 3,
+        "significantAddressBits": 21,
+        "readId": "9F",
+        "jedecId": "684015",
+        "manufacturerDeviceId90": "6814",
+        "deviceIdAB": "14",
+        "uniqueId": {
+          "command": "4B",
+          "dummyBytes": 4,
+          "bits": 64
+        },
+        "read": "03",
+        "fastRead": "0B",
+        "fastReadDummyBytes": 1,
+        "dualOutputRead": "3B",
+        "read03AcHz": 55000000,
+        "fastReadAcHz": 108000000,
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "readStatus": [
+          "05"
+        ],
+        "busyBit": 0,
+        "welBit": 1,
+        "statusWrite": "01",
+        "statusWriteDataBits": [
+          8
+        ],
+        "pageProgram": "02",
+        "minProgramBytes": 1,
+        "maxProgramBytes": 256,
+        "pageWrapBytes": 256,
+        "eraseBytes": {
+          "20": 4096,
+          "52": 32768,
+          "D8": 65536
+        },
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "maxStatusWriteMs": 15,
+        "maxPageProgramMs": 2.4,
+        "maxSectorEraseMs": 300,
+        "maxBlock32EraseMs": 2500,
+        "maxBlock64EraseMs": 3000,
+        "maxChipEraseMs": 35000,
+        "powerUpToSelectMinUs": 300,
+        "deepPowerDown": "B9",
+        "releasePowerDown": "AB",
+        "releaseWithoutIdMaxUs": 3,
+        "releaseWithIdMaxUs": 1.5,
+        "read03AcHzAt105C": 45000000,
+        "read03AcHzScope": "through 85 °C",
+        "protection": {
+          "retention": "nonvolatile",
+          "protectedLowerKiBByBP": [
+            0,
+            2040,
+            2032,
+            2016,
+            1984,
+            1920,
+            1792,
+            2048
+          ],
+          "srpWpLowInhibitsWrite": true,
+          "reservedReadZeroMask": "60"
+        },
+        "host": {
+          "clockHz": 468750,
+          "clockIndex": 7,
+          "arrayProgramProfileSelected": false,
+          "arrayTimeoutSelected": false,
+          "supplySelection": "within operating range",
+          "statusEditableMasks": [
+            "1C"
+          ],
+          "statusWriteCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0
+              ]
+            }
+          ],
+          "statusWriteTimeoutMs": 1000,
+          "writeEnable": "06",
+          "poll": "05"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "684015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -293133,7 +294674,25 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Original manual for the exact BY25Q32A designation and revision. Legacy ID 686016 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+      ],
+      "sourceAttempts": [
+        {
+          "url": "https://www.boyamicro.com/?zh/products/2",
+          "result": "The SPI NOR selector has no BY25Q32A row. Related names only: BY25Q32BS, BY25Q32CS, BY25Q32ES."
+        },
+        {
+          "url": "https://www.boyamicro.com/?en/products/2",
+          "result": "The English selector also has no exact match. Family and suffix alternatives are not transferable."
+        },
+        {
+          "url": "https://www.boyamicro.com/storage/upload/pdf/BY25Q32A.pdf",
+          "result": "HTML response, not a datasheet."
+        },
+        {
+          "url": "https://datasheet4u.com/share_search.php?sWord=BY25Q32A",
+          "result": "Only BY25Q32BS was returned."
+        }
       ]
     },
     {
