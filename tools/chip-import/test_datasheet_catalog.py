@@ -5980,7 +5980,8 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(facts["powerDown"]["enterMaxUs"], 3)
                 self.assertEqual(facts["powerDown"]["releaseMaxUs"], 30)
                 self.assertEqual(facts["powerOn"]["factoryStatusHex"], "00")
-                self.assertEqual(record["documents"][-1]["version"], version)
+                document = next(d for d in record["documents"] if d["path"] == facts["document"])
+                self.assertEqual(document["version"], version)
                 self.assertNotIn("profile", chip)
                 self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
         for model in ("S25FL004A", "S25FL008A"):
@@ -5992,7 +5993,7 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertIn("packing-code availability", self.reviews["S25FL032A"]["remainingFields"])
         self.assertIn("READ maximum clock", self.reviews["S25FL064A"]["remainingFields"])
         self.assertIn("ordering package N", self.reviews["S25FL064A"]["remainingFields"])
-        self.assertEqual(self.reviews["S25FL064A"]["documents"][-1]["path"],
+        self.assertEqual(self.reviews["S25FL064A"]["protocolFacts"]["document"],
                          "datasheets/spansion/S25FL064A-C4.pdf")
         self.assertEqual(self.reviews["S25FL016A"]["protocolFacts"]["timing"]["pageProgramTypicalMs"], 1.4)
 
@@ -6327,6 +6328,40 @@ class DatasheetReviewChecks(unittest.TestCase):
                         self.assertTrue(facts["otp"]["lockBitOneMeansLocked"])
                         self.assertIn("RDID extended-data length", record["remainingFields"])
                         self.assertIn("Initial ESN data and lock state", record["remainingFields"])
+
+    def test_spansion_a_earlier_publications_preserve_unresolved_fields(self):
+        expected = {
+            "S25FL016A": ("C0", "2006-08-28", 34, 6),
+            "S25FL032A": ("A Amendment 0", "2005-08-10", 40, 7),
+            "S25FL064A": ("A Amendment 0", "2005-04-26", 41, 7),
+        }
+        for model, (version, date, pages, count) in expected.items():
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                earlier = record["documents"][-1]
+                comparison = record["earlierPublicationComparisons"][-1]
+                self.assertEqual(earlier["version"], [version])
+                self.assertEqual(earlier["publicationDate"], date)
+                self.assertEqual(earlier["pageCount"], pages)
+                self.assertEqual(comparison["document"], earlier["path"])
+                self.assertEqual(comparison["protectionTableNonzeroDistinctSizes"], count)
+                self.assertEqual(comparison["protectedBytesByBpCode"],
+                                 record["protocolFacts"]["protection"]["protectedBytesByBpCode"])
+                self.assertFalse(comparison["resolvesAllRemainingFields"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("protection-size summary", record["remainingFields"])
+        comparison = self.reviews["S25FL032A"]["earlierPublicationComparisons"][-1]
+        self.assertEqual(comparison["packingDefinedCodes"], ["0", "1", "3"])
+        self.assertEqual(comparison["packingValidTableCodes"], ["1", "3"])
+        self.assertIn("packing-code availability", self.reviews["S25FL032A"]["remainingFields"])
+        comparison = self.reviews["S25FL064A"]["earlierPublicationComparisons"][-1]
+        self.assertEqual((comparison["readNarrativeMaxHz"], comparison["readAcMaxHz"]),
+                         (25000000, 25000000))
+        self.assertEqual(comparison["orderingPackageDefinedCodes"], ["M"])
+        self.assertIn("READ maximum clock", self.reviews["S25FL064A"]["remainingFields"])
+        self.assertIn("ordering package N", self.reviews["S25FL064A"]["remainingFields"])
+        self.assertEqual(self.reviews["S25FL064K"]["status"], "pending")
+        self.assertFalse(self.reviews["S25FL064K"].get("verifiedValues"))
 
     def test_spansion_128k_exact_id_status_and_unresolved_timing(self):
         chip, record = self.chips["S25FL128K"], self.reviews["S25FL128K"]
