@@ -228798,7 +228798,7 @@
           "path": "datasheets/spansion/S25FL512S.pdf",
           "url": "https://datasheet4u.com/pdf/1078048/S25FL512S.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/Cypress/S25FL512S/1078048",
-          "title": "S25FL512S 512 Mb (64 MB), 3.0 V SPI Flash Memory Cypress Semiconductor Corporation • 198 Champion Court • San Jose, CA 95134-1709 • 408-943-2600 Document Number: 001-98284 Rev. *R Revised April 30, 2019 S25FL512S, 512 Mb (64 MB), 3.0 V SPI Flash Memory Features CMOS 3.0 V Core with versatile I/O SPI with Multi-I/O Density ❐512 Mb (64 MB) SPI ❐SPI Clock polarity and phase modes 0 and 3 ❐DDR option ❐Extended Addressing: 32-bit address ❐Serial Command set and footprint compatible with S25FL-A, S25FL-K, and S25FL-P SPI families ❐Multi I/O Command set and footprint compatible with the S25FL-P SPI family READ Commands ❐Normal, Fast, Dual, Quad, Fast DDR, Dual DDR, Quad DDR ❐AutoBoot - power up or reset and execute a Normal or Quad read command automatically at a preselected address ❐Common Flash Interface (CFI) data for configuration infor- mation. Programming (1.5 MBps) ❐512-byte Page Programming buffer ❐Quad-Input Page Programming (QPP) for slow clock sys- tems ❐Automatic ECC -internal hardware Error Correction Code generation with single bit error correction Erase (0.5 to 0.65 MBps) ❐Uniform 256-KB sectors Cycling Endurance ❐100,000 Program-Erase Cycles, minimum Data Retention ❐20-Year Data Retention, minimum Security Features ❐OTP array of 1024 bytes ❐Block Protection: • Status Register bits to control protection against program or erase of a contiguous range of sectors. • Hardware and software control options ❐Advanced Sector Protection (ASP) • Individual sector protection controlled by boot code or password Cypress 65 nm MirrorBit® Technology with Eclipse™ Architecture Core supply voltage: 2.7 V to 3.6 V I/O supply voltage: 1.65 V to 3.6 V ❐SO16 and FBGA packages Temperature range: ❐Industrial (–40 °C to +85 °C) ❐Industrial Plus (–40 °C to +105 °C) ❐Automo",
+          "title": "S25FL512S, 512 Mb (64 MB), 3.0 V SPI Flash Memory",
           "version": [
             "*R"
           ],
@@ -228819,7 +228819,59 @@
             "id": [
               111
             ]
-          }
+          },
+          "publisher": "Cypress Semiconductor Corporation",
+          "publicationNumber": "001-98284",
+          "publicationDate": "2019-04-30",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fl512s-512-mb-64-mb-fl-s-flash-spi-multi-i-o-3-datasheet-en.pdf",
+          "title": "S25FL512S, 512 Mb (64 MB) FL-S Flash, SPI Multi-I/O, 3.0 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "001-98284",
+          "publicationDate": "2025-04-03",
+          "version": [
+            "*U"
+          ],
+          "pageCount": 167,
+          "models": [
+            "S25FL512S"
+          ],
+          "versionPages": [
+            1,
+            166
+          ],
+          "pages": [
+            1,
+            54,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            79,
+            84,
+            86,
+            87,
+            88,
+            89,
+            111,
+            112,
+            114,
+            115,
+            124,
+            125,
+            133,
+            160,
+            166
+          ]
         }
       ],
       "reviewedFields": [
@@ -228827,14 +228879,26 @@
         "voltageMv.operatingRange",
         "geometry.pageBytes.supported",
         "idMatch.value",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "geometry.pageBytes",
+        "manufacturer",
+        "bus",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.readTransaction",
+        "statusRegisters.writeBehavior",
+        "readId.transaction",
+        "algorithmMaximumTimes",
+        "operatingClockSelection",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Exact ordering option determines page buffer size and sector architecture",
-        "Selected voltage is unspecified; operating range is confirmed only",
+        "CR1 bit 4 DNU and RFU descriptions",
+        "FREEZE bit index in reset description",
+        "Condensed uniform-sector address pattern",
+        "Algorithm-maximum temperature condition",
         "status executor support for documented additional read commands",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "transfer profile and execution timeout policy"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -228863,7 +228927,10 @@
                 "E_ERR",
                 "P_ERR",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 1,
@@ -228876,11 +228943,14 @@
                 "QUAD",
                 "",
                 "BPNV(OTP)",
-                "",
+                "DNU",
                 "TBPROT(OTP)",
                 "LC0",
                 "LC1"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
@@ -228903,16 +228973,459 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "S25FL512S",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
+        },
+        "geometry.pageBytes": 512,
+        "manufacturer": "Spansion",
+        "bus": "SPI_NOR",
+        "operatingClockSelection": 0,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "sr1WritableControlMask": "9C",
+          "sr1ReadOnlyMask": "63",
+          "sr1BpMask": "1C",
+          "bpStorageControlledBy": "CR1[3]",
+          "cr1OtpMask": "28",
+          "cr1DnuMaskByTable21": "10",
+          "cr1DnuStorageResolved": false,
+          "cr1ReservedMask": "04",
+          "cr1NonvolatileMask": "C2",
+          "cr1FreezeVolatile": true,
+          "softwareResetClearsFreeze": false,
+          "sr2ReadOnlyMask": "03",
+          "sr2ReservedMask": "FC",
+          "pages": [
+            58,
+            59,
+            60,
+            62,
+            63,
+            64
+          ]
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1",
+            "SR2",
+            "CR1"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            86
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytesByQuad": [
+            [
+              1,
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "fullByteBoundaryRequired": true,
+          "singleBytePreservesConfiguration": true,
+          "reservedBitsWrittenAsZero": true,
+          "errorBits": [
+            "P_ERR",
+            "E_ERR"
+          ],
+          "errorKeepsWipSet": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            59,
+            89
+          ]
+        },
+        "readId.transaction": {
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "010220",
+          "maxClockHz": 133000000,
+          "ignoredWhileBusy": true,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthDependsOnOrderingPartNumber": true,
+          "architectureByteIndex": 4,
+          "architectureByteHex": "00",
+          "familyByteIndex": 5,
+          "familyByteHex": "80",
+          "beyondDefinedIdCfiDataUndefined": true,
+          "pages": [
+            84,
+            133
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "registerWriteMaxMs": 2000,
+          "pageProgramMaxUsByTemperatureGrade": {
+            "I": 750,
+            "V": 1300
+          },
+          "temperatureGradePages": [
+            160
+          ],
+          "sectorEraseMaxMs": 2600,
+          "bulkEraseMaxMs": 460000,
+          "programSuspendMaxUs": 40,
+          "eraseSuspendMaxUs": 45,
+          "maximumConditionTemperatureC": 90,
+          "maximumConditionProgramEraseCycles": 100000,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3000,
+            "programEraseCycles": 10000,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            125
           ]
         }
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "interfacePages": [
+          1
+        ],
+        "geometry": {
+          "capacityBytes": 67108864,
+          "pageBufferBytes": 512,
+          "uniformSectorBytes": 262144,
+          "uniformSectorCount": 256,
+          "pages": [
+            1,
+            54,
+            111
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 2700,
+          "maxSupplyMv": 3600,
+          "pages": [
+            1
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "010220",
+          "maxClockHz": 133000000,
+          "ignoredWhileBusy": true,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthDependsOnOrderingPartNumber": true,
+          "architectureByteIndex": 4,
+          "architectureByteHex": "00",
+          "familyByteIndex": 5,
+          "familyByteHex": "80",
+          "beyondDefinedIdCfiDataUndefined": true,
+          "pages": [
+            84,
+            133
+          ]
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1",
+            "SR2",
+            "CR1"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            86
+          ]
+        },
+        "statusAccess": {
+          "sr1WritableControlMask": "9C",
+          "sr1ReadOnlyMask": "63",
+          "sr1BpMask": "1C",
+          "bpStorageControlledBy": "CR1[3]",
+          "cr1OtpMask": "28",
+          "cr1DnuMaskByTable21": "10",
+          "cr1DnuStorageResolved": false,
+          "cr1ReservedMask": "04",
+          "cr1NonvolatileMask": "C2",
+          "cr1FreezeVolatile": true,
+          "softwareResetClearsFreeze": false,
+          "sr2ReadOnlyMask": "03",
+          "sr2ReservedMask": "FC",
+          "pages": [
+            58,
+            59,
+            60,
+            62,
+            63,
+            64
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytesByQuad": [
+            [
+              1,
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "fullByteBoundaryRequired": true,
+          "singleBytePreservesConfiguration": true,
+          "reservedBitsWrittenAsZero": true,
+          "errorBits": [
+            "P_ERR",
+            "E_ERR"
+          ],
+          "errorKeepsWipSet": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            59,
+            89
+          ]
+        },
+        "addressing": {
+          "register": "BAR",
+          "readOpcode": "16",
+          "writeOpcode": "17",
+          "writeDataBytes": 1,
+          "writeEnableRequired": false,
+          "writeAffectsErrorOrWip": false,
+          "extendedAddressMask": "80",
+          "addressBytesByExtadd": [
+            3,
+            4
+          ],
+          "bankAddressMask": "03",
+          "defaultRegisterHex": "00",
+          "defaultAddressBytes": 3,
+          "pages": [
+            54,
+            65,
+            87
+          ]
+        },
+        "bankRegisterAccess": {
+          "opcode": "B9",
+          "followingOpcode": "01",
+          "writeEnableRequired": false,
+          "writesLowBankBitsOnly": true,
+          "changesExtadd": false,
+          "interveningCommandClosesAccess": true,
+          "deepPowerDownSupported": false,
+          "pages": [
+            88
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByExtadd": [
+            3,
+            4
+          ],
+          "pageBufferBytes": 512,
+          "wrapAddressBits": 9,
+          "eccUnitBytes": 16,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            111,
+            112
+          ]
+        },
+        "sectorErase": {
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "sizeBytes": 262144,
+          "addressBytesByExtadd": [
+            3,
+            4
+          ],
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            1,
+            54,
+            114,
+            115
+          ]
+        },
+        "bulkErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            115
+          ]
+        },
+        "timing": {
+          "registerWriteMaxMs": 2000,
+          "pageProgramMaxUsByTemperatureGrade": {
+            "I": 750,
+            "V": 1300
+          },
+          "temperatureGradePages": [
+            160
+          ],
+          "sectorEraseMaxMs": 2600,
+          "bulkEraseMaxMs": 460000,
+          "programSuspendMaxUs": 40,
+          "eraseSuspendMaxUs": 45,
+          "maximumConditionTemperatureC": 90,
+          "maximumConditionProgramEraseCycles": 100000,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3000,
+            "programEraseCycles": 10000,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            125
+          ]
+        },
+        "reset": {
+          "opcode": "F0",
+          "singleCommand": true,
+          "modeBitResetOpcode": "FF",
+          "softwareResetClearsFreeze": false,
+          "softwareResetChangesPpbLock": false,
+          "pages": [
+            63,
+            124
+          ]
+        }
+      },
+      "unresolvedItems": [
+        {
+          "field": "CR1 bit 4 DNU and RFU descriptions",
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "pages": [
+            60,
+            62
+          ],
+          "description": "Table 21 gives bit 4 the DNU name and DNU type; the bit description calls it RFU.",
+          "action": "Keep Table 21's DNU label and seek an exact-model manufacturer clarification."
+        },
+        {
+          "field": "FREEZE bit index in reset description",
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "pages": [
+            60,
+            63,
+            124
+          ],
+          "description": "The reset description identifies FREEZE at CR1[1]; the register table and FREEZE description identify CR1[0].",
+          "action": "Keep the register-table bit location and seek a corrected reset description."
+        },
+        {
+          "field": "Condensed uniform-sector address pattern",
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "pages": [
+            54
+          ],
+          "description": "The condensed 256-KB pattern spans 64 KB; explicit Table 17 rows span 256 KB.",
+          "action": "Use explicit geometry rows and seek a corrected condensed note."
+        },
+        {
+          "field": "Algorithm-maximum temperature condition",
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "pages": [
+            125
+          ],
+          "description": "The maximum-time footnote states 90 C and 100000 cycles; the programming-time values separately identify Industrial and Industrial Plus.",
+          "action": "Obtain exact-grade maximum-time coverage above the stated temperature."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 0,
+        "clockRole": "unspecified host operating selection",
+        "clockIsDeviceMaximum": false,
+        "selectedSupplyMv": 0,
+        "supplyUnspecified": true,
+        "transferPageBytes": 512,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[1].bits[4]",
+          "value": "DNU",
+          "document": "datasheets/spansion/S25FL512S-Infineon-RevU.pdf",
+          "pages": [
+            60
+          ],
+          "reason": "Table 21 identifies bit 4 as DNU and does not specify OTP storage for this field."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fl512s-512-mb-64-mb-fl-s-flash-spi-multi-i-o-3-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 001-98284 Revision *U, 2025-04-03, 167 PDF pages obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Uniform geometry, status layout, register frames, bank addressing and temperature-grade time limits",
+        "method": "Exact-model manufacturer PDF text and cropped register/timing tables",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "statusExecutorSupports07": false,
+        "hardwareTestPerformed": false
       }
     },
     {
