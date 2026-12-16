@@ -5816,5 +5816,33 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertTrue(record["remainingFields"])
 
 
+    def test_fudan_fm25q32_security_and_document_specific_reset_limits(self):
+        chip, record = self.chips["FM25Q32"], self.reviews["FM25Q32"]
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["readId"]["responseHex"], "A14016")
+        self.assertEqual(facts["security"]["sectorBytes"], 256)
+        self.assertEqual(facts["security"]["sectorCount"], 4)
+        self.assertEqual(facts["security"]["addressBases"], [0, 4096, 8192, 12288])
+        self.assertEqual(facts["security"]["lockMask"], "3C")
+        self.assertEqual(facts["security"]["readDummyBytes"], 1)
+        self.assertEqual(facts["timing"]["pageProgramMaxMs"], 5)
+        self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 300)
+        self.assertEqual(facts["timing"]["block32EraseMaxMs"], 1800)
+        self.assertEqual(facts["timing"]["block64EraseMaxMs"], 2000)
+        self.assertEqual(facts["timing"]["chipEraseMaxMs"], 128000)
+        self.assertEqual(facts["timing"]["acResetMaxUs"], 20)
+        self.assertEqual(facts["reset"]["proseApproximateUs"], 30)
+        self.assertEqual(facts["qpi"]["dummyOptions"], [
+            dict(code=0, clocks=2, maxHz=50000000), dict(code=1, clocks=4, maxHz=80000000),
+            dict(code=2, clocks=6, maxHz=104000000), dict(code=3, clocks=8, maxHz=104000000)])
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertIn("reset duration", record["remainingFields"])
+        self.assertIn("security sector zero omission", record["remainingFields"])
+        self.assertIn("CMP block labels", record["remainingFields"])
+        self.assertEqual(chip["statusRegisters"]["protocol"], "datasheet-only")
+        self.assertFalse(chip["statusRegisters"]["writeCommands"])
+        self.assertNotIn("profile", chip)
+
+
 if __name__ == "__main__":
     unittest.main()
