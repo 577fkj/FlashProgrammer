@@ -6836,6 +6836,67 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(self.chips[model]["idMatch"], [dict(value=identifier, mask="FFFFFFFFFF")])
             self.assertIn("Full-width catalogue ID representation", self.reviews[model]["remainingFields"])
 
+    def test_spansion_fs_large_address_mode_and_register_transactions(self):
+        models = ("S25FS128S", "S25FS256S", "S25FS512S",
+                  "S25FS128S Large Sectors", "S25FS128S Small Sectors")
+        for model in models:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                addressing = facts["addressing"]
+                self.assertEqual(addressing["register"], "CR2V")
+                self.assertEqual(addressing["addressLengthMask"], "80")
+                self.assertEqual(addressing["addressBytesByAl"], [3, 4])
+                self.assertEqual(addressing["enter4ByteOpcode"], "B7")
+                self.assertEqual(addressing["resetRestoresAddressLengthFrom"], "CR2NV[7]")
+                self.assertEqual(facts["readAnyRegister"]["opcode"], "65")
+                self.assertEqual(facts["readAnyRegister"]["dummyCycleSource"], "CR2V[3:0]")
+                self.assertEqual(facts["readAnyRegister"]["registerAddresses"]["CR3V"], "00800004")
+                self.assertTrue(facts["readAnyRegister"]["continuousReadRepeatsSameRegister"])
+                self.assertEqual(facts["writeAnyRegister"]["opcode"], "71")
+                self.assertEqual(facts["writeAnyRegister"]["enableOpcode"], "06")
+                self.assertEqual(facts["writeAnyRegister"]["dataBytes"], 1)
+                self.assertEqual(facts["reset"]["enableOpcode"], "66")
+                self.assertEqual(facts["reset"]["opcode"], "99")
+                self.assertEqual(facts["reset"]["legacyEnableSource"], "CR3V[0]")
+                self.assertEqual(facts["deepPowerDown"]["enterOpcode"], "B9")
+                self.assertEqual(facts["deepPowerDown"]["releaseOpcode"], "AB")
+                self.assertFalse(facts["deepPowerDown"]["releaseReadsElectronicId"])
+                self.assertNotIn("nor", chip)
+                self.assertFalse(record["selectionSettings"]["programEraseExecutorConfigured"])
+                self.assertIn("Read-array overview address-length value", record["remainingFields"])
+                self.assertNotIn("Addressing and erase-command transactions", record["remainingFields"])
+
+    def test_spansion_fs_large_parameter_and_uniform_erase_geometry(self):
+        expected = (("S25FS128S", 65536, 256, 64),
+                    ("S25FS256S", 65536, 512, 128),
+                    ("S25FS512S", 262144, 256, 256),
+                    ("S25FS128S Large Sectors", 65536, 256, 64),
+                    ("S25FS128S Small Sectors", 65536, 256, 64))
+        for model, physical_bytes, physical_count, erase256_count in expected:
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["geometry"]["uniformPhysicalSectorBytes"], physical_bytes)
+                self.assertEqual(facts["geometry"]["uniformPhysicalSectorCount"], physical_count)
+                self.assertEqual(facts["geometry"]["uniform256KiBEraseUnitCount"], erase256_count)
+                self.assertEqual(facts["geometry"]["hybridParameterSectorBytes"], 4096)
+                self.assertEqual(facts["geometry"]["hybridParameterSectorCount"], 8)
+                self.assertEqual(facts["parameterErase"]["fixed4ByteOpcode"], "21")
+                self.assertTrue(facts["parameterErase"]["ignoredInUniformArchitecture"])
+                self.assertFalse(facts["parameterErase"]["nonParameterAddressSetsEraseError"])
+                self.assertEqual(facts["sectorErase"]["fixed4ByteOpcode"], "DC")
+                self.assertTrue(facts["sectorErase"]["preservesOverlaidParameterSectors"])
+                self.assertTrue(facts["bulkErase"]["skipsDybPpbProtectedSectors"])
+                self.assertFalse(facts["bulkErase"]["setsEraseErrorForProtectedSectors"])
+                self.assertEqual(facts["evaluateErase"]["opcode"], "D0")
+                self.assertFalse(facts["evaluateErase"]["writeEnableRequired"])
+                self.assertEqual(facts["pageProgram"]["pageBytesByCr3Bit4"], [256, 512])
+                self.assertIn("Condensed 256-KiB sector address patterns", record["remainingFields"])
+                self.assertIn("Configured page-buffer and erase architecture", record["remainingFields"])
+                if model == "S25FS256S":
+                    self.assertIn("Top-hybrid 224-KiB address range", record["remainingFields"])
+
     def test_spansion_fl128s_fl256s_register_layout_and_ordering_options(self):
         models = [m for m in self.chips if m.startswith(("S25FL128S", "S25FL256S"))]
         self.assertEqual(len(models), 9)
