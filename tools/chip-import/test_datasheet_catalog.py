@@ -609,6 +609,65 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_st_m50fw040_byte_programming_and_fwh_register_map(self):
+        chip, record = self.chips["M50FW040"], self.reviews["M50FW040"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="20002C", mask="FFFFFF")])
+        self.assertEqual(chip["clockHz"], 0)
+        self.assertNotIn("profile", chip)
+        self.assertNotIn("timeoutsMs", chip)
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["transferBytes"], dict(read=[1], write=[1]))
+        self.assertEqual(facts["commands"]["identify"], ["90", "98"])
+        self.assertEqual(facts["commands"]["programSetup"], ["40", "10"])
+        self.assertEqual(facts["commands"]["blockErase"], ["20", "D0"])
+        self.assertNotIn("chipErase", facts["commands"])
+        self.assertEqual(facts["eraseGeometry"], dict(blockBytes=65536, blockCount=8, pages=[1, 16]))
+        self.assertEqual(facts["blockProtection"]["lockRegisterAddressesAscending"],
+                         ["FB80002", "FB90002", "FBA0002", "FBB0002",
+                          "FBC0002", "FBD0002", "FBE0002", "FBF0002"])
+        self.assertEqual(facts["blockProtection"]["powerUpHex"], "01")
+        self.assertEqual(facts["registers"]["manufacturerAddress"], "FBC0000")
+        self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 200)
+        self.assertEqual(facts["operationTiming"]["blockEraseVppVccMaxMs"], 10000)
+        self.assertEqual(facts["operationTiming"]["blockEraseVpp12MaxMs"], 8000)
+        self.assertEqual(facts["clock"]["periodMinNs"], 30)
+        self.assertEqual(record["status"], "reviewed")
+        self.assertFalse(record["remainingFields"])
+        self.assertEqual(record["documents"][1]["version"], "October 2006 Rev 9")
+        self.assertEqual(record["documents"][1]["pageCount"], 53)
+
+    def test_st_m50fw080_quadruple_programming_and_chip_erase_limits(self):
+        chip, record = self.chips["M50FW080"], self.reviews["M50FW080"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=1048576, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="20002D", mask="FFFFFF")])
+        self.assertEqual(chip["clockHz"], 0)
+        self.assertNotIn("profile", chip)
+        self.assertNotIn("timeoutsMs", chip)
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["transferBytes"], dict(read=[1], write=[1]))
+        self.assertEqual(facts["eraseGeometry"]["blockCount"], 16)
+        self.assertEqual(facts["commands"]["quadrupleByteProgramSetup"], "30")
+        self.assertEqual(facts["commands"]["quadrupleByteProgramSupportedModes"], ["A/A Mux"])
+        self.assertEqual(facts["commands"]["chipErase"], ["80", "10"])
+        self.assertEqual(facts["commands"]["chipEraseSupportedModes"], ["A/A Mux"])
+        self.assertFalse(facts["commands"]["chipEraseSuspendSupported"])
+        quadruple = facts["programPolicy"]["quadrupleByteProgram"]
+        self.assertEqual(quadruple["textAndCommandTableAddressBits"], ["A0", "A10"])
+        self.assertEqual(quadruple["flowchartAddressBits"], ["A0", "A1"])
+        self.assertFalse(quadruple["addressRuleSelected"])
+        self.assertFalse(quadruple["configured"])
+        self.assertTrue(quadruple["requiresVppHigh"])
+        self.assertEqual(facts["operationTiming"]["quadrupleByteProgramMaxUs"], 200)
+        self.assertEqual(facts["operationTiming"]["chipEraseTypicalMs"], 9000)
+        self.assertFalse(facts["operationTiming"]["chipEraseMaximumSpecified"])
+        self.assertEqual(facts["blockProtection"]["lockRegisterAddressesAscending"][0], "FB00002")
+        self.assertEqual(facts["blockProtection"]["lockRegisterAddressesAscending"][-1], "FBF0002")
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(record["verification"]["sourceConflicts"][0]["pages"], [24, 27, 50])
+        self.assertEqual(record["documents"][1]["version"], "October 2006 Rev 10")
+        self.assertEqual(record["documents"][1]["pageCount"], 56)
+
     def test_intel_fwh_and_amic_lpc_byte_programming_and_timing_scope(self):
         for model, device, capacity in (("AT82802AB", "AD", 524288), ("82802AC", "AC", 1048576),
                                          ("A49LF040A", "9D", 524288)):
@@ -3148,7 +3207,6 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model, capacity in (("M50FLW040A", 524288), ("M50FLW040B", 524288),
                                  ("M50FLW080A", 1048576), ("M50FLW080B", 1048576),
                                  ("M50FW002", 262144), ("M50FW016", 2097152),
-                                 ("M50FW040", 524288), ("M50FW080", 1048576),
                                  ("M50LPW080", 1048576), ("M50LPW116", 2097152)):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
