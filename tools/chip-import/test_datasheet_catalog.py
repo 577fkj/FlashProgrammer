@@ -609,6 +609,40 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_atmel_lpc_fwh_byte_commands_and_mode_specific_protection(self):
+        for model, device, capacity, sizes, lock_counts in (
+                ("AT49LH002", "E9", 262144, [65536, 65536, 65536, 32768, 8192, 8192, 16384], (7, 7)),
+                ("AT49LH004", "EE", 524288, [65536] * 7 + [16384, 8192, 8192, 32768], (8, 11)),
+                ("AT49LH00B4", "ED", 524288, [8192, 8192, 16384, 32768] + [65536] * 7, (11, 11))):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(record["remainingFields"], [])
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="1F00" + device, mask="FFFFFF")])
+                self.assertEqual((chip["manufacturer"], chip["bus"], chip["clockHz"]), ("Atmel", "LPC_FWH", 0))
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["identification"]["device"], device)
+                self.assertEqual(facts["identification"]["addresses"], [0, 1])
+                self.assertEqual(facts["commands"]["byteProgramSetup"], ["40", "10"])
+                self.assertEqual(facts["commands"]["sectorErase"], ["21", "D0"])
+                self.assertEqual(facts["commands"]["uniformSectorErase"], ["20", "D0"])
+                self.assertEqual(facts["eraseGeometry"]["sectorSizesAscendingAddress"], sizes)
+                self.assertEqual(facts["eraseGeometry"]["uniformSectorBytes"], 65536)
+                protection = facts["sectorProtection"]
+                self.assertEqual((protection["fwhRegisterCount"], protection["lpcRegisterCount"]), lock_counts)
+                self.assertEqual(protection["powerUpAndResetHex"], "01")
+                self.assertEqual(protection["lockMasks"], dict(writeLock="01", lockDown="02", readLock="04"))
+                self.assertEqual(facts["clock"]["periodMinNs"], 30)
+                self.assertEqual(facts["clock"]["supportedMaximumHz"], 33000000)
+                self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 50)
+                self.assertEqual(facts["operationTiming"]["sectorEraseMaxMs"], 500)
+                self.assertTrue(record["verifiedValues"]["orderingVariants"])
+        grouped = self.reviews["AT49LH004"]["protocolFacts"]["sectorProtection"]
+        self.assertEqual(grouped["fwhSharedSubsectorRegister"]["sectors"], [7, 8, 9, 10])
+        self.assertEqual(grouped["fwhSharedSubsectorRegister"]["address"], "FFBF0002")
+
     def test_esmt_lb_nand_continuation_ids_and_die_addressing(self):
         for model, ident, dies, grades in (
             ("F50L1G41LB", "C8017F", 1, {"104": 104000000}),
