@@ -609,6 +609,42 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_sst_firmware_program_units_and_command_families(self):
+        for model, device, capacity in (("SST49LF004C", "54", 524288), ("SST49LF008C", "59", 1048576),
+                                        ("SST49LF016C", "5C", 2097152), ("SST49LF008A", "5A", 1048576)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="BF00" + device, mask="FFFFFF")])
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(len(record["remainingFields"]), 1)
+                self.assertTrue(record["verification"]["sourceConflicts"])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["eraseGeometry"]["sectorBytes"], 4096)
+                self.assertEqual(sum(facts["eraseGeometry"]["blockSizesAscendingAddress"]), capacity)
+                self.assertEqual(facts["identification"]["device"], device)
+                self.assertEqual(facts["blockProtection"]["powerUpHex"], "01")
+                if model.endswith("C"):
+                    self.assertEqual(facts["transferBytes"], dict(read=[1, 2, 4, 16, 128], write=[1, 2, 4]))
+                    self.assertEqual(facts["commands"]["sectorErase"], ["30", "D0"])
+                    self.assertEqual(facts["commands"]["blockErase"], ["20", "D0"])
+                    self.assertEqual(facts["status"]["powerUpHex"], "80")
+                    self.assertEqual(facts["securityId"]["userBytes"], 24)
+                    self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 10)
+                else:
+                    self.assertEqual(facts["commands"]["unlock"], [["5555", "AA"], ["2AAA", "55"]])
+                    self.assertEqual(facts["commands"]["sectorEraseFinal"], "30")
+                    self.assertEqual(facts["commands"]["blockEraseFinal"], "50")
+                    self.assertEqual(facts["commands"]["chipEraseSupportedModes"], ["PP"])
+                    self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 20)
+        for model in ("SST49LF004C", "SST49LF008C"):
+            pda = self.reviews[model]["protocolFacts"]["protectedDataArea"]
+            self.assertEqual((pda["sectorCount"], pda["sectorBytes"], pda["hiddenAfterReset"]), (3, 4096, True))
+        self.assertNotIn("protectedDataArea", self.reviews["SST49LF016C"]["protocolFacts"])
+
     def test_atmel_lpc_fwh_byte_commands_and_mode_specific_protection(self):
         for model, device, capacity, sizes, lock_counts in (
                 ("AT49LH002", "E9", 262144, [65536, 65536, 65536, 32768, 8192, 8192, 16384], (7, 7)),
