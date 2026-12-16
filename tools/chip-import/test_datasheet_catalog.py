@@ -3248,6 +3248,38 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertNotIn("profile", chip)
                 self.assertNotIn("nand", chip)
 
+    def test_zetta_first_generation_two_gbit_geometry_and_source_scope(self):
+        for model, identifier in (("ZD35Q2GA", "BA72"), ("ZD35M2GA", "BA22")):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(chip["geometry"], dict(capacityBytes=268435456, pageBytes=2048))
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFF")])
+                document = record["documents"][0]
+                self.assertEqual(document["path"], "datasheets/zetta/ZD35X2GAXXX-revA-SPI.pdf")
+                self.assertEqual(document["pageCount"], 39)
+                self.assertFalse(chip["statusRegisters"]["writeCommands"])
+                self.assertEqual([row["readCommand"] for row in chip["statusRegisters"]["registers"]],
+                                 ["0FA0", "0FB0", "0FC0"])
+                facts = record["protocolFacts"]
+                self.assertEqual((facts["blockCount"], facts["pagesPerBlock"]), (2048, 64))
+                self.assertEqual(facts["maxTimeUs"]["pageReadWithEcc"], 90)
+                self.assertEqual(facts["maxTimeUs"]["pageProgramWithEcc"], 700)
+                self.assertEqual(facts["badBlocks"]["minimumValidBlocks"], 2008)
+                self.assertEqual(facts["badBlocks"]["maximumValidBlocks"], 2048)
+                differences = record["documentDiscrepancies"]
+                self.assertEqual([difference["pages"] for difference in differences], [[29], [26]])
+                self.assertEqual(differences[1]["listedRegions"], ["lower 1/2 locked", "Block0"])
+                self.assertTrue(any("BP=110, INV=1, CMP=1" in field
+                                    for field in record["remainingFields"]))
+                for difference in differences:
+                    self.assertEqual(difference["document"], document["path"])
+                    image = ROOT / difference["image"]
+                    self.assertTrue(image.is_file())
+                    self.assertLess(image.stat().st_size, 1048576)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("nand", chip)
+
     def test_historical_winbond_selection_guide_scope(self):
         for model in ("W25Q20NE", "W25Q40NE", "W25Q80NE", "W25M641AV", "W25M641AV_DIE1"):
             record = self.reviews[model]
