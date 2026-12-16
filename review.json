@@ -375858,7 +375858,14 @@
           ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {},
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/?q=BR24C01",
+          "result": "Returned BR24C01A and BR24C01A-W manuals, not an exact unsuffixed BR24C01 full specification. No C01A parameters adopted."
+        }
+      ]
     },
     {
       "key": "i2c-eeprom-br24l01",
@@ -376000,7 +376007,7 @@
     {
       "key": "i2c-eeprom-br24c02",
       "model": "BR24C02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2616136",
@@ -376011,54 +376018,256 @@
           "pages": [
             1,
             2
-          ]
+          ],
+          "identityScope": "Rev. A Signature Series names BR24C02-MN6TP, BR24C02-DW6TP, BR24C02-DS6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+        },
+        {
+          "path": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "url": "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-308/12880.pdf",
+          "publisher": "ROHM",
+          "model": "BR24C02",
+          "version": "ROHM Memory ICs, BR24C01A/BR24C02/BR24C04, printed pp. 1-13; no revision or date printed",
+          "pageCount": 13,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "identityScope": "Exact unsuffixed DIP8 part and corresponding F-suffix SOP8 part; not the Signature Series order codes."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
         "bus",
         "geometry.capacityBytes",
+        "writeUnitBytes",
         "voltageWriteOperatingRangeMv",
-        "maxClockHz"
+        "maxClockHz",
+        "geometry.pageBytes",
+        "physicalPageBytes",
+        "acLimitsByDocument",
+        "writeCycleMaxMs",
+        "writeCycleLimitsBySupply",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "geometry.pageBytes: package-family specification omits write instructions",
-        "organizationBits and writeUnitBytes: not established from capacity or erased data pattern",
-        "clockHz: host operating point not selected",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "ROHM",
         "bus": {
           "value": "I2C_EEPROM",
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
             1
           ]
         },
         "geometry.capacityBytes": {
           "value": 256,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
-            1
+            2
+          ]
+        },
+        "writeUnitBytes": {
+          "value": 1,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            8
           ]
         },
         "voltageWriteOperatingRangeMv": {
           "value": {
-            "min": 4500,
+            "min": 2700,
             "max": 5500
           },
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
             1,
-            2
+            3
           ]
         },
         "maxClockHz": {
-          "value": 400000,
+          "value": 100000,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
-            2
+            3
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 4,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            1,
+            9
+          ]
+        },
+        "physicalPageBytes": {
+          "value": 4,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            1,
+            9
+          ]
+        },
+        "acLimitsByDocument": [
+          {
+            "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+            "pages": [
+              3,
+              4
+            ],
+            "limits": [
+              {
+                "condition": "2.7 to 5.5 V, -40 to +85 C",
+                "maxClockHz": 100000,
+                "minClockHighNs": 4000,
+                "minClockLowNs": 4700,
+                "minStartHoldNs": 4000,
+                "minStartSetupNs": 4700,
+                "minDataHoldNs": 0,
+                "minDataSetupNs": 250,
+                "minStopSetupNs": 4700,
+                "minOutputValidNs": 300,
+                "maxOutputValidNs": 3500,
+                "minOutputHoldNs": 300,
+                "minBusFreeNs": 4700,
+                "maxRiseNs": 1000,
+                "maxFallNs": 300
+              }
+            ]
+          }
+        ],
+        "writeCycleMaxMs": {
+          "value": 25,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            4
+          ]
+        },
+        "writeCycleLimitsBySupply": {
+          "value": [
+            {
+              "minMv": 4500,
+              "maxMv": 5500,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minMv": 2700,
+              "maxMv": 4500,
+              "maxWriteCycleMs": 25
+            }
+          ],
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            4
           ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "addressPages": [
+          6,
+          8,
+          11
+        ],
+        "autoEraseBeforeWrite": true,
+        "partialPageWriteSupported": true,
+        "writeInitiation": "STOP after data",
+        "writePages": [
+          1,
+          6,
+          8,
+          9
+        ],
+        "readTermination": "master NACK followed by STOP",
+        "readPages": [
+          7,
+          10,
+          11,
+          12
+        ],
+        "sequentialReadEntry": [
+          "current read",
+          "random read"
+        ],
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 25,
+        "writeCycleLimitsBySupply": [
+          {
+            "minMv": 4500,
+            "maxMv": 5500,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minMv": 2700,
+            "maxMv": 4500,
+            "maxWriteCycleMs": 25
+          }
+        ],
+        "wpPinPresent": false,
+        "testPinRequiredConnection": "GND",
+        "pinPages": [
+          1
+        ],
+        "currentReadAfterWrite": "last accessed word address plus one",
+        "currentReadPages": [
+          10
+        ],
+        "powerRiseMaxMs": 10,
+        "powerOffMinMs": 100,
+        "initializationPages": [
+          13
+        ],
+        "factoryInitialDataHex": "FF",
+        "pageWriteBytes": 4,
+        "pageWriteAddressCounterBits": 2
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      },
+      "relatedSeriesFacts": {
+        "document": "datasheets/eeprom-fram/manuallib-id-2616136.pdf",
+        "pages": [
+          1,
+          2
+        ],
+        "models": [
+          "BR24C02-MN6TP",
+          "BR24C02-DW6TP",
+          "BR24C02-DS6TP"
+        ],
+        "operatingVoltageMv": {
+          "min": 4500,
+          "max": 5500
+        },
+        "maxClockHz": 400000,
+        "scope": "Rev. A Signature Series names BR24C02-MN6TP, BR24C02-DW6TP, BR24C02-DS6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-308/12880.pdf",
+          "result": "Retrieved and read the full exact-base-part manufacturer specification; kept Signature Series electrical limits separately."
+        }
+      ]
     },
     {
       "key": "i2c-eeprom-br24l02",
@@ -376237,7 +376446,7 @@
     {
       "key": "i2c-eeprom-br24c04",
       "model": "BR24C04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2616136",
@@ -376248,54 +376457,259 @@
           "pages": [
             1,
             2
-          ]
+          ],
+          "identityScope": "Rev. A Signature Series names BR24C04-MN6TP, BR24C04-DW6TP, BR24C04-DS6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+        },
+        {
+          "path": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "url": "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-308/12880.pdf",
+          "publisher": "ROHM",
+          "model": "BR24C04",
+          "version": "ROHM Memory ICs, BR24C01A/BR24C02/BR24C04, printed pp. 1-13; no revision or date printed",
+          "pageCount": 13,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "identityScope": "Exact unsuffixed DIP8 part and corresponding F-suffix SOP8 part; not the Signature Series order codes."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
         "bus",
         "geometry.capacityBytes",
+        "writeUnitBytes",
         "voltageWriteOperatingRangeMv",
-        "maxClockHz"
+        "maxClockHz",
+        "geometry.pageBytes",
+        "physicalPageBytes",
+        "acLimitsByDocument",
+        "writeCycleMaxMs",
+        "writeCycleLimitsBySupply",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "geometry.pageBytes: package-family specification omits write instructions",
-        "organizationBits and writeUnitBytes: not established from capacity or erased data pattern",
-        "clockHz: host operating point not selected",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "ROHM",
         "bus": {
           "value": "I2C_EEPROM",
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
             1
           ]
         },
         "geometry.capacityBytes": {
           "value": 512,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
-            1
+            2
+          ]
+        },
+        "writeUnitBytes": {
+          "value": 1,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            8
           ]
         },
         "voltageWriteOperatingRangeMv": {
           "value": {
-            "min": 4500,
+            "min": 2700,
             "max": 5500
           },
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
             1,
-            2
+            3
           ]
         },
         "maxClockHz": {
-          "value": 400000,
+          "value": 100000,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
           "pages": [
-            2
+            3
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 16,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            1,
+            9
+          ]
+        },
+        "physicalPageBytes": {
+          "value": 16,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            1,
+            9
+          ]
+        },
+        "acLimitsByDocument": [
+          {
+            "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+            "pages": [
+              3,
+              4
+            ],
+            "limits": [
+              {
+                "condition": "2.7 to 5.5 V, -40 to +85 C",
+                "maxClockHz": 100000,
+                "minClockHighNs": 4000,
+                "minClockLowNs": 4700,
+                "minStartHoldNs": 4000,
+                "minStartSetupNs": 4700,
+                "minDataHoldNs": 0,
+                "minDataSetupNs": 250,
+                "minStopSetupNs": 4700,
+                "minOutputValidNs": 300,
+                "maxOutputValidNs": 3500,
+                "minOutputHoldNs": 300,
+                "minBusFreeNs": 4700,
+                "maxRiseNs": 1000,
+                "maxFallNs": 300
+              }
+            ]
+          }
+        ],
+        "writeCycleMaxMs": {
+          "value": 25,
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            4
+          ]
+        },
+        "writeCycleLimitsBySupply": {
+          "value": [
+            {
+              "minMv": 4500,
+              "maxMv": 5500,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minMv": 2700,
+              "maxMv": 4500,
+              "maxWriteCycleMs": 25
+            }
+          ],
+          "document": "datasheets/rohm/BR24C01A-C02-C04-full.pdf",
+          "pages": [
+            4
           ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 P0 R/W",
+        "wordAddressBytes": 1,
+        "wordAddressBits": 8,
+        "bankAddressBits": 1,
+        "pinAddressBits": 2,
+        "addressPages": [
+          6,
+          8,
+          11
+        ],
+        "autoEraseBeforeWrite": true,
+        "partialPageWriteSupported": true,
+        "writeInitiation": "STOP after data",
+        "writePages": [
+          1,
+          6,
+          8,
+          9
+        ],
+        "readTermination": "master NACK followed by STOP",
+        "readPages": [
+          7,
+          10,
+          11,
+          12
+        ],
+        "sequentialReadEntry": [
+          "current read",
+          "random read"
+        ],
+        "maxClockHz": 100000,
+        "writeCycleMaxMs": 25,
+        "writeCycleLimitsBySupply": [
+          {
+            "minMv": 4500,
+            "maxMv": 5500,
+            "maxWriteCycleMs": 10
+          },
+          {
+            "minMv": 2700,
+            "maxMv": 4500,
+            "maxWriteCycleMs": 25
+          }
+        ],
+        "wpPinPresent": false,
+        "testPinRequiredConnection": "GND",
+        "pinPages": [
+          1
+        ],
+        "currentReadAfterWrite": "last accessed word address plus one",
+        "currentReadPages": [
+          10
+        ],
+        "powerRiseMaxMs": 10,
+        "powerOffMinMs": 100,
+        "initializationPages": [
+          13
+        ],
+        "factoryInitialDataHex": "FF",
+        "pageWriteBytes": 16,
+        "pageWriteAddressCounterBits": 4,
+        "unusedAddressPins": [
+          "A0"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      },
+      "relatedSeriesFacts": {
+        "document": "datasheets/eeprom-fram/manuallib-id-2616136.pdf",
+        "pages": [
+          1,
+          2
+        ],
+        "models": [
+          "BR24C04-MN6TP",
+          "BR24C04-DW6TP",
+          "BR24C04-DS6TP"
+        ],
+        "operatingVoltageMv": {
+          "min": 4500,
+          "max": 5500
+        },
+        "maxClockHz": 400000,
+        "scope": "Rev. A Signature Series names BR24C04-MN6TP, BR24C04-DW6TP, BR24C04-DS6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-308/12880.pdf",
+          "result": "Retrieved and read the full exact-base-part manufacturer specification; kept Signature Series electrical limits separately."
+        }
+      ]
     },
     {
       "key": "i2c-eeprom-br24l04",
@@ -377033,7 +377447,7 @@
     {
       "key": "i2c-eeprom-br24c32",
       "model": "BR24C32",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "id": "manuallib-id-2616136",
@@ -377044,54 +377458,266 @@
           "pages": [
             1,
             2
-          ]
+          ],
+          "identityScope": "Rev. A Signature Series names BR24C32-MN6TP, BR24C32-DW6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+        },
+        {
+          "path": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "url": "https://www.mantech.co.za/Datasheets/Products/br24c32f-221123a.pdf",
+          "publisher": "ROHM",
+          "model": "BR24C32",
+          "version": "ROHM Memory ICs, BR24C32/BR24C32F/BR24C64/BR24C64F; nine-page specification, no revision or date printed",
+          "pageCount": 9,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "identityScope": "Exact unsuffixed DIP8 part and corresponding F-suffix SOP8 part; not the Signature Series order codes."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
         "bus",
         "geometry.capacityBytes",
+        "writeUnitBytes",
         "voltageWriteOperatingRangeMv",
-        "maxClockHz"
+        "maxClockHz",
+        "geometry.pageBytes",
+        "physicalPageBytes",
+        "acLimitsByDocument",
+        "writeCycleMaxMs",
+        "writeCycleLimitsBySupply",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "geometry.pageBytes: package-family specification omits write instructions",
-        "organizationBits and writeUnitBytes: not established from capacity or erased data pattern",
-        "clockHz: host operating point not selected",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
+        "manufacturer": "ROHM",
         "bus": {
           "value": "I2C_EEPROM",
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
           "pages": [
             1
           ]
         },
         "geometry.capacityBytes": {
           "value": 4096,
-          "pages": [
-            1
-          ]
-        },
-        "voltageWriteOperatingRangeMv": {
-          "value": {
-            "min": 4500,
-            "max": 5500
-          },
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
           "pages": [
             1,
             2
           ]
         },
+        "writeUnitBytes": {
+          "value": 1,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            6
+          ]
+        },
+        "voltageWriteOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 5500
+          },
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            1,
+            3
+          ]
+        },
         "maxClockHz": {
           "value": 400000,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
           "pages": [
-            2
+            3
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 32,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            1,
+            7
+          ]
+        },
+        "physicalPageBytes": {
+          "value": 32,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            1,
+            7
+          ]
+        },
+        "acLimitsByDocument": [
+          {
+            "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+            "pages": [
+              3
+            ],
+            "limits": [
+              {
+                "condition": "5 V +/-10%, -40 to +85 C",
+                "maxClockHz": 400000,
+                "minClockHighNs": 600,
+                "minClockLowNs": 1200,
+                "minStartHoldNs": 600,
+                "minStartSetupNs": 600,
+                "minDataHoldNs": 0,
+                "minDataSetupNs": 100,
+                "minStopSetupNs": 600,
+                "minOutputValidNs": 100,
+                "maxOutputValidNs": 900,
+                "minOutputHoldNs": 100,
+                "minBusFreeNs": 1200,
+                "maxRiseNs": 300,
+                "maxFallNs": 300
+              },
+              {
+                "condition": "3 V +/-10%, -40 to +85 C",
+                "maxClockHz": 100000,
+                "minClockHighNs": 4000,
+                "minClockLowNs": 4700,
+                "minStartHoldNs": 4000,
+                "minStartSetupNs": 4700,
+                "minDataHoldNs": 0,
+                "minDataSetupNs": 250,
+                "minStopSetupNs": 4700,
+                "minOutputValidNs": 200,
+                "maxOutputValidNs": 3500,
+                "minOutputHoldNs": 200,
+                "minBusFreeNs": 4700,
+                "maxRiseNs": 1000,
+                "maxFallNs": 300
+              }
+            ]
+          }
+        ],
+        "writeCycleMaxMs": {
+          "value": 10,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            3
+          ]
+        },
+        "writeCycleLimitsBySupply": {
+          "value": [
+            {
+              "minMv": 2700,
+              "maxMv": 5500,
+              "maxWriteCycleMs": 10
+            }
+          ],
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            3
           ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 12,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "addressPages": [
+          5,
+          6,
+          8
+        ],
+        "autoEraseBeforeWrite": true,
+        "partialPageWriteSupported": true,
+        "writeInitiation": "STOP after data",
+        "writePages": [
+          1,
+          5,
+          6,
+          7
+        ],
+        "readTermination": "master NACK followed by STOP",
+        "readPages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sequentialReadEntry": [
+          "current read",
+          "random read"
+        ],
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 10,
+        "writeCycleLimitsBySupply": [
+          {
+            "minMv": 2700,
+            "maxMv": 5500,
+            "maxWriteCycleMs": 10
+          }
+        ],
+        "wpPinPresent": true,
+        "wpHighProtectedBytes": 4096,
+        "wpMayFloat": false,
+        "writeProtectionPages": [
+          5
+        ],
+        "currentReadAfterWrite": "last accessed word address",
+        "currentReadAfterRead": "last accessed word address plus one",
+        "currentReadPages": [
+          8
+        ],
+        "maxClockHzBySupply": [
+          {
+            "minMv": 4500,
+            "maxMv": 5500,
+            "maxClockHz": 400000
+          },
+          {
+            "minMv": 2700,
+            "maxMv": 3300,
+            "maxClockHz": 100000
+          }
+        ],
+        "pageWriteBytes": 32,
+        "pageWriteAddressCounterBits": 5
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      },
+      "relatedSeriesFacts": {
+        "document": "datasheets/eeprom-fram/manuallib-id-2616136.pdf",
+        "pages": [
+          1,
+          2
+        ],
+        "models": [
+          "BR24C32-MN6TP",
+          "BR24C32-DW6TP"
+        ],
+        "operatingVoltageMv": {
+          "min": 4500,
+          "max": 5500
+        },
+        "maxClockHz": 400000,
+        "scope": "Rev. A Signature Series names BR24C32-MN6TP, BR24C32-DW6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mantech.co.za/Datasheets/Products/br24c32f-221123a.pdf",
+          "result": "Retrieved and read the full exact-base-part manufacturer specification; kept Signature Series electrical limits separately."
+        }
+      ]
     },
     {
       "key": "i2c-eeprom-br24l32",
@@ -377304,54 +377930,259 @@
           "pages": [
             1,
             2
-          ]
+          ],
+          "identityScope": "Rev. A Signature Series names BR24C64-MN6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+        },
+        {
+          "path": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "url": "https://www.mantech.co.za/Datasheets/Products/br24c32f-221123a.pdf",
+          "publisher": "ROHM",
+          "model": "BR24C64",
+          "version": "ROHM Memory ICs, BR24C32/BR24C32F/BR24C64/BR24C64F; nine-page specification, no revision or date printed",
+          "pageCount": 9,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "identityScope": "Exact unsuffixed DIP8 part and corresponding F-suffix SOP8 part; not the Signature Series order codes."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
         "bus",
         "geometry.capacityBytes",
+        "writeUnitBytes",
         "voltageWriteOperatingRangeMv",
-        "maxClockHz"
+        "maxClockHz",
+        "acLimitsByDocument",
+        "writeCycleMaxMs",
+        "writeCycleLimitsBySupply",
+        "idMatch",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "voltageMv.selected: unspecified (0), retained",
-        "geometry.pageBytes: package-family specification omits write instructions",
-        "organizationBits and writeUnitBytes: not established from capacity or erased data pattern",
-        "clockHz: host operating point not selected",
-        "manufacturer ownership spelling and full ordering/package variant",
-        "transfer profile, addressing and timeout policy"
+        "Obtain corrected BR24C64 page-write specification: p. 1 gives 64 bytes, while p. 7 Fig. 7 and the shared page-write text give 32 bytes and a five-bit counter."
       ],
       "verifiedValues": {
+        "manufacturer": "ROHM",
         "bus": {
           "value": "I2C_EEPROM",
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
           "pages": [
             1
           ]
         },
         "geometry.capacityBytes": {
           "value": 8192,
-          "pages": [
-            1
-          ]
-        },
-        "voltageWriteOperatingRangeMv": {
-          "value": {
-            "min": 4500,
-            "max": 5500
-          },
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
           "pages": [
             1,
             2
           ]
         },
+        "writeUnitBytes": {
+          "value": 1,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            6
+          ]
+        },
+        "voltageWriteOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 5500
+          },
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            1,
+            3
+          ]
+        },
         "maxClockHz": {
           "value": 400000,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
           "pages": [
-            2
+            3
+          ]
+        },
+        "acLimitsByDocument": [
+          {
+            "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+            "pages": [
+              3
+            ],
+            "limits": [
+              {
+                "condition": "5 V +/-10%, -40 to +85 C",
+                "maxClockHz": 400000,
+                "minClockHighNs": 600,
+                "minClockLowNs": 1200,
+                "minStartHoldNs": 600,
+                "minStartSetupNs": 600,
+                "minDataHoldNs": 0,
+                "minDataSetupNs": 100,
+                "minStopSetupNs": 600,
+                "minOutputValidNs": 100,
+                "maxOutputValidNs": 900,
+                "minOutputHoldNs": 100,
+                "minBusFreeNs": 1200,
+                "maxRiseNs": 300,
+                "maxFallNs": 300
+              },
+              {
+                "condition": "3 V +/-10%, -40 to +85 C",
+                "maxClockHz": 100000,
+                "minClockHighNs": 4000,
+                "minClockLowNs": 4700,
+                "minStartHoldNs": 4000,
+                "minStartSetupNs": 4700,
+                "minDataHoldNs": 0,
+                "minDataSetupNs": 250,
+                "minStopSetupNs": 4700,
+                "minOutputValidNs": 200,
+                "maxOutputValidNs": 3500,
+                "minOutputHoldNs": 200,
+                "minBusFreeNs": 4700,
+                "maxRiseNs": 1000,
+                "maxFallNs": 300
+              }
+            ]
+          }
+        ],
+        "writeCycleMaxMs": {
+          "value": 10,
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            3
+          ]
+        },
+        "writeCycleLimitsBySupply": {
+          "value": [
+            {
+              "minMv": 2700,
+              "maxMv": 5500,
+              "maxWriteCycleMs": 10
+            }
+          ],
+          "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+          "pages": [
+            3
           ]
         }
       },
-      "protocolFacts": {}
+      "protocolFacts": {
+        "baseAddress7Bit": 80,
+        "controlByteBits": "1010 A2 A1 A0 R/W",
+        "wordAddressBytes": 2,
+        "wordAddressBits": 13,
+        "bankAddressBits": 0,
+        "pinAddressBits": 3,
+        "addressPages": [
+          5,
+          6,
+          8
+        ],
+        "autoEraseBeforeWrite": true,
+        "partialPageWriteSupported": true,
+        "writeInitiation": "STOP after data",
+        "writePages": [
+          1,
+          5,
+          6,
+          7
+        ],
+        "readTermination": "master NACK followed by STOP",
+        "readPages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sequentialReadEntry": [
+          "current read",
+          "random read"
+        ],
+        "maxClockHz": 400000,
+        "writeCycleMaxMs": 10,
+        "writeCycleLimitsBySupply": [
+          {
+            "minMv": 2700,
+            "maxMv": 5500,
+            "maxWriteCycleMs": 10
+          }
+        ],
+        "wpPinPresent": true,
+        "wpHighProtectedBytes": 8192,
+        "wpMayFloat": false,
+        "writeProtectionPages": [
+          5
+        ],
+        "currentReadAfterWrite": "last accessed word address",
+        "currentReadAfterRead": "last accessed word address plus one",
+        "currentReadPages": [
+          8
+        ],
+        "maxClockHzBySupply": [
+          {
+            "minMv": 4500,
+            "maxMv": 5500,
+            "maxClockHz": 400000
+          },
+          {
+            "minMv": 2700,
+            "maxMv": 3300,
+            "maxClockHz": 100000
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": []
+      },
+      "relatedSeriesFacts": {
+        "document": "datasheets/eeprom-fram/manuallib-id-2616136.pdf",
+        "pages": [
+          1,
+          2
+        ],
+        "models": [
+          "BR24C64-MN6TP"
+        ],
+        "operatingVoltageMv": {
+          "min": 4500,
+          "max": 5500
+        },
+        "maxClockHz": 400000,
+        "scope": "Rev. A Signature Series names BR24C64-MN6TP; its electrical limits are not assigned to the unsuffixed DIP8 base part."
+      },
+      "documentDiscrepancy": {
+        "document": "datasheets/rohm/BR24C32-C64-full.pdf",
+        "pages": [
+          1,
+          7
+        ],
+        "field": "geometry.pageBytes",
+        "featurePageBytes": 64,
+        "pageWriteDescriptionBytes": 32,
+        "pageWriteCounterBits": 5,
+        "catalogPageBytesRetained": 0
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mantech.co.za/Datasheets/Products/br24c32f-221123a.pdf",
+          "result": "Retrieved and read the full exact-base-part manufacturer specification; kept Signature Series electrical limits separately."
+        }
+      ]
     },
     {
       "key": "i2c-eeprom-br24l64",
