@@ -6935,6 +6935,47 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["ST24C32"]["documents"][0]["models"], ["M24C32", "M24C64"])
         self.assertEqual(self.reviews["ST24C64"]["documents"][0]["version"], ["July 1999"])
 
+    def test_macronix_1005c_4005c_exact_status_and_missing_sector_limits(self):
+        for model, bits, capacity, writable, chip_ms in (
+            ("MX25L1005C", ["WIP", "WEL", "BP0", "BP1", "", "", "", "SRWD"], 131072, "8C", 2000),
+            ("MX25L4005C", ["WIP", "WEL", "BP0", "BP1", "BP2", "", "", "SRWD"], 524288, "9C", 7500),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], {"capacityBytes": capacity, "pageBytes": 256})
+                self.assertEqual(chip["statusRegisters"]["registers"][0]["bits"], bits)
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+                self.assertEqual(record["protocolFacts"]["statusAccess"]["sr1WritableMask"], writable)
+                self.assertEqual(record["protocolFacts"]["statusWrite"]["dataBytes"], 1)
+                self.assertEqual(record["protocolFacts"]["erase"]["blockOpcodes"], ["52", "D8"])
+                self.assertEqual(record["protocolFacts"]["erase"]["blockBytes"], 65536)
+                timing = record["protocolFacts"]["timing"]
+                self.assertEqual(timing["sector4KiBEraseTypicalMs"], 60)
+                self.assertFalse(timing["sector4KiBEraseMaximumSpecified"])
+                self.assertNotIn("sector4KiBEraseMaxMs", timing)
+                self.assertEqual(timing["chipEraseMaxMs"], chip_ms)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], chip["statusRegisters"])
+
+    def test_macronix_1005_4005_combined_members_have_exact_c_sources(self):
+        for model, member in (("MX25L1005(C)/MX25L1006E", "MX25L1005C"),
+                              ("MX25L4005(A/C)/MX25L4006E", "MX25L4005C")):
+            with self.subTest(model=model):
+                record, chip = self.reviews[model], self.chips[model]
+                self.assertEqual(record["unconfirmedComponents"], [])
+                self.assertIn(member, record["verifiedValues"]["modelComponents"])
+                self.assertEqual(record["modelVariantFacts"][member]["document"],
+                                 self.reviews[member]["documents"][0]["path"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(chip["statusRegisters"]["registers"][0]["bits"],
+                                 self.chips[member]["statusRegisters"]["registers"][0]["bits"])
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+                self.assertFalse(record["selectionSettings"]["programEraseExecutorConfigured"])
+                for variant in record["verifiedValues"]["statusRegisters.variantLayouts"].values():
+                    self.assertEqual(variant["value"], chip["statusRegisters"]["registers"][0]["bits"])
+                self.assertTrue(all(d.get("publicationNumber") and d.get("publicationDate")
+                                    for d in record["documents"]))
+
     def test_macronix_3233f_6435e_6473f_configuration_reads_and_storage(self):
         for model in ("MX25L3233F", "MX25L6435E", "MX25L6473F"):
             with self.subTest(model=model):
