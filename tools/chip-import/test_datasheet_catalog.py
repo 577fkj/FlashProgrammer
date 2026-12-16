@@ -3271,6 +3271,46 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(list(record["candidateModelFacts"]), ["BR24L01A-W"])
         self.assertTrue(record["documents"])
 
+    def test_zbit_lq_never_issues_an_isolated_sr1_write(self):
+        for suffix, ident, write_ms, page_ms, chip_ms in (("80", "5E5014", 15, 1, 15000),
+                                                          ("16", "5E5015", 20, 3, 50000),
+                                                          ("32", "5E5016", 20, 3, 50000)):
+            model = "ZB25LQ" + suffix
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(chip["idMatch"], [dict(value=ident, mask="FFFFFF")])
+                self.assertEqual(chip["voltageMv"]["selected"], 1800)
+                self.assertEqual((facts["maxStatusWriteMs"], facts["maxPageProgramMs"], facts["maxChipEraseMs"]),
+                                 (write_ms, page_ms, chip_ms))
+                self.assertIn(37, record["documents"][0]["pages"]["statusRegisters"])
+                self.assertIn("CMP, QE and SRP1 change", record["verifiedValues"]["statusRegisters.singleByteWriteEffect"])
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [dict(command="01", registers=[0, 1])])
+                self.assertEqual([reg["editableMask"] for reg in chip["statusRegisters"]["registers"]],
+                                 ["1C", "40", "00"])
+                self.assertTrue(facts["protection"]["cmp1MatchesComplement"])
+                self.assertNotIn("profile", chip)
+
+    def test_zbit_unresolved_protection_tables_and_sr3_permissions(self):
+        for suffix in ("D40", "D80", "VQ20", "VQ40", "VQ80", "VQ16", "VQ32", "VQ64", "VQ128"):
+            model = "ZB25" + suffix
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                sr, facts = chip["statusRegisters"], record["protocolFacts"]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(sr["writeCommands"], facts["host"]["statusWriteCommands"])
+                self.assertNotIn("11", [write["command"] for write in sr["writeCommands"]])
+                if suffix not in ("VQ80", "VQ16", "VQ32"):
+                    self.assertEqual(sr["writeCommands"], [])
+                    self.assertTrue(all(reg["readOnlyMask"] == "FF" for reg in sr["registers"]))
+                if suffix.startswith("D"):
+                    self.assertNotIn("maxBlock32EraseMs", facts)
+                else:
+                    self.assertEqual(facts["protection"]["cmp1MatchesComplement"], suffix in ("VQ80", "VQ16", "VQ32"))
+        self.assertIsNone(self.reviews["ZB25VQ20"]["protocolFacts"]["protection"]["cmp0KiBByBP"]["SEC0"][4])
+        self.assertIsNone(self.reviews["ZB25VQ128"]["protocolFacts"]["protection"]["cmp0KiBByBP"]["SEC1"][6])
+
     def test_intel_s33_bottom_boot_erase_protection_and_ordering(self):
         for code, ident, bulk_ms, protected in (
             ("016", "898911", 128000, [0, 1, 2, 4, 8, 16, 32, 32]),
