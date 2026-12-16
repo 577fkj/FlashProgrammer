@@ -267569,6 +267569,22 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/avr/ATtiny15L-1187H-2007.pdf",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc1187.pdf",
+          "publisher": "Atmel Corporation",
+          "model": "ATtiny15L",
+          "version": "1187H-AVR-09/07",
+          "pageCount": 85,
+          "versionPages": [
+            1
+          ],
+          "pages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "identityScope": "ATtiny15L candidate only; not the exact unsuffixed catalog model."
         }
       ],
       "reviewedFields": [
@@ -267584,7 +267600,8 @@
         "host clock and timeouts",
         "EEPROM programming page size",
         "features.avr.registers.low read transaction and layout",
-        "features.avr.eepromPageBytes"
+        "features.avr.eepromPageBytes",
+        "Obtain a full programming specification for exact ATtiny15 or manufacturer confirmation of its relation to ATtiny15L; 1187H explicitly covers the L model."
       ],
       "verifiedValues": {
         "capacityBytes": 1024,
@@ -267625,7 +267642,62 @@
         "model": "ATtiny15",
         "signature": "1E9006",
         "scope": "SIGNATURES and EEPROM size."
-      }
+      },
+      "candidateModelFacts": {
+        "ATtiny15L": {
+          "document": "datasheets/avr/ATtiny15L-1187H-2007.pdf",
+          "facts": {
+            "physicalModel": {
+              "value": "ATtiny15L",
+              "pages": [
+                1
+              ]
+            },
+            "geometry.capacityBytes": {
+              "value": 1024,
+              "pages": [
+                1
+              ]
+            },
+            "eepromBytes": {
+              "value": 64,
+              "pages": [
+                1
+              ]
+            },
+            "voltageOperatingRangeMv": {
+              "value": {
+                "min": 2700,
+                "max": 5500
+              },
+              "pages": [
+                1
+              ]
+            },
+            "nominalInternalClockHz": {
+              "value": 1600000,
+              "pages": [
+                1
+              ]
+            }
+          }
+        }
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "reviewerModel": "Current primary agent model; exact model identifier is not exposed by this session.",
+        "method": "Compared exact model names in 1187A and manufacturer-hosted 1187H; retained distinct model scope.",
+        "fieldDifferences": [],
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc1187.pdf",
+          "version": "1187H-AVR-09/07",
+          "result": "Retrieved 85-page ATtiny15L manual; it does not confirm the unsuffixed ATtiny15 programming fields."
+        }
+      ]
     },
     {
       "key": "avr-attiny22",
@@ -273882,6 +273954,29 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/avr/ATmega162-2513L-2013.pdf",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2513-8-bit-AVR-Microntroller-ATmega162_Datasheet.pdf",
+          "publisher": "Atmel Corporation",
+          "version": "2513L-AVR-03/2013",
+          "pageCount": 324,
+          "versionPages": [
+            1
+          ],
+          "pages": [
+            1,
+            231,
+            232,
+            233,
+            234,
+            236,
+            246,
+            247,
+            248,
+            249
+          ],
+          "pageNumbering": "one-based PDF pages"
         }
       ],
       "reviewedFields": [
@@ -273902,10 +273997,11 @@
         "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "selectionSettings"
+        "selectionSettings",
+        "features.avr.registers.ext.hostWriteAccess"
       ],
       "remainingFields": [
-        "extended fuse write data bits in the serial instruction table"
+        "Obtain manufacturer clarification of extended-fuse write data: both 2513F Table 111 and 2513L Table 110 print xxxx xxii, while the fuse layout defines BODLEVEL0/1/2 at bits 1/2/3 and M161C at bit 4. Host extended-fuse writes remain disabled."
       ],
       "verifiedValues": {
         "capacityBytes": 16384,
@@ -273918,7 +274014,31 @@
         "manufacturer": "ATMEL",
         "bus": "AVR",
         "geometry.capacityBytes": 16384,
-        "geometry.pageBytes": 64
+        "geometry.pageBytes": 64,
+        "features.avr.registers.ext.hostWriteAccess": {
+          "value": false,
+          "document": "datasheets/avr/ATmega162-2513L-2013.pdf",
+          "pages": [
+            232,
+            248
+          ]
+        },
+        "features.avr.registers.ext.bits": {
+          "value": [
+            "",
+            "BODLEVEL0",
+            "BODLEVEL1",
+            "BODLEVEL2",
+            "M161C",
+            "",
+            "",
+            ""
+          ],
+          "document": "datasheets/avr/ATmega162-2513L-2013.pdf",
+          "pages": [
+            232
+          ]
+        }
       },
       "protocolFacts": {
         "catalogWriteUnitBytes": 64,
@@ -273936,8 +274056,7 @@
           },
           "writeRegister": {
             "low": "ACA0",
-            "high": "ACA8",
-            "ext": "ACA4"
+            "high": "ACA8"
           },
           "settleMs": 20,
           "echo": "53",
@@ -273956,6 +274075,25 @@
           "settleMs": 30,
           "eepromWriteDelayMs": 10,
           "fuseWriteDelayMs": 10
+        },
+        "extendedFuseSpecification": {
+          "document": "datasheets/avr/ATmega162-2513L-2013.pdf",
+          "readCommandHex": "50080000",
+          "writeCommandPrefixHex": "ACA4",
+          "inputByte4AsPrinted": "xxxx xxii",
+          "layoutBits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "hostWritable": false,
+          "readSupported": true,
+          "pages": [
+            232,
+            248,
+            249
+          ]
         }
       },
       "controllerFeatureFacts": [
@@ -274038,7 +274176,52 @@
             "mask": "FFFFFF"
           }
         ]
-      }
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "reviewerModel": "Current primary agent model; exact model identifier is not exposed by this session.",
+        "method": "Compared manufacturer-hosted 2513L full manual with retained 2513F; inspected the serial instruction table image below 1 MiB.",
+        "fieldDifferences": [
+          {
+            "field": "features.avr.registers.ext.writable",
+            "catalogValue": true,
+            "verifiedValue": false,
+            "document": "datasheets/avr/ATmega162-2513L-2013.pdf",
+            "pages": [
+              232,
+              248
+            ],
+            "reason": "The documented serial data-bit field does not establish writes to all extended fuse fields."
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "extendedFuseWriteDataBits",
+            "document": "datasheets/avr/ATmega162-2513L-2013.pdf",
+            "pages": [
+              232,
+              248
+            ],
+            "earlierReference": {
+              "document": "datasheets/avr/ATmega162-archive324.pdf",
+              "pages": [
+                231,
+                247
+              ]
+            },
+            "observation": "Both retained full revisions give two write-input bits but define four extended fuse fields at bits 1-4. The layout and read command are retained; no write mapping is inferred."
+          }
+        ],
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2513-8-bit-AVR-Microntroller-ATmega162_Datasheet.pdf",
+          "version": "2513L-AVR-03/2013",
+          "result": "Retrieved manufacturer-hosted 324-page full manual. Extended-fuse data-width ambiguity remains in this revision."
+        }
+      ]
     },
     {
       "key": "avr-atmega163",
