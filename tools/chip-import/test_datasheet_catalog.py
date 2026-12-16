@@ -5167,6 +5167,36 @@ class DatasheetReviewChecks(unittest.TestCase):
                          {"sectorAddressBits", "readTimingSupply", "unlockBypassCompatibility"})
         self.assertFalse(record["verification"]["executorProfileConfigured"])
 
+    def test_eon_gl128_revision_l_id_geometry_and_unresolved_source_rules(self):
+        chip, record = self.chips["EN29GL128"], self.reviews["EN29GL128"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(chip["idMatch"], [dict(value="7F1C7E2101", mask="FFFFFFFFFF")])
+        self.assertEqual(chip["geometry"], dict(capacityBytes=16777216, pageBytes=0))
+        self.assertEqual(record["documents"][0]["version"], "Revision L, June 5, 2012")
+        self.assertEqual(len(record["documents"]), 6)
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["identification"]["deviceWordValuesHex"], ["227E", "2221", "2201"])
+        self.assertFalse(facts["identification"]["highVoltageA9AutoselectSupported"])
+        self.assertEqual(facts["geometry"]["sectorBytesAscending"], [131072] * 128)
+        self.assertEqual((facts["geometry"]["pageReadBytes"], facts["geometry"]["writeBufferFeatureBytes"]),
+                         (16, 64))
+        self.assertEqual(facts["programPolicy"]["commandTableCountMaximumAsPrinted"], 31)
+        self.assertEqual(facts["commands"]["byteBufferAbortReset"],
+                         [["AAA", "AA"], ["555", "55"], ["AAA", "F0"]])
+        self.assertFalse(facts["erasePolicy"]["multipleSectorSelectionCommandsSupported"])
+        self.assertTrue(facts["completionPolicy"]["consecutiveToggleReadsMustNotInterleaveOtherSectors"])
+        self.assertFalse(facts["protection"]["passwordProtectionSupported"])
+        self.assertEqual(facts["protection"]["uniformPpbGroups"], 38)
+        self.assertEqual(facts["electrical"]["programEraseCurrentMaxMa"], 40)
+        self.assertEqual(facts["electrical"]["standbyResetSleepCurrentMaxUa"], 20)
+        self.assertEqual(record["historicalVersionFacts"]["programEraseCurrentMaxMa"], 30)
+        self.assertTrue(facts["securedSilicon"]["unreadableIfSa0Suspended"])
+        self.assertEqual(record["modelVariantFacts"]["EN29GL128H"]["wpLowProtectByteAddressRangeHex"],
+                         ["FE0000", "FFFFFF"])
+        self.assertIsNone(record["selectionSettings"]["organization"])
+        self.assertGreaterEqual(len(record["verification"]["sourceConflicts"]), 7)
+        self.assertFalse(record["verification"]["executorProfileConfigured"])
+
     def test_integral_spi_eeprom_package_independent_fields(self):
         for model, capacity, address_bytes, address_bits in (
             ("IN25AA020", 256, 1, 8), ("IN25AA040", 512, 1, 9),
