@@ -3179,6 +3179,34 @@ class DatasheetReviewChecks(unittest.TestCase):
                                  ("2593O-AVR-02/12", 376))
                 self.assertIn("exact signature and Flash page size", record["remainingFields"])
 
+    def test_puya_current_source_refresh_keeps_suspend_assignments_unresolved(self):
+        refresh = json.loads((ROOT / "datasheets/puya/source-refresh-2026-12-17.json")
+                             .read_text(encoding="utf-8"))
+        self.assertEqual(refresh["date"], "2026-12-17")
+        documents = refresh["documents"]
+        self.assertEqual(len(documents), 21)
+        self.assertEqual(sum("savedDocument" in document for document in documents), 18)
+        models = [model for document in documents for model in document["models"]]
+        self.assertEqual(len(models), 35)
+        self.assertEqual(len(set(models)), 35)
+        for document in documents:
+            for model in document["models"]:
+                with self.subTest(model=model):
+                    record = self.reviews[model]
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertTrue(any("S10 and S15:" in field for field in record["remainingFields"]))
+                    self.assertIn(document["url"], [attempt["url"]
+                                                   for attempt in record["sourceAttempts"]])
+                    if "savedDocument" in document:
+                        saved = next(row for row in record["documents"]
+                                     if row["path"] == document["savedDocument"])
+                        self.assertEqual(document["version"], saved["version"])
+                        self.assertEqual(document["pageCount"], saved["pageCount"])
+                        self.assertEqual(document["checkedPages"], saved["pages"]["sourceRefreshSuspend"])
+                        self.assertTrue(document["checkedPages"])
+                        self.assertTrue(all(1 <= page <= document["pageCount"]
+                                            for page in document["checkedPages"]))
+
     def test_historical_winbond_selection_guide_scope(self):
         for model in ("W25Q20NE", "W25Q40NE", "W25Q80NE", "W25M641AV", "W25M641AV_DIE1"):
             record = self.reviews[model]
