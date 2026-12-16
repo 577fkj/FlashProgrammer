@@ -445523,6 +445523,83 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/st-micron/M29F002-2000-07.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/M29F002B/STMicroelectronics?term=M29F002B",
+          "pageCount": 30,
+          "publisher": "STMicroelectronics",
+          "version": "July 2000",
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages; manufacturer pp. 1-29, distributor appendix p. 30",
+          "pages": {
+            "identityAndOrganization": [
+              1,
+              2,
+              3
+            ],
+            "eraseGeometry": [
+              4
+            ],
+            "interfaceAndSignature": [
+              5,
+              6,
+              7
+            ],
+            "commands": [
+              7,
+              8,
+              10,
+              11,
+              12,
+              15,
+              16
+            ],
+            "statusAndPolling": [
+              8,
+              9,
+              10,
+              11,
+              16,
+              21
+            ],
+            "operationTiming": [
+              1,
+              10,
+              16,
+              19,
+              21
+            ],
+            "electrical": [
+              11,
+              12
+            ],
+            "readTiming": [
+              13,
+              14
+            ],
+            "writeTiming": [
+              15,
+              16,
+              17,
+              18
+            ],
+            "protectionAlgorithms": [
+              7,
+              23,
+              24
+            ],
+            "ordering": [
+              25
+            ],
+            "packageDimensions": [
+              26,
+              27,
+              28
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -445530,13 +445607,20 @@
         "voltageOperatingRangeMv",
         "programUnitBytes",
         "electronicSignature",
-        "geometry.pageBytes"
+        "geometry.pageBytes",
+        "manufacturer",
+        "bus",
+        "idMatch.value",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme",
+        "revisionIdentity",
+        "enduranceCyclesMinimum",
+        "dataRetentionYears"
       ],
       "remainingFields": [
-        "parallel transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "catalog identification encoding",
-        "block protection and status behavior"
+        "Obtain manufacturer clarification of operation-timing typical values and column scope on PDF pp. 1, 19 and 21; do not substitute replacement-part timing."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -445577,8 +445661,755 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "PARALLEL",
+        "idMatch.value": "200034",
+        "documentedPackages": {
+          "value": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 8x20mm"
+          ],
+          "scope": "Family ordering scheme; no package selected",
+          "pages": [
+            1,
+            2,
+            25
+          ]
+        },
+        "orderingScheme": {
+          "speedCodesNs": {
+            "70": 70,
+            "90": 90,
+            "120": 120
+          },
+          "packageCodes": {
+            "P": "PDIP32",
+            "K": "PLCC32",
+            "N": "TSOP32 8x20mm"
+          },
+          "temperatureCodesC": {
+            "1": {
+              "min": 0,
+              "max": 70
+            },
+            "6": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "powerSupplies": {
+            "blank": {
+              "minMv": 4500,
+              "maxMv": 5500
+            },
+            "X": {
+              "minMv": 4750,
+              "maxMv": 5250
+            }
+          },
+          "option": {
+            "TR": "Tape and Reel"
+          },
+          "pages": [
+            25
+          ]
+        },
+        "revisionIdentity": {
+          "originalFamily": "M29F002",
+          "BMeansBottomBootNotRevisionB": true,
+          "replacementPartsNotInterchangeableForReview": {
+            "M29F002B": "M29F002BB",
+            "M29F002T": "M29F002BT",
+            "M29F002NT": "M29F002BNT"
+          },
+          "pages": [
+            1,
+            25
+          ]
+        },
+        "enduranceCyclesMinimum": {
+          "value": 100000,
+          "perBlock": true,
+          "pages": [
+            21
+          ]
+        },
+        "dataRetentionYears": {
+          "value": 20,
+          "pages": [
+            1
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M29F002-2000-07.pdf",
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "identification": {
+          "manufacturer": "20",
+          "device": "34",
+          "manufacturerAddress": "0",
+          "deviceAddress": "1",
+          "autoSelect": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "90"
+            ]
+          ],
+          "hardwareSignatureA9RangeMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "hardwareSignatureA1": "VIL",
+          "manufacturerA0": "VIL",
+          "deviceA0": "VIH",
+          "pages": [
+            1,
+            6,
+            7,
+            8,
+            11,
+            12
+          ]
+        },
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressBits": 18,
+          "dataBits": 8,
+          "serialClockNotApplicable": true,
+          "addressLatchEdge": "Later falling edge of E or W",
+          "dataLatchEdge": "Earlier rising edge of E or W",
+          "readyBusyPinDocumented": false,
+          "automaticStandbyAfterBusIdleNs": 150,
+          "pages": [
+            2,
+            3,
+            5,
+            7
+          ]
+        },
+        "eraseGeometry": {
+          "blockCount": 7,
+          "blockBytesAscending": [
+            16384,
+            8192,
+            8192,
+            32768,
+            65536,
+            65536,
+            65536
+          ],
+          "addressUnits": "byte",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        "commands": {
+          "readReset": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "readResetUnlocked": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "F0"
+            ]
+          ],
+          "autoSelect": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "90"
+            ]
+          ],
+          "program": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "A0"
+            ],
+            [
+              "PA",
+              "PD"
+            ]
+          ],
+          "chipErase": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "80"
+            ],
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "10"
+            ]
+          ],
+          "blockErase": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "80"
+            ],
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "BA",
+              "30"
+            ]
+          ],
+          "appendBlockErase": [
+            [
+              "BA",
+              "30"
+            ]
+          ],
+          "eraseSuspend": [
+            [
+              "X",
+              "B0"
+            ]
+          ],
+          "eraseResume": [
+            [
+              "X",
+              "30"
+            ]
+          ],
+          "decodedAddressBits": [
+            0,
+            11
+          ],
+          "unlockBypass20Reserved": true,
+          "invalidSequenceReturnsRead": true,
+          "pages": [
+            7,
+            8,
+            10,
+            11,
+            12,
+            15,
+            16
+          ]
+        },
+        "programPolicy": {
+          "unitBytes": 1,
+          "transitions": "1 to 0 only",
+          "programToOneOverZeroSetsDq5": true,
+          "programOtherBlockDuringEraseSuspend": true,
+          "pages": [
+            10,
+            11,
+            16
+          ]
+        },
+        "erasePolicy": {
+          "eraseValueHex": "FF",
+          "blockSelectionWindowUs": {
+            "min": 50,
+            "max": 120
+          },
+          "appendBlockRestartsSelectionWindow": true,
+          "dq3OneMeansEraseStarted": true,
+          "eraseSuspendLatencyUs": {
+            "min": 0.1,
+            "max": 15
+          },
+          "suspendDuringSelectionWindowEndsWindow": true,
+          "eraseSuspendAppliesToBlockEraseOnly": true,
+          "readOtherBlocksDuringSuspend": true,
+          "programOtherBlocksDuringSuspend": true,
+          "documentedSuspendCommands": [
+            "30",
+            "A0"
+          ],
+          "readResetAbortsEraseAndInvalidatesData": true,
+          "readResetAfterEraseWaitUs": 10,
+          "protectedBlockProgramEraseIgnored": true,
+          "allProtectedEraseStatusDurationApproxUs": 100,
+          "pages": [
+            7,
+            9,
+            10,
+            12,
+            16
+          ]
+        },
+        "status": {
+          "dataPollingBit": 7,
+          "toggleBit": 6,
+          "eraseToggleBit": 2,
+          "errorBit": 5,
+          "eraseTimerBit": 3,
+          "reservedBits": [
+            0,
+            1,
+            4
+          ],
+          "pollProgramAtProgramAddress": true,
+          "pollEraseWithinSelectedBlock": true,
+          "dq7ProgramBusy": "complement of programmed DQ7",
+          "dq7EraseBusy": 0,
+          "dq7EraseSuspend": 1,
+          "dq6TogglesWhenBusy": true,
+          "dq6StableWhenEraseSuspended": true,
+          "dq2TogglesInErasingOrEraseSuspendedBlock": true,
+          "recheckCompletionAfterDq5BeforeFailure": true,
+          "errorExit": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "pages": [
+            8,
+            9,
+            10,
+            11,
+            16,
+            21
+          ]
+        },
+        "protection": {
+          "blockAddressBits": [
+            13,
+            17
+          ],
+          "autoSelectAddressLowBits": "2",
+          "autoSelectProtectedHex": "01",
+          "autoSelectUnprotectedHex": "00",
+          "hardwareVoltageRangeMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "inSystemTechniqueDocumented": false,
+          "oldRevisionProtectionAlgorithmsInOwnDatasheet": true,
+          "programmerProcedure": {
+            "protectVoltagePins": [
+              "G",
+              "A9"
+            ],
+            "protectChipEnableLevel": "VIL",
+            "protectAddressBits": [
+              13,
+              17
+            ],
+            "protectPulseUs": 100,
+            "protectAttemptLimit": 25,
+            "protectSetupWaitUs": 4,
+            "protectVerifyAddressBits": {
+              "A0": "VIL",
+              "A1": "VIH",
+              "A6": "VIL"
+            },
+            "protectVerifyHex": "01",
+            "protectVerifyVoltagePin": "A9",
+            "protectVerifyWaitUs": 4,
+            "protectVerifyOutputEnableWaitNs": 60,
+            "protectAllBlocksBeforeUnprotect": true,
+            "unprotectVoltagePins": [
+              "E",
+              "G",
+              "A9"
+            ],
+            "unprotectAddressBits": {
+              "A12": "VIH",
+              "A15": "VIH"
+            },
+            "unprotectPulseMs": 10,
+            "unprotectAttemptLimit": 1000,
+            "unprotectSetupWaitUs": 4,
+            "unprotectAllBlocksTogether": true,
+            "verifyEveryBlockRequired": true,
+            "unprotectVerifyAddressBits": {
+              "A0": "VIL",
+              "A1": "VIH",
+              "A6": "VIH"
+            },
+            "unprotectVerifyHex": "00",
+            "unprotectVerifyWaitUs": 4,
+            "unprotectVerifyOutputEnableWaitNs": 60,
+            "highVoltageConfigured": false,
+            "pages": [
+              6,
+              7,
+              23,
+              24
+            ]
+          },
+          "pages": [
+            3,
+            5,
+            6,
+            7,
+            11,
+            12,
+            23,
+            24
+          ]
+        },
+        "electrical": {
+          "supplyOperatingRangeMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "inputLowMv": {
+            "min": -500,
+            "max": 800
+          },
+          "outputLowMaxMv": 450,
+          "outputLowTestCurrentUa": 5800,
+          "outputHighMinRelativeToSupplyMv": -400,
+          "outputHighTestCurrentUa": -100,
+          "programEraseCurrentMaxMa": 20,
+          "pages": [
+            11,
+            12
+          ],
+          "inputHighMaxRelativeToSupplyMv": 500,
+          "inputHighMinMv": 2000,
+          "outputHighTtlMinMv": 2400,
+          "outputHighTtlTestCurrentUa": -2500,
+          "programEraseLockoutRangeMv": {
+            "min": 3200,
+            "max": 4200
+          }
+        },
+        "readTiming": {
+          "speedColumnsNs": [
+            70,
+            90,
+            120
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "addressAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "chipEnableAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "outputEnableAccessMaxNs": [
+            30,
+            35,
+            50
+          ],
+          "outputDisableMaxNs": [
+            20,
+            20,
+            30
+          ],
+          "outputHoldMinNs": 0,
+          "pages": [
+            13,
+            14
+          ]
+        },
+        "writeTiming": {
+          "speedColumnsNs": [
+            70,
+            90,
+            120
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "writeEnableControlled": {
+            "enablePulseLowMinNs": [
+              35,
+              45,
+              50
+            ],
+            "dataSetupMinNs": [
+              30,
+              45,
+              50
+            ],
+            "dataHoldMinNs": 0,
+            "addressSetupMinNs": 5,
+            "addressHoldMinNs": [
+              45,
+              45,
+              50
+            ],
+            "enablePulseHighMinNs": 20,
+            "pages": [
+              15,
+              16
+            ]
+          },
+          "chipEnableControlled": {
+            "enablePulseLowMinNs": [
+              35,
+              45,
+              50
+            ],
+            "dataSetupMinNs": [
+              30,
+              45,
+              50
+            ],
+            "dataHoldMinNs": 5,
+            "addressSetupMinNs": 0,
+            "addressHoldMinNs": [
+              45,
+              45,
+              50
+            ],
+            "enablePulseHighMinNs": 20,
+            "pages": [
+              17,
+              18
+            ]
+          },
+          "supplyHighToEnableLowMinUs": 50,
+          "pages": [
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        "operationTiming": {
+          "table17ByteProgramMinUs": 10,
+          "table17ByteProgramMaxUs": 2400,
+          "table17ChipEraseMinMs": 1000,
+          "table17ChipEraseMaxMs": 30000,
+          "table17TemperatureRangesC": [
+            {
+              "min": 0,
+              "max": 70
+            },
+            {
+              "min": -40,
+              "max": 85
+            }
+          ],
+          "table18ByteProgramTypicalUs": 11,
+          "headlineByteProgramTypicalUs": 10,
+          "table18ChipEraseTypicalMs": 2400,
+          "table18PreprogrammedChipEraseTypicalMs": 700,
+          "table18After100kCycles": {
+            "byteProgramTypicalUs": 11,
+            "chipEraseTypicalMs": 2500,
+            "preprogrammedChipEraseTypicalMs": 900,
+            "chipProgramTypicalMs": 3200
+          },
+          "table18BlockEraseTypicalMsByBlockBytes": {
+            "16384": 600,
+            "8192": 500,
+            "32768": 900,
+            "65536": 1000
+          },
+          "table18ChipProgramTypicalMs": 3200,
+          "table18TemperatureRangeC": {
+            "min": 0,
+            "max": 70
+          },
+          "blockEraseMaximumNotSpecified": true,
+          "chipProgramMaximumNotSpecified": true,
+          "pages": [
+            1,
+            19,
+            21
+          ]
+        },
+        "reset": {
+          "pin": "RPNC",
+          "pulseLowMinNs": 500,
+          "releaseToChipEnableLowMinNs": 50,
+          "activeOperationResetMaxUs": 10,
+          "riseTimeToVidMinNs": 500,
+          "activeProgramEraseResetInvalidatesData": true,
+          "mayBeOpenOrVihInNormalOperation": true,
+          "appliesTo": [
+            "M29F002B",
+            "M29F002T"
+          ],
+          "excludedVariant": "M29F002NT",
+          "temporaryUnprotectReturnsOriginalProtectionAtVih": true,
+          "pages": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            13,
+            15,
+            17,
+            18
+          ]
+        },
+        "variantCapabilities": {
+          "M29F002B": {
+            "bottomBoot": true,
+            "hardwareReset": true,
+            "temporaryUnprotection": true
+          },
+          "M29F002T": {
+            "bottomBoot": false,
+            "hardwareReset": true,
+            "temporaryUnprotection": true
+          },
+          "M29F002NT": {
+            "bottomBoot": false,
+            "hardwareReset": false,
+            "temporaryUnprotection": false
+          }
+        },
+        "sourceCautions": [
+          {
+            "field": "readyBusyPin",
+            "pages": [
+              2,
+              8
+            ],
+            "observation": "Table 8 note 9 mentions RB, but no RB signal exists in Table 1 or the pinouts. No RB operation is configured."
+          },
+          {
+            "field": "dq2DuringEraseSuspendProgramming",
+            "pages": [
+              10,
+              11,
+              16
+            ],
+            "observation": "Table 10 labels DQ2 N/A for programming during suspend; the prose on pp. 11 and 16 says it toggles. No executable polling rule is configured."
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4750,
+        "idMatch": [
+          {
+            "value": "200034",
+            "mask": "FFFFFF"
+          }
+        ],
+        "package": null,
+        "speedGrade": null,
+        "exactVariant": "M29F002B",
+        "powerSupplyTolerance": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned timing tables",
+        "sourceConflicts": [
+          {
+            "field": "byteProgramTypicalUs",
+            "pages": [
+              1,
+              21
+            ],
+            "values": [
+              10,
+              11
+            ],
+            "resolution": "Both published values retained without selecting one; guaranteed p. 19 maximum is recorded separately."
+          },
+          {
+            "field": "chipEraseMinimumScope",
+            "pages": [
+              19,
+              21
+            ],
+            "values": {
+              "table17MinimumMs": 1000,
+              "table18PreprogrammedTypicalMs": 700
+            },
+            "resolution": "Table-specific values retained; manufacturer clarification of preprogrammed-array scope remains required."
+          }
+        ],
+        "fieldDifferences": [],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/datasheet/M29F002B/STMicroelectronics?term=M29F002B",
+          "version": "July 2000",
+          "pageCount": 30,
+          "result": "July 2000 manufacturer content pp. 1-29 reviewed; original-revision commands and T/NT reset distinction retained. Distributor appendix p. 30 excluded."
+        }
+      ]
     },
     {
       "key": "parallel-m29f002t-nt",
@@ -445598,6 +446429,83 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/st-micron/M29F002-2000-07.pdf",
+          "url": "https://www.datasheetarchive.com/datasheet/M29F002B/STMicroelectronics?term=M29F002B",
+          "pageCount": 30,
+          "publisher": "STMicroelectronics",
+          "version": "July 2000",
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages; manufacturer pp. 1-29, distributor appendix p. 30",
+          "pages": {
+            "identityAndOrganization": [
+              1,
+              2,
+              3
+            ],
+            "eraseGeometry": [
+              4
+            ],
+            "interfaceAndSignature": [
+              5,
+              6,
+              7
+            ],
+            "commands": [
+              7,
+              8,
+              10,
+              11,
+              12,
+              15,
+              16
+            ],
+            "statusAndPolling": [
+              8,
+              9,
+              10,
+              11,
+              16,
+              21
+            ],
+            "operationTiming": [
+              1,
+              10,
+              16,
+              19,
+              21
+            ],
+            "electrical": [
+              11,
+              12
+            ],
+            "readTiming": [
+              13,
+              14
+            ],
+            "writeTiming": [
+              15,
+              16,
+              17,
+              18
+            ],
+            "protectionAlgorithms": [
+              7,
+              23,
+              24
+            ],
+            "ordering": [
+              25
+            ],
+            "packageDimensions": [
+              26,
+              27,
+              28
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -445607,13 +446515,20 @@
         "electronicSignature",
         "geometry.pageBytes",
         "modelComponents",
-        "resetPinVariant"
+        "resetPinVariant",
+        "manufacturer",
+        "bus",
+        "idMatch.value",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme",
+        "revisionIdentity",
+        "enduranceCyclesMinimum",
+        "dataRetentionYears"
       ],
       "remainingFields": [
-        "parallel transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "catalog identification encoding",
-        "block protection and status behavior"
+        "Obtain manufacturer clarification of operation-timing typical values and column scope on PDF pp. 1, 19 and 21; do not substitute replacement-part timing."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -445669,8 +446584,755 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "PARALLEL",
+        "idMatch.value": "2000B0",
+        "documentedPackages": {
+          "value": [
+            "PDIP32",
+            "PLCC32",
+            "TSOP32 8x20mm"
+          ],
+          "scope": "Family ordering scheme; no package selected",
+          "pages": [
+            1,
+            2,
+            25
+          ]
+        },
+        "orderingScheme": {
+          "speedCodesNs": {
+            "70": 70,
+            "90": 90,
+            "120": 120
+          },
+          "packageCodes": {
+            "P": "PDIP32",
+            "K": "PLCC32",
+            "N": "TSOP32 8x20mm"
+          },
+          "temperatureCodesC": {
+            "1": {
+              "min": 0,
+              "max": 70
+            },
+            "6": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "powerSupplies": {
+            "blank": {
+              "minMv": 4500,
+              "maxMv": 5500
+            },
+            "X": {
+              "minMv": 4750,
+              "maxMv": 5250
+            }
+          },
+          "option": {
+            "TR": "Tape and Reel"
+          },
+          "pages": [
+            25
+          ]
+        },
+        "revisionIdentity": {
+          "originalFamily": "M29F002",
+          "BMeansBottomBootNotRevisionB": true,
+          "replacementPartsNotInterchangeableForReview": {
+            "M29F002B": "M29F002BB",
+            "M29F002T": "M29F002BT",
+            "M29F002NT": "M29F002BNT"
+          },
+          "pages": [
+            1,
+            25
+          ]
+        },
+        "enduranceCyclesMinimum": {
+          "value": 100000,
+          "perBlock": true,
+          "pages": [
+            21
+          ]
+        },
+        "dataRetentionYears": {
+          "value": 20,
+          "pages": [
+            1
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M29F002-2000-07.pdf",
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "identification": {
+          "manufacturer": "20",
+          "device": "B0",
+          "manufacturerAddress": "0",
+          "deviceAddress": "1",
+          "autoSelect": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "90"
+            ]
+          ],
+          "hardwareSignatureA9RangeMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "hardwareSignatureA1": "VIL",
+          "manufacturerA0": "VIL",
+          "deviceA0": "VIH",
+          "pages": [
+            1,
+            6,
+            7,
+            8,
+            11,
+            12
+          ]
+        },
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressBits": 18,
+          "dataBits": 8,
+          "serialClockNotApplicable": true,
+          "addressLatchEdge": "Later falling edge of E or W",
+          "dataLatchEdge": "Earlier rising edge of E or W",
+          "readyBusyPinDocumented": false,
+          "automaticStandbyAfterBusIdleNs": 150,
+          "pages": [
+            2,
+            3,
+            5,
+            7
+          ]
+        },
+        "eraseGeometry": {
+          "blockCount": 7,
+          "blockBytesAscending": [
+            65536,
+            65536,
+            65536,
+            32768,
+            8192,
+            8192,
+            16384
+          ],
+          "addressUnits": "byte",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        "commands": {
+          "readReset": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "readResetUnlocked": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "F0"
+            ]
+          ],
+          "autoSelect": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "90"
+            ]
+          ],
+          "program": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "A0"
+            ],
+            [
+              "PA",
+              "PD"
+            ]
+          ],
+          "chipErase": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "80"
+            ],
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "10"
+            ]
+          ],
+          "blockErase": [
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "555",
+              "80"
+            ],
+            [
+              "555",
+              "AA"
+            ],
+            [
+              "AAA",
+              "55"
+            ],
+            [
+              "BA",
+              "30"
+            ]
+          ],
+          "appendBlockErase": [
+            [
+              "BA",
+              "30"
+            ]
+          ],
+          "eraseSuspend": [
+            [
+              "X",
+              "B0"
+            ]
+          ],
+          "eraseResume": [
+            [
+              "X",
+              "30"
+            ]
+          ],
+          "decodedAddressBits": [
+            0,
+            11
+          ],
+          "unlockBypass20Reserved": true,
+          "invalidSequenceReturnsRead": true,
+          "pages": [
+            7,
+            8,
+            10,
+            11,
+            12,
+            15,
+            16
+          ]
+        },
+        "programPolicy": {
+          "unitBytes": 1,
+          "transitions": "1 to 0 only",
+          "programToOneOverZeroSetsDq5": true,
+          "programOtherBlockDuringEraseSuspend": true,
+          "pages": [
+            10,
+            11,
+            16
+          ]
+        },
+        "erasePolicy": {
+          "eraseValueHex": "FF",
+          "blockSelectionWindowUs": {
+            "min": 50,
+            "max": 120
+          },
+          "appendBlockRestartsSelectionWindow": true,
+          "dq3OneMeansEraseStarted": true,
+          "eraseSuspendLatencyUs": {
+            "min": 0.1,
+            "max": 15
+          },
+          "suspendDuringSelectionWindowEndsWindow": true,
+          "eraseSuspendAppliesToBlockEraseOnly": true,
+          "readOtherBlocksDuringSuspend": true,
+          "programOtherBlocksDuringSuspend": true,
+          "documentedSuspendCommands": [
+            "30",
+            "A0"
+          ],
+          "readResetAbortsEraseAndInvalidatesData": true,
+          "readResetAfterEraseWaitUs": 10,
+          "protectedBlockProgramEraseIgnored": true,
+          "allProtectedEraseStatusDurationApproxUs": 100,
+          "pages": [
+            7,
+            9,
+            10,
+            12,
+            16
+          ]
+        },
+        "status": {
+          "dataPollingBit": 7,
+          "toggleBit": 6,
+          "eraseToggleBit": 2,
+          "errorBit": 5,
+          "eraseTimerBit": 3,
+          "reservedBits": [
+            0,
+            1,
+            4
+          ],
+          "pollProgramAtProgramAddress": true,
+          "pollEraseWithinSelectedBlock": true,
+          "dq7ProgramBusy": "complement of programmed DQ7",
+          "dq7EraseBusy": 0,
+          "dq7EraseSuspend": 1,
+          "dq6TogglesWhenBusy": true,
+          "dq6StableWhenEraseSuspended": true,
+          "dq2TogglesInErasingOrEraseSuspendedBlock": true,
+          "recheckCompletionAfterDq5BeforeFailure": true,
+          "errorExit": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "pages": [
+            8,
+            9,
+            10,
+            11,
+            16,
+            21
+          ]
+        },
+        "protection": {
+          "blockAddressBits": [
+            13,
+            17
+          ],
+          "autoSelectAddressLowBits": "2",
+          "autoSelectProtectedHex": "01",
+          "autoSelectUnprotectedHex": "00",
+          "hardwareVoltageRangeMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "inSystemTechniqueDocumented": false,
+          "oldRevisionProtectionAlgorithmsInOwnDatasheet": true,
+          "programmerProcedure": {
+            "protectVoltagePins": [
+              "G",
+              "A9"
+            ],
+            "protectChipEnableLevel": "VIL",
+            "protectAddressBits": [
+              13,
+              17
+            ],
+            "protectPulseUs": 100,
+            "protectAttemptLimit": 25,
+            "protectSetupWaitUs": 4,
+            "protectVerifyAddressBits": {
+              "A0": "VIL",
+              "A1": "VIH",
+              "A6": "VIL"
+            },
+            "protectVerifyHex": "01",
+            "protectVerifyVoltagePin": "A9",
+            "protectVerifyWaitUs": 4,
+            "protectVerifyOutputEnableWaitNs": 60,
+            "protectAllBlocksBeforeUnprotect": true,
+            "unprotectVoltagePins": [
+              "E",
+              "G",
+              "A9"
+            ],
+            "unprotectAddressBits": {
+              "A12": "VIH",
+              "A15": "VIH"
+            },
+            "unprotectPulseMs": 10,
+            "unprotectAttemptLimit": 1000,
+            "unprotectSetupWaitUs": 4,
+            "unprotectAllBlocksTogether": true,
+            "verifyEveryBlockRequired": true,
+            "unprotectVerifyAddressBits": {
+              "A0": "VIL",
+              "A1": "VIH",
+              "A6": "VIH"
+            },
+            "unprotectVerifyHex": "00",
+            "unprotectVerifyWaitUs": 4,
+            "unprotectVerifyOutputEnableWaitNs": 60,
+            "highVoltageConfigured": false,
+            "pages": [
+              6,
+              7,
+              23,
+              24
+            ]
+          },
+          "pages": [
+            3,
+            5,
+            6,
+            7,
+            11,
+            12,
+            23,
+            24
+          ]
+        },
+        "electrical": {
+          "supplyOperatingRangeMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "inputLowMv": {
+            "min": -500,
+            "max": 800
+          },
+          "outputLowMaxMv": 450,
+          "outputLowTestCurrentUa": 5800,
+          "outputHighMinRelativeToSupplyMv": -400,
+          "outputHighTestCurrentUa": -100,
+          "programEraseCurrentMaxMa": 20,
+          "pages": [
+            11,
+            12
+          ],
+          "inputHighMaxRelativeToSupplyMv": 500,
+          "inputHighMinMv": 2000,
+          "outputHighTtlMinMv": 2400,
+          "outputHighTtlTestCurrentUa": -2500,
+          "programEraseLockoutRangeMv": {
+            "min": 3200,
+            "max": 4200
+          }
+        },
+        "readTiming": {
+          "speedColumnsNs": [
+            70,
+            90,
+            120
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "addressAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "chipEnableAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "outputEnableAccessMaxNs": [
+            30,
+            35,
+            50
+          ],
+          "outputDisableMaxNs": [
+            20,
+            20,
+            30
+          ],
+          "outputHoldMinNs": 0,
+          "pages": [
+            13,
+            14
+          ]
+        },
+        "writeTiming": {
+          "speedColumnsNs": [
+            70,
+            90,
+            120
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "writeEnableControlled": {
+            "enablePulseLowMinNs": [
+              35,
+              45,
+              50
+            ],
+            "dataSetupMinNs": [
+              30,
+              45,
+              50
+            ],
+            "dataHoldMinNs": 0,
+            "addressSetupMinNs": 5,
+            "addressHoldMinNs": [
+              45,
+              45,
+              50
+            ],
+            "enablePulseHighMinNs": 20,
+            "pages": [
+              15,
+              16
+            ]
+          },
+          "chipEnableControlled": {
+            "enablePulseLowMinNs": [
+              35,
+              45,
+              50
+            ],
+            "dataSetupMinNs": [
+              30,
+              45,
+              50
+            ],
+            "dataHoldMinNs": 5,
+            "addressSetupMinNs": 0,
+            "addressHoldMinNs": [
+              45,
+              45,
+              50
+            ],
+            "enablePulseHighMinNs": 20,
+            "pages": [
+              17,
+              18
+            ]
+          },
+          "supplyHighToEnableLowMinUs": 50,
+          "pages": [
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        "operationTiming": {
+          "table17ByteProgramMinUs": 10,
+          "table17ByteProgramMaxUs": 2400,
+          "table17ChipEraseMinMs": 1000,
+          "table17ChipEraseMaxMs": 30000,
+          "table17TemperatureRangesC": [
+            {
+              "min": 0,
+              "max": 70
+            },
+            {
+              "min": -40,
+              "max": 85
+            }
+          ],
+          "table18ByteProgramTypicalUs": 11,
+          "headlineByteProgramTypicalUs": 10,
+          "table18ChipEraseTypicalMs": 2400,
+          "table18PreprogrammedChipEraseTypicalMs": 700,
+          "table18After100kCycles": {
+            "byteProgramTypicalUs": 11,
+            "chipEraseTypicalMs": 2500,
+            "preprogrammedChipEraseTypicalMs": 900,
+            "chipProgramTypicalMs": 3200
+          },
+          "table18BlockEraseTypicalMsByBlockBytes": {
+            "16384": 600,
+            "8192": 500,
+            "32768": 900,
+            "65536": 1000
+          },
+          "table18ChipProgramTypicalMs": 3200,
+          "table18TemperatureRangeC": {
+            "min": 0,
+            "max": 70
+          },
+          "blockEraseMaximumNotSpecified": true,
+          "chipProgramMaximumNotSpecified": true,
+          "pages": [
+            1,
+            19,
+            21
+          ]
+        },
+        "reset": {
+          "pin": "RPNC",
+          "pulseLowMinNs": 500,
+          "releaseToChipEnableLowMinNs": 50,
+          "activeOperationResetMaxUs": 10,
+          "riseTimeToVidMinNs": 500,
+          "activeProgramEraseResetInvalidatesData": true,
+          "mayBeOpenOrVihInNormalOperation": true,
+          "appliesTo": [
+            "M29F002B",
+            "M29F002T"
+          ],
+          "excludedVariant": "M29F002NT",
+          "temporaryUnprotectReturnsOriginalProtectionAtVih": true,
+          "pages": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            13,
+            15,
+            17,
+            18
+          ]
+        },
+        "variantCapabilities": {
+          "M29F002B": {
+            "bottomBoot": true,
+            "hardwareReset": true,
+            "temporaryUnprotection": true
+          },
+          "M29F002T": {
+            "bottomBoot": false,
+            "hardwareReset": true,
+            "temporaryUnprotection": true
+          },
+          "M29F002NT": {
+            "bottomBoot": false,
+            "hardwareReset": false,
+            "temporaryUnprotection": false
+          }
+        },
+        "sourceCautions": [
+          {
+            "field": "readyBusyPin",
+            "pages": [
+              2,
+              8
+            ],
+            "observation": "Table 8 note 9 mentions RB, but no RB signal exists in Table 1 or the pinouts. No RB operation is configured."
+          },
+          {
+            "field": "dq2DuringEraseSuspendProgramming",
+            "pages": [
+              10,
+              11,
+              16
+            ],
+            "observation": "Table 10 labels DQ2 N/A for programming during suspend; the prose on pp. 11 and 16 says it toggles. No executable polling rule is configured."
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4750,
+        "idMatch": [
+          {
+            "value": "2000B0",
+            "mask": "FFFFFF"
+          }
+        ],
+        "package": null,
+        "speedGrade": null,
+        "exactVariant": null,
+        "powerSupplyTolerance": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned timing tables",
+        "sourceConflicts": [
+          {
+            "field": "byteProgramTypicalUs",
+            "pages": [
+              1,
+              21
+            ],
+            "values": [
+              10,
+              11
+            ],
+            "resolution": "Both published values retained without selecting one; guaranteed p. 19 maximum is recorded separately."
+          },
+          {
+            "field": "chipEraseMinimumScope",
+            "pages": [
+              19,
+              21
+            ],
+            "values": {
+              "table17MinimumMs": 1000,
+              "table18PreprogrammedTypicalMs": 700
+            },
+            "resolution": "Table-specific values retained; manufacturer clarification of preprogrammed-array scope remains required."
+          }
+        ],
+        "fieldDifferences": [],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/datasheet/M29F002B/STMicroelectronics?term=M29F002B",
+          "version": "July 2000",
+          "pageCount": 30,
+          "result": "July 2000 manufacturer content pp. 1-29 reviewed; original-revision commands and T/NT reset distinction retained. Distributor appendix p. 30 excluded."
+        }
+      ]
     },
     {
       "key": "parallel-m29f040b",
