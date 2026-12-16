@@ -6935,6 +6935,24 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["ST24C32"]["documents"][0]["models"], ["M24C32", "M24C64"])
         self.assertEqual(self.reviews["ST24C64"]["documents"][0]["version"], ["July 1999"])
 
+    def test_microchip_1024_identity_candidates_preserve_exact_model_scope(self):
+        for model in ("24AA1024", "24FC1024", "24LC1024", "MIC24AA1024"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                research = record["identityResearch"]
+                self.assertEqual(record["status"], "pending")
+                self.assertFalse(record.get("verifiedValues"))
+                self.assertFalse(research["appliedToCatalog"])
+                self.assertFalse(research["catalogModelSpecifiedInSelectionTable"])
+                self.assertEqual(research["catalogModelPrintedInAutomotiveDeviceRows"],
+                                 model in ("24FC1024", "24LC1024"))
+                self.assertFalse(research["deviceRowAndExampleNamingConsistent"])
+                document = next(d for d in record["documents"] if d["path"] == research["document"])
+                self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                                 ("M", "2021-11", 31))
+                self.assertEqual(document["modelScope"], ["24AA1025", "24LC1025", "24FC1025"])
+                self.assertEqual(self.chips[model]["geometry"]["capacityBytes"], 131072)
+
     def test_macronix_1005c_4005c_exact_status_and_missing_sector_limits(self):
         for model, bits, capacity, writable, chip_ms in (
             ("MX25L1005C", ["WIP", "WEL", "BP0", "BP1", "", "", "", "SRWD"], 131072, "8C", 2000),
