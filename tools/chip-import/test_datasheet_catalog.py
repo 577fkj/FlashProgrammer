@@ -5872,5 +5872,57 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertNotIn("profile", chip)
 
 
+    def test_spansion_small_k_exact_model_protocol_and_status_permissions(self):
+        expected = {
+            "S25FL004K": (524288, "EF4013", "12", 19, 22),
+            "S25FL008K": (1048576, "EF4014", "13", 20, 22),
+            "S25FL016K": (2097152, "EF4015", "14", 21, 23),
+            "S25FL032K": (4194304, "EF4016", "15", 16, 17),
+        }
+        for model, (capacity, jedec, signature, cmp0, cmp1) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value=jedec, mask="FFFFFF")])
+                first, second = chip["statusRegisters"]["registers"]
+                self.assertEqual((first["editableMask"], first["readOnlyMask"]), ("1C", "E3"))
+                self.assertEqual((second["editableMask"], second["readOnlyMask"]), ("00", "FF"))
+                self.assertEqual(chip["statusRegisters"]["writeCommands"],
+                                 [dict(command="01", registers=[0, 1])])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["spiModes"], [0, 3])
+                self.assertEqual(facts["readId"]["responseHex"], jedec)
+                self.assertEqual(facts["electronicSignature"]["responseHex"], signature)
+                self.assertEqual(facts["read"]["addressBytes"], 3)
+                self.assertEqual(facts["fastRead"]["dummyBytes"], 1)
+                self.assertEqual(facts["pageProgram"]["wrapBoundaryBytes"], 256)
+                self.assertEqual(facts["quadPageProgram"]["opcode"], "32")
+                self.assertEqual([(e["opcode"], e["sizeBytes"]) for e in facts["erase"]],
+                                 [("20", 4096), ("52", 32768), ("D8", 65536)])
+                self.assertEqual(facts["chipErase"]["opcodes"], ["C7", "60"])
+                self.assertEqual(facts["protection"]["pages"], [cmp0, cmp1])
+                self.assertEqual(facts["security"]["addressBases"], [4096, 8192, 12288])
+                self.assertEqual(facts["security"]["readWrapBoundaryBytes"], 256)
+                self.assertEqual(facts["security"]["otpLockMask"], "38")
+                self.assertEqual(facts["sfdp"]["opcode"], "5A")
+                self.assertEqual(facts["uniqueId"]["dummyBytes"], 4)
+                self.assertEqual(facts["uniqueId"]["responseBytes"], 8)
+                self.assertEqual(facts["suspendResume"]["suspendMaxUs"], 20)
+                self.assertFalse(facts["suspendResume"]["chipEraseSuspendSupported"])
+                self.assertEqual(facts["timing"]["writeStatusMaxMs"], 15)
+                self.assertEqual(facts["timing"]["pageProgramMaxMs"], 3)
+                self.assertEqual(facts["timing"]["sectorEraseMaxMsAfter50000Cycles"], 400)
+                self.assertEqual(facts["timing"]["block32EraseMaxMs"], 800)
+                self.assertEqual(facts["timing"]["block64EraseMaxMs"], 1000)
+                self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertTrue(record["documentDiscrepancies"])
+                self.assertNotIn("profile", chip)
+        self.assertEqual(self.reviews["S25FL032K"]["protocolFacts"]["timing"]["chipEraseMaxMs"], 15000)
+        for model in ("S25FL004K", "S25FL008K", "S25FL016K"):
+            self.assertIsNone(self.reviews[model]["protocolFacts"]["timing"]["chipEraseMaxMs"])
+        self.assertIn("low-voltage fast clock limit", self.reviews["S25FL016K"]["remainingFields"])
+
+
 if __name__ == "__main__":
     unittest.main()
