@@ -1352,6 +1352,36 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertTrue(all(r["readOnlyMask"] == "FF" for r in status["registers"]))
         self.assertEqual(len(self.reviews["ZD25Q128"]["verifiedValues"]["statusRegisters.layout"]["registers"]), 4)
 
+    def test_esmt_legacy_spi_status_writes_and_program_boundaries(self):
+        for model, page, identifiers in (
+            ("F25L004A", 1, ["8C2013"]),
+            ("F25L008A", 1, ["8C2014", "8C2114"]),
+            ("F25L016A", 1, ["8C2015"]),
+            ("F25L04UA", 1, ["8C8C8C"]),
+            ("F25L08PA", 256, ["8C2014"]),
+            ("F25L32PA", 256, ["8C2016"]),
+        ):
+            with self.subTest(model=model):
+                chip, row = self.chips[model], self.reviews[model]
+                status = chip["statusRegisters"]
+                self.assertEqual(chip["geometry"]["pageBytes"], page)
+                self.assertEqual([match["value"] for match in chip["idMatch"]], identifiers)
+                self.assertEqual(status["registers"][0]["bits"],
+                                 row["verifiedValues"]["statusRegisters.layout"]["registers"][0]["bits"])
+                self.assertEqual(status["writeCommands"], [])
+                self.assertEqual(status["registers"][0]["editableMask"], "00")
+                self.assertEqual(status["registers"][0]["readOnlyMask"], "FF")
+                self.assertIn("immediately", row["verifiedValues"]["statusRegisters.hostWriteRestriction"])
+                self.assertEqual(row["status"], "fields-reviewed")
+
+        self.assertEqual(self.chips["F25L004A"]["statusRegisters"]["protocol"], "catalog-status-v1")
+        self.assertEqual(self.chips["F25L08PA"]["statusRegisters"]["protocol"], "datasheet-only")
+        self.assertIsNone(self.reviews["F25L004A"]["verifiedValues"]["geometry.physicalPageBoundaryBytes"])
+        self.assertIsNone(self.reviews["F25L04UA"]["verifiedValues"]["geometry.physicalPageBoundaryBytes"])
+        self.assertIn("ambiguous", " ".join(self.reviews["F25L04UA"]["remainingFields"]))
+        self.assertEqual(self.reviews["F25L008A"]["verifiedValues"]["idMatch.valuesByProtectionOrientation"],
+                         {"top": "8C2014", "bottom": "8C2114"})
+
     def test_zd25lq128a_datasheet_status_layout(self):
         chip = self.chips["ZD25LQ128A"]
         status = chip["statusRegisters"]
