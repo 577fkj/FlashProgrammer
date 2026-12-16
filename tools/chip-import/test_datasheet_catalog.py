@@ -3207,6 +3207,47 @@ class DatasheetReviewChecks(unittest.TestCase):
                         self.assertTrue(all(1 <= page <= document["pageCount"]
                                             for page in document["checkedPages"]))
 
+    def test_zetta_first_generation_feature_registers_and_operation_limits(self):
+        for model, identifier, minimum, maximum in (
+                ("ZD35Q1GA", "BA71", 2700, 3600),
+                ("ZD35M1GA", "BA21", 1700, 1950)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["documents"][0]["pageCount"], 39)
+                self.assertEqual(record["verifiedValues"]["idMatch.value"], identifier)
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFF")])
+                self.assertEqual(record["verifiedValues"]["voltageOperatingRangeMv"]["value"],
+                                 dict(min=minimum, max=maximum))
+                status = chip["statusRegisters"]
+                self.assertEqual(status["source"], "Datasheet")
+                self.assertFalse(status["writeCommands"])
+                registers = status["registers"]
+                self.assertEqual([register["readCommand"] for register in registers],
+                                 ["0FA0", "0FB0", "0FC0"])
+                self.assertEqual(registers[2]["bits"],
+                                 ["OIP", "WEL", "E_FAIL", "P_FAIL", "ECC_S0", "ECC_S1", "", ""])
+                self.assertTrue(all("editableMask" not in register for register in registers))
+                driver = record["verifiedValues"]["driverStrength.layout"]["value"]
+                self.assertEqual(driver["readCommand"], "0FD0")
+                self.assertEqual(driver["bits"], ["", "", "", "", "", "DS_IO0", "DS_IO1", ""])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["getFeature"],
+                                 dict(opcode="0F", addressBytes=1, dummyBytes=0, dataBytes=1))
+                self.assertEqual(facts["maxTimeUs"]["pageProgramWithEcc"], 700)
+                self.assertEqual(facts["maxTimeUs"]["blockErase"], 10000)
+                self.assertEqual(facts["maxClockHz"], 104000000)
+                self.assertEqual(facts["ecc"]["statusCodes"]["11"], "reserved")
+                self.assertTrue(any("Metadata1" in field for field in record["remainingFields"]))
+                difference = record["documentDiscrepancy"]
+                self.assertEqual(difference["pages"], [29])
+                self.assertEqual((difference["proseBytes"], difference["tableBytes"]), (4, 2))
+                image = ROOT / difference["image"]
+                self.assertTrue(image.is_file())
+                self.assertLess(image.stat().st_size, 1048576)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("nand", chip)
+
     def test_historical_winbond_selection_guide_scope(self):
         for model in ("W25Q20NE", "W25Q40NE", "W25Q80NE", "W25M641AV", "W25M641AV_DIE1"):
             record = self.reviews[model]
