@@ -3271,6 +3271,43 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(list(record["candidateModelFacts"]), ["BR24L01A-W"])
         self.assertTrue(record["documents"])
 
+    def test_boya_d_as_bp2_and_erase_limits_by_density(self):
+        for density, ident, lower_kib, erase_ms in (
+            ("10", "684011", [0, 120, 112, 96, 64, 128, 128, 128], 2000),
+            ("20", "684012", [0, 248, 240, 224, 192, 128, 256, 256], 5000),
+            ("40", "684013", [0, 504, 496, 480, 448, 384, 256, 512], 7500),
+            ("80", "684014", [0, 1016, 1008, 992, 960, 896, 768, 1024], 30000),
+            ("16", "684015", [0, 2040, 2032, 2016, 1984, 1920, 1792, 2048], 35000),
+        ):
+            model = "BY25D" + density + "AS"
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts, sr = record["protocolFacts"], chip["statusRegisters"]
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(chip["idMatch"], [dict(value=ident, mask="FFFFFF")])
+                self.assertEqual(facts["protection"]["protectedLowerKiBByBP"], lower_kib)
+                self.assertEqual(facts["maxChipEraseMs"], erase_ms)
+                self.assertEqual(facts["maxBlock64EraseMs"], 3000 if density in ("80", "16") else 1000)
+                self.assertEqual(sr["registers"][0]["editableMask"], "1C")
+                self.assertEqual(sr["writeCommands"], [dict(command="01", registers=[0])])
+                self.assertNotIn("profile", chip)
+        self.assertEqual(self.reviews["BY25D16AS"]["protocolFacts"]["read03AcHzAt105C"], 45000000)
+
+    def test_boya_d_protection_and_distinct_revisions_sharing_684013(self):
+        for model in ("BY25D40", "BY25D40AS", "BY25D40CS"):
+            self.assertEqual(self.chips[model]["idMatch"][0]["value"], "684013")
+        for model in ("BY25D05AS", "BY25D40CS"):
+            sr = self.chips[model]["statusRegisters"]
+            self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
+            self.assertEqual(sr["writeCommands"], [])
+            self.assertEqual(sr["registers"][0]["readOnlyMask"], "FF")
+        cs = self.reviews["BY25D40CS"]["protocolFacts"]
+        self.assertEqual(cs["protection"]["sectorsByBit"]["BP4"], [0, 121])
+        self.assertEqual(cs["fastPageProgram"], "F2")
+        self.assertIn("F2h", self.reviews["BY25D40"]["remainingFields"][0])
+        for model in ("BY25D40", "BY25D40AS"):
+            self.assertNotIn("fastPageProgram", self.reviews[model]["protocolFacts"])
+
     def test_zbit_lq_never_issues_an_isolated_sr1_write(self):
         for suffix, ident, write_ms, page_ms, chip_ms in (("80", "5E5014", 15, 1, 15000),
                                                           ("16", "5E5015", 20, 3, 50000),
