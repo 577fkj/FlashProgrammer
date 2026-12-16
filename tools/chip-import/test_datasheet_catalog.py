@@ -6921,6 +6921,20 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["HT24LC128"]["geometry"]["pageBytes"], 0)
         self.assertEqual(self.chips["HT24LC256"]["geometry"]["pageBytes"], 64)
 
+    def test_st_and_holtek_unconfirmed_names_retain_candidate_scope(self):
+        for model, candidate in (("ST24C32", "M24C32"), ("ST24C64", "M24C64"),
+                                  ("HT24128", "HT24LC128"), ("HT24L128", "HT24LC128"),
+                                  ("HT24C128", "HT24LC128"), ("HT24C256", "HT24LC256")):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "pending")
+                self.assertEqual(record["reviewedFields"], [])
+                self.assertFalse(record["candidateModelFacts"][candidate]["appliedToCatalog"])
+                self.assertIn("Exact catalog model identity", record["remainingFields"])
+                self.assertTrue(record["sourceAttempts"])
+        self.assertEqual(self.reviews["ST24C32"]["documents"][0]["models"], ["M24C32", "M24C64"])
+        self.assertEqual(self.reviews["ST24C64"]["documents"][0]["version"], ["July 1999"])
+
     def test_spansion_fl128s_fl256s_register_layout_and_ordering_options(self):
         models = [m for m in self.chips if m.startswith(("S25FL128S", "S25FL256S"))]
         self.assertEqual(len(models), 9)
