@@ -82877,33 +82877,39 @@
           "path": "datasheets/pct/PCT25VF032B.pdf",
           "url": "https://datasheet4u.com/pdf/976162/PCT25VF032B.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/PCT/PCT25VF032B/976162",
-          "title": "©2010 Professional Computer Technology Limited SuperFlash® is a registered trademark of Silicon Storage Technology, Inc. 1 This product uses SuperFlash® technology licensed from Silicon Storage Technology, Inc. Data Sheet FEATURES: • Single Voltage Read and Write Operations – 2.7-3.6V • Serial Interface Architecture – SPI Compatible: Mode 0 and Mode 3 • High Speed Clock Frequency – 80 MHz Max • Superior Reliability – Endurance: 100,000 Cycles (typical) – Greater than 100 years Data Retention • Low Power Consumption: – Active Read Current: 10 mA (typical) – Standby Current: 5 µA (typical) • Flexible Erase Capability – Uniform 4 KByte sectors – Uniform 32 KByte overlay blocks – Uniform 64 KByte overlay blocks • Fast Erase and Byte-Program: – Chip-Erase Time: 35 ms (typical) – Sector-/Block-Erase Time: 18 ms (typical) – Byte-Program Time: 7 µs (typical) • Auto Address Increment (AAI) Word Programming – Decrease total chip programming time over Byte-Program operations • End-of-Write Detection – Software polling the BUSY bit in Status Register – Busy Status readout on SO pin • Hold Pin (HOLD#) – Suspends a serial sequence to the memory without deselecting the device • Write Protection (WP#) – Enables/Disables the Lock-Down function of the status register • Software Write Protection – Write protection through Block-Protection bits in status register • Temperature Range – Industrial: -40°C to +85°C • Packages Available – 8-lead SOIC (200 mils) – 8-contact WSON (5 X 6 mm) • All devices are RoHS compliant PRODUCT DESCRIPTION The PCT 25 series Serial Flash family features a four-wire, SPI-compatible interface that allows for a low pin-count package which occupies less board space and ultimately lowers total system costs. PCT25VF032B SPI serial flash memories are manufactured with",
+          "title": "PCT25VF032B 32 Mbit SPI Serial Flash",
           "version": "PCT, revision history through 03 (May 2009), Table 13, PDF p. 28",
           "pageCount": 28,
-          "pages": {
-            "geometry": [
-              1,
-              10,
-              11
-            ],
-            "program": [
-              10,
-              11
-            ],
-            "voltage": [
-              1
-            ],
-            "id": [
-              19
-            ],
-            "statusRegisters": [
-              6,
-              7,
-              15,
-              16,
-              17
-            ]
-          }
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            28
+          ],
+          "publisher": "Professional Computer Technology Limited",
+          "model": "PCT25VF032B"
         }
       ],
       "reviewedFields": [
@@ -82918,13 +82924,21 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "statusRegisters.writeEnableCommands"
+        "statusRegisters.writeEnableCommands",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "readId.transaction",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "The 02h instruction programs exactly one byte; current pageBytes policy requires execution review",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "BP3 reserved/writeable descriptions",
+        "JEDEC response length wording",
+        "status-write maximum duration"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -82972,8 +82986,457 @@
         "statusRegisters.writeEnableCommands": [
           "50",
           "06"
+        ],
+        "manufacturer": "PCT",
+        "bus": "SPI_NOR",
+        "geometry.pageBytes": 1,
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "dummyBytes": 0,
+            "addressBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "BF254A",
+            "pages": [
+              8,
+              19
+            ]
+          },
+          "pages": [
+            8,
+            19
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMaskAsDescribed": "BC",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "editorPreservesBp3AndBpl": true
+          },
+          "pages": [
+            6,
+            7,
+            17
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Low catalog clock checked against the 25 MHz READ limit and 18 ns phase minima.",
+          "pages": [
+            8,
+            21
+          ]
+        },
+        "orderingInformation": {
+          "value": {
+            "baseModel": "PCT25VF032B",
+            "orderCodes": [
+              "PCT25VF032B-66-4I-S2AF",
+              "PCT25VF032B-80-4I-S2AF",
+              "PCT25VF032B-80-4I-QAE"
+            ],
+            "minimumEnduranceCycles": 10000,
+            "pages": [
+              25
+            ]
+          },
+          "pages": [
+            25
+          ]
+        }
+      },
+      "fieldChanges": [
+        {
+          "field": "geometry.pageBytes",
+          "previous": 256,
+          "value": 1,
+          "pages": [
+            8,
+            10
+          ],
+          "reason": "02h programs exactly one data byte, not a 256-byte page; ADh word programming is a separate sequence."
+        },
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "3C",
+            "readOnlyMask": "C3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "pages": [
+            6,
+            7,
+            17
+          ],
+          "reason": "The protection matrix defines only BP2:0 and labels BP3 reserved/dont-care. Preserve bit 5 rather than exposing it for editing."
+        }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "addressBytes": 3,
+        "inputSampleEdge": "rising SCK",
+        "outputChangeEdge": "falling SCK",
+        "interfacePages": [
+          4,
+          8
+        ],
+        "readId": {
+          "opcode": "9F",
+          "dummyBytes": 0,
+          "addressBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "BF254A",
+          "pages": [
+            8,
+            19
+          ]
+        },
+        "manufacturerDeviceId": {
+          "opcodes": [
+            "90",
+            "AB"
+          ],
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "address00ResponseHex": "BF4A",
+          "address01ResponseHex": "4ABF",
+          "repeatsAlternating": true,
+          "pages": [
+            8,
+            18
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "boundaryBytes": 4194304,
+          "rolloverToAddress": 0,
+          "pages": [
+            8,
+            9
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "boundaryBytes": 4194304,
+          "rolloverToAddress": 0,
+          "pages": [
+            8,
+            9
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "busyMask": "01",
+          "welMask": "02",
+          "aaiMask": "40",
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "pages": [
+            6,
+            8,
+            15
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "pages": [
+            8,
+            16
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            8,
+            16
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "enableOpcodes": [
+            "50",
+            "06"
+          ],
+          "hardwareWritableMaskAsDescribed": "BC",
+          "editorEditableMask": "1C",
+          "editorReadOnlyMask": "E3",
+          "hardwareWriteInhibit": "BPL=1 and WP# low",
+          "welClearedAt": "CE# rising at the end of WRSR",
+          "pages": [
+            6,
+            7,
+            8,
+            16,
+            17
+          ]
+        },
+        "protection": {
+          "bpMaskUsedByTable": "1C",
+          "reservedDontCareMask": "20",
+          "topProtectedBytesByBpCode": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            1048576,
+            2097152,
+            4194304
+          ],
+          "pages": [
+            6,
+            7,
+            17
+          ]
+        },
+        "byteProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "requiresErasedData": true,
+          "start": "CE# rising after the data byte",
+          "pages": [
+            8,
+            10
+          ]
+        },
+        "aaiProgram": {
+          "opcode": "AD",
+          "initialAddressBytes": 3,
+          "initialDataBytes": 2,
+          "continuationAddressBytes": 0,
+          "continuationDataBytes": 2,
+          "addressAlignmentBytes": 2,
+          "writeEnableRequired": true,
+          "requiresErasedData": true,
+          "busyCheckRequiredBetweenWords": true,
+          "terminateOpcode": "04",
+          "verifyReadyAfterTermination": true,
+          "wraps": false,
+          "exitsAtHighestUnprotectedAddress": true,
+          "acceptedInAai": [
+            "AD",
+            "05",
+            "04"
+          ],
+          "aaiMask": "40",
+          "enableSoBusyOpcode": "70",
+          "disableSoBusyOpcode": "80",
+          "soBusyLevel": 0,
+          "soReadyLevel": 1,
+          "enableSoBusyBeforeAai": true,
+          "disableSoBusyRequiresNotAai": true,
+          "pages": [
+            6,
+            8,
+            11,
+            12,
+            16
+          ]
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "addressBytes": 3,
+          "sectorBytes": 4096,
+          "sectorCount": 1024,
+          "writeEnableRequired": true,
+          "pages": [
+            4,
+            8,
+            13
+          ]
+        },
+        "blockErase": [
+          {
+            "opcode": "52",
+            "addressBytes": 3,
+            "blockBytes": 32768,
+            "blockCount": 128,
+            "writeEnableRequired": true,
+            "pages": [
+              4,
+              8,
+              14
+            ]
+          },
+          {
+            "opcode": "D8",
+            "addressBytes": 3,
+            "blockBytes": 65536,
+            "blockCount": 64,
+            "writeEnableRequired": true,
+            "pages": [
+              4,
+              8,
+              14
+            ]
+          }
+        ],
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresNoProtectedMemory": true,
+          "pages": [
+            7,
+            8,
+            15
+          ]
+        },
+        "powerOn": {
+          "statusHex": "1C",
+          "wel": 0,
+          "aai": 0,
+          "bpl": 0,
+          "bpBits": "0111",
+          "pages": [
+            6,
+            7
+          ]
+        },
+        "timing": {
+          "read03MaxHz": 25000000,
+          "otherMaxHzBySpeedGrade": [
+            66000000,
+            80000000
+          ],
+          "powerUpReadMinUs": 100,
+          "powerUpWriteMinUs": 100,
+          "byteProgramMaxUs": 10,
+          "aaiWordProgramMaxUs": 10,
+          "sectorEraseMaxMs": 25,
+          "blockEraseMaxMs": 25,
+          "chipEraseMaxMs": 50,
+          "loadPf": 30,
+          "limitsByGrade": [
+            {
+              "maxHz": 25000000,
+              "clockHighMinNs": 18,
+              "clockLowMinNs": 18,
+              "csHighMinNs": 100,
+              "dataSetupMinNs": 5,
+              "dataHoldMinNs": 5,
+              "outputValidMaxNs": 15
+            },
+            {
+              "maxHz": 66000000,
+              "clockHighMinNs": 6.5,
+              "clockLowMinNs": 6.5,
+              "csHighMinNs": 50,
+              "dataSetupMinNs": 2,
+              "dataHoldMinNs": 4,
+              "outputValidMaxNs": 6
+            },
+            {
+              "maxHz": 80000000,
+              "clockHighMinNs": 6,
+              "clockLowMinNs": 6,
+              "csHighMinNs": 50,
+              "dataSetupMinNs": 2,
+              "dataHoldMinNs": 4,
+              "outputValidMaxNs": 6
+            }
+          ],
+          "conditions": {
+            "temperatureMinC": -40,
+            "temperatureMaxC": 85,
+            "minSupplyMv": 2700,
+            "maxSupplyMv": 3600
+          },
+          "pages": [
+            8,
+            20,
+            21,
+            23,
+            25
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "BF254A",
+            "mask": "FFFFFF"
+          }
         ]
-      }
+      },
+      "orderingInformation": {
+        "baseModel": "PCT25VF032B",
+        "orderCodes": [
+          "PCT25VF032B-66-4I-S2AF",
+          "PCT25VF032B-80-4I-S2AF",
+          "PCT25VF032B-80-4I-QAE"
+        ],
+        "minimumEnduranceCycles": 10000,
+        "pages": [
+          25
+        ]
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "BP3 reserved/writeable descriptions",
+          "pages": [
+            6,
+            7,
+            17
+          ],
+          "description": "The status and WRSR descriptions call BP3 writable; Table 4 labels its entire column reserved/dont-care and only BP2:0 select a range. The editor preserves BP3 and exposes only BP2:0."
+        },
+        {
+          "field": "JEDEC response length wording",
+          "pages": [
+            19
+          ],
+          "description": "The prose says that a 24-bit device ID follows the manufacturer byte, but Table 7 and Figure 21 show three bytes in total: BF 25 4A. The three-byte catalog match is retained and the conflicting wording is not generalized."
+        },
+        {
+          "field": "status-write maximum duration",
+          "pages": [
+            17,
+            21
+          ],
+          "description": "The manual supplies maximum byte-program and erase times, but no WRSR maximum duration. The inherited 1000 ms host status-write timeout is not claimed as datasheet-verified."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model single-byte programming, AAI pairs, erase geometry, IDs, status permissions, timing and ordering",
+        "method": "Manufacturer-authored PDF text; protection matrix and all AC frequency columns checked in small images.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified; the verified operating range is 2.7-3.6 V.",
+        "pageBytesMeaning": "One byte is the maximum payload of ordinary 02h programming; AAI pairs require their own protocol and do not imply a 256-byte page."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/976162/PCT25VF032B.pdf",
+          "result": "Read the full PCT exact-model manual. Corrected ordinary program unit and protected reserved BP3; preserved response-length and unspecified WRSR-time disagreements."
+        }
+      ]
     },
     {
       "key": "spi-nor-pct25vf040a",
