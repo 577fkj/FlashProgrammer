@@ -609,6 +609,96 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_esmt_lb_nand_continuation_ids_and_die_addressing(self):
+        for model, ident, dies, grades in (
+            ("F50L1G41LB", "C8017F", 1, {"104": 104000000}),
+            ("F50D1G41LB", "C8117F", 1, {"66": 66000000, "83": 83000000}),
+            ("F50L2G41LB", "C80A7F", 2, {"104": 104000000}),
+            ("F50D2G41LB", "C81A7F", 2, {"50": 50000000, "66": 66000000}),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                values, facts = record["verifiedValues"], record["protocolFacts"]
+                self.assertEqual(chip["idMatch"], [dict(value=ident, mask="FFFFFF")])
+                self.assertEqual(facts["readId"], dict(opcode="9F", addressBytes=1, addressHex="00",
+                                 dummyBytes=0, responseHex=ident + "7F7F", responseLength=5))
+                self.assertEqual(facts["readIdSummaryTableDataBytes"], 2)
+                self.assertEqual(chip["geometry"], dict(capacityBytes=dies * 134217728, pageBytes=2048))
+                self.assertEqual((values["nandGeometry.dies"], values["nandGeometry.blocksPerDie"],
+                                  values["nandGeometry.oobBytes"]), (dies, 1024, 64))
+                self.assertEqual(facts["maxClockHzBySpeedGrade"], grades)
+                self.assertEqual((facts["rowAddressBitsPerDie"], facts["rowAddressBytes"],
+                                  facts["columnAddressBytes"], facts["cacheReadDummyBytesAfterColumn"]), (16, 3, 2, 1))
+                self.assertEqual(facts["cacheReadStartingColumnMaxAsPrinted"], 2011)
+                self.assertFalse(facts["cacheReadWraps"])
+                self.assertTrue(facts["programPagesAscendingWithinBlock"])
+                self.assertTrue(facts["firstProgrammedPageNeedNotBeZero"])
+                self.assertEqual((facts["pageProgramMaxUs"], facts["blockEraseMaxMs"],
+                                  facts["pageReadMaxUs"]), (900, 10, dict(eccEnabled=100)))
+                if dies == 2:
+                    self.assertEqual(facts["dieSelection"]["opcode"], "C2")
+                    self.assertEqual(facts["dieSelection"]["validDieIds"], ["00", "01"])
+                    self.assertEqual(facts["dieSelection"]["inactiveDieAcceptsOnly"], ["C2", "FF"])
+                    self.assertNotIn("maxClockHzByOpcode", facts)
+                else:
+                    self.assertFalse(facts["dieSelection"]["required"])
+                self.assertEqual(record["status"], "fields-reviewed" if model == "F50D2G41LB" else "reviewed")
+
+    def test_esmt_nand_ecc_oob_and_protection_defaults(self):
+        for model in ("F50L1G41LB", "F50D1G41LB", "F50L2G41LB", "F50D2G41LB", "F50L2G41XA", "F50D2G41XA"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                values, facts = record["verifiedValues"], record["protocolFacts"]
+                lb = model.endswith("LB")
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+                self.assertEqual(facts["partialProgramLimitPerPage"], 4)
+                self.assertTrue(facts["singleProgramPerEccProtectedUserArea"])
+                self.assertTrue(facts["eccParityWritesProhibitedWhenEnabled"])
+                self.assertEqual(facts["protectionPowerUp"], dict(A0Hex="7C", allBlocksProtected=True))
+                ecc = values["nandEcc.status"]
+                self.assertEqual((ecc["correctableBits"], ecc["statusMask"], ecc["defaultEnabled"]),
+                                 (1, "30", True) if lb else (8, "70", True))
+                self.assertFalse(ecc["disabledStatusValid"])
+                marks = values["nandBadBlockMark"]
+                self.assertEqual((marks["pageIndices"], marks["columnAddress"], marks["badIfNotHex"]), ([0, 1], 2048, "FF"))
+                self.assertEqual(marks["minimumValidBlocksPerDie"], 1004 if lb else 2008)
+                layout = values["nandOob.layout"]
+                columns = [column for area in layout for column in range(area["firstColumn"], area["lastColumn"] + 1)]
+                self.assertEqual(columns, list(range(2048, 2112 if lb else 2176)))
+                state = chip["statusRegisters"]["registers"][2]
+                self.assertEqual(state["readCommand"], "0FC0")
+                for register in chip["statusRegisters"]["registers"]:
+                    for permission in ("readOnlyMask", "editableMask", "oneTimeMask"):
+                        self.assertNotIn(permission, register)
+                reviewed_state = values["statusRegisters.layout"]["registers"][2]
+                self.assertEqual((reviewed_state["readOnlyMask"], reviewed_state["editableMask"]), ("FF", "00"))
+                self.assertFalse(facts["statusC0WritableBySetFeatures"])
+                if not lb:
+                    self.assertEqual(ecc["codes"]["101"], "7-8 bits corrected; refresh required")
+                    self.assertEqual((facts["rowAddressBitsPerDie"], facts["planes"], facts["blocksPerPlane"]), (17, 2, 1024))
+                    self.assertEqual(facts["planeSelection"]["programLoadColumnFieldBit"], 12)
+                    self.assertEqual(facts["pageProgramMaxUs"], 600)
+
+    def test_esmt_nand_power_up_conflicts_remain_explicit(self):
+        for model in ("F50D2G41LB", "F50L2G41XA", "F50D2G41XA"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(len(record["remainingFields"]), 2 if model == "F50D2G41XA" else 1)
+                self.assertTrue(record["verification"]["sourceConflicts"])
+        lb = self.reviews["F50D2G41LB"]
+        self.assertGreater(lb["protocolFacts"]["powerUp"]["thresholdMvAsPrinted"],
+                           lb["verifiedValues"]["voltageMv.operatingRange"]["max"])
+        unit = self.reviews["F50L2G41XA"]["verification"]["sourceConflicts"][0]
+        self.assertEqual((unit["valueAsPrinted"], unit["unitAsPrinted"]), (2.5, "us"))
+        timing = self.reviews["F50D2G41XA"]["protocolFacts"]["powerUpTimingAsPrinted"]
+        self.assertEqual((timing["automaticInitializationDelayUs"], timing["initializationMaxUsInTimingTable"]), (1250, 2000))
+        pulse = self.reviews["F50D2G41XA"]["verification"]["sourceConflicts"][1]
+        self.assertGreater((pulse["clockHighMinNsAsPrinted"] + pulse["clockLowMinNsAsPrinted"]) *
+                           pulse["maximumClockHzAsPrinted"], 1000000000)
+
     def test_fmsh_nand_features_geometry_and_timing(self):
         for model, ident, blocks, spare, strength, enabled, address, segment, program_us in (
             ("FM25S01", "A1A1", 1024, 128, 1, True, "B0", 512, 900),
