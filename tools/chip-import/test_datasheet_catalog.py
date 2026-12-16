@@ -5139,6 +5139,34 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(facts["writeAddressBitsByOrganization"], {"8": 9, "16": 8})
         self.assertEqual(facts["ignoredAddressBitByOrganization"], {"8": 8, "16": 7})
 
+    def test_eon_lv040_original_and_a_variant_commands_and_timing(self):
+        chip, record = self.chips["EN29LV040(A)"], self.reviews["EN29LV040(A)"]
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="7F1C004F", mask="FFFFFFFF")])
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["geometry"]["sectorBytesAscending"], [65536] * 8)
+        self.assertEqual(facts["identification"]["manufacturerReadOffsetsHex"], ["000", "100"])
+        self.assertEqual(facts["identification"]["manufacturerValuesHex"], ["7F", "1C"])
+        self.assertEqual(facts["identification"]["deviceValueHex"], "4F")
+        self.assertEqual(facts["identification"]["catalogZeroPaddingHex"], "00")
+        self.assertEqual(facts["commands"]["program"],
+                         [["555", "AA"], ["2AA", "55"], ["555", "A0"], ["PA", "PD"]])
+        self.assertFalse(facts["erasePolicy"]["multipleSectorSelectionCommandsSupported"])
+        self.assertTrue(facts["completionPolicy"]["recheckToggleAfterDq5High"])
+        self.assertFalse(facts["protection"]["detailedProcedureObtained"])
+        self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 300)
+        self.assertTrue(facts["operationTiming"]["eraseTimesExcludeInternalPreprogramming"])
+        variants = record["modelVariantFacts"]
+        self.assertEqual(variants["EN29LV040"]["ordering"]["speedCodes"], ["45R", "55R", "70", "90"])
+        self.assertEqual(variants["EN29LV040A"]["ordering"]["speedCodes"], ["45R", "55R", "70"])
+        self.assertIn("unlockBypassEntry", variants["EN29LV040"]["commands"])
+        self.assertNotIn("unlockBypassEntry", facts["commands"])
+        self.assertFalse(variants["EN29LV040A"]["unlockBypassDocumented"])
+        self.assertEqual({item["field"] for item in record["verification"]["sourceConflicts"]},
+                         {"sectorAddressBits", "readTimingSupply", "unlockBypassCompatibility"})
+        self.assertFalse(record["verification"]["executorProfileConfigured"])
+
     def test_integral_spi_eeprom_package_independent_fields(self):
         for model, capacity, address_bytes, address_bits in (
             ("IN25AA020", 256, 1, 8), ("IN25AA040", 512, 1, 9),
