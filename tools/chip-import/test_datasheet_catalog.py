@@ -5714,5 +5714,65 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertTrue(all(record["verification"]["sourceConflicts"] for record in (small, medium, large)))
 
 
+    def test_excelsemi_three_block_protection_bits_and_independent_parameter_page(self):
+        expected = {
+            "ES25P40": (524288, "4A2013", "12", 8),
+            "ES25P80": (1048576, "4A2014", "13", 16),
+            "ES25P16": (2097152, "4A2015", "14", 32),
+        }
+        for model, (capacity, jedec, signature, sectors) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                register = chip["statusRegisters"]["registers"][0]
+                self.assertEqual((register["editableMask"], register["readOnlyMask"]), ("1C", "E3"))
+                self.assertEqual(register["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "", "", "SRWD"])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["readId"]["responseHex"], jedec)
+                self.assertEqual(facts["electronicSignature"]["responseHex"], signature)
+                self.assertEqual(facts["readManufacturerDevice"]["dummyBytes"], 3)
+                self.assertEqual(facts["readManufacturerDevice"]["responseHex"], "4A" + signature)
+                self.assertEqual(facts["sectorErase"], dict(opcode="D8", addressBytes=3,
+                                                          sectorBytes=65536, sectorCount=sectors,
+                                                          writeEnableRequired=True, pages=[8, 10, 19]))
+                self.assertEqual(facts["bulkErase"]["opcode"], "C7")
+                self.assertEqual(facts["statusWrite"]["deviceWritableMask"], "9C")
+                self.assertEqual(facts["parameterPage"]["capacityBytes"], 256)
+                self.assertEqual(facts["parameterPage"]["readOpcode"], "53")
+                self.assertEqual(facts["parameterPage"]["fastReadOpcode"], "5B")
+                self.assertEqual(facts["parameterPage"]["programOpcode"], "52")
+                self.assertEqual(facts["parameterPage"]["eraseOpcode"], "D5")
+                self.assertEqual(facts["parameterPage"]["significantAddressBits"], 8)
+                self.assertEqual(facts["timing"]["read03MaxHz"], 40000000)
+                self.assertEqual(facts["timing"]["otherMaxHz"], 75000000)
+                self.assertEqual(facts["timing"]["powerUpDelayMinMs"], 10)
+                self.assertEqual(facts["timing"]["statusWriteMaxMs"], 5)
+                self.assertEqual(facts["timing"]["pageProgramMaxMs"], 3)
+                self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 3000)
+                self.assertEqual(facts["timing"]["parameterEraseMaxMs"], 100)
+                self.assertNotIn("profile", chip)
+                self.assertEqual(record["selectionSettings"], dict(clockHz=468750, supplyMv=0,
+                                                                 idMatch=chip["idMatch"]))
+
+    def test_excelsemi_document_specific_bulk_erase_and_ordering(self):
+        small = self.reviews["ES25P40"]
+        self.assertEqual(small["protocolFacts"]["timing"]["bulkEraseMaxMs"], 12000)
+        self.assertEqual(small["protocolFacts"]["timing"]["bulkEraseTypicalMs"], 6000)
+        self.assertEqual(small["documentDiscrepancies"][0]["featureTypicalMs"], 3000)
+        self.assertEqual(self.reviews["ES25P80"]["protocolFacts"]["timing"]["bulkEraseMaxMs"], 12000)
+        self.assertEqual(self.reviews["ES25P16"]["protocolFacts"]["timing"]["bulkEraseMaxMs"], 24000)
+        for model in ("ES25P40", "ES25P80", "ES25P16"):
+            record = self.reviews[model]
+            self.assertEqual(record["orderingInformation"]["definedPackageTypes"], [2])
+            self.assertEqual(record["orderingInformation"]["validCombinationPackageTypes"], [2, 7])
+            self.assertTrue(record["orderingInformation"]["revisionRemovesWson"])
+            self.assertTrue(record["remainingFields"])
+            self.assertEqual(record["protocolFacts"]["timing"]["maximumConditions"],
+                             dict(temperatureC=90, supplyMv=2700, cycles=100000))
+            self.assertEqual(record["protocolFacts"]["timing"]["typicalConditions"],
+                             dict(temperatureC=25, supplyMv=3000, cycles=10000, pattern="checkerboard"))
+
+
 if __name__ == "__main__":
     unittest.main()
