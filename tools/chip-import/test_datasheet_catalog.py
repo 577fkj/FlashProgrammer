@@ -609,6 +609,52 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_sst_lpc_byte_programming_addressing_and_register_variants(self):
+        for model, device, capacity, block in (
+                ("SST49LF020", "61", 262144, 16384), ("SST49LF020A", "52", 262144, 16384),
+                ("SST49LF040", "51", 524288, 65536), ("SST49LF040B", "50", 524288, 65536),
+                ("SST49LF080A", "5B", 1048576, 65536), ("SST49LF160C", "4C", 2097152, None)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="BF00" + device, mask="FFFFFF")])
+                self.assertEqual((chip["bus"], chip["clockHz"]), ("LPC", 0))
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["identification"]["device"], device)
+                self.assertEqual(facts["eraseGeometry"]["sectorBytes"], 4096)
+                self.assertEqual(sum(facts["eraseGeometry"]["blockSizesAscendingAddress"]), capacity)
+                self.assertEqual(facts["transferBytes"], dict(read=[1], write=[1]))
+                self.assertEqual(facts["clock"]["periodMinNs"], 30)
+                self.assertEqual(facts["clock"]["highMinNs"], 11)
+                self.assertEqual(facts["clock"]["lowMinNs"], 11)
+                unresolved = model in ("SST49LF020", "SST49LF040", "SST49LF160C")
+                self.assertEqual(record["status"], "fields-reviewed" if unresolved else "reviewed")
+                self.assertEqual(len(record["remainingFields"]), int(unresolved))
+                if block:
+                    self.assertEqual(set(facts["eraseGeometry"]["blockSizesAscendingAddress"]), {block})
+                    self.assertEqual(facts["commands"]["unlock"], [["5555", "AA"], ["2AAA", "55"]])
+                    self.assertEqual(facts["commands"]["sectorEraseFinal"], "30")
+                    self.assertEqual(facts["commands"]["blockEraseFinal"], "50")
+                    self.assertEqual(facts["commands"]["chipEraseSupportedModes"], ["PP"])
+                    self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 20)
+                else:
+                    self.assertEqual(facts["commands"]["sectorErase"], ["30", "D0"])
+                    self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 10)
+        locked = self.reviews["SST49LF040B"]["protocolFacts"]["blockProtection"]
+        self.assertEqual((locked["registerCount"], locked["powerUpHex"], locked["lockDownMask"]), (8, "01", "02"))
+        self.assertEqual(self.reviews["SST49LF040"]["protocolFacts"]["interface"]["memoryRegisterSelectBit"], 23)
+        self.assertEqual(self.reviews["SST49LF080A"]["protocolFacts"]["interface"]["deviceIdAddressBits"], [24, 23, 21, 20])
+        interface = self.reviews["SST49LF040"]["protocolFacts"]["interface"]
+        self.assertEqual(interface["deviceIdDecodeByRegion"]["top"][0], "1111")
+        self.assertEqual(interface["deviceIdDecodeByRegion"]["bottom"][0], "0001")
+        self.assertTrue(interface["chipEnable"]["mustRemainLowDuringInternalWrite"])
+        self.assertEqual(self.reviews["SST49LF040"]["protocolFacts"]["identification"]["registerAddresses"],
+                         ["FF7C0000", "FF7C0001"])
+        self.assertEqual(self.reviews["SST49LF160C"]["protocolFacts"]["interface"]["configurationPin"],
+                         {"pin": "WP#/AAI", "VIL/VIH": "LPC", "VH": "AAI"})
+
     def test_sst_firmware_program_units_and_command_families(self):
         for model, device, capacity in (("SST49LF004C", "54", 524288), ("SST49LF008C", "59", 1048576),
                                         ("SST49LF016C", "5C", 2097152), ("SST49LF008A", "5A", 1048576)):
