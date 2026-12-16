@@ -229944,6 +229944,75 @@
               131
             ]
           }
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-00368",
+          "publicationDate": "2025-02-04",
+          "version": [
+            "*O"
+          ],
+          "pageCount": 189,
+          "models": [
+            "S25FS128S",
+            "S25FS256S"
+          ],
+          "pages": [
+            1,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            72,
+            73,
+            74,
+            94,
+            101,
+            102,
+            103,
+            104,
+            107,
+            150,
+            155,
+            187,
+            188
+          ],
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S-S25FS512S-102MHz FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-11269",
+          "publicationDate": "2025-08-01",
+          "version": [
+            "*F"
+          ],
+          "pageCount": 10,
+          "models": [
+            "S25FS128S",
+            "S25FS256S",
+            "S25FS512S"
+          ],
+          "pages": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -229952,13 +230021,24 @@
         "geometry.pageBytes.supported",
         "idMatch.value",
         "statusRegisters.layout",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "geometry.pageBufferOptions",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.readTransaction",
+        "statusRegisters.writeBehavior",
+        "readId.fields",
+        "algorithmMaximumTimes",
+        "operatingClockSelection",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Actual page-buffer configuration is selected by ordering option and CR3; current 256-byte transfers remain within both buffer sizes",
-        "status executor support for documented additional read commands",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Configured page-buffer and erase architecture",
+        "Addressing and erase-command transactions",
+        "Execution timeout policy",
+        "Exact ordering speed and package options",
+        "WEL value in WRDI summary"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -229975,7 +230055,7 @@
           "registers": [
             {
               "index": 0,
-              "name": "SR1",
+              "name": "SR1V",
               "readCommand": "05",
               "readLength": 1,
               "readByteIndex": 0,
@@ -229988,28 +230068,34 @@
                 "E_ERR",
                 "P_ERR",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 1,
-              "name": "CR1",
+              "name": "CR1V",
               "readCommand": "35",
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
                 "FREEZE",
                 "QUAD",
-                "TBPARM(OTP)",
-                "BPNV(OTP)",
+                "TBPARM",
+                "BPNV",
                 "",
-                "TBPROT(OTP)",
+                "TBPROT",
                 "",
                 ""
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
-              "name": "SR2",
+              "name": "SR2V",
               "readCommand": "07",
               "readLength": 1,
               "readByteIndex": 0,
@@ -230028,17 +230114,422 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "S25FS128S",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
+        },
+        "voltageMv.selectedValid": true,
+        "geometry.pageBufferOptions": {
+          "value": [
+            256,
+            512
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74
           ]
         },
-        "voltageMv.selectedValid": true
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "readId.fields": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "9F",
+          "responseHex": "012018",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 180000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "manufacturer": "Spansion",
+        "bus": "SPI_NOR",
+        "operatingClockSelection": 468750,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+        "selectionOnly": true,
+        "geometry": {
+          "capacityBytes": 16777216,
+          "pages": [
+            1
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 1700,
+          "maxSupplyMv": 2000,
+          "pages": [
+            1
+          ]
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusAccess": {
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "configuration": {
+          "register": "CR3V",
+          "pageBufferMask": "10",
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "uniformArchitectureMask": "08",
+          "cr3Bit3ReadOnlyVolatileCopy": true,
+          "cr3Bit3ChangedThrough": "CR3NV[3]",
+          "sectorSizeSelectable": true,
+          "sectorSizeMask": "02",
+          "eraseBytesOptions": [
+            65536,
+            262144
+          ],
+          "opcode30RoleMask": "04",
+          "legacyResetEnableMask": "01",
+          "blankCheckMask": "20",
+          "pages": [
+            72,
+            73,
+            74
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "responseHex": "012018",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "timing": {
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 180000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "ddrSpeedOption": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "orderingSpeedCode": "FA",
+          "maxDdrClockHz": 102000000,
+          "selectedForCatalogueEntry": false,
+          "requiresExactOrderingCombination": true,
+          "pages": [
+            1,
+            7,
+            8
+          ]
+        }
+      },
+      "unresolvedItems": [
+        {
+          "field": "Configured page-buffer and erase architecture",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74,
+            155
+          ],
+          "description": "The catalogue label and three-byte prefix do not establish the active page-buffer and parameter-sector settings.",
+          "action": "Obtain exact ordering and register-configuration values before configuring execution."
+        },
+        {
+          "field": "WEL value in WRDI summary",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            62,
+            107
+          ],
+          "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
+          "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "clockRole": "host operating selection",
+        "clockIsDeviceMaximum": false,
+        "selectedSupplyMv": 1800,
+        "selectedSupplyWithinOperatingRange": true,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": false,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[].name",
+          "value": [
+            "SR1V",
+            "CR1V",
+            "SR2V"
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "reason": "The direct register-read commands return volatile register versions."
+        },
+        {
+          "field": "statusRegisters.registers[1].bits",
+          "value": [
+            "FREEZE",
+            "QUAD",
+            "TBPARM",
+            "BPNV",
+            "",
+            "TBPROT",
+            "",
+            ""
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            66
+          ],
+          "reason": "TBPARM, BPNV and TBPROT are read-only volatile copies of CR1NV OTP bits."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-00368 Revision *O, 2025-02-04, 189 PDF pages obtained"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-11269 Revision *F, 2025-08-01, 10 PDF pages obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
+        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "statusExecutorSupports07": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -230071,6 +230562,75 @@
               131
             ]
           }
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-00368",
+          "publicationDate": "2025-02-04",
+          "version": [
+            "*O"
+          ],
+          "pageCount": 189,
+          "models": [
+            "S25FS128S",
+            "S25FS256S"
+          ],
+          "pages": [
+            1,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            72,
+            73,
+            74,
+            94,
+            101,
+            102,
+            103,
+            104,
+            107,
+            150,
+            155,
+            187,
+            188
+          ],
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S-S25FS512S-102MHz FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-11269",
+          "publicationDate": "2025-08-01",
+          "version": [
+            "*F"
+          ],
+          "pageCount": 10,
+          "models": [
+            "S25FS128S",
+            "S25FS256S",
+            "S25FS512S"
+          ],
+          "pages": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -230079,13 +230639,24 @@
         "geometry.pageBytes.supported",
         "idMatch.value",
         "statusRegisters.layout",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "geometry.pageBufferOptions",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.readTransaction",
+        "statusRegisters.writeBehavior",
+        "readId.fields",
+        "algorithmMaximumTimes",
+        "operatingClockSelection",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Actual page-buffer configuration is selected by ordering option and CR3; current 256-byte transfers remain within both buffer sizes",
-        "status executor support for documented additional read commands",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Configured page-buffer and erase architecture",
+        "Addressing and erase-command transactions",
+        "Execution timeout policy",
+        "Exact ordering speed and package options",
+        "WEL value in WRDI summary"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -230102,7 +230673,7 @@
           "registers": [
             {
               "index": 0,
-              "name": "SR1",
+              "name": "SR1V",
               "readCommand": "05",
               "readLength": 1,
               "readByteIndex": 0,
@@ -230115,28 +230686,34 @@
                 "E_ERR",
                 "P_ERR",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 1,
-              "name": "CR1",
+              "name": "CR1V",
               "readCommand": "35",
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
                 "FREEZE",
                 "QUAD",
-                "TBPARM(OTP)",
-                "BPNV(OTP)",
+                "TBPARM",
+                "BPNV",
                 "",
-                "TBPROT(OTP)",
+                "TBPROT",
                 "",
                 ""
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
-              "name": "SR2",
+              "name": "SR2V",
               "readCommand": "07",
               "readLength": 1,
               "readByteIndex": 0,
@@ -230155,17 +230732,422 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "S25FS256S",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
+        },
+        "voltageMv.selectedValid": true,
+        "geometry.pageBufferOptions": {
+          "value": [
+            256,
+            512
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74
           ]
         },
-        "voltageMv.selectedValid": true
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "readId.fields": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "9F",
+          "responseHex": "010219",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 360000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "manufacturer": "Spansion",
+        "bus": "SPI_NOR",
+        "operatingClockSelection": 0,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+        "selectionOnly": true,
+        "geometry": {
+          "capacityBytes": 33554432,
+          "pages": [
+            1
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 1700,
+          "maxSupplyMv": 2000,
+          "pages": [
+            1
+          ]
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusAccess": {
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "configuration": {
+          "register": "CR3V",
+          "pageBufferMask": "10",
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "uniformArchitectureMask": "08",
+          "cr3Bit3ReadOnlyVolatileCopy": true,
+          "cr3Bit3ChangedThrough": "CR3NV[3]",
+          "sectorSizeSelectable": true,
+          "sectorSizeMask": "02",
+          "eraseBytesOptions": [
+            65536,
+            262144
+          ],
+          "opcode30RoleMask": "04",
+          "legacyResetEnableMask": "01",
+          "blankCheckMask": "20",
+          "pages": [
+            72,
+            73,
+            74
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "responseHex": "010219",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "timing": {
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 360000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "ddrSpeedOption": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "orderingSpeedCode": "FA",
+          "maxDdrClockHz": 102000000,
+          "selectedForCatalogueEntry": false,
+          "requiresExactOrderingCombination": true,
+          "pages": [
+            1,
+            7,
+            8
+          ]
+        }
+      },
+      "unresolvedItems": [
+        {
+          "field": "Configured page-buffer and erase architecture",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74,
+            155
+          ],
+          "description": "The catalogue label and three-byte prefix do not establish the active page-buffer and parameter-sector settings.",
+          "action": "Obtain exact ordering and register-configuration values before configuring execution."
+        },
+        {
+          "field": "WEL value in WRDI summary",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            62,
+            107
+          ],
+          "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
+          "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 0,
+        "clockRole": "host operating selection",
+        "clockIsDeviceMaximum": false,
+        "selectedSupplyMv": 1800,
+        "selectedSupplyWithinOperatingRange": true,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": false,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[].name",
+          "value": [
+            "SR1V",
+            "CR1V",
+            "SR2V"
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "reason": "The direct register-read commands return volatile register versions."
+        },
+        {
+          "field": "statusRegisters.registers[1].bits",
+          "value": [
+            "FREEZE",
+            "QUAD",
+            "TBPARM",
+            "BPNV",
+            "",
+            "TBPROT",
+            "",
+            ""
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            66
+          ],
+          "reason": "TBPARM, BPNV and TBPROT are read-only volatile copies of CR1NV OTP bits."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-00368 Revision *O, 2025-02-04, 189 PDF pages obtained"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-11269 Revision *F, 2025-08-01, 10 PDF pages obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
+        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "statusExecutorSupports07": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -230198,6 +231180,68 @@
               124
             ]
           }
+        },
+        {
+          "path": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs512s-512-mb-1-datasheet-en.pdf",
+          "title": "S25FS512S FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-00488",
+          "publicationDate": "2023-10-03",
+          "version": [
+            "*O"
+          ],
+          "pageCount": 164,
+          "models": [
+            "S25FS512S"
+          ],
+          "pages": [
+            1,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            61,
+            62,
+            79,
+            86,
+            87,
+            88,
+            130,
+            136,
+            163
+          ],
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S-S25FS512S-102MHz FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-11269",
+          "publicationDate": "2025-08-01",
+          "version": [
+            "*F"
+          ],
+          "pageCount": 10,
+          "models": [
+            "S25FS128S",
+            "S25FS256S",
+            "S25FS512S"
+          ],
+          "pages": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -230206,13 +231250,23 @@
         "geometry.pageBytes.supported",
         "idMatch.value",
         "statusRegisters.layout",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "geometry.pageBufferOptions",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.readTransaction",
+        "statusRegisters.writeBehavior",
+        "readId.fields",
+        "algorithmMaximumTimes",
+        "operatingClockSelection",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Actual page-buffer configuration is selected by ordering option and CR3; current 256-byte transfers remain within both buffer sizes",
-        "status executor support for documented additional read commands",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Configured page-buffer and erase architecture",
+        "Addressing and erase-command transactions",
+        "Execution timeout policy",
+        "Exact ordering speed and package options"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -230229,7 +231283,7 @@
           "registers": [
             {
               "index": 0,
-              "name": "SR1",
+              "name": "SR1V",
               "readCommand": "05",
               "readLength": 1,
               "readByteIndex": 0,
@@ -230242,28 +231296,34 @@
                 "E_ERR",
                 "P_ERR",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 1,
-              "name": "CR1",
+              "name": "CR1V",
               "readCommand": "35",
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
                 "FREEZE",
                 "QUAD",
-                "TBPARM(OTP)",
-                "BPNV(OTP)",
+                "TBPARM",
+                "BPNV",
                 "",
-                "TBPROT(OTP)",
+                "TBPROT",
                 "",
                 ""
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
-              "name": "SR2",
+              "name": "SR2V",
               "readCommand": "07",
               "readLength": 1,
               "readByteIndex": 0,
@@ -230282,17 +231342,398 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "S25FS512S",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
+        },
+        "voltageMv.selectedValid": true,
+        "geometry.pageBufferOptions": {
+          "value": [
+            256,
+            512
+          ],
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "pages": [
+            61,
+            62
           ]
         },
-        "voltageMv.selectedValid": true
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ]
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            79,
+            86,
+            87
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            87,
+            88
+          ]
+        },
+        "readId.fields": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "9F",
+          "responseHex": "010220",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            136
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 720000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            130
+          ],
+          "erase256KiBRole": "physical 256-KiB sector"
+        },
+        "manufacturer": "Spansion",
+        "bus": "SPI_NOR",
+        "operatingClockSelection": 0,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+        "selectionOnly": true,
+        "geometry": {
+          "capacityBytes": 67108864,
+          "pages": [
+            1
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 1700,
+          "maxSupplyMv": 2000,
+          "pages": [
+            1
+          ]
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            79,
+            86,
+            87
+          ]
+        },
+        "statusAccess": {
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            87,
+            88
+          ]
+        },
+        "configuration": {
+          "register": "CR3V",
+          "pageBufferMask": "10",
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "uniformArchitectureMask": "08",
+          "cr3Bit3ReadOnlyVolatileCopy": true,
+          "cr3Bit3ChangedThrough": "CR3NV[3]",
+          "sectorSizeSelectable": false,
+          "sectorSizeMask": "00",
+          "eraseBytesOptions": [
+            262144
+          ],
+          "opcode30RoleMask": "04",
+          "legacyResetEnableMask": "01",
+          "blankCheckMask": "20",
+          "pages": [
+            61,
+            62
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "responseHex": "010220",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            136
+          ]
+        },
+        "timing": {
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 720000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            130
+          ],
+          "erase256KiBRole": "physical 256-KiB sector"
+        },
+        "ddrSpeedOption": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "orderingSpeedCode": "FA",
+          "maxDdrClockHz": 102000000,
+          "selectedForCatalogueEntry": false,
+          "requiresExactOrderingCombination": true,
+          "pages": [
+            1,
+            7,
+            8
+          ]
+        }
+      },
+      "unresolvedItems": [
+        {
+          "field": "Configured page-buffer and erase architecture",
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "pages": [
+            61,
+            62,
+            136
+          ],
+          "description": "The catalogue label and three-byte prefix do not establish the active page-buffer and parameter-sector settings.",
+          "action": "Obtain exact ordering and register-configuration values before configuring execution."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 0,
+        "clockRole": "host operating selection",
+        "clockIsDeviceMaximum": false,
+        "selectedSupplyMv": 1800,
+        "selectedSupplyWithinOperatingRange": true,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": false,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[].name",
+          "value": [
+            "SR1V",
+            "CR1V",
+            "SR2V"
+          ],
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "pages": [
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "reason": "The direct register-read commands return volatile register versions."
+        },
+        {
+          "field": "statusRegisters.registers[1].bits",
+          "value": [
+            "FREEZE",
+            "QUAD",
+            "TBPARM",
+            "BPNV",
+            "",
+            "TBPROT",
+            "",
+            ""
+          ],
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "pages": [
+            56
+          ],
+          "reason": "TBPARM, BPNV and TBPROT are read-only volatile copies of CR1NV OTP bits."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs512s-512-mb-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-00488 Revision *O, 2023-10-03, 164 PDF pages obtained"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-11269 Revision *F, 2025-08-01, 10 PDF pages obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
+        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "statusExecutorSupports07": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -540352,6 +541793,75 @@
               131
             ]
           }
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-00368",
+          "publicationDate": "2025-02-04",
+          "version": [
+            "*O"
+          ],
+          "pageCount": 189,
+          "models": [
+            "S25FS128S",
+            "S25FS256S"
+          ],
+          "pages": [
+            1,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            72,
+            73,
+            74,
+            94,
+            101,
+            102,
+            103,
+            104,
+            107,
+            150,
+            155,
+            187,
+            188
+          ],
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S-S25FS512S-102MHz FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-11269",
+          "publicationDate": "2025-08-01",
+          "version": [
+            "*F"
+          ],
+          "pageCount": 10,
+          "models": [
+            "S25FS128S",
+            "S25FS256S",
+            "S25FS512S"
+          ],
+          "pages": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -540360,14 +541870,25 @@
         "geometry.pageBytes.supported",
         "statusRegisters.layout",
         "voltageMv.selectedValid",
-        "idMatch.confirmedPrefix"
+        "idMatch.confirmedPrefix",
+        "manufacturer",
+        "bus",
+        "geometry.pageBufferOptions",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.readTransaction",
+        "statusRegisters.writeBehavior",
+        "readId.fields",
+        "algorithmMaximumTimes",
+        "operatingClockSelection",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Actual page-buffer configuration is selected by ordering option and CR3; current 256-byte transfers remain within both buffer sizes",
-        "Full-width catalog ID representation includes extended identification; the confirmed three-byte prefix does not justify changing its width",
-        "status executor support for documented additional read commands",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Configured page-buffer and erase architecture",
+        "Addressing and erase-command transactions",
+        "Execution timeout policy",
+        "Exact ordering speed and package options",
+        "Full-width catalogue ID representation",
+        "WEL value in WRDI summary"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -540383,7 +541904,7 @@
           "registers": [
             {
               "index": 0,
-              "name": "SR1",
+              "name": "SR1V",
               "readCommand": "05",
               "readLength": 1,
               "readByteIndex": 0,
@@ -540396,28 +541917,34 @@
                 "E_ERR",
                 "P_ERR",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 1,
-              "name": "CR1",
+              "name": "CR1V",
               "readCommand": "35",
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
                 "FREEZE",
                 "QUAD",
-                "TBPARM(OTP)",
-                "BPNV(OTP)",
+                "TBPARM",
+                "BPNV",
                 "",
-                "TBPROT(OTP)",
+                "TBPROT",
                 "",
                 ""
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
-              "name": "SR2",
+              "name": "SR2V",
               "readCommand": "07",
               "readLength": 1,
               "readByteIndex": 0,
@@ -540436,18 +541963,432 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
-          ]
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "S25FS128S Large Sectors",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
         },
         "voltageMv.selectedValid": true,
-        "idMatch.confirmedPrefix": "012018"
+        "idMatch.confirmedPrefix": "012018",
+        "geometry.pageBufferOptions": {
+          "value": [
+            256,
+            512
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74
+          ]
+        },
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "readId.fields": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "9F",
+          "responseHex": "012018",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 180000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "manufacturer": "Spansion",
+        "bus": "SPI_NOR",
+        "operatingClockSelection": 468750,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+        "selectionOnly": true,
+        "geometry": {
+          "capacityBytes": 16777216,
+          "pages": [
+            1
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 1700,
+          "maxSupplyMv": 2000,
+          "pages": [
+            1
+          ]
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusAccess": {
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "configuration": {
+          "register": "CR3V",
+          "pageBufferMask": "10",
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "uniformArchitectureMask": "08",
+          "cr3Bit3ReadOnlyVolatileCopy": true,
+          "cr3Bit3ChangedThrough": "CR3NV[3]",
+          "sectorSizeSelectable": true,
+          "sectorSizeMask": "02",
+          "eraseBytesOptions": [
+            65536,
+            262144
+          ],
+          "opcode30RoleMask": "04",
+          "legacyResetEnableMask": "01",
+          "blankCheckMask": "20",
+          "pages": [
+            72,
+            73,
+            74
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "responseHex": "012018",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "timing": {
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 180000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "ddrSpeedOption": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "orderingSpeedCode": "FA",
+          "maxDdrClockHz": 102000000,
+          "selectedForCatalogueEntry": false,
+          "requiresExactOrderingCombination": true,
+          "pages": [
+            1,
+            7,
+            8
+          ]
+        }
+      },
+      "unresolvedItems": [
+        {
+          "field": "Configured page-buffer and erase architecture",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74,
+            155
+          ],
+          "description": "The catalogue label and three-byte prefix do not establish the active page-buffer and parameter-sector settings.",
+          "action": "Obtain exact ordering and register-configuration values before configuring execution."
+        },
+        {
+          "field": "Full-width catalogue ID representation",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            155
+          ],
+          "description": "The existing five-byte declaration omits the ID-CFI length byte preceding physical architecture and family in the raw response.",
+          "action": "Keep the existing full-width declaration pending exact ordering identification and an explicit raw-response representation."
+        },
+        {
+          "field": "WEL value in WRDI summary",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            62,
+            107
+          ],
+          "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
+          "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "clockRole": "host operating selection",
+        "clockIsDeviceMaximum": false,
+        "selectedSupplyMv": 1700,
+        "selectedSupplyWithinOperatingRange": true,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": false,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[].name",
+          "value": [
+            "SR1V",
+            "CR1V",
+            "SR2V"
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "reason": "The direct register-read commands return volatile register versions."
+        },
+        {
+          "field": "statusRegisters.registers[1].bits",
+          "value": [
+            "FREEZE",
+            "QUAD",
+            "TBPARM",
+            "BPNV",
+            "",
+            "TBPROT",
+            "",
+            ""
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            66
+          ],
+          "reason": "TBPARM, BPNV and TBPROT are read-only volatile copies of CR1NV OTP bits."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-00368 Revision *O, 2025-02-04, 189 PDF pages obtained"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-11269 Revision *F, 2025-08-01, 10 PDF pages obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
+        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "statusExecutorSupports07": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -540480,6 +542421,75 @@
               131
             ]
           }
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-00368",
+          "publicationDate": "2025-02-04",
+          "version": [
+            "*O"
+          ],
+          "pageCount": 189,
+          "models": [
+            "S25FS128S",
+            "S25FS256S"
+          ],
+          "pages": [
+            1,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            72,
+            73,
+            74,
+            94,
+            101,
+            102,
+            103,
+            104,
+            107,
+            150,
+            155,
+            187,
+            188
+          ],
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "title": "S25FS128S-S25FS256S-S25FS512S-102MHz FS-S Flash, SPI Multi-I/O, 1.8 V",
+          "publisher": "Infineon Technologies AG",
+          "publicationNumber": "002-11269",
+          "publicationDate": "2025-08-01",
+          "version": [
+            "*F"
+          ],
+          "pageCount": 10,
+          "models": [
+            "S25FS128S",
+            "S25FS256S",
+            "S25FS512S"
+          ],
+          "pages": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -540488,14 +542498,25 @@
         "geometry.pageBytes.supported",
         "statusRegisters.layout",
         "voltageMv.selectedValid",
-        "idMatch.confirmedPrefix"
+        "idMatch.confirmedPrefix",
+        "manufacturer",
+        "bus",
+        "geometry.pageBufferOptions",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.readTransaction",
+        "statusRegisters.writeBehavior",
+        "readId.fields",
+        "algorithmMaximumTimes",
+        "operatingClockSelection",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Actual page-buffer configuration is selected by ordering option and CR3; current 256-byte transfers remain within both buffer sizes",
-        "Full-width catalog ID representation includes extended identification; the confirmed three-byte prefix does not justify changing its width",
-        "status executor support for documented additional read commands",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "Configured page-buffer and erase architecture",
+        "Addressing and erase-command transactions",
+        "Execution timeout policy",
+        "Exact ordering speed and package options",
+        "Full-width catalogue ID representation",
+        "WEL value in WRDI summary"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -540511,7 +542532,7 @@
           "registers": [
             {
               "index": 0,
-              "name": "SR1",
+              "name": "SR1V",
               "readCommand": "05",
               "readLength": 1,
               "readByteIndex": 0,
@@ -540524,28 +542545,34 @@
                 "E_ERR",
                 "P_ERR",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 1,
-              "name": "CR1",
+              "name": "CR1V",
               "readCommand": "35",
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
                 "FREEZE",
                 "QUAD",
-                "TBPARM(OTP)",
-                "BPNV(OTP)",
+                "TBPARM",
+                "BPNV",
                 "",
-                "TBPROT(OTP)",
+                "TBPROT",
                 "",
                 ""
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
-              "name": "SR2",
+              "name": "SR2V",
               "readCommand": "07",
               "readLength": 1,
               "readByteIndex": 0,
@@ -540564,18 +542591,432 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
-          ]
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "S25FS128S Small Sectors",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
         },
         "voltageMv.selectedValid": true,
-        "idMatch.confirmedPrefix": "012018"
+        "idMatch.confirmedPrefix": "012018",
+        "geometry.pageBufferOptions": {
+          "value": [
+            256,
+            512
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74
+          ]
+        },
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "readId.fields": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "9F",
+          "responseHex": "012018",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 180000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "manufacturer": "Spansion",
+        "bus": "SPI_NOR",
+        "operatingClockSelection": 468750,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+        "selectionOnly": true,
+        "geometry": {
+          "capacityBytes": 16777216,
+          "pages": [
+            1
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 1700,
+          "maxSupplyMv": 2000,
+          "pages": [
+            1
+          ]
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "07",
+            "35"
+          ],
+          "registerOrder": [
+            "SR1V",
+            "SR2V",
+            "CR1V"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "maxClockHz": 133000000,
+          "qpiUnsupportedOpcodes": [
+            "07",
+            "35"
+          ],
+          "qpiAlternativeOpcode": "65",
+          "pages": [
+            94,
+            101,
+            102
+          ]
+        },
+        "statusAccess": {
+          "sr1VolatileReadOnlyMask": "E3",
+          "sr1NonvolatileWritableMask": "9C",
+          "bpStorageControlledBy": "CR1NV[3]",
+          "cr1VolatileShadowMask": "2C",
+          "cr1NonvolatileOtpMask": "2C",
+          "cr1ShadowBitsAreUserWritable": false,
+          "quadWrrWritesNonvolatileAndUpdatesVolatile": true,
+          "volatileOnlyQuadWriteOpcode": "71",
+          "softwareResetClearsFreeze": false,
+          "sr2DefinedReadOnlyMask": "07",
+          "sr2ReservedMask": "F8",
+          "eraseStatusRequiresImmediatelyPrecedingEvaluation": true,
+          "eraseStatusValidDuringSuspend": false,
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "registerOrder": [
+            "SR1",
+            "CR1"
+          ],
+          "dataBytes": [
+            1,
+            2
+          ],
+          "textAndFiguresAgree": true,
+          "singleBytePreservesConfiguration": true,
+          "fullByteBoundaryRequired": true,
+          "reservedBitsWrittenAsZero": true,
+          "qpiSupported": true,
+          "maxClockHz": 133000000,
+          "pages": [
+            103,
+            104
+          ]
+        },
+        "configuration": {
+          "register": "CR3V",
+          "pageBufferMask": "10",
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "uniformArchitectureMask": "08",
+          "cr3Bit3ReadOnlyVolatileCopy": true,
+          "cr3Bit3ChangedThrough": "CR3NV[3]",
+          "sectorSizeSelectable": true,
+          "sectorSizeMask": "02",
+          "eraseBytesOptions": [
+            65536,
+            262144
+          ],
+          "opcode30RoleMask": "04",
+          "legacyResetEnableMask": "01",
+          "blankCheckMask": "20",
+          "pages": [
+            72,
+            73,
+            74
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "responseHex": "012018",
+          "responseBytes": 3,
+          "idCfiLengthByteIndex": 3,
+          "idCfiLengthByteHex": "4D",
+          "architectureByteIndex": 4,
+          "architectureByteHexOptions": [
+            "00",
+            "01"
+          ],
+          "familyByteIndex": 5,
+          "familyByteHex": "81",
+          "catalogPrefixDistinguishesPageBuffer": false,
+          "pages": [
+            155
+          ]
+        },
+        "timing": {
+          "registerWriteMaxMs": 750,
+          "pageProgramMaxUsByBufferSize": {
+            "256": 2000,
+            "512": 2000
+          },
+          "physical4KiBEraseMaxMs": 725,
+          "erase256KiBMaxMs": 2900,
+          "bulkEraseMaxMs": 180000,
+          "bulkEraseNot100PercentTested": true,
+          "evaluatePhysicalSmallSectorMaxUs": 25,
+          "evaluate256KiBSectorMaxUs": 100,
+          "suspendLatencyMaxUs": 50,
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 1800,
+            "dataPattern": "random"
+          },
+          "pages": [
+            150
+          ],
+          "physical64KiBEraseMaxMs": 725,
+          "erase256KiBRole": "logical group of four physical 64-KiB sectors"
+        },
+        "ddrSpeedOption": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-S25FS512S-102MHz-RevF.pdf",
+          "orderingSpeedCode": "FA",
+          "maxDdrClockHz": 102000000,
+          "selectedForCatalogueEntry": false,
+          "requiresExactOrderingCombination": true,
+          "pages": [
+            1,
+            7,
+            8
+          ]
+        }
+      },
+      "unresolvedItems": [
+        {
+          "field": "Configured page-buffer and erase architecture",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            72,
+            73,
+            74,
+            155
+          ],
+          "description": "The catalogue label and three-byte prefix do not establish the active page-buffer and parameter-sector settings.",
+          "action": "Obtain exact ordering and register-configuration values before configuring execution."
+        },
+        {
+          "field": "Full-width catalogue ID representation",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            155
+          ],
+          "description": "The existing five-byte declaration omits the ID-CFI length byte preceding physical architecture and family in the raw response.",
+          "action": "Keep the existing full-width declaration pending exact ordering identification and an explicit raw-response representation."
+        },
+        {
+          "field": "WEL value in WRDI summary",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            62,
+            107
+          ],
+          "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
+          "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "clockRole": "host operating selection",
+        "clockIsDeviceMaximum": false,
+        "selectedSupplyMv": 1700,
+        "selectedSupplyWithinOperatingRange": true,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": false,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[].name",
+          "value": [
+            "SR1V",
+            "CR1V",
+            "SR2V"
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "reason": "The direct register-read commands return volatile register versions."
+        },
+        {
+          "field": "statusRegisters.registers[1].bits",
+          "value": [
+            "FREEZE",
+            "QUAD",
+            "TBPARM",
+            "BPNV",
+            "",
+            "TBPROT",
+            "",
+            ""
+          ],
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            66
+          ],
+          "reason": "TBPARM, BPNV and TBPROT are read-only volatile copies of CR1NV OTP bits."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-00368 Revision *O, 2025-02-04, 189 PDF pages obtained"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.cn/assets/row/public/documents/10/49/infineon-s25fs128s-s25fs256s-s25fs512s-128-mb-256-mb-512-mb-fs-s-flash-spi-multi-i-o-1-datasheet-en.pdf",
+          "httpStatus": 200,
+          "result": "Infineon 002-11269 Revision *F, 2025-08-01, 10 PDF pages obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
+        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "statusExecutorSupports07": false,
+        "hardwareTestPerformed": false
       }
     },
     {
