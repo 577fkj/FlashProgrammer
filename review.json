@@ -438196,34 +438196,77 @@
         {
           "path": "datasheets/parallel/V29C51000T-B.pdf",
           "url": "https://datasheet4u.com/pdf/295700/V29C51000B.pdf",
-          "version": "Mosel Vitelic Rev. 0.5, October 2000",
+          "version": "Preliminary Revision 0.5, October 2000",
           "pageCount": 16,
           "pages": {
-            "geometry": [
+            "identityGeometryAndOrdering": [
               1,
-              10
-            ],
-            "supply": [
-              1
-            ],
-            "identification": [
+              2,
+              3,
+              9,
               10,
-              11
+              11,
+              12,
+              14,
+              15
+            ],
+            "commandsStatusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "electricalAndTiming": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
             ]
-          }
+          },
+          "publisher": "Mosel Vitelic Inc.",
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
         "geometry.programUnitBytes",
+        "voltageMv.operatingRange",
+        "commands",
+        "programPolicy",
+        "erasePolicy",
+        "completionPolicy",
+        "electrical",
+        "readTiming",
+        "writeTiming",
+        "operationTiming",
+        "ordering",
+        "documentedPackages",
+        "selectionSettings",
         "geometry.eraseSectorBytes"
       ],
       "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
+        "Obtain a manufacturer maximum chip-erase duration; the AC table provides a typical value only.",
+        "Obtain the complete boot-block protect/unprotect procedure with pulse timing and verification.",
+        "Resolve the manufacturer sector geometry conflict before configuring an erase operation.",
+        "Resolve manufacturer/device identification conflict between command/prose and Table 3.",
+        "Resolve bottom boot-block prose range and protection read addresses exceeding the documented address interface.",
+        "Resolve low-VCC program-inhibit threshold: feature list 3.2 V versus protection prose 2.5 V."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
@@ -438231,11 +438274,564 @@
           "min": 4500,
           "max": 5500
         },
-        "readId.manufacturer": "40",
-        "readId.device": "A0",
         "geometry.programUnitBytes": 1,
-        "geometry.eraseSectorBytes": 512
-      }
+        "geometry.eraseSectorBytes": 512,
+        "manufacturer": "MoselVitelic",
+        "bus": "PARALLEL",
+        "geometry.pageBytes": 1,
+        "documentedPackages": [
+          "PDIP32",
+          "TSOP-I32",
+          "PLCC32"
+        ]
+      },
+      "protocolFacts": {
+        "document": "datasheets/parallel/V29C51000T-B.pdf",
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressPins": "A0-A15",
+          "dataBits": 8,
+          "readControls": {
+            "CE#": "low",
+            "OE#": "low",
+            "WE#": "high"
+          },
+          "addressLatchEdge": "later falling edge of CE# or WE#",
+          "dataLatchEdge": "earlier rising edge of CE# or WE#",
+          "serialClockNotApplicable": true,
+          "pages": [
+            2,
+            9
+          ]
+        },
+        "catalogIdEncoding": {
+          "manufacturer": "40",
+          "catalogZeroPadding": "00",
+          "device": "A0",
+          "wireSpiResponse": false,
+          "manufacturerTableConflict": true
+        },
+        "identification": {
+          "commandTableManufacturer": "40",
+          "commandTableDevice": "A0",
+          "manufacturerReadOffsetAsPrintedHex": "00",
+          "deviceReadOffsetAsPrintedHex": "01",
+          "hardwareA9VidMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "hardwareA9IdCurrentMaxUa": 50,
+          "hardwareExit": "remove high voltage from A9",
+          "pages": [
+            4,
+            9,
+            10,
+            11
+          ],
+          "autoselectTableManufacturer": "A0",
+          "autoselectTableDevice": "00",
+          "reportedIdNotFullyVerified": true
+        },
+        "eraseGeometry": {
+          "capacityBytes": 65536,
+          "featureSectorBytes": 512,
+          "featureSectorCount": 128,
+          "proseSectorBytes": 512,
+          "proseSectorCount": 256,
+          "bootBlockBytes": 8192,
+          "bootBlockSectorCountAsPrinted": 16,
+          "pages": [
+            1,
+            9
+          ],
+          "bootDrawingByteAddressRangeHex": [
+            "0000",
+            "1FFF"
+          ],
+          "bottomBootProseAddressRangeHex": [
+            "0000",
+            "FFFF"
+          ]
+        },
+        "commands": {
+          "read": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "byte": {
+            "unlockedRead": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "F0"
+              ]
+            ],
+            "autoSelect": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "chipErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "10"
+              ]
+            ]
+          },
+          "incompleteSequenceRecoveryExample": [
+            [
+              "5555",
+              "FF"
+            ]
+          ],
+          "incompleteSequenceResetFeatureDocumented": false,
+          "readF0RecoveryForIncompleteSequenceNotAssumed": true,
+          "pages": [
+            9,
+            10,
+            12
+          ]
+        },
+        "programPolicy": {
+          "unitBytes": 1,
+          "controlSchemes": [
+            "CE#",
+            "WE#"
+          ],
+          "sectorMustBeErasedBeforeReprogramming": true,
+          "programDuringInternalEraseIgnored": true,
+          "pages": [
+            9,
+            10
+          ]
+        },
+        "erasePolicy": {
+          "factoryErasedByteHex": "FF",
+          "unselectedSectorsUnchanged": true,
+          "chipEraseStarts": "rising edge of last WE# or CE# pulse",
+          "chipEraseCompleteDq7": 1,
+          "pages": [
+            9,
+            10
+          ],
+          "chipEraseSequentialBySector": true,
+          "chipEraseInternalPreprogramAllZero": true
+        },
+        "completionPolicy": {
+          "dataPollingBit": 7,
+          "programBusyDataPolling": "complement of loaded I/O7",
+          "programCompleteDataPolling": "true I/O7 data",
+          "pollingAddress": "programmed byte address in the DATA polling algorithm",
+          "toggleBit": 6,
+          "busyToggleBit": "alternates on successive reads",
+          "completeToggleBit": "stops toggling",
+          "byteProgramAlgorithmVerifyByte": true,
+          "failureStatusBitNotDocumented": true,
+          "pages": [
+            8,
+            10,
+            12,
+            13
+          ]
+        },
+        "protection": {
+          "bootProtectionStatusProtectedHex": "01",
+          "bootProtectionStatusUnprotectedHex": "00",
+          "lowVccProgramInhibitFeatureMv": 3200,
+          "lowVccProgramInhibitProseMv": 2500,
+          "noisePulseBelowNs": 5,
+          "noisePulseControls": [
+            "CE#",
+            "WE#"
+          ],
+          "programInhibitAnyOf": [
+            "OE# low",
+            "CE# high",
+            "WE# high"
+          ],
+          "bootProtectionPulseTimingNotSpecified": true,
+          "pages": [
+            1,
+            10,
+            11
+          ],
+          "factoryBootBlockUnprotected": true,
+          "bootProtectionTopReadAddressAsPrintedHex": "3CXX2",
+          "bootProtectionBottomReadAddressAsPrintedHex": "0CXX2",
+          "autoselectTableUpperAddressPinsAsPrinted": "A14-A17",
+          "completeBootProtectionProcedureNotSpecified": true
+        },
+        "electrical": {
+          "supplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "readCurrentTypicalMa": 20,
+          "readCurrentMaxMa": 40,
+          "programCurrentTypicalMa": 30,
+          "programCurrentMaxMa": 50,
+          "ttlStandbyCurrentMaxUa": 2000,
+          "cmosStandbyCurrentMaxUa": 100,
+          "inputLeakageMaxUa": 1,
+          "outputLeakageMaxUa": 1,
+          "inputLowMaxMv": 800,
+          "inputHighMinMv": 2000,
+          "outputLowMaxMv": 400,
+          "outputHighMinMv": 2400,
+          "inputCapacitanceMaxPf": 8,
+          "outputCapacitanceMaxPf": 12,
+          "controlCapacitanceMaxPf": 10,
+          "acTestLoadPf": 100,
+          "selectedSupplyMv": 4500,
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "readTiming": {
+          "speedCodes": [
+            "45",
+            "70",
+            "90"
+          ],
+          "cycleMinNs": [
+            45,
+            70,
+            90
+          ],
+          "addressAccessMaxNs": [
+            45,
+            70,
+            90
+          ],
+          "ceAccessMaxNs": [
+            45,
+            70,
+            90
+          ],
+          "oeAccessMaxNs": [
+            25,
+            35,
+            45
+          ],
+          "outputDisableMaxNs": [
+            20,
+            20,
+            30
+          ],
+          "ceLowOutputActiveMinNs": 0,
+          "oeLowOutputActiveMinNs": 0,
+          "outputHoldMinNs": 0,
+          "pages": [
+            5,
+            6
+          ]
+        },
+        "writeTiming": {
+          "cycleMinNs": [
+            45,
+            70,
+            90
+          ],
+          "addressSetupMinNs": 0,
+          "addressHoldMinNs": [
+            35,
+            45,
+            45
+          ],
+          "ceSetupMinNs": 0,
+          "ceHoldMinNs": 0,
+          "oeSetupMinNs": 0,
+          "oeHighHoldMinNs": 0,
+          "wePulseMinNs": [
+            25,
+            35,
+            45
+          ],
+          "wePulseHighMinNs": [
+            20,
+            35,
+            38
+          ],
+          "dataSetupMinNs": [
+            20,
+            25,
+            30
+          ],
+          "dataHoldMinNs": 0,
+          "ceControlledWaveformUsesSharedTimingSymbols": true,
+          "pages": [
+            5,
+            6,
+            7
+          ]
+        },
+        "operationTiming": {
+          "programMaxUs": 20,
+          "sectorEraseMaxMs": 10,
+          "chipEraseTypicalMs": 500,
+          "chipEraseMaximumNotSpecified": true,
+          "pages": [
+            1,
+            5,
+            12
+          ]
+        },
+        "ordering": {
+          "speedCodes": [
+            "45",
+            "70",
+            "90"
+          ],
+          "packageCodes": {
+            "P": "PDIP32",
+            "T": "TSOP-I32",
+            "J": "PLCC32"
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "packageSelected": null,
+          "speedSelected": null,
+          "pages": [
+            1,
+            2,
+            14,
+            15
+          ]
+        },
+        "reliability": {
+          "minimumEraseProgramCycles": 10000,
+          "pages": [
+            1
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "4000A0",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatchFullyVerified": false,
+        "organizationSelected": "x8"
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text, electrical tables and small-page image review",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 512,
+            "verifiedValue": 1,
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              9,
+              10
+            ]
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "eraseGeometry",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              9
+            ],
+            "observation": "Feature list gives 128 sectors of 512 bytes; functional prose gives 256 sectors of 512 bytes. Exact-model capacity and address pins specify 65536 bytes."
+          },
+          {
+            "field": "identification",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              10,
+              11
+            ],
+            "observation": "Command table and prose give manufacturer 40, top 00 and bottom A0; Table 3 gives manufacturer A0, top 01 and bottom 00. Catalog IDs remain provisional."
+          },
+          {
+            "field": "bottomBootBlockRange",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              9
+            ],
+            "observation": "Bottom boot prose gives 0000-FFFF, while the drawing gives 0000-1FFF for the 8 KiB block."
+          },
+          {
+            "field": "bootProtectionReadAddress",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              2,
+              11
+            ],
+            "observation": "Protection prose uses 3CXX2/0CXX2 and Table 3 references A14-A17; the pinout has only A0-A15 and the device capacity is 64 KiB."
+          },
+          {
+            "field": "lowVccProgramInhibitMv",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              11
+            ],
+            "values": [
+              3200,
+              2500
+            ]
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "incompleteSequenceRecovery",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              9,
+              10
+            ],
+            "observation": "Functional prose specifies example 5555/FF for recovery from an incomplete sequence; F0 read commands are recorded separately."
+          },
+          {
+            "field": "blockDiagramCapacityLabel",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              2,
+              3
+            ],
+            "observation": "Block diagram labels 65536 bits; the exact-model title, feature organization and 16 address inputs specify 65536 bytes."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-21/DSA-402049.pdf?h=8e8706acd50772f62b52dd703102935c%3A3f09cd2e938e31a8fc3622381babe873bf4679c2f982b18d36569a9e761e275069203efd%3A7d0f08e0aa7b16741a22f3bddc22b810",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65774.pdf?h=c41b16b3fba140231700c607bbdb8391%3Ab1a630366c34c4f8b72e2258970dc12b89a8356009b40cac9aee622bae3de5237d4e0f3e5666721c%3A35a47421bdbee8ba18ad178c876802d3",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65774.pdf?h=86bc07547da8d85d41ef5d128fb58282%3Ad43109a9ffdb910559c5a8cb7e55daefaa621f3936f9acf37ca6f84ca228daa17a7f00f517fcc55b%3A8e1ccff3add311daec8afc5ab860ae88",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65774.pdf?h=f9b893a96d3fec102fde0b3ed5e7c0f2%3A05dd42243b0cf58582e6c765d8104c21a60377a0583530eded3f457439e9c26a49ec57126e0ee9a3%3A8b2d02840b0f15c50f93ab9f36ac1212",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        }
+      ]
     },
     {
       "key": "parallel-v29c51000t",
@@ -438245,34 +438841,77 @@
         {
           "path": "datasheets/parallel/V29C51000T-B.pdf",
           "url": "https://datasheet4u.com/pdf/295700/V29C51000B.pdf",
-          "version": "Mosel Vitelic Rev. 0.5, October 2000",
+          "version": "Preliminary Revision 0.5, October 2000",
           "pageCount": 16,
           "pages": {
-            "geometry": [
+            "identityGeometryAndOrdering": [
               1,
-              10
-            ],
-            "supply": [
-              1
-            ],
-            "identification": [
+              2,
+              3,
+              9,
               10,
-              11
+              11,
+              12,
+              14,
+              15
+            ],
+            "commandsStatusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "electricalAndTiming": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
             ]
-          }
+          },
+          "publisher": "Mosel Vitelic Inc.",
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
+        "geometry.pageBytes",
         "geometry.programUnitBytes",
+        "voltageMv.operatingRange",
+        "commands",
+        "programPolicy",
+        "erasePolicy",
+        "completionPolicy",
+        "electrical",
+        "readTiming",
+        "writeTiming",
+        "operationTiming",
+        "ordering",
+        "documentedPackages",
+        "selectionSettings",
         "geometry.eraseSectorBytes"
       ],
       "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy"
+        "Obtain a manufacturer maximum chip-erase duration; the AC table provides a typical value only.",
+        "Obtain the complete boot-block protect/unprotect procedure with pulse timing and verification.",
+        "Resolve the manufacturer sector geometry conflict before configuring an erase operation.",
+        "Resolve manufacturer/device identification conflict between command/prose and Table 3.",
+        "Resolve bottom boot-block prose range and protection read addresses exceeding the documented address interface.",
+        "Resolve low-VCC program-inhibit threshold: feature list 3.2 V versus protection prose 2.5 V."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
@@ -438280,11 +438919,564 @@
           "min": 4500,
           "max": 5500
         },
-        "readId.manufacturer": "40",
-        "readId.device": "00",
         "geometry.programUnitBytes": 1,
-        "geometry.eraseSectorBytes": 512
-      }
+        "geometry.eraseSectorBytes": 512,
+        "manufacturer": "MoselVitelic",
+        "bus": "PARALLEL",
+        "geometry.pageBytes": 1,
+        "documentedPackages": [
+          "PDIP32",
+          "TSOP-I32",
+          "PLCC32"
+        ]
+      },
+      "protocolFacts": {
+        "document": "datasheets/parallel/V29C51000T-B.pdf",
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressPins": "A0-A15",
+          "dataBits": 8,
+          "readControls": {
+            "CE#": "low",
+            "OE#": "low",
+            "WE#": "high"
+          },
+          "addressLatchEdge": "later falling edge of CE# or WE#",
+          "dataLatchEdge": "earlier rising edge of CE# or WE#",
+          "serialClockNotApplicable": true,
+          "pages": [
+            2,
+            9
+          ]
+        },
+        "catalogIdEncoding": {
+          "manufacturer": "40",
+          "catalogZeroPadding": "00",
+          "device": "00",
+          "wireSpiResponse": false,
+          "manufacturerTableConflict": true
+        },
+        "identification": {
+          "commandTableManufacturer": "40",
+          "commandTableDevice": "00",
+          "manufacturerReadOffsetAsPrintedHex": "00",
+          "deviceReadOffsetAsPrintedHex": "01",
+          "hardwareA9VidMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "hardwareA9IdCurrentMaxUa": 50,
+          "hardwareExit": "remove high voltage from A9",
+          "pages": [
+            4,
+            9,
+            10,
+            11
+          ],
+          "autoselectTableManufacturer": "A0",
+          "autoselectTableDevice": "01",
+          "reportedIdNotFullyVerified": true
+        },
+        "eraseGeometry": {
+          "capacityBytes": 65536,
+          "featureSectorBytes": 512,
+          "featureSectorCount": 128,
+          "proseSectorBytes": 512,
+          "proseSectorCount": 256,
+          "bootBlockBytes": 8192,
+          "bootBlockSectorCountAsPrinted": 16,
+          "pages": [
+            1,
+            9
+          ],
+          "bootDrawingByteAddressRangeHex": [
+            "E000",
+            "FFFF"
+          ],
+          "bottomBootProseAddressRangeHex": [
+            "0000",
+            "FFFF"
+          ]
+        },
+        "commands": {
+          "read": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "byte": {
+            "unlockedRead": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "F0"
+              ]
+            ],
+            "autoSelect": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "chipErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "10"
+              ]
+            ]
+          },
+          "incompleteSequenceRecoveryExample": [
+            [
+              "5555",
+              "FF"
+            ]
+          ],
+          "incompleteSequenceResetFeatureDocumented": false,
+          "readF0RecoveryForIncompleteSequenceNotAssumed": true,
+          "pages": [
+            9,
+            10,
+            12
+          ]
+        },
+        "programPolicy": {
+          "unitBytes": 1,
+          "controlSchemes": [
+            "CE#",
+            "WE#"
+          ],
+          "sectorMustBeErasedBeforeReprogramming": true,
+          "programDuringInternalEraseIgnored": true,
+          "pages": [
+            9,
+            10
+          ]
+        },
+        "erasePolicy": {
+          "factoryErasedByteHex": "FF",
+          "unselectedSectorsUnchanged": true,
+          "chipEraseStarts": "rising edge of last WE# or CE# pulse",
+          "chipEraseCompleteDq7": 1,
+          "pages": [
+            9,
+            10
+          ],
+          "chipEraseSequentialBySector": true,
+          "chipEraseInternalPreprogramAllZero": true
+        },
+        "completionPolicy": {
+          "dataPollingBit": 7,
+          "programBusyDataPolling": "complement of loaded I/O7",
+          "programCompleteDataPolling": "true I/O7 data",
+          "pollingAddress": "programmed byte address in the DATA polling algorithm",
+          "toggleBit": 6,
+          "busyToggleBit": "alternates on successive reads",
+          "completeToggleBit": "stops toggling",
+          "byteProgramAlgorithmVerifyByte": true,
+          "failureStatusBitNotDocumented": true,
+          "pages": [
+            8,
+            10,
+            12,
+            13
+          ]
+        },
+        "protection": {
+          "bootProtectionStatusProtectedHex": "01",
+          "bootProtectionStatusUnprotectedHex": "00",
+          "lowVccProgramInhibitFeatureMv": 3200,
+          "lowVccProgramInhibitProseMv": 2500,
+          "noisePulseBelowNs": 5,
+          "noisePulseControls": [
+            "CE#",
+            "WE#"
+          ],
+          "programInhibitAnyOf": [
+            "OE# low",
+            "CE# high",
+            "WE# high"
+          ],
+          "bootProtectionPulseTimingNotSpecified": true,
+          "pages": [
+            1,
+            10,
+            11
+          ],
+          "factoryBootBlockUnprotected": true,
+          "bootProtectionTopReadAddressAsPrintedHex": "3CXX2",
+          "bootProtectionBottomReadAddressAsPrintedHex": "0CXX2",
+          "autoselectTableUpperAddressPinsAsPrinted": "A14-A17",
+          "completeBootProtectionProcedureNotSpecified": true
+        },
+        "electrical": {
+          "supplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "readCurrentTypicalMa": 20,
+          "readCurrentMaxMa": 40,
+          "programCurrentTypicalMa": 30,
+          "programCurrentMaxMa": 50,
+          "ttlStandbyCurrentMaxUa": 2000,
+          "cmosStandbyCurrentMaxUa": 100,
+          "inputLeakageMaxUa": 1,
+          "outputLeakageMaxUa": 1,
+          "inputLowMaxMv": 800,
+          "inputHighMinMv": 2000,
+          "outputLowMaxMv": 400,
+          "outputHighMinMv": 2400,
+          "inputCapacitanceMaxPf": 8,
+          "outputCapacitanceMaxPf": 12,
+          "controlCapacitanceMaxPf": 10,
+          "acTestLoadPf": 100,
+          "selectedSupplyMv": 4500,
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "readTiming": {
+          "speedCodes": [
+            "45",
+            "70",
+            "90"
+          ],
+          "cycleMinNs": [
+            45,
+            70,
+            90
+          ],
+          "addressAccessMaxNs": [
+            45,
+            70,
+            90
+          ],
+          "ceAccessMaxNs": [
+            45,
+            70,
+            90
+          ],
+          "oeAccessMaxNs": [
+            25,
+            35,
+            45
+          ],
+          "outputDisableMaxNs": [
+            20,
+            20,
+            30
+          ],
+          "ceLowOutputActiveMinNs": 0,
+          "oeLowOutputActiveMinNs": 0,
+          "outputHoldMinNs": 0,
+          "pages": [
+            5,
+            6
+          ]
+        },
+        "writeTiming": {
+          "cycleMinNs": [
+            45,
+            70,
+            90
+          ],
+          "addressSetupMinNs": 0,
+          "addressHoldMinNs": [
+            35,
+            45,
+            45
+          ],
+          "ceSetupMinNs": 0,
+          "ceHoldMinNs": 0,
+          "oeSetupMinNs": 0,
+          "oeHighHoldMinNs": 0,
+          "wePulseMinNs": [
+            25,
+            35,
+            45
+          ],
+          "wePulseHighMinNs": [
+            20,
+            35,
+            38
+          ],
+          "dataSetupMinNs": [
+            20,
+            25,
+            30
+          ],
+          "dataHoldMinNs": 0,
+          "ceControlledWaveformUsesSharedTimingSymbols": true,
+          "pages": [
+            5,
+            6,
+            7
+          ]
+        },
+        "operationTiming": {
+          "programMaxUs": 20,
+          "sectorEraseMaxMs": 10,
+          "chipEraseTypicalMs": 500,
+          "chipEraseMaximumNotSpecified": true,
+          "pages": [
+            1,
+            5,
+            12
+          ]
+        },
+        "ordering": {
+          "speedCodes": [
+            "45",
+            "70",
+            "90"
+          ],
+          "packageCodes": {
+            "P": "PDIP32",
+            "T": "TSOP-I32",
+            "J": "PLCC32"
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "packageSelected": null,
+          "speedSelected": null,
+          "pages": [
+            1,
+            2,
+            14,
+            15
+          ]
+        },
+        "reliability": {
+          "minimumEraseProgramCycles": 10000,
+          "pages": [
+            1
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "400000",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatchFullyVerified": false,
+        "organizationSelected": "x8"
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text, electrical tables and small-page image review",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 512,
+            "verifiedValue": 1,
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              9,
+              10
+            ]
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "eraseGeometry",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              9
+            ],
+            "observation": "Feature list gives 128 sectors of 512 bytes; functional prose gives 256 sectors of 512 bytes. Exact-model capacity and address pins specify 65536 bytes."
+          },
+          {
+            "field": "identification",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              10,
+              11
+            ],
+            "observation": "Command table and prose give manufacturer 40, top 00 and bottom A0; Table 3 gives manufacturer A0, top 01 and bottom 00. Catalog IDs remain provisional."
+          },
+          {
+            "field": "bottomBootBlockRange",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              9
+            ],
+            "observation": "Bottom boot prose gives 0000-FFFF, while the drawing gives 0000-1FFF for the 8 KiB block."
+          },
+          {
+            "field": "bootProtectionReadAddress",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              2,
+              11
+            ],
+            "observation": "Protection prose uses 3CXX2/0CXX2 and Table 3 references A14-A17; the pinout has only A0-A15 and the device capacity is 64 KiB."
+          },
+          {
+            "field": "lowVccProgramInhibitMv",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              11
+            ],
+            "values": [
+              3200,
+              2500
+            ]
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "incompleteSequenceRecovery",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              9,
+              10
+            ],
+            "observation": "Functional prose specifies example 5555/FF for recovery from an incomplete sequence; F0 read commands are recorded separately."
+          },
+          {
+            "field": "blockDiagramCapacityLabel",
+            "document": "datasheets/parallel/V29C51000T-B.pdf",
+            "pages": [
+              1,
+              2,
+              3
+            ],
+            "observation": "Block diagram labels 65536 bits; the exact-model title, feature organization and 16 address inputs specify 65536 bytes."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-21/DSA-402049.pdf?h=8e8706acd50772f62b52dd703102935c%3A3f09cd2e938e31a8fc3622381babe873bf4679c2f982b18d36569a9e761e275069203efd%3A7d0f08e0aa7b16741a22f3bddc22b810",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65774.pdf?h=c41b16b3fba140231700c607bbdb8391%3Ab1a630366c34c4f8b72e2258970dc12b89a8356009b40cac9aee622bae3de5237d4e0f3e5666721c%3A35a47421bdbee8ba18ad178c876802d3",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65774.pdf?h=86bc07547da8d85d41ef5d128fb58282%3Ad43109a9ffdb910559c5a8cb7e55daefaa621f3936f9acf37ca6f84ca228daa17a7f00f517fcc55b%3A8e1ccff3add311daec8afc5ab860ae88",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65774.pdf?h=f9b893a96d3fec102fde0b3ed5e7c0f2%3A05dd42243b0cf58582e6c765d8104c21a60377a0583530eded3f457439e9c26a49ec57126e0ee9a3%3A8b2d02840b0f15c50f93ab9f36ac1212",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51000",
+          "version": "Preliminary Revision 0.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        }
+      ]
     },
     {
       "key": "parallel-v29c51400b",
@@ -438294,35 +439486,78 @@
         {
           "path": "datasheets/parallel/V29C51400T-B.pdf",
           "url": "https://datasheet4u.com/pdf/295708/V29C51400B.pdf",
-          "version": "Mosel Vitelic Rev. 1.5, October 2000",
+          "version": "Preliminary Revision 1.5, October 2000",
           "pageCount": 16,
           "pages": {
-            "geometry": [
+            "identityGeometryAndOrdering": [
               1,
+              2,
+              3,
+              9,
               10,
-              11
-            ],
-            "supply": [
-              1
-            ],
-            "identification": [
               11,
-              12
+              12,
+              14,
+              15
+            ],
+            "commandsStatusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "electricalAndTiming": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
             ]
-          }
+          },
+          "publisher": "Mosel Vitelic Inc.",
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "geometry.programUnitBytes",
         "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
-        "geometry.programUnitBytes"
+        "commands",
+        "programPolicy",
+        "erasePolicy",
+        "completionPolicy",
+        "electrical",
+        "readTiming",
+        "writeTiming",
+        "operationTiming",
+        "ordering",
+        "documentedPackages",
+        "selectionSettings",
+        "idMatch"
       ],
       "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy",
-        "sector size: PDF pp. 1 and 10 give conflicting byte counts"
+        "Obtain a manufacturer maximum chip-erase duration; the AC table provides a typical value only.",
+        "Obtain the complete boot-block protect/unprotect procedure with pulse timing and verification.",
+        "Resolve the manufacturer sector geometry conflict before configuring an erase operation.",
+        "Resolve mode-specific identification and boot-protection read address units, including top protection prose 7BXX2.",
+        "Resolve CE# high-voltage unprotect versus the absolute-maximum exceptions for A9 and OE#.",
+        "Obtain RY/BY polarity, output type and timing before using that pin for completion.",
+        "Resolve incomplete-sequence recovery address units for x8 mode; prose gives 5555/FF without a mode."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -438335,8 +439570,699 @@
         "geometry.programUnitBytes": [
           1,
           2
-        ]
-      }
+        ],
+        "manufacturer": "MoselVitelic",
+        "bus": "PARALLEL",
+        "geometry.pageBytes": 0,
+        "documentedPackages": [
+          "TSOP48"
+        ],
+        "idMatch.value": "4000B3"
+      },
+      "protocolFacts": {
+        "document": "datasheets/parallel/V29C51400T-B.pdf",
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressPins": "A0-A17",
+          "dataBits": [
+            8,
+            16
+          ],
+          "readControls": {
+            "CE#": "low",
+            "OE#": "low",
+            "WE#": "high"
+          },
+          "addressLatchEdge": "later falling edge of CE# or WE#",
+          "dataLatchEdge": "earlier rising edge of CE# or WE#",
+          "serialClockNotApplicable": true,
+          "pages": [
+            2,
+            9,
+            10
+          ],
+          "bytePinHigh": "x16",
+          "bytePinLow": "x8",
+          "byteModeTriStatePins": "I/O8-I/O14",
+          "byteModeLsbAddressPin": "I/O15(A-1)",
+          "readyBusyPinDocumented": true,
+          "readyBusyPolarityOutputTypeAndTimingNotSpecified": true,
+          "organizationSelected": null
+        },
+        "catalogIdEncoding": {
+          "manufacturer": "40",
+          "catalogZeroPadding": "00",
+          "device": "B3",
+          "wireSpiResponse": false,
+          "manufacturerTableConflict": false
+        },
+        "identification": {
+          "commandTableManufacturer": "40",
+          "commandTableDevice": "B3",
+          "manufacturerReadOffsetAsPrintedHex": "00",
+          "deviceReadOffsetAsPrintedHex": "01",
+          "hardwareA9VidMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "hardwareA9IdCurrentMaxUa": 50,
+          "hardwareExit": "remove high voltage from A9",
+          "pages": [
+            4,
+            11,
+            12
+          ],
+          "autoselectTableManufacturer": "40",
+          "autoselectTableDevice": "B3",
+          "modeSpecificPhysicalReadAddressNotAssumed": true
+        },
+        "eraseGeometry": {
+          "capacityBytes": 524288,
+          "featureSectorBytes": 1024,
+          "featureSectorCount": 512,
+          "proseSectorBytes": 512,
+          "proseSectorCount": 512,
+          "bootBlockBytes": 16384,
+          "bootBlockSectorCountAsPrinted": 32,
+          "pages": [
+            1,
+            10
+          ],
+          "bootByteAddressRangeHex": [
+            "00000",
+            "03FFF"
+          ],
+          "bootWordAddressRangeHex": [
+            "00000",
+            "01FFF"
+          ]
+        },
+        "commands": {
+          "read": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "word": {
+            "unlockedRead": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "F0"
+              ]
+            ],
+            "autoSelect": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "chipErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "10"
+              ]
+            ]
+          },
+          "incompleteSequenceRecoveryExample": [
+            [
+              "5555",
+              "FF"
+            ]
+          ],
+          "incompleteSequenceResetFeatureDocumented": false,
+          "readF0RecoveryForIncompleteSequenceNotAssumed": true,
+          "pages": [
+            10,
+            11,
+            13
+          ],
+          "byte": {
+            "unlockedRead": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "F0"
+              ]
+            ],
+            "autoSelect": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "80"
+              ],
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "chipErase": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "80"
+              ],
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "10"
+              ]
+            ]
+          },
+          "incompleteRecoveryExampleAddressModeNotSpecified": true
+        },
+        "programPolicy": {
+          "unitBytes": [
+            1,
+            2
+          ],
+          "controlSchemes": [
+            "CE#",
+            "WE#"
+          ],
+          "sectorMustBeErasedBeforeReprogramming": true,
+          "programDuringInternalEraseIgnored": true,
+          "pages": [
+            10,
+            11
+          ]
+        },
+        "erasePolicy": {
+          "factoryErasedByteHex": "FF",
+          "unselectedSectorsUnchanged": true,
+          "chipEraseStarts": "rising edge of last WE# or CE# pulse",
+          "chipEraseCompleteDq7": 1,
+          "pages": [
+            11
+          ]
+        },
+        "completionPolicy": {
+          "dataPollingBit": 7,
+          "programBusyDataPolling": "complement of loaded I/O7",
+          "programCompleteDataPolling": "true I/O7 data",
+          "pollingAddress": "programmed byte address in the DATA polling algorithm",
+          "toggleBit": 6,
+          "busyToggleBit": "alternates on successive reads",
+          "completeToggleBit": "stops toggling",
+          "byteProgramAlgorithmVerifyByte": false,
+          "failureStatusBitNotDocumented": true,
+          "pages": [
+            9,
+            12,
+            13,
+            14
+          ]
+        },
+        "protection": {
+          "bootProtectionStatusProtectedHex": "01",
+          "bootProtectionStatusUnprotectedHex": "00",
+          "lowVccProgramInhibitFeatureMv": 3500,
+          "lowVccProgramInhibitProseMv": 3500,
+          "noisePulseBelowNs": 5,
+          "noisePulseControls": [
+            "CE#",
+            "WE#"
+          ],
+          "programInhibitAnyOf": [
+            "OE# low",
+            "CE# high",
+            "WE# high"
+          ],
+          "bootProtectionPulseTimingNotSpecified": true,
+          "pages": [
+            1,
+            11,
+            12
+          ],
+          "bootProtectionTopReadAddressAsPrintedHex": "7BXX2",
+          "bootProtectionBottomReadAddressAsPrintedHex": "0CXX2",
+          "enableControls": {
+            "CE#": "low",
+            "OE#": "VH",
+            "WE#": "low",
+            "A9": "VH"
+          },
+          "disableControls": {
+            "CE#": "VH",
+            "OE#": "VH",
+            "WE#": "low",
+            "A9": "VH"
+          },
+          "otherPins": "high or low",
+          "proseHighVoltageMv": 12500,
+          "ceHighVoltageAbsoluteMaximumExceptionNotProvided": true
+        },
+        "electrical": {
+          "supplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "readCurrentTypicalMa": 19,
+          "readCurrentMaxMa": 40,
+          "programCurrentTypicalMa": 30,
+          "programCurrentMaxMa": 50,
+          "ttlStandbyCurrentMaxUa": 2000,
+          "cmosStandbyCurrentMaxUa": 100,
+          "inputLeakageMaxUa": 1,
+          "outputLeakageMaxUa": 1,
+          "inputLowMaxMv": 800,
+          "inputHighMinMv": 2000,
+          "outputLowMaxMv": 400,
+          "outputHighMinMv": 2400,
+          "inputCapacitanceMaxPf": 8,
+          "outputCapacitanceMaxPf": 10,
+          "controlCapacitanceMaxPf": 10,
+          "acTestLoadPf": 100,
+          "selectedSupplyMv": 4500,
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "readTiming": {
+          "speedCodes": [
+            "70",
+            "90",
+            "12"
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "addressAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "ceAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "oeAccessMaxNs": [
+            35,
+            45,
+            60
+          ],
+          "outputDisableMaxNs": [
+            20,
+            20,
+            30
+          ],
+          "ceLowOutputActiveMinNs": 0,
+          "oeLowOutputActiveMinNs": 0,
+          "outputHoldMinNs": 0,
+          "pages": [
+            5,
+            7
+          ]
+        },
+        "writeTiming": {
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "addressSetupMinNs": 0,
+          "addressHoldMinNs": [
+            45,
+            45,
+            50
+          ],
+          "ceSetupMinNs": 0,
+          "ceHoldMinNs": 0,
+          "oeSetupMinNs": 0,
+          "oeHighHoldMinNs": 0,
+          "wePulseMinNs": [
+            35,
+            45,
+            50
+          ],
+          "wePulseHighMinNs": [
+            20,
+            30,
+            35
+          ],
+          "dataSetupMinNs": [
+            30,
+            30,
+            30
+          ],
+          "dataHoldMinNs": 0,
+          "ceControlledWaveformUsesSharedTimingSymbols": true,
+          "pages": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "byteConfiguration": {
+            "ceToByteSwitchingMaxNs": 5,
+            "byteLowToOutputHighZMaxNs": [
+              20,
+              20,
+              30
+            ],
+            "byteHighToOutputActiveMinNsAsPrinted": [
+              70,
+              90,
+              120
+            ],
+            "pages": [
+              5,
+              6
+            ]
+          }
+        },
+        "operationTiming": {
+          "programMaxUs": 20,
+          "sectorEraseMaxMs": 10,
+          "chipEraseTypicalMs": 2000,
+          "chipEraseMaximumNotSpecified": true,
+          "pages": [
+            1,
+            5,
+            13
+          ]
+        },
+        "ordering": {
+          "speedCodes": [
+            "70",
+            "90",
+            "12"
+          ],
+          "packageCodes": {
+            "T": "TSOP48"
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "packageSelected": null,
+          "speedSelected": null,
+          "pages": [
+            1,
+            2,
+            15
+          ]
+        },
+        "reliability": {
+          "minimumEraseProgramCycles": 10000,
+          "pages": [
+            1
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "4000B3",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatchFullyVerified": true,
+        "organizationSelected": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text, electrical tables and small-page image review",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 1024,
+            "verifiedValue": 0,
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              1,
+              10,
+              11
+            ]
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "eraseGeometry",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              1,
+              10
+            ],
+            "observation": "Feature list gives 512 sectors of 1024 bytes; functional prose gives 512 sectors of 512 bytes and the 16 KiB boot block is labelled 32 sectors."
+          },
+          {
+            "field": "bootProtectionReadAddress",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              10,
+              12
+            ],
+            "observation": "Top protection prose gives 7BXX2; the top boot byte range is 7C000-7FFFF, and Table 3 uses A14-A17 high. Address units are not resolved."
+          },
+          {
+            "field": "ceHighVoltageUnprotect",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              3,
+              4,
+              11,
+              12
+            ],
+            "observation": "Unprotect requires high voltage on CE#, while absolute maximum and latch-up high-voltage exceptions list only A9 and OE#."
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "incompleteSequenceRecovery",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              10,
+              11
+            ],
+            "observation": "Functional prose specifies example 5555/FF for recovery from an incomplete sequence; F0 read commands are recorded separately."
+          },
+          {
+            "field": "chipEraseCycleCount",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              11,
+              13
+            ],
+            "observation": "Command table prints zero required cycles, while its six command entries, erase prose and algorithm specify six."
+          },
+          {
+            "field": "programAlgorithmAddressMode",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              11,
+              13
+            ],
+            "observation": "Algorithm uses 5555/2AAA while the command table separately specifies byte-mode AAAA/5555; the mode-specific command table is retained."
+          },
+          {
+            "field": "byteHighToOutputActiveTiming",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              5,
+              6
+            ],
+            "observation": "AC table places 70/90/120 ns under Min for tFHQV; no maximum is inferred."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-21/DSA-402053.pdf?h=78a1de918f69df9ab4aa29df281e70c6%3A96796d6da0ce015f90b087fec00a9b6ab88ccb51dd3f2acae9c168ef5a72e83e69846e35%3Aa552a2c2715abb6d778b33ef8c6476d4",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-309/64993.pdf?h=6aa13d52face6b335110f2e257de655b%3A018600996d8982c98c9f03a24f613a31b37d0bb9da9580d6207759fb080ffd257cfc7f0f98cc7a18a3%3A697cc8842997fd182c9c12838f1bb7f9",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65779.pdf?h=570edc5fd9cd8e6ce37326290b469bd0%3A83c0632becceb533d17a19ecbad181261c7675959cfbc166d9eff9983618514ba5a78dcc013b3acd%3A4dde7a8a94b580499b84a9b2adb1cf2f",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65779.pdf?h=2015c4e6245d1a51bb44c040debbf5c9%3A4efc2db59d86a69959c838c08052d8c1e7ca42be4146b31d2cd2b844ec67c50a1e1bac92cb132f9c%3Aa7716418a4bec54d0b898d402e68927f",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        }
+      ]
     },
     {
       "key": "parallel-v29c51400t",
@@ -438346,35 +440272,78 @@
         {
           "path": "datasheets/parallel/V29C51400T-B.pdf",
           "url": "https://datasheet4u.com/pdf/295708/V29C51400B.pdf",
-          "version": "Mosel Vitelic Rev. 1.5, October 2000",
+          "version": "Preliminary Revision 1.5, October 2000",
           "pageCount": 16,
           "pages": {
-            "geometry": [
+            "identityGeometryAndOrdering": [
               1,
+              2,
+              3,
+              9,
               10,
-              11
-            ],
-            "supply": [
-              1
-            ],
-            "identification": [
               11,
-              12
+              12,
+              14,
+              15
+            ],
+            "commandsStatusAndProtection": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "electricalAndTiming": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
             ]
-          }
+          },
+          "publisher": "Mosel Vitelic Inc.",
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages"
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "geometry.programUnitBytes",
         "voltageMv.operatingRange",
-        "readId.manufacturer",
-        "readId.device",
-        "geometry.programUnitBytes"
+        "commands",
+        "programPolicy",
+        "erasePolicy",
+        "completionPolicy",
+        "electrical",
+        "readTiming",
+        "writeTiming",
+        "operationTiming",
+        "ordering",
+        "documentedPackages",
+        "selectionSettings",
+        "idMatch"
       ],
       "remainingFields": [
-        "parallel command timing and host transfer boundary",
-        "host clock and timeout policy",
-        "sector size: PDF pp. 1 and 10 give conflicting byte counts"
+        "Obtain a manufacturer maximum chip-erase duration; the AC table provides a typical value only.",
+        "Obtain the complete boot-block protect/unprotect procedure with pulse timing and verification.",
+        "Resolve the manufacturer sector geometry conflict before configuring an erase operation.",
+        "Resolve mode-specific identification and boot-protection read address units, including top protection prose 7BXX2.",
+        "Resolve CE# high-voltage unprotect versus the absolute-maximum exceptions for A9 and OE#.",
+        "Obtain RY/BY polarity, output type and timing before using that pin for completion.",
+        "Resolve incomplete-sequence recovery address units for x8 mode; prose gives 5555/FF without a mode."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -438387,8 +440356,699 @@
         "geometry.programUnitBytes": [
           1,
           2
-        ]
-      }
+        ],
+        "manufacturer": "MoselVitelic",
+        "bus": "PARALLEL",
+        "geometry.pageBytes": 0,
+        "documentedPackages": [
+          "TSOP48"
+        ],
+        "idMatch.value": "400013"
+      },
+      "protocolFacts": {
+        "document": "datasheets/parallel/V29C51400T-B.pdf",
+        "interface": {
+          "type": "asynchronous parallel",
+          "addressPins": "A0-A17",
+          "dataBits": [
+            8,
+            16
+          ],
+          "readControls": {
+            "CE#": "low",
+            "OE#": "low",
+            "WE#": "high"
+          },
+          "addressLatchEdge": "later falling edge of CE# or WE#",
+          "dataLatchEdge": "earlier rising edge of CE# or WE#",
+          "serialClockNotApplicable": true,
+          "pages": [
+            2,
+            9,
+            10
+          ],
+          "bytePinHigh": "x16",
+          "bytePinLow": "x8",
+          "byteModeTriStatePins": "I/O8-I/O14",
+          "byteModeLsbAddressPin": "I/O15(A-1)",
+          "readyBusyPinDocumented": true,
+          "readyBusyPolarityOutputTypeAndTimingNotSpecified": true,
+          "organizationSelected": null
+        },
+        "catalogIdEncoding": {
+          "manufacturer": "40",
+          "catalogZeroPadding": "00",
+          "device": "13",
+          "wireSpiResponse": false,
+          "manufacturerTableConflict": false
+        },
+        "identification": {
+          "commandTableManufacturer": "40",
+          "commandTableDevice": "13",
+          "manufacturerReadOffsetAsPrintedHex": "00",
+          "deviceReadOffsetAsPrintedHex": "01",
+          "hardwareA9VidMv": {
+            "min": 11500,
+            "max": 12500
+          },
+          "hardwareA9IdCurrentMaxUa": 50,
+          "hardwareExit": "remove high voltage from A9",
+          "pages": [
+            4,
+            11,
+            12
+          ],
+          "autoselectTableManufacturer": "40",
+          "autoselectTableDevice": "13",
+          "modeSpecificPhysicalReadAddressNotAssumed": true
+        },
+        "eraseGeometry": {
+          "capacityBytes": 524288,
+          "featureSectorBytes": 1024,
+          "featureSectorCount": 512,
+          "proseSectorBytes": 512,
+          "proseSectorCount": 512,
+          "bootBlockBytes": 16384,
+          "bootBlockSectorCountAsPrinted": 32,
+          "pages": [
+            1,
+            10
+          ],
+          "bootByteAddressRangeHex": [
+            "7C000",
+            "7FFFF"
+          ],
+          "bootWordAddressRangeHex": [
+            "3E000",
+            "3FFFF"
+          ]
+        },
+        "commands": {
+          "read": [
+            [
+              "X",
+              "F0"
+            ]
+          ],
+          "word": {
+            "unlockedRead": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "F0"
+              ]
+            ],
+            "autoSelect": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "chipErase": [
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "80"
+              ],
+              [
+                "5555",
+                "AA"
+              ],
+              [
+                "2AAA",
+                "55"
+              ],
+              [
+                "5555",
+                "10"
+              ]
+            ]
+          },
+          "incompleteSequenceRecoveryExample": [
+            [
+              "5555",
+              "FF"
+            ]
+          ],
+          "incompleteSequenceResetFeatureDocumented": false,
+          "readF0RecoveryForIncompleteSequenceNotAssumed": true,
+          "pages": [
+            10,
+            11,
+            13
+          ],
+          "byte": {
+            "unlockedRead": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "F0"
+              ]
+            ],
+            "autoSelect": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "90"
+              ]
+            ],
+            "program": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "A0"
+              ],
+              [
+                "PA",
+                "PD"
+              ]
+            ],
+            "sectorErase": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "80"
+              ],
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "SA",
+                "30"
+              ]
+            ],
+            "chipErase": [
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "80"
+              ],
+              [
+                "AAAA",
+                "AA"
+              ],
+              [
+                "5555",
+                "55"
+              ],
+              [
+                "AAAA",
+                "10"
+              ]
+            ]
+          },
+          "incompleteRecoveryExampleAddressModeNotSpecified": true
+        },
+        "programPolicy": {
+          "unitBytes": [
+            1,
+            2
+          ],
+          "controlSchemes": [
+            "CE#",
+            "WE#"
+          ],
+          "sectorMustBeErasedBeforeReprogramming": true,
+          "programDuringInternalEraseIgnored": true,
+          "pages": [
+            10,
+            11
+          ]
+        },
+        "erasePolicy": {
+          "factoryErasedByteHex": "FF",
+          "unselectedSectorsUnchanged": true,
+          "chipEraseStarts": "rising edge of last WE# or CE# pulse",
+          "chipEraseCompleteDq7": 1,
+          "pages": [
+            11
+          ]
+        },
+        "completionPolicy": {
+          "dataPollingBit": 7,
+          "programBusyDataPolling": "complement of loaded I/O7",
+          "programCompleteDataPolling": "true I/O7 data",
+          "pollingAddress": "programmed byte address in the DATA polling algorithm",
+          "toggleBit": 6,
+          "busyToggleBit": "alternates on successive reads",
+          "completeToggleBit": "stops toggling",
+          "byteProgramAlgorithmVerifyByte": false,
+          "failureStatusBitNotDocumented": true,
+          "pages": [
+            9,
+            12,
+            13,
+            14
+          ]
+        },
+        "protection": {
+          "bootProtectionStatusProtectedHex": "01",
+          "bootProtectionStatusUnprotectedHex": "00",
+          "lowVccProgramInhibitFeatureMv": 3500,
+          "lowVccProgramInhibitProseMv": 3500,
+          "noisePulseBelowNs": 5,
+          "noisePulseControls": [
+            "CE#",
+            "WE#"
+          ],
+          "programInhibitAnyOf": [
+            "OE# low",
+            "CE# high",
+            "WE# high"
+          ],
+          "bootProtectionPulseTimingNotSpecified": true,
+          "pages": [
+            1,
+            11,
+            12
+          ],
+          "bootProtectionTopReadAddressAsPrintedHex": "7BXX2",
+          "bootProtectionBottomReadAddressAsPrintedHex": "0CXX2",
+          "enableControls": {
+            "CE#": "low",
+            "OE#": "VH",
+            "WE#": "low",
+            "A9": "VH"
+          },
+          "disableControls": {
+            "CE#": "VH",
+            "OE#": "VH",
+            "WE#": "low",
+            "A9": "VH"
+          },
+          "otherPins": "high or low",
+          "proseHighVoltageMv": 12500,
+          "ceHighVoltageAbsoluteMaximumExceptionNotProvided": true
+        },
+        "electrical": {
+          "supplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "readCurrentTypicalMa": 19,
+          "readCurrentMaxMa": 40,
+          "programCurrentTypicalMa": 30,
+          "programCurrentMaxMa": 50,
+          "ttlStandbyCurrentMaxUa": 2000,
+          "cmosStandbyCurrentMaxUa": 100,
+          "inputLeakageMaxUa": 1,
+          "outputLeakageMaxUa": 1,
+          "inputLowMaxMv": 800,
+          "inputHighMinMv": 2000,
+          "outputLowMaxMv": 400,
+          "outputHighMinMv": 2400,
+          "inputCapacitanceMaxPf": 8,
+          "outputCapacitanceMaxPf": 10,
+          "controlCapacitanceMaxPf": 10,
+          "acTestLoadPf": 100,
+          "selectedSupplyMv": 4500,
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "readTiming": {
+          "speedCodes": [
+            "70",
+            "90",
+            "12"
+          ],
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "addressAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "ceAccessMaxNs": [
+            70,
+            90,
+            120
+          ],
+          "oeAccessMaxNs": [
+            35,
+            45,
+            60
+          ],
+          "outputDisableMaxNs": [
+            20,
+            20,
+            30
+          ],
+          "ceLowOutputActiveMinNs": 0,
+          "oeLowOutputActiveMinNs": 0,
+          "outputHoldMinNs": 0,
+          "pages": [
+            5,
+            7
+          ]
+        },
+        "writeTiming": {
+          "cycleMinNs": [
+            70,
+            90,
+            120
+          ],
+          "addressSetupMinNs": 0,
+          "addressHoldMinNs": [
+            45,
+            45,
+            50
+          ],
+          "ceSetupMinNs": 0,
+          "ceHoldMinNs": 0,
+          "oeSetupMinNs": 0,
+          "oeHighHoldMinNs": 0,
+          "wePulseMinNs": [
+            35,
+            45,
+            50
+          ],
+          "wePulseHighMinNs": [
+            20,
+            30,
+            35
+          ],
+          "dataSetupMinNs": [
+            30,
+            30,
+            30
+          ],
+          "dataHoldMinNs": 0,
+          "ceControlledWaveformUsesSharedTimingSymbols": true,
+          "pages": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "byteConfiguration": {
+            "ceToByteSwitchingMaxNs": 5,
+            "byteLowToOutputHighZMaxNs": [
+              20,
+              20,
+              30
+            ],
+            "byteHighToOutputActiveMinNsAsPrinted": [
+              70,
+              90,
+              120
+            ],
+            "pages": [
+              5,
+              6
+            ]
+          }
+        },
+        "operationTiming": {
+          "programMaxUs": 20,
+          "sectorEraseMaxMs": 10,
+          "chipEraseTypicalMs": 2000,
+          "chipEraseMaximumNotSpecified": true,
+          "pages": [
+            1,
+            5,
+            13
+          ]
+        },
+        "ordering": {
+          "speedCodes": [
+            "70",
+            "90",
+            "12"
+          ],
+          "packageCodes": {
+            "T": "TSOP48"
+          },
+          "temperatureC": {
+            "min": 0,
+            "max": 70
+          },
+          "packageSelected": null,
+          "speedSelected": null,
+          "pages": [
+            1,
+            2,
+            15
+          ]
+        },
+        "reliability": {
+          "minimumEraseProgramCycles": 10000,
+          "pages": [
+            1
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 4500,
+        "idMatch": [
+          {
+            "value": "400013",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatchFullyVerified": true,
+        "organizationSelected": null
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text, electrical tables and small-page image review",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "catalogValue": 1024,
+            "verifiedValue": 0,
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              1,
+              10,
+              11
+            ]
+          }
+        ],
+        "sourceConflicts": [
+          {
+            "field": "eraseGeometry",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              1,
+              10
+            ],
+            "observation": "Feature list gives 512 sectors of 1024 bytes; functional prose gives 512 sectors of 512 bytes and the 16 KiB boot block is labelled 32 sectors."
+          },
+          {
+            "field": "bootProtectionReadAddress",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              10,
+              12
+            ],
+            "observation": "Top protection prose gives 7BXX2; the top boot byte range is 7C000-7FFFF, and Table 3 uses A14-A17 high. Address units are not resolved."
+          },
+          {
+            "field": "ceHighVoltageUnprotect",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              3,
+              4,
+              11,
+              12
+            ],
+            "observation": "Unprotect requires high voltage on CE#, while absolute maximum and latch-up high-voltage exceptions list only A9 and OE#."
+          }
+        ],
+        "sourceCautions": [
+          {
+            "field": "incompleteSequenceRecovery",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              10,
+              11
+            ],
+            "observation": "Functional prose specifies example 5555/FF for recovery from an incomplete sequence; F0 read commands are recorded separately."
+          },
+          {
+            "field": "chipEraseCycleCount",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              11,
+              13
+            ],
+            "observation": "Command table prints zero required cycles, while its six command entries, erase prose and algorithm specify six."
+          },
+          {
+            "field": "programAlgorithmAddressMode",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              11,
+              13
+            ],
+            "observation": "Algorithm uses 5555/2AAA while the command table separately specifies byte-mode AAAA/5555; the mode-specific command table is retained."
+          },
+          {
+            "field": "byteHighToOutputActiveTiming",
+            "document": "datasheets/parallel/V29C51400T-B.pdf",
+            "pages": [
+              5,
+              6
+            ],
+            "observation": "AC table places 70/90/120 ns under Min for tFHQV; no maximum is inferred."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-21/DSA-402053.pdf?h=78a1de918f69df9ab4aa29df281e70c6%3A96796d6da0ce015f90b087fec00a9b6ab88ccb51dd3f2acae9c168ef5a72e83e69846e35%3Aa552a2c2715abb6d778b33ef8c6476d4",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-309/64993.pdf?h=6aa13d52face6b335110f2e257de655b%3A018600996d8982c98c9f03a24f613a31b37d0bb9da9580d6207759fb080ffd257cfc7f0f98cc7a18a3%3A697cc8842997fd182c9c12838f1bb7f9",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65779.pdf?h=570edc5fd9cd8e6ce37326290b469bd0%3A83c0632becceb533d17a19ecbad181261c7675959cfbc166d9eff9983618514ba5a78dcc013b3acd%3A4dde7a8a94b580499b84a9b2adb1cf2f",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-304/65779.pdf?h=2015c4e6245d1a51bb44c040debbf5c9%3A4efc2db59d86a69959c838c08052d8c1e7ca42be4146b31d2cd2b844ec67c50a1e1bac92cb132f9c%3Aa7716418a4bec54d0b898d402e68927f",
+          "landingUrl": "https://www.datasheetarchive.com/?q=V29C51400",
+          "version": "Preliminary Revision 1.5, October 2000",
+          "pageCount": 17,
+          "result": "Downloaded manufacturer-authored edition; pages 1-16 contain the same revision and unresolved descriptions. Distributor appendix page 17 excluded. No resolving manufacturer revision obtained."
+        }
+      ]
     },
     {
       "key": "parallel-v29lc51000",
