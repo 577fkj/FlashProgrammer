@@ -446135,31 +446135,96 @@
     {
       "key": "lpc-fwh-m50flw040a",
       "model": "M50FLW040A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M50FLW040A-online-559594.pdf",
           "url": "https://datasheet4u.com/pdf/559594/M50FLW040A.pdf",
           "pageCount": 52,
-          "publisher": "STMicroelectronics / SGS-Thomson",
+          "publisher": "STMicroelectronics",
           "pageNumbering": "one-based PDF pages",
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              9
             ],
-            "voltageOperatingRangeMv": [
-              1
+            "pinsAndInterface": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
             ],
-            "electronicSignature": [
-              1
+            "identification": [
+              18,
+              21,
+              24,
+              25
             ],
-            "interfaces": [
-              1
+            "commands": [
+              18,
+              19,
+              20,
+              21
+            ],
+            "status": [
+              22,
+              23
+            ],
+            "protection": [
+              10,
+              11,
+              13,
+              19,
+              20,
+              24,
+              25
+            ],
+            "registers": [
+              24,
+              25
+            ],
+            "supply": [
+              1,
+              11,
+              28,
+              30
+            ],
+            "timing": [
+              26,
+              31,
+              32,
+              33
+            ],
+            "ordering": [
+              1,
+              40
+            ],
+            "blockSectorLockAddresses": [
+              41,
+              42
+            ],
+            "algorithms": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50
             ]
           },
-          "version": "STMicroelectronics PRELIMINARY DATA August 2004",
+          "version": "August 2004 Preliminary Data Rev 5.0",
           "versionPages": [
-            1
+            1,
+            51
           ]
         }
       ],
@@ -446167,20 +446232,27 @@
         "geometry.capacityBytes",
         "voltageOperatingRangeMv",
         "electronicSignature",
-        "interfaces"
+        "interfaces",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme"
       ],
-      "remainingFields": [
-        "host transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "protection and status-write execution",
-        "catalog identification encoding",
-        "program unit and page-boundary policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
           "pages": [
-            1
+            1,
+            9
           ]
         },
         "voltageOperatingRangeMv": {
@@ -446210,37 +446282,948 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "LPC_FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase blocks and sectors are recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "200008",
+        "readId.method": "Electronic signature commands 90h/98h; only manufacturer code has a separate mapped register",
+        "documentedPackages": {
+          "value": [
+            "PLCC32",
+            "TSOP40 10x20mm",
+            "TSOP32 8x14mm"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            1,
+            40
+          ]
+        },
+        "orderingScheme": {
+          "arrayMatrix": "A",
+          "packageCodes": {
+            "K": "PLCC32",
+            "N": "TSOP40 10x20mm",
+            "NB": "TSOP32 8x14mm"
+          },
+          "temperatureCodesC": {
+            "5": {
+              "min": -20,
+              "max": 85
+            },
+            "1": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          "packingCodes": {
+            "blank": "Standard",
+            "T": "Tape and Reel"
+          },
+          "platingCodes": {
+            "blank": "SnPb",
+            "P": "Lead-Free and RoHS compliant",
+            "G": "Lead-Free, RoHS compliant, Sb2O3-free and TBBA-free"
+          },
+          "pages": [
+            1,
+            40
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M50FLW040A-online-559594.pdf",
+        "identification": {
+          "manufacturer": "20",
+          "device": "08",
+          "addresses": [
+            0,
+            1
+          ],
+          "commandAlternatives": [
+            "90",
+            "98"
+          ],
+          "mappedDeviceRegisterDocumented": false,
+          "pages": [
+            18,
+            21,
+            24,
+            25
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "eraseGeometry": {
+          "blockCount": 8,
+          "blockBytes": 65536,
+          "sectorBytes": 4096,
+          "sectorCount": 48,
+          "sectorizedBlockIndices": [
+            0,
+            6,
+            7
+          ],
+          "sectorEraseValidOnlyInSectorizedBlocks": true,
+          "smallestEraseUnitsAscendingAddress": [
+            {
+              "offset": 0,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 4096,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 8192,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 12288,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 16384,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 20480,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 24576,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 28672,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 32768,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 36864,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 40960,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 45056,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 49152,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 53248,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 57344,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 61440,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 65536,
+              "bytes": 65536,
+              "blockIndex": 1
+            },
+            {
+              "offset": 131072,
+              "bytes": 65536,
+              "blockIndex": 2
+            },
+            {
+              "offset": 196608,
+              "bytes": 65536,
+              "blockIndex": 3
+            },
+            {
+              "offset": 262144,
+              "bytes": 65536,
+              "blockIndex": 4
+            },
+            {
+              "offset": 327680,
+              "bytes": 65536,
+              "blockIndex": 5
+            },
+            {
+              "offset": 393216,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 397312,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 401408,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 405504,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 409600,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 413696,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 417792,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 421888,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 425984,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 430080,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 434176,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 438272,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 442368,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 446464,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 450560,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 454656,
+              "bytes": 4096,
+              "blockIndex": 6
+            },
+            {
+              "offset": 458752,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 462848,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 466944,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 471040,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 475136,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 479232,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 483328,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 487424,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 491520,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 495616,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 499712,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 503808,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 507904,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 512000,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 516096,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 520192,
+              "bytes": 4096,
+              "blockIndex": 7
+            }
+          ],
+          "pages": [
+            1,
+            9,
+            41,
+            42
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "readStatus": "70",
+          "identify": [
+            "90",
+            "98"
+          ],
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "fwhMultipleByteProgramSetup": [
+            "40",
+            "10"
+          ],
+          "aaMuxQuadrupleByteProgramSetup": "30",
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "sectorErase": [
+            "32",
+            "D0"
+          ],
+          "chipErase": [
+            "80",
+            "10"
+          ],
+          "chipEraseSupportedModes": [
+            "A/A Mux"
+          ],
+          "chipEraseRequiresVppHigh": true,
+          "chipEraseSuspendSupported": false,
+          "clearStatus": "50",
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "programPolicy": {
+          "minimumUnitBytes": 1,
+          "requiresEraseForZeroToOne": true,
+          "genericPageBufferDocumented": false,
+          "fwhMultipleByte": {
+            "bytes": [
+              2,
+              4
+            ],
+            "busWriteOperations": 2,
+            "setupAlternatives": [
+              "40",
+              "10"
+            ],
+            "doubleByteIgnoredStartAddressBits": [
+              0
+            ],
+            "quadrupleByteIgnoredStartAddressBits": [
+              0,
+              1
+            ],
+            "programmedAddressOrder": "Ascending within aligned two/four-byte group"
+          },
+          "aaMuxQuadrupleByte": {
+            "bytes": 4,
+            "busWriteOperations": 5,
+            "setup": "30",
+            "requiresVppHigh": true,
+            "differingAddressBits": [
+              0,
+              1
+            ]
+          },
+          "pages": [
+            18,
+            19,
+            20,
+            21,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "interface": {
+          "autoDetectFwhLpcFromStartNibble": true,
+          "configurationPin": {
+            "pin": "IC",
+            "lowOrFloating": "FWH/LPC",
+            "high": "A/A Mux"
+          },
+          "configurationChangeAllowedDuring": [
+            "power-up",
+            "reset"
+          ],
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "memoryRegisterSelectBit": 22,
+          "memorySelectValue": 1,
+          "registerSelectValue": 0,
+          "readWaitSyncHex": "5",
+          "readWaitCycles": 2,
+          "readySyncHex": "0",
+          "turnaroundHex": "F",
+          "fwh": {
+            "addressBits": 28,
+            "startFields": {
+              "read": "1101",
+              "write": "1110"
+            },
+            "idPins": [
+              "ID0",
+              "ID1",
+              "ID2",
+              "ID3"
+            ],
+            "idSelectionMatchesStrappingDirectly": true,
+            "transferBytes": {
+              "read": [
+                1,
+                2,
+                4,
+                16,
+                128
+              ],
+              "write": [
+                1,
+                2,
+                4
+              ]
+            },
+            "readSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010",
+              "16": "0100",
+              "128": "0111"
+            },
+            "writeSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010"
+            },
+            "multiByteReadAlignsStartToTransferSize": true,
+            "arrayAccessIgnoredAddressRanges": [
+              [
+                19,
+                21
+              ],
+              [
+                23,
+                27
+              ]
+            ]
+          },
+          "lpc": {
+            "addressBits": 32,
+            "start": "0000",
+            "cycleType": {
+              "read": "0100",
+              "write": "011X"
+            },
+            "transferBytes": {
+              "read": [
+                1
+              ],
+              "write": [
+                1
+              ]
+            },
+            "idPins": [
+              "ID0",
+              "ID1",
+              "ID2"
+            ],
+            "idAddressBits": [
+              19,
+              20,
+              21
+            ],
+            "reservedIdPins": [
+              "ID3"
+            ],
+            "addressIdsAreInverseOfStrapping": true,
+            "fixedUpperAddressRange": [
+              23,
+              31
+            ],
+            "fixedUpperAddressValue": 1
+          },
+          "aaMux": {
+            "row": "A0-A10",
+            "column": "A11-A18",
+            "protectionRegistersAvailable": false,
+            "blocksUnprotected": true
+          },
+          "abortDuringFinalTurnaroundDoesNotGuaranteeCommandCancellation": true,
+          "pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        "blockProtection": {
+          "scope": "64 KiB block",
+          "registerCount": 8,
+          "lockRegionsAscending": [
+            {
+              "arrayOffset": 0,
+              "bytes": 65536,
+              "address": "FB80002"
+            },
+            {
+              "arrayOffset": 65536,
+              "bytes": 65536,
+              "address": "FB90002"
+            },
+            {
+              "arrayOffset": 131072,
+              "bytes": 65536,
+              "address": "FBA0002"
+            },
+            {
+              "arrayOffset": 196608,
+              "bytes": 65536,
+              "address": "FBB0002"
+            },
+            {
+              "arrayOffset": 262144,
+              "bytes": 65536,
+              "address": "FBC0002"
+            },
+            {
+              "arrayOffset": 327680,
+              "bytes": 65536,
+              "address": "FBD0002"
+            },
+            {
+              "arrayOffset": 393216,
+              "bytes": 65536,
+              "address": "FBE0002"
+            },
+            {
+              "arrayOffset": 458752,
+              "bytes": 65536,
+              "address": "FBF0002"
+            }
+          ],
+          "lockRegisterAddressesAscending": [
+            "FB80002",
+            "FB90002",
+            "FBA0002",
+            "FBB0002",
+            "FBC0002",
+            "FBD0002",
+            "FBE0002",
+            "FBF0002"
+          ],
+          "lpcRegisterAddressPrefix": "F",
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "reservedMask": "F8",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RP",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL",
+          "remainingMemoryPin": "WP",
+          "activeLevel": "low",
+          "sectorizedBlockEraseRequiresEverySectorUnlocked": false,
+          "pages": [
+            10,
+            11,
+            13,
+            19,
+            20,
+            24,
+            25,
+            41,
+            42
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "reservedMask": "01",
+          "clearErrorMask": "3A",
+          "lowerBitsValidOnlyWhenReady": true,
+          "errorBitsSticky": true,
+          "vppSampledAtOperationStart": true,
+          "protectionErrorAlwaysZeroInAaMux": true,
+          "pages": [
+            22,
+            23
+          ],
+          "programFailureSetsProgramErrorForProtectionAndVpp": true,
+          "eraseFailureSetsEraseErrorForProtectionAndVpp": true
+        },
+        "registers": {
+          "manufacturerAddressFwh": "FBC0000",
+          "manufacturerAddressLpc": "FFBC0000",
+          "manufacturerDefaultHex": "20",
+          "gpiAddressFwh": "FBC0100",
+          "gpiAddressLpc": "FFBC0100",
+          "gpiMask": "1F",
+          "gpiReadOnly": true,
+          "gpiPinsMustBeStableThroughoutRead": true,
+          "directlyAddressedWithoutSetupCommand": true,
+          "pages": [
+            24,
+            25
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 10,
+          "byteProgramMaxUs": 200,
+          "doubleQuadrupleByteProgramTypicalUs": 10,
+          "doubleQuadrupleByteProgramMaxUs": 200,
+          "multiByteTimingTestVppMv": 12000,
+          "blockProgramMaxMs": 5000,
+          "blockEraseVppVccMaxMs": 10000,
+          "blockEraseVpp12MaxMs": 8000,
+          "sectorEraseVppVccMaxMs": 5000,
+          "sectorEraseVpp12MaxMs": 4000,
+          "chipEraseTypicalMs": 5000,
+          "chipEraseMaximumSpecified": false,
+          "chipEraseRequiredMode": "A/A Mux",
+          "chipEraseRequiresVppHigh": true,
+          "programSuspendMaxUs": 5,
+          "eraseSuspendMaxUs": 30,
+          "typicalConditions": {
+            "ambientC": 25,
+            "supplyMv": 3300
+          },
+          "pages": [
+            26
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "slewMinVPerNs": 1,
+          "slewMaxVPerNs": 4,
+          "inputSetupMinNs": 7,
+          "inputHoldMinNs": 0,
+          "fwhFrameSetupMinNs": 10,
+          "fwhFrameHoldMinNs": 5,
+          "dataOutputMinNs": 2,
+          "dataOutputMaxNs": 11,
+          "outputDisableMaxNs": 28,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            31,
+            32
+          ]
+        },
+        "programmingSupply": {
+          "normalRangeMv": {
+            "min": 3000,
+            "max": 3600
+          },
+          "highRangeMv": {
+            "min": 11400,
+            "max": 12600
+          },
+          "highVoltageCumulativeMaximumHours": 80,
+          "configured": false,
+          "pages": [
+            1,
+            11,
+            28,
+            30
+          ]
+        },
+        "suspendPolicy": {
+          "programSuspendAllowsReadOtherBlocksOrSectors": true,
+          "eraseSuspendAllowsReadAndProgramOtherBlocksOrSectors": true,
+          "pollReadyThenSuspendBits": true,
+          "pages": [
+            18,
+            19,
+            20,
+            21,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetReleaseToHostStartMinUs": 30,
+          "resetReleaseToAaMuxAccessMinUs": 50,
+          "hardwareResetAbortsProgramErase": true,
+          "lockRegistersReturnToDefaults": true,
+          "pages": [
+            13,
+            33
+          ],
+          "resetDuringWriteMaxUs": 30,
+          "resetInactiveMaxNs": 100
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "200008",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned tables",
+        "sourceConflicts": [],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 0,
+            "verifiedValue": 1,
+            "pages": [
+              18,
+              21
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "model": "M50FLW040A",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FLW040A.pdf",
+          "status": 404,
+          "bytes": 3340
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/559594/M50FLW040A.pdf",
+          "version": "August 2004 Preliminary Data Rev 5.0",
+          "pageCount": 52,
+          "result": "Manufacturer-authored PDF title, exact A/B identity, revision and field-specific PDF pages checked."
+        }
+      ]
     },
     {
       "key": "lpc-fwh-m50flw040b",
       "model": "M50FLW040B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M50FLW040B-online-559595.pdf",
           "url": "https://datasheet4u.com/pdf/559595/M50FLW040B.pdf",
           "pageCount": 52,
-          "publisher": "STMicroelectronics / SGS-Thomson",
+          "publisher": "STMicroelectronics",
           "pageNumbering": "one-based PDF pages",
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              9
             ],
-            "voltageOperatingRangeMv": [
-              1
+            "pinsAndInterface": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
             ],
-            "electronicSignature": [
-              1
+            "identification": [
+              18,
+              21,
+              24,
+              25
             ],
-            "interfaces": [
-              1
+            "commands": [
+              18,
+              19,
+              20,
+              21
+            ],
+            "status": [
+              22,
+              23
+            ],
+            "protection": [
+              10,
+              11,
+              13,
+              19,
+              20,
+              24,
+              25
+            ],
+            "registers": [
+              24,
+              25
+            ],
+            "supply": [
+              1,
+              11,
+              28,
+              30
+            ],
+            "timing": [
+              26,
+              31,
+              32,
+              33
+            ],
+            "ordering": [
+              1,
+              40
+            ],
+            "blockSectorLockAddresses": [
+              42,
+              43
+            ],
+            "algorithms": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50
             ]
           },
-          "version": "STMicroelectronics PRELIMINARY DATA August 2004",
+          "version": "August 2004 Preliminary Data Rev 5.0",
           "versionPages": [
-            1
+            1,
+            51
           ]
         }
       ],
@@ -446248,20 +447231,27 @@
         "geometry.capacityBytes",
         "voltageOperatingRangeMv",
         "electronicSignature",
-        "interfaces"
+        "interfaces",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme"
       ],
-      "remainingFields": [
-        "host transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "protection and status-write execution",
-        "catalog identification encoding",
-        "program unit and page-boundary policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
           "pages": [
-            1
+            1,
+            9
           ]
         },
         "voltageOperatingRangeMv": {
@@ -446291,37 +447281,958 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "LPC_FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase blocks and sectors are recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "200028",
+        "readId.method": "Electronic signature commands 90h/98h; only manufacturer code has a separate mapped register",
+        "documentedPackages": {
+          "value": [
+            "PLCC32",
+            "TSOP40 10x20mm",
+            "TSOP32 8x14mm"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            1,
+            40
+          ]
+        },
+        "orderingScheme": {
+          "arrayMatrix": "B",
+          "packageCodes": {
+            "K": "PLCC32",
+            "N": "TSOP40 10x20mm",
+            "NB": "TSOP32 8x14mm"
+          },
+          "temperatureCodesC": {
+            "5": {
+              "min": -20,
+              "max": 85
+            },
+            "1": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          "packingCodes": {
+            "blank": "Standard",
+            "T": "Tape and Reel"
+          },
+          "platingCodes": {
+            "blank": "SnPb",
+            "P": "Lead-Free and RoHS compliant",
+            "G": "Lead-Free, RoHS compliant, Sb2O3-free and TBBA-free"
+          },
+          "pages": [
+            1,
+            40
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M50FLW040B-online-559595.pdf",
+        "identification": {
+          "manufacturer": "20",
+          "device": "28",
+          "addresses": [
+            0,
+            1
+          ],
+          "commandAlternatives": [
+            "90",
+            "98"
+          ],
+          "mappedDeviceRegisterDocumented": false,
+          "pages": [
+            18,
+            21,
+            24,
+            25
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "eraseGeometry": {
+          "blockCount": 8,
+          "blockBytes": 65536,
+          "sectorBytes": 4096,
+          "sectorCount": 48,
+          "sectorizedBlockIndices": [
+            0,
+            1,
+            7
+          ],
+          "sectorEraseValidOnlyInSectorizedBlocks": true,
+          "smallestEraseUnitsAscendingAddress": [
+            {
+              "offset": 0,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 4096,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 8192,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 12288,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 16384,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 20480,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 24576,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 28672,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 32768,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 36864,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 40960,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 45056,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 49152,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 53248,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 57344,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 61440,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 65536,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 69632,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 73728,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 77824,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 81920,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 86016,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 90112,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 94208,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 98304,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 102400,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 106496,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 110592,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 114688,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 118784,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 122880,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 126976,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 131072,
+              "bytes": 65536,
+              "blockIndex": 2
+            },
+            {
+              "offset": 196608,
+              "bytes": 65536,
+              "blockIndex": 3
+            },
+            {
+              "offset": 262144,
+              "bytes": 65536,
+              "blockIndex": 4
+            },
+            {
+              "offset": 327680,
+              "bytes": 65536,
+              "blockIndex": 5
+            },
+            {
+              "offset": 393216,
+              "bytes": 65536,
+              "blockIndex": 6
+            },
+            {
+              "offset": 458752,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 462848,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 466944,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 471040,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 475136,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 479232,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 483328,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 487424,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 491520,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 495616,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 499712,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 503808,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 507904,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 512000,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 516096,
+              "bytes": 4096,
+              "blockIndex": 7
+            },
+            {
+              "offset": 520192,
+              "bytes": 4096,
+              "blockIndex": 7
+            }
+          ],
+          "pages": [
+            1,
+            9,
+            42,
+            43
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "readStatus": "70",
+          "identify": [
+            "90",
+            "98"
+          ],
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "fwhMultipleByteProgramSetup": [
+            "40",
+            "10"
+          ],
+          "aaMuxQuadrupleByteProgramSetup": "30",
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "sectorErase": [
+            "32",
+            "D0"
+          ],
+          "chipErase": [
+            "80",
+            "10"
+          ],
+          "chipEraseSupportedModes": [
+            "A/A Mux"
+          ],
+          "chipEraseRequiresVppHigh": true,
+          "chipEraseSuspendSupported": false,
+          "clearStatus": "50",
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "programPolicy": {
+          "minimumUnitBytes": 1,
+          "requiresEraseForZeroToOne": true,
+          "genericPageBufferDocumented": false,
+          "fwhMultipleByte": {
+            "bytes": [
+              2,
+              4
+            ],
+            "busWriteOperations": 2,
+            "setupAlternatives": [
+              "40",
+              "10"
+            ],
+            "doubleByteIgnoredStartAddressBits": [
+              0
+            ],
+            "quadrupleByteIgnoredStartAddressBits": [
+              0,
+              1
+            ],
+            "programmedAddressOrder": "Ascending within aligned two/four-byte group"
+          },
+          "aaMuxQuadrupleByte": {
+            "bytes": 4,
+            "busWriteOperations": 5,
+            "setup": "30",
+            "requiresVppHigh": true,
+            "differingAddressBits": [
+              0,
+              1
+            ]
+          },
+          "pages": [
+            18,
+            19,
+            20,
+            21,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "interface": {
+          "autoDetectFwhLpcFromStartNibble": true,
+          "configurationPin": {
+            "pin": "IC",
+            "lowOrFloating": "FWH/LPC",
+            "high": "A/A Mux"
+          },
+          "configurationChangeAllowedDuring": [
+            "power-up",
+            "reset"
+          ],
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "memoryRegisterSelectBit": 22,
+          "memorySelectValue": 1,
+          "registerSelectValue": 0,
+          "readWaitSyncHex": "5",
+          "readWaitCycles": 2,
+          "readySyncHex": "0",
+          "turnaroundHex": "F",
+          "fwh": {
+            "addressBits": 28,
+            "startFields": {
+              "read": "1101",
+              "write": "1110"
+            },
+            "idPins": [
+              "ID0",
+              "ID1",
+              "ID2",
+              "ID3"
+            ],
+            "idSelectionMatchesStrappingDirectly": true,
+            "transferBytes": {
+              "read": [
+                1,
+                2,
+                4,
+                16,
+                128
+              ],
+              "write": [
+                1,
+                2,
+                4
+              ]
+            },
+            "readSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010",
+              "16": "0100",
+              "128": "0111"
+            },
+            "writeSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010"
+            },
+            "multiByteReadAlignsStartToTransferSize": true,
+            "arrayAccessIgnoredAddressRanges": [
+              [
+                19,
+                21
+              ],
+              [
+                23,
+                27
+              ]
+            ]
+          },
+          "lpc": {
+            "addressBits": 32,
+            "start": "0000",
+            "cycleType": {
+              "read": "0100",
+              "write": "011X"
+            },
+            "transferBytes": {
+              "read": [
+                1
+              ],
+              "write": [
+                1
+              ]
+            },
+            "idPins": [
+              "ID0",
+              "ID1",
+              "ID2"
+            ],
+            "idAddressBits": [
+              19,
+              20,
+              21
+            ],
+            "reservedIdPins": [
+              "ID3"
+            ],
+            "addressIdsAreInverseOfStrapping": true,
+            "fixedUpperAddressRange": [
+              23,
+              31
+            ],
+            "fixedUpperAddressValue": 1
+          },
+          "aaMux": {
+            "row": "A0-A10",
+            "column": "A11-A18",
+            "protectionRegistersAvailable": false,
+            "blocksUnprotected": true
+          },
+          "abortDuringFinalTurnaroundDoesNotGuaranteeCommandCancellation": true,
+          "pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        "blockProtection": {
+          "scope": "64 KiB block",
+          "registerCount": 8,
+          "lockRegionsAscending": [
+            {
+              "arrayOffset": 0,
+              "bytes": 65536,
+              "address": "FB80002"
+            },
+            {
+              "arrayOffset": 65536,
+              "bytes": 65536,
+              "address": "FB90002"
+            },
+            {
+              "arrayOffset": 131072,
+              "bytes": 65536,
+              "address": "FBA0002"
+            },
+            {
+              "arrayOffset": 196608,
+              "bytes": 65536,
+              "address": "FBB0002"
+            },
+            {
+              "arrayOffset": 262144,
+              "bytes": 65536,
+              "address": "FBC0002"
+            },
+            {
+              "arrayOffset": 327680,
+              "bytes": 65536,
+              "address": "FBD0002"
+            },
+            {
+              "arrayOffset": 393216,
+              "bytes": 65536,
+              "address": "FBE0002"
+            },
+            {
+              "arrayOffset": 458752,
+              "bytes": 65536,
+              "address": "FBF0002"
+            }
+          ],
+          "lockRegisterAddressesAscending": [
+            "FB80002",
+            "FB90002",
+            "FBA0002",
+            "FBB0002",
+            "FBC0002",
+            "FBD0002",
+            "FBE0002",
+            "FBF0002"
+          ],
+          "lpcRegisterAddressPrefix": "F",
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "reservedMask": "F8",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RP",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL",
+          "remainingMemoryPin": "WP",
+          "activeLevel": "low",
+          "sectorizedBlockEraseRequiresEverySectorUnlocked": false,
+          "pages": [
+            10,
+            11,
+            13,
+            19,
+            20,
+            24,
+            25,
+            42,
+            43
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "reservedMask": "01",
+          "clearErrorMask": "3A",
+          "lowerBitsValidOnlyWhenReady": true,
+          "errorBitsSticky": true,
+          "vppSampledAtOperationStart": true,
+          "protectionErrorAlwaysZeroInAaMux": true,
+          "pages": [
+            22,
+            23
+          ],
+          "programFailureSetsProgramErrorForProtectionAndVpp": true,
+          "eraseFailureSetsEraseErrorForProtectionAndVpp": true
+        },
+        "registers": {
+          "manufacturerAddressFwh": "FBC0000",
+          "manufacturerAddressLpc": "FFBC0000",
+          "manufacturerDefaultHex": "20",
+          "gpiAddressFwh": "FBC0100",
+          "gpiAddressLpc": "FFBC0100",
+          "gpiMask": "1F",
+          "gpiReadOnly": true,
+          "gpiPinsMustBeStableThroughoutRead": true,
+          "directlyAddressedWithoutSetupCommand": true,
+          "pages": [
+            24,
+            25
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 10,
+          "byteProgramMaxUs": 200,
+          "doubleQuadrupleByteProgramTypicalUs": 10,
+          "doubleQuadrupleByteProgramMaxUs": 200,
+          "multiByteTimingTestVppMv": 12000,
+          "blockProgramMaxMs": 5000,
+          "blockEraseVppVccMaxMs": 10000,
+          "blockEraseVpp12MaxMs": 8000,
+          "sectorEraseVppVccMaxMs": 5000,
+          "sectorEraseVpp12MaxMs": 4000,
+          "chipEraseTypicalMs": 5000,
+          "chipEraseMaximumSpecified": false,
+          "chipEraseRequiredMode": "A/A Mux",
+          "chipEraseRequiresVppHigh": true,
+          "programSuspendMaxUs": 5,
+          "eraseSuspendMaxUs": 30,
+          "typicalConditions": {
+            "ambientC": 25,
+            "supplyMv": 3300
+          },
+          "pages": [
+            26
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "slewMinVPerNs": 1,
+          "slewMaxVPerNs": 4,
+          "inputSetupMinNs": 7,
+          "inputHoldMinNs": 0,
+          "fwhFrameSetupMinNs": 10,
+          "fwhFrameHoldMinNs": 5,
+          "dataOutputMinNs": 2,
+          "dataOutputMaxNs": 11,
+          "outputDisableMaxNs": 28,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            31,
+            32
+          ]
+        },
+        "programmingSupply": {
+          "normalRangeMv": {
+            "min": 3000,
+            "max": 3600
+          },
+          "highRangeMv": {
+            "min": 11400,
+            "max": 12600
+          },
+          "highVoltageCumulativeMaximumHours": 80,
+          "configured": false,
+          "pages": [
+            1,
+            11,
+            28,
+            30
+          ]
+        },
+        "suspendPolicy": {
+          "programSuspendAllowsReadOtherBlocksOrSectors": true,
+          "eraseSuspendAllowsReadAndProgramOtherBlocksOrSectors": true,
+          "pollReadyThenSuspendBits": true,
+          "pages": [
+            18,
+            19,
+            20,
+            21,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetReleaseToHostStartMinUs": 30,
+          "resetReleaseToAaMuxAccessMinUs": 50,
+          "hardwareResetAbortsProgramErase": true,
+          "lockRegistersReturnToDefaults": true,
+          "pages": [
+            13,
+            33
+          ],
+          "resetDuringWriteMaxUs": 30,
+          "resetInactiveMaxNs": 100
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "200028",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned tables",
+        "sourceConflicts": [],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 0,
+            "verifiedValue": 1,
+            "pages": [
+              18,
+              21
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "model": "M50FLW040A",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FLW040A.pdf",
+          "status": 404,
+          "bytes": 3340
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/559595/M50FLW040B.pdf",
+          "version": "August 2004 Preliminary Data Rev 5.0",
+          "pageCount": 52,
+          "result": "Manufacturer-authored PDF title, exact A/B identity, revision and field-specific PDF pages checked."
+        }
+      ]
     },
     {
       "key": "lpc-fwh-m50flw080a",
       "model": "M50FLW080A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M50FLW080A-online-669580.pdf",
           "url": "https://datasheet4u.com/pdf/669580/M50FLW080A.pdf",
           "pageCount": 64,
-          "publisher": "STMicroelectronics / SGS-Thomson",
+          "publisher": "STMicroelectronics",
           "pageNumbering": "one-based PDF pages",
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              11,
+              12
             ],
-            "voltageOperatingRangeMv": [
-              1
+            "pinsAndInterface": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
             ],
-            "electronicSignature": [
-              1
+            "identification": [
+              26,
+              30,
+              36,
+              37
             ],
-            "interfaces": [
-              1
+            "commands": [
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "status": [
+              31,
+              32,
+              33,
+              34
+            ],
+            "protection": [
+              14,
+              15,
+              18,
+              28,
+              35,
+              36
+            ],
+            "registers": [
+              35,
+              36,
+              37
+            ],
+            "supply": [
+              1,
+              16,
+              40,
+              42
+            ],
+            "timing": [
+              38,
+              43,
+              44,
+              45
+            ],
+            "ordering": [
+              1,
+              51
+            ],
+            "blockSectorLockAddresses": [
+              52,
+              53
+            ],
+            "algorithms": [
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
             ]
           },
-          "version": "October 2006",
+          "version": "October 2006 Rev 4",
           "versionPages": [
-            1
+            1,
+            63
           ]
         }
       ],
@@ -446329,20 +448240,28 @@
         "geometry.capacityBytes",
         "voltageOperatingRangeMv",
         "electronicSignature",
-        "interfaces"
+        "interfaces",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme"
       ],
-      "remainingFields": [
-        "host transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "protection and status-write execution",
-        "catalog identification encoding",
-        "program unit and page-boundary policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1048576,
           "pages": [
-            1
+            1,
+            11,
+            12
           ]
         },
         "voltageOperatingRangeMv": {
@@ -446372,37 +448291,1322 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "LPC_FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase blocks and sectors are recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "200080",
+        "readId.method": "Electronic signature commands 90h/98h; only manufacturer code has a separate mapped register",
+        "documentedPackages": {
+          "value": [
+            "PLCC32",
+            "TSOP40 10x20mm",
+            "TSOP32 8x14mm"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            1,
+            51
+          ]
+        },
+        "orderingScheme": {
+          "arrayMatrix": "A",
+          "packageCodes": {
+            "K": "PLCC32",
+            "N": "TSOP40 10x20mm",
+            "NB": "TSOP32 8x14mm"
+          },
+          "temperatureCodesC": {
+            "5": {
+              "min": -20,
+              "max": 85
+            }
+          },
+          "packingCodes": {
+            "blank": "Standard",
+            "T": "Tape and Reel"
+          },
+          "platingCodes": {
+            "P": "ECOPACK",
+            "G": "ECOPACK"
+          },
+          "pages": [
+            1,
+            51
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M50FLW080A-online-669580.pdf",
+        "identification": {
+          "manufacturer": "20",
+          "device": "80",
+          "addresses": [
+            0,
+            1
+          ],
+          "commandAlternatives": [
+            "90",
+            "98"
+          ],
+          "mappedDeviceRegisterDocumented": false,
+          "pages": [
+            26,
+            30,
+            36,
+            37
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "eraseGeometry": {
+          "blockCount": 16,
+          "blockBytes": 65536,
+          "sectorBytes": 4096,
+          "sectorCount": 48,
+          "sectorizedBlockIndices": [
+            0,
+            14,
+            15
+          ],
+          "sectorEraseValidOnlyInSectorizedBlocks": true,
+          "smallestEraseUnitsAscendingAddress": [
+            {
+              "offset": 0,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 4096,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 8192,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 12288,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 16384,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 20480,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 24576,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 28672,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 32768,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 36864,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 40960,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 45056,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 49152,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 53248,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 57344,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 61440,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 65536,
+              "bytes": 65536,
+              "blockIndex": 1
+            },
+            {
+              "offset": 131072,
+              "bytes": 65536,
+              "blockIndex": 2
+            },
+            {
+              "offset": 196608,
+              "bytes": 65536,
+              "blockIndex": 3
+            },
+            {
+              "offset": 262144,
+              "bytes": 65536,
+              "blockIndex": 4
+            },
+            {
+              "offset": 327680,
+              "bytes": 65536,
+              "blockIndex": 5
+            },
+            {
+              "offset": 393216,
+              "bytes": 65536,
+              "blockIndex": 6
+            },
+            {
+              "offset": 458752,
+              "bytes": 65536,
+              "blockIndex": 7
+            },
+            {
+              "offset": 524288,
+              "bytes": 65536,
+              "blockIndex": 8
+            },
+            {
+              "offset": 589824,
+              "bytes": 65536,
+              "blockIndex": 9
+            },
+            {
+              "offset": 655360,
+              "bytes": 65536,
+              "blockIndex": 10
+            },
+            {
+              "offset": 720896,
+              "bytes": 65536,
+              "blockIndex": 11
+            },
+            {
+              "offset": 786432,
+              "bytes": 65536,
+              "blockIndex": 12
+            },
+            {
+              "offset": 851968,
+              "bytes": 65536,
+              "blockIndex": 13
+            },
+            {
+              "offset": 917504,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 921600,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 925696,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 929792,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 933888,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 937984,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 942080,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 946176,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 950272,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 954368,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 958464,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 962560,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 966656,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 970752,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 974848,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 978944,
+              "bytes": 4096,
+              "blockIndex": 14
+            },
+            {
+              "offset": 983040,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 987136,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 991232,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 995328,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 999424,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1003520,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1007616,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1011712,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1015808,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1019904,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1024000,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1028096,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1032192,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1036288,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1040384,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1044480,
+              "bytes": 4096,
+              "blockIndex": 15
+            }
+          ],
+          "pages": [
+            1,
+            11,
+            12,
+            52,
+            53
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "readStatus": "70",
+          "identify": [
+            "90",
+            "98"
+          ],
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "fwhMultipleByteProgramSetup": [
+            "40",
+            "10"
+          ],
+          "aaMuxQuadrupleByteProgramSetup": "30",
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "sectorErase": [
+            "32",
+            "D0"
+          ],
+          "chipErase": [
+            "80",
+            "10"
+          ],
+          "chipEraseSupportedModes": [
+            "A/A Mux"
+          ],
+          "chipEraseRequiresVppHigh": true,
+          "chipEraseSuspendSupported": false,
+          "clearStatus": "50",
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ]
+        },
+        "programPolicy": {
+          "minimumUnitBytes": 1,
+          "requiresEraseForZeroToOne": true,
+          "genericPageBufferDocumented": false,
+          "fwhMultipleByte": {
+            "bytes": [
+              2,
+              4
+            ],
+            "busWriteOperations": 2,
+            "setupAlternatives": [
+              "40",
+              "10"
+            ],
+            "doubleByteIgnoredStartAddressBits": [
+              0
+            ],
+            "quadrupleByteIgnoredStartAddressBits": [
+              0,
+              1
+            ],
+            "programmedAddressOrder": "Ascending within aligned two/four-byte group"
+          },
+          "aaMuxQuadrupleByte": {
+            "bytes": 4,
+            "busWriteOperations": 5,
+            "setup": "30",
+            "requiresVppHigh": true,
+            "differingAddressBits": [
+              0,
+              1
+            ]
+          },
+          "pages": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        },
+        "interface": {
+          "autoDetectFwhLpcFromStartNibble": true,
+          "configurationPin": {
+            "pin": "IC",
+            "lowOrFloating": "FWH/LPC",
+            "high": "A/A Mux"
+          },
+          "configurationChangeAllowedDuring": [
+            "power-up",
+            "reset"
+          ],
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "memoryRegisterSelectBit": 22,
+          "memorySelectValue": 1,
+          "registerSelectValue": 0,
+          "readWaitSyncHex": "5",
+          "readWaitCycles": 2,
+          "readySyncHex": "0",
+          "turnaroundHex": "F",
+          "fwh": {
+            "addressBits": 28,
+            "startFields": {
+              "read": "1101",
+              "write": "1110"
+            },
+            "idPins": [
+              "ID0",
+              "ID1",
+              "ID2",
+              "ID3"
+            ],
+            "idSelectionMatchesStrappingDirectly": true,
+            "transferBytes": {
+              "read": [
+                1,
+                2,
+                4,
+                16,
+                128
+              ],
+              "write": [
+                1,
+                2,
+                4
+              ]
+            },
+            "readSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010",
+              "16": "0100",
+              "128": "0111"
+            },
+            "writeSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010"
+            },
+            "multiByteReadAlignsStartToTransferSize": true,
+            "arrayAccessIgnoredAddressRanges": [
+              [
+                20,
+                21
+              ],
+              [
+                23,
+                27
+              ]
+            ]
+          },
+          "lpc": {
+            "addressBits": 32,
+            "start": "0000",
+            "cycleType": {
+              "read": "0100",
+              "write": "011X"
+            },
+            "transferBytes": {
+              "read": [
+                1
+              ],
+              "write": [
+                1
+              ]
+            },
+            "idPins": [
+              "ID2",
+              "ID3"
+            ],
+            "idAddressBits": [
+              20,
+              21
+            ],
+            "reservedIdPins": [
+              "ID0",
+              "ID1"
+            ],
+            "addressIdsAreInverseOfStrapping": true,
+            "fixedUpperAddressRange": [
+              23,
+              31
+            ],
+            "fixedUpperAddressValue": 1
+          },
+          "aaMux": {
+            "row": "A0-A10",
+            "column": "A11-A19",
+            "protectionRegistersAvailable": false,
+            "blocksUnprotected": true
+          },
+          "abortDuringFinalTurnaroundDoesNotGuaranteeCommandCancellation": true,
+          "pages": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "blockProtection": {
+          "scope": "Individual 4 KiB sector or non-sectorized 64 KiB block",
+          "registerCount": 61,
+          "lockRegionsAscending": [
+            {
+              "arrayOffset": 0,
+              "bytes": 4096,
+              "address": "FB00002"
+            },
+            {
+              "arrayOffset": 4096,
+              "bytes": 4096,
+              "address": "FB01002"
+            },
+            {
+              "arrayOffset": 8192,
+              "bytes": 4096,
+              "address": "FB02002"
+            },
+            {
+              "arrayOffset": 12288,
+              "bytes": 4096,
+              "address": "FB03002"
+            },
+            {
+              "arrayOffset": 16384,
+              "bytes": 4096,
+              "address": "FB04002"
+            },
+            {
+              "arrayOffset": 20480,
+              "bytes": 4096,
+              "address": "FB05002"
+            },
+            {
+              "arrayOffset": 24576,
+              "bytes": 4096,
+              "address": "FB06002"
+            },
+            {
+              "arrayOffset": 28672,
+              "bytes": 4096,
+              "address": "FB07002"
+            },
+            {
+              "arrayOffset": 32768,
+              "bytes": 4096,
+              "address": "FB08002"
+            },
+            {
+              "arrayOffset": 36864,
+              "bytes": 4096,
+              "address": "FB09002"
+            },
+            {
+              "arrayOffset": 40960,
+              "bytes": 4096,
+              "address": "FB0A002"
+            },
+            {
+              "arrayOffset": 45056,
+              "bytes": 4096,
+              "address": "FB0B002"
+            },
+            {
+              "arrayOffset": 49152,
+              "bytes": 4096,
+              "address": "FB0C002"
+            },
+            {
+              "arrayOffset": 53248,
+              "bytes": 4096,
+              "address": "FB0D002"
+            },
+            {
+              "arrayOffset": 57344,
+              "bytes": 4096,
+              "address": "FB0E002"
+            },
+            {
+              "arrayOffset": 61440,
+              "bytes": 4096,
+              "address": "FB0F002"
+            },
+            {
+              "arrayOffset": 65536,
+              "bytes": 65536,
+              "address": "FB10002"
+            },
+            {
+              "arrayOffset": 131072,
+              "bytes": 65536,
+              "address": "FB20002"
+            },
+            {
+              "arrayOffset": 196608,
+              "bytes": 65536,
+              "address": "FB30002"
+            },
+            {
+              "arrayOffset": 262144,
+              "bytes": 65536,
+              "address": "FB40002"
+            },
+            {
+              "arrayOffset": 327680,
+              "bytes": 65536,
+              "address": "FB50002"
+            },
+            {
+              "arrayOffset": 393216,
+              "bytes": 65536,
+              "address": "FB60002"
+            },
+            {
+              "arrayOffset": 458752,
+              "bytes": 65536,
+              "address": "FB70002"
+            },
+            {
+              "arrayOffset": 524288,
+              "bytes": 65536,
+              "address": "FB80002"
+            },
+            {
+              "arrayOffset": 589824,
+              "bytes": 65536,
+              "address": "FB90002"
+            },
+            {
+              "arrayOffset": 655360,
+              "bytes": 65536,
+              "address": "FBA0002"
+            },
+            {
+              "arrayOffset": 720896,
+              "bytes": 65536,
+              "address": "FBB0002"
+            },
+            {
+              "arrayOffset": 786432,
+              "bytes": 65536,
+              "address": "FBC0002"
+            },
+            {
+              "arrayOffset": 851968,
+              "bytes": 65536,
+              "address": "FBD0002"
+            },
+            {
+              "arrayOffset": 917504,
+              "bytes": 4096,
+              "address": "FBE0002"
+            },
+            {
+              "arrayOffset": 921600,
+              "bytes": 4096,
+              "address": "FBE1002"
+            },
+            {
+              "arrayOffset": 925696,
+              "bytes": 4096,
+              "address": "FBE2002"
+            },
+            {
+              "arrayOffset": 929792,
+              "bytes": 4096,
+              "address": "FBE3002"
+            },
+            {
+              "arrayOffset": 933888,
+              "bytes": 4096,
+              "address": "FBE4002"
+            },
+            {
+              "arrayOffset": 937984,
+              "bytes": 4096,
+              "address": "FBE5002"
+            },
+            {
+              "arrayOffset": 942080,
+              "bytes": 4096,
+              "address": "FBE6002"
+            },
+            {
+              "arrayOffset": 946176,
+              "bytes": 4096,
+              "address": "FBE7002"
+            },
+            {
+              "arrayOffset": 950272,
+              "bytes": 4096,
+              "address": "FBE8002"
+            },
+            {
+              "arrayOffset": 954368,
+              "bytes": 4096,
+              "address": "FBE9002"
+            },
+            {
+              "arrayOffset": 958464,
+              "bytes": 4096,
+              "address": "FBEA002"
+            },
+            {
+              "arrayOffset": 962560,
+              "bytes": 4096,
+              "address": "FBEB002"
+            },
+            {
+              "arrayOffset": 966656,
+              "bytes": 4096,
+              "address": "FBEC002"
+            },
+            {
+              "arrayOffset": 970752,
+              "bytes": 4096,
+              "address": "FBED002"
+            },
+            {
+              "arrayOffset": 974848,
+              "bytes": 4096,
+              "address": "FBEE002"
+            },
+            {
+              "arrayOffset": 978944,
+              "bytes": 4096,
+              "address": "FBEF002"
+            },
+            {
+              "arrayOffset": 983040,
+              "bytes": 4096,
+              "address": "FBF0002"
+            },
+            {
+              "arrayOffset": 987136,
+              "bytes": 4096,
+              "address": "FBF1002"
+            },
+            {
+              "arrayOffset": 991232,
+              "bytes": 4096,
+              "address": "FBF2002"
+            },
+            {
+              "arrayOffset": 995328,
+              "bytes": 4096,
+              "address": "FBF3002"
+            },
+            {
+              "arrayOffset": 999424,
+              "bytes": 4096,
+              "address": "FBF4002"
+            },
+            {
+              "arrayOffset": 1003520,
+              "bytes": 4096,
+              "address": "FBF5002"
+            },
+            {
+              "arrayOffset": 1007616,
+              "bytes": 4096,
+              "address": "FBF6002"
+            },
+            {
+              "arrayOffset": 1011712,
+              "bytes": 4096,
+              "address": "FBF7002"
+            },
+            {
+              "arrayOffset": 1015808,
+              "bytes": 4096,
+              "address": "FBF8002"
+            },
+            {
+              "arrayOffset": 1019904,
+              "bytes": 4096,
+              "address": "FBF9002"
+            },
+            {
+              "arrayOffset": 1024000,
+              "bytes": 4096,
+              "address": "FBFA002"
+            },
+            {
+              "arrayOffset": 1028096,
+              "bytes": 4096,
+              "address": "FBFB002"
+            },
+            {
+              "arrayOffset": 1032192,
+              "bytes": 4096,
+              "address": "FBFC002"
+            },
+            {
+              "arrayOffset": 1036288,
+              "bytes": 4096,
+              "address": "FBFD002"
+            },
+            {
+              "arrayOffset": 1040384,
+              "bytes": 4096,
+              "address": "FBFE002"
+            },
+            {
+              "arrayOffset": 1044480,
+              "bytes": 4096,
+              "address": "FBFF002"
+            }
+          ],
+          "lockRegisterAddressesAscending": [
+            "FB00002",
+            "FB01002",
+            "FB02002",
+            "FB03002",
+            "FB04002",
+            "FB05002",
+            "FB06002",
+            "FB07002",
+            "FB08002",
+            "FB09002",
+            "FB0A002",
+            "FB0B002",
+            "FB0C002",
+            "FB0D002",
+            "FB0E002",
+            "FB0F002",
+            "FB10002",
+            "FB20002",
+            "FB30002",
+            "FB40002",
+            "FB50002",
+            "FB60002",
+            "FB70002",
+            "FB80002",
+            "FB90002",
+            "FBA0002",
+            "FBB0002",
+            "FBC0002",
+            "FBD0002",
+            "FBE0002",
+            "FBE1002",
+            "FBE2002",
+            "FBE3002",
+            "FBE4002",
+            "FBE5002",
+            "FBE6002",
+            "FBE7002",
+            "FBE8002",
+            "FBE9002",
+            "FBEA002",
+            "FBEB002",
+            "FBEC002",
+            "FBED002",
+            "FBEE002",
+            "FBEF002",
+            "FBF0002",
+            "FBF1002",
+            "FBF2002",
+            "FBF3002",
+            "FBF4002",
+            "FBF5002",
+            "FBF6002",
+            "FBF7002",
+            "FBF8002",
+            "FBF9002",
+            "FBFA002",
+            "FBFB002",
+            "FBFC002",
+            "FBFD002",
+            "FBFE002",
+            "FBFF002"
+          ],
+          "lpcRegisterAddressPrefix": "F",
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "reservedMask": "F8",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RP",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL",
+          "remainingMemoryPin": "WP",
+          "activeLevel": "low",
+          "sectorizedBlockEraseRequiresEverySectorUnlocked": true,
+          "pages": [
+            14,
+            15,
+            18,
+            28,
+            35,
+            36,
+            52,
+            53
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "reservedMask": "01",
+          "clearErrorMask": "3A",
+          "lowerBitsValidOnlyWhenReady": true,
+          "errorBitsSticky": true,
+          "vppSampledAtOperationStart": true,
+          "protectionErrorAlwaysZeroInAaMux": true,
+          "pages": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "programFailureSetsProgramErrorForProtectionAndVpp": true,
+          "eraseFailureSetsEraseErrorForProtectionAndVpp": true
+        },
+        "registers": {
+          "manufacturerAddressFwh": "FBC0000",
+          "manufacturerAddressLpc": "FFBC0000",
+          "manufacturerDefaultHex": "20",
+          "gpiAddressFwh": "FBC0100",
+          "gpiAddressLpc": "FFBC0100",
+          "gpiMask": "1F",
+          "gpiReadOnly": true,
+          "gpiPinsMustBeStableThroughoutRead": true,
+          "directlyAddressedWithoutSetupCommand": true,
+          "pages": [
+            35,
+            36,
+            37
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 10,
+          "byteProgramMaxUs": 200,
+          "doubleQuadrupleByteProgramTypicalUs": 10,
+          "doubleQuadrupleByteProgramMaxUs": 200,
+          "multiByteTimingTestVppMv": 12000,
+          "blockProgramMaxMs": 5000,
+          "blockEraseVppVccMaxMs": 10000,
+          "blockEraseVpp12MaxMs": 8000,
+          "sectorEraseVppVccMaxMs": 5000,
+          "sectorEraseVpp12MaxMs": 4000,
+          "chipEraseTypicalMs": 10000,
+          "chipEraseMaximumSpecified": false,
+          "chipEraseRequiredMode": "A/A Mux",
+          "chipEraseRequiresVppHigh": true,
+          "programSuspendMaxUs": 5,
+          "eraseSuspendMaxUs": 30,
+          "typicalConditions": {
+            "ambientC": 25,
+            "supplyMv": 3300
+          },
+          "pages": [
+            38
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "slewMinVPerNs": 1,
+          "slewMaxVPerNs": 4,
+          "inputSetupMinNs": 7,
+          "inputHoldMinNs": 0,
+          "fwhFrameSetupMinNs": 10,
+          "fwhFrameHoldMinNs": 5,
+          "dataOutputMinNs": 2,
+          "dataOutputMaxNs": 11,
+          "outputDisableMaxNs": 28,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            43,
+            44
+          ]
+        },
+        "programmingSupply": {
+          "normalRangeMv": {
+            "min": 3000,
+            "max": 3600
+          },
+          "highRangeMv": {
+            "min": 11400,
+            "max": 12600
+          },
+          "highVoltageCumulativeMaximumHours": 80,
+          "configured": false,
+          "pages": [
+            1,
+            16,
+            40,
+            42
+          ]
+        },
+        "suspendPolicy": {
+          "programSuspendAllowsReadOtherBlocksOrSectors": true,
+          "eraseSuspendAllowsReadAndProgramOtherBlocksOrSectors": true,
+          "pollReadyThenSuspendBits": true,
+          "pages": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetReleaseToHostStartMinUs": 30,
+          "resetReleaseToAaMuxAccessMinUs": 50,
+          "hardwareResetAbortsProgramErase": true,
+          "lockRegistersReturnToDefaults": true,
+          "pages": [
+            18,
+            45
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "200080",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned tables",
+        "sourceConflicts": [],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 0,
+            "verifiedValue": 1,
+            "pages": [
+              26,
+              30
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "model": "M50FLW080A",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FLW080A.pdf",
+          "status": 404,
+          "bytes": 3340
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/669580/M50FLW080A.pdf",
+          "version": "October 2006 Rev 4",
+          "pageCount": 64,
+          "result": "Manufacturer-authored PDF title, exact A/B identity, revision and field-specific PDF pages checked."
+        }
+      ]
     },
     {
       "key": "lpc-fwh-m50flw080b",
       "model": "M50FLW080B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M50FLW080B-online-669581.pdf",
           "url": "https://datasheet4u.com/pdf/669581/M50FLW080B.pdf",
           "pageCount": 64,
-          "publisher": "STMicroelectronics / SGS-Thomson",
+          "publisher": "STMicroelectronics",
           "pageNumbering": "one-based PDF pages",
           "pages": {
-            "geometry.capacityBytes": [
-              1
+            "geometry": [
+              1,
+              11,
+              12
             ],
-            "voltageOperatingRangeMv": [
-              1
+            "pinsAndInterface": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
             ],
-            "electronicSignature": [
-              1
+            "identification": [
+              26,
+              30,
+              36,
+              37
             ],
-            "interfaces": [
-              1
+            "commands": [
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "status": [
+              31,
+              32,
+              33,
+              34
+            ],
+            "protection": [
+              14,
+              15,
+              18,
+              28,
+              35,
+              36
+            ],
+            "registers": [
+              35,
+              36,
+              37
+            ],
+            "supply": [
+              1,
+              16,
+              40,
+              42
+            ],
+            "timing": [
+              38,
+              43,
+              44,
+              45
+            ],
+            "ordering": [
+              1,
+              51
+            ],
+            "blockSectorLockAddresses": [
+              54,
+              55
+            ],
+            "algorithms": [
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
             ]
           },
-          "version": "October 2006",
+          "version": "October 2006 Rev 4",
           "versionPages": [
-            1
+            1,
+            63
           ]
         }
       ],
@@ -446410,20 +449614,28 @@
         "geometry.capacityBytes",
         "voltageOperatingRangeMv",
         "electronicSignature",
-        "interfaces"
+        "interfaces",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme"
       ],
-      "remainingFields": [
-        "host transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "protection and status-write execution",
-        "catalog identification encoding",
-        "program unit and page-boundary policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1048576,
           "pages": [
-            1
+            1,
+            11,
+            12
           ]
         },
         "voltageOperatingRangeMv": {
@@ -446453,8 +449665,1216 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "LPC_FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase blocks and sectors are recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "200081",
+        "readId.method": "Electronic signature commands 90h/98h; only manufacturer code has a separate mapped register",
+        "documentedPackages": {
+          "value": [
+            "PLCC32",
+            "TSOP40 10x20mm"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            1,
+            51
+          ]
+        },
+        "orderingScheme": {
+          "arrayMatrix": "B",
+          "packageCodes": {
+            "K": "PLCC32",
+            "N": "TSOP40 10x20mm"
+          },
+          "temperatureCodesC": {
+            "5": {
+              "min": -20,
+              "max": 85
+            }
+          },
+          "packingCodes": {
+            "blank": "Standard",
+            "T": "Tape and Reel"
+          },
+          "platingCodes": {
+            "P": "ECOPACK",
+            "G": "ECOPACK"
+          },
+          "pages": [
+            1,
+            51
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M50FLW080B-online-669581.pdf",
+        "identification": {
+          "manufacturer": "20",
+          "device": "81",
+          "addresses": [
+            0,
+            1
+          ],
+          "commandAlternatives": [
+            "90",
+            "98"
+          ],
+          "mappedDeviceRegisterDocumented": false,
+          "pages": [
+            26,
+            30,
+            36,
+            37
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "eraseGeometry": {
+          "blockCount": 16,
+          "blockBytes": 65536,
+          "sectorBytes": 4096,
+          "sectorCount": 48,
+          "sectorizedBlockIndices": [
+            0,
+            1,
+            15
+          ],
+          "sectorEraseValidOnlyInSectorizedBlocks": true,
+          "smallestEraseUnitsAscendingAddress": [
+            {
+              "offset": 0,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 4096,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 8192,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 12288,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 16384,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 20480,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 24576,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 28672,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 32768,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 36864,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 40960,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 45056,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 49152,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 53248,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 57344,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 61440,
+              "bytes": 4096,
+              "blockIndex": 0
+            },
+            {
+              "offset": 65536,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 69632,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 73728,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 77824,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 81920,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 86016,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 90112,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 94208,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 98304,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 102400,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 106496,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 110592,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 114688,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 118784,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 122880,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 126976,
+              "bytes": 4096,
+              "blockIndex": 1
+            },
+            {
+              "offset": 131072,
+              "bytes": 65536,
+              "blockIndex": 2
+            },
+            {
+              "offset": 196608,
+              "bytes": 65536,
+              "blockIndex": 3
+            },
+            {
+              "offset": 262144,
+              "bytes": 65536,
+              "blockIndex": 4
+            },
+            {
+              "offset": 327680,
+              "bytes": 65536,
+              "blockIndex": 5
+            },
+            {
+              "offset": 393216,
+              "bytes": 65536,
+              "blockIndex": 6
+            },
+            {
+              "offset": 458752,
+              "bytes": 65536,
+              "blockIndex": 7
+            },
+            {
+              "offset": 524288,
+              "bytes": 65536,
+              "blockIndex": 8
+            },
+            {
+              "offset": 589824,
+              "bytes": 65536,
+              "blockIndex": 9
+            },
+            {
+              "offset": 655360,
+              "bytes": 65536,
+              "blockIndex": 10
+            },
+            {
+              "offset": 720896,
+              "bytes": 65536,
+              "blockIndex": 11
+            },
+            {
+              "offset": 786432,
+              "bytes": 65536,
+              "blockIndex": 12
+            },
+            {
+              "offset": 851968,
+              "bytes": 65536,
+              "blockIndex": 13
+            },
+            {
+              "offset": 917504,
+              "bytes": 65536,
+              "blockIndex": 14
+            },
+            {
+              "offset": 983040,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 987136,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 991232,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 995328,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 999424,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1003520,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1007616,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1011712,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1015808,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1019904,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1024000,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1028096,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1032192,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1036288,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1040384,
+              "bytes": 4096,
+              "blockIndex": 15
+            },
+            {
+              "offset": 1044480,
+              "bytes": 4096,
+              "blockIndex": 15
+            }
+          ],
+          "pages": [
+            1,
+            11,
+            12,
+            54,
+            55
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "readStatus": "70",
+          "identify": [
+            "90",
+            "98"
+          ],
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "fwhMultipleByteProgramSetup": [
+            "40",
+            "10"
+          ],
+          "aaMuxQuadrupleByteProgramSetup": "30",
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "sectorErase": [
+            "32",
+            "D0"
+          ],
+          "chipErase": [
+            "80",
+            "10"
+          ],
+          "chipEraseSupportedModes": [
+            "A/A Mux"
+          ],
+          "chipEraseRequiresVppHigh": true,
+          "chipEraseSuspendSupported": false,
+          "clearStatus": "50",
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ]
+        },
+        "programPolicy": {
+          "minimumUnitBytes": 1,
+          "requiresEraseForZeroToOne": true,
+          "genericPageBufferDocumented": false,
+          "fwhMultipleByte": {
+            "bytes": [
+              2,
+              4
+            ],
+            "busWriteOperations": 2,
+            "setupAlternatives": [
+              "40",
+              "10"
+            ],
+            "doubleByteIgnoredStartAddressBits": [
+              0
+            ],
+            "quadrupleByteIgnoredStartAddressBits": [
+              0,
+              1
+            ],
+            "programmedAddressOrder": "Ascending within aligned two/four-byte group"
+          },
+          "aaMuxQuadrupleByte": {
+            "bytes": 4,
+            "busWriteOperations": 5,
+            "setup": "30",
+            "requiresVppHigh": true,
+            "differingAddressBits": [
+              0,
+              1
+            ]
+          },
+          "pages": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        },
+        "interface": {
+          "autoDetectFwhLpcFromStartNibble": true,
+          "configurationPin": {
+            "pin": "IC",
+            "lowOrFloating": "FWH/LPC",
+            "high": "A/A Mux"
+          },
+          "configurationChangeAllowedDuring": [
+            "power-up",
+            "reset"
+          ],
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "memoryRegisterSelectBit": 22,
+          "memorySelectValue": 1,
+          "registerSelectValue": 0,
+          "readWaitSyncHex": "5",
+          "readWaitCycles": 2,
+          "readySyncHex": "0",
+          "turnaroundHex": "F",
+          "fwh": {
+            "addressBits": 28,
+            "startFields": {
+              "read": "1101",
+              "write": "1110"
+            },
+            "idPins": [
+              "ID0",
+              "ID1",
+              "ID2",
+              "ID3"
+            ],
+            "idSelectionMatchesStrappingDirectly": true,
+            "transferBytes": {
+              "read": [
+                1,
+                2,
+                4,
+                16,
+                128
+              ],
+              "write": [
+                1,
+                2,
+                4
+              ]
+            },
+            "readSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010",
+              "16": "0100",
+              "128": "0111"
+            },
+            "writeSizeFields": {
+              "1": "0000",
+              "2": "0001",
+              "4": "0010"
+            },
+            "multiByteReadAlignsStartToTransferSize": true,
+            "arrayAccessIgnoredAddressRanges": [
+              [
+                20,
+                21
+              ],
+              [
+                23,
+                27
+              ]
+            ]
+          },
+          "lpc": {
+            "addressBits": 32,
+            "start": "0000",
+            "cycleType": {
+              "read": "0100",
+              "write": "011X"
+            },
+            "transferBytes": {
+              "read": [
+                1
+              ],
+              "write": [
+                1
+              ]
+            },
+            "idPins": [
+              "ID2",
+              "ID3"
+            ],
+            "idAddressBits": [
+              20,
+              21
+            ],
+            "reservedIdPins": [
+              "ID0",
+              "ID1"
+            ],
+            "addressIdsAreInverseOfStrapping": true,
+            "fixedUpperAddressRange": [
+              23,
+              31
+            ],
+            "fixedUpperAddressValue": 1
+          },
+          "aaMux": {
+            "row": "A0-A10",
+            "column": "A11-A19",
+            "protectionRegistersAvailable": false,
+            "blocksUnprotected": true
+          },
+          "abortDuringFinalTurnaroundDoesNotGuaranteeCommandCancellation": true,
+          "pages": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "blockProtection": {
+          "scope": "Individual 4 KiB sector or non-sectorized 64 KiB block",
+          "registerCount": 61,
+          "lockRegionsAscending": [
+            {
+              "arrayOffset": 0,
+              "bytes": 4096,
+              "address": "FB00002"
+            },
+            {
+              "arrayOffset": 4096,
+              "bytes": 4096,
+              "address": "FB01002"
+            },
+            {
+              "arrayOffset": 8192,
+              "bytes": 4096,
+              "address": "FB02002"
+            },
+            {
+              "arrayOffset": 12288,
+              "bytes": 4096,
+              "address": "FB03002"
+            },
+            {
+              "arrayOffset": 16384,
+              "bytes": 4096,
+              "address": "FB04002"
+            },
+            {
+              "arrayOffset": 20480,
+              "bytes": 4096,
+              "address": "FB05002"
+            },
+            {
+              "arrayOffset": 24576,
+              "bytes": 4096,
+              "address": "FB06002"
+            },
+            {
+              "arrayOffset": 28672,
+              "bytes": 4096,
+              "address": "FB07002"
+            },
+            {
+              "arrayOffset": 32768,
+              "bytes": 4096,
+              "address": "FB08002"
+            },
+            {
+              "arrayOffset": 36864,
+              "bytes": 4096,
+              "address": "FB09002"
+            },
+            {
+              "arrayOffset": 40960,
+              "bytes": 4096,
+              "address": "FB0A002"
+            },
+            {
+              "arrayOffset": 45056,
+              "bytes": 4096,
+              "address": "FB0B002"
+            },
+            {
+              "arrayOffset": 49152,
+              "bytes": 4096,
+              "address": "FB0C002"
+            },
+            {
+              "arrayOffset": 53248,
+              "bytes": 4096,
+              "address": "FB0D002"
+            },
+            {
+              "arrayOffset": 57344,
+              "bytes": 4096,
+              "address": "FB0E002"
+            },
+            {
+              "arrayOffset": 61440,
+              "bytes": 4096,
+              "address": "FB0F002"
+            },
+            {
+              "arrayOffset": 65536,
+              "bytes": 4096,
+              "address": "FB10002"
+            },
+            {
+              "arrayOffset": 69632,
+              "bytes": 4096,
+              "address": "FB11002"
+            },
+            {
+              "arrayOffset": 73728,
+              "bytes": 4096,
+              "address": "FB12002"
+            },
+            {
+              "arrayOffset": 77824,
+              "bytes": 4096,
+              "address": "FB13002"
+            },
+            {
+              "arrayOffset": 81920,
+              "bytes": 4096,
+              "address": "FB14002"
+            },
+            {
+              "arrayOffset": 86016,
+              "bytes": 4096,
+              "address": "FB15002"
+            },
+            {
+              "arrayOffset": 90112,
+              "bytes": 4096,
+              "address": "FB16002"
+            },
+            {
+              "arrayOffset": 94208,
+              "bytes": 4096,
+              "address": "FB17002"
+            },
+            {
+              "arrayOffset": 98304,
+              "bytes": 4096,
+              "address": "FB18002"
+            },
+            {
+              "arrayOffset": 102400,
+              "bytes": 4096,
+              "address": "FB19002"
+            },
+            {
+              "arrayOffset": 106496,
+              "bytes": 4096,
+              "address": "FB1A002"
+            },
+            {
+              "arrayOffset": 110592,
+              "bytes": 4096,
+              "address": "FB1B002"
+            },
+            {
+              "arrayOffset": 114688,
+              "bytes": 4096,
+              "address": "FB1C002"
+            },
+            {
+              "arrayOffset": 118784,
+              "bytes": 4096,
+              "address": "FB1D002"
+            },
+            {
+              "arrayOffset": 122880,
+              "bytes": 4096,
+              "address": "FB1E002"
+            },
+            {
+              "arrayOffset": 126976,
+              "bytes": 4096,
+              "address": "FB1F002"
+            },
+            {
+              "arrayOffset": 131072,
+              "bytes": 65536,
+              "address": "FB20002"
+            },
+            {
+              "arrayOffset": 196608,
+              "bytes": 65536,
+              "address": "FB30002"
+            },
+            {
+              "arrayOffset": 262144,
+              "bytes": 65536,
+              "address": "FB40002"
+            },
+            {
+              "arrayOffset": 327680,
+              "bytes": 65536,
+              "address": "FB50002"
+            },
+            {
+              "arrayOffset": 393216,
+              "bytes": 65536,
+              "address": "FB60002"
+            },
+            {
+              "arrayOffset": 458752,
+              "bytes": 65536,
+              "address": "FB70002"
+            },
+            {
+              "arrayOffset": 524288,
+              "bytes": 65536,
+              "address": "FB80002"
+            },
+            {
+              "arrayOffset": 589824,
+              "bytes": 65536,
+              "address": "FB90002"
+            },
+            {
+              "arrayOffset": 655360,
+              "bytes": 65536,
+              "address": "FBA0002"
+            },
+            {
+              "arrayOffset": 720896,
+              "bytes": 65536,
+              "address": "FBB0002"
+            },
+            {
+              "arrayOffset": 786432,
+              "bytes": 65536,
+              "address": "FBC0002"
+            },
+            {
+              "arrayOffset": 851968,
+              "bytes": 65536,
+              "address": "FBD0002"
+            },
+            {
+              "arrayOffset": 917504,
+              "bytes": 65536,
+              "address": "FBE0002"
+            },
+            {
+              "arrayOffset": 983040,
+              "bytes": 4096,
+              "address": "FBF0002"
+            },
+            {
+              "arrayOffset": 987136,
+              "bytes": 4096,
+              "address": "FBF1002"
+            },
+            {
+              "arrayOffset": 991232,
+              "bytes": 4096,
+              "address": "FBF2002"
+            },
+            {
+              "arrayOffset": 995328,
+              "bytes": 4096,
+              "address": "FBF3002"
+            },
+            {
+              "arrayOffset": 999424,
+              "bytes": 4096,
+              "address": "FBF4002"
+            },
+            {
+              "arrayOffset": 1003520,
+              "bytes": 4096,
+              "address": "FBF5002"
+            },
+            {
+              "arrayOffset": 1007616,
+              "bytes": 4096,
+              "address": "FBF6002"
+            },
+            {
+              "arrayOffset": 1011712,
+              "bytes": 4096,
+              "address": "FBF7002"
+            },
+            {
+              "arrayOffset": 1015808,
+              "bytes": 4096,
+              "address": "FBF8002"
+            },
+            {
+              "arrayOffset": 1019904,
+              "bytes": 4096,
+              "address": "FBF9002"
+            },
+            {
+              "arrayOffset": 1024000,
+              "bytes": 4096,
+              "address": "FBFA002"
+            },
+            {
+              "arrayOffset": 1028096,
+              "bytes": 4096,
+              "address": "FBFB002"
+            },
+            {
+              "arrayOffset": 1032192,
+              "bytes": 4096,
+              "address": "FBFC002"
+            },
+            {
+              "arrayOffset": 1036288,
+              "bytes": 4096,
+              "address": "FBFD002"
+            },
+            {
+              "arrayOffset": 1040384,
+              "bytes": 4096,
+              "address": "FBFE002"
+            },
+            {
+              "arrayOffset": 1044480,
+              "bytes": 4096,
+              "address": "FBFF002"
+            }
+          ],
+          "lockRegisterAddressesAscending": [
+            "FB00002",
+            "FB01002",
+            "FB02002",
+            "FB03002",
+            "FB04002",
+            "FB05002",
+            "FB06002",
+            "FB07002",
+            "FB08002",
+            "FB09002",
+            "FB0A002",
+            "FB0B002",
+            "FB0C002",
+            "FB0D002",
+            "FB0E002",
+            "FB0F002",
+            "FB10002",
+            "FB11002",
+            "FB12002",
+            "FB13002",
+            "FB14002",
+            "FB15002",
+            "FB16002",
+            "FB17002",
+            "FB18002",
+            "FB19002",
+            "FB1A002",
+            "FB1B002",
+            "FB1C002",
+            "FB1D002",
+            "FB1E002",
+            "FB1F002",
+            "FB20002",
+            "FB30002",
+            "FB40002",
+            "FB50002",
+            "FB60002",
+            "FB70002",
+            "FB80002",
+            "FB90002",
+            "FBA0002",
+            "FBB0002",
+            "FBC0002",
+            "FBD0002",
+            "FBE0002",
+            "FBF0002",
+            "FBF1002",
+            "FBF2002",
+            "FBF3002",
+            "FBF4002",
+            "FBF5002",
+            "FBF6002",
+            "FBF7002",
+            "FBF8002",
+            "FBF9002",
+            "FBFA002",
+            "FBFB002",
+            "FBFC002",
+            "FBFD002",
+            "FBFE002",
+            "FBFF002"
+          ],
+          "lpcRegisterAddressPrefix": "F",
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "reservedMask": "F8",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RP",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL",
+          "remainingMemoryPin": "WP",
+          "activeLevel": "low",
+          "sectorizedBlockEraseRequiresEverySectorUnlocked": true,
+          "pages": [
+            14,
+            15,
+            18,
+            28,
+            35,
+            36,
+            54,
+            55
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "reservedMask": "01",
+          "clearErrorMask": "3A",
+          "lowerBitsValidOnlyWhenReady": true,
+          "errorBitsSticky": true,
+          "vppSampledAtOperationStart": true,
+          "protectionErrorAlwaysZeroInAaMux": true,
+          "pages": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "programFailureSetsProgramErrorForProtectionAndVpp": true,
+          "eraseFailureSetsEraseErrorForProtectionAndVpp": true
+        },
+        "registers": {
+          "manufacturerAddressFwh": "FBC0000",
+          "manufacturerAddressLpc": "FFBC0000",
+          "manufacturerDefaultHex": "20",
+          "gpiAddressFwh": "FBC0100",
+          "gpiAddressLpc": "FFBC0100",
+          "gpiMask": "1F",
+          "gpiReadOnly": true,
+          "gpiPinsMustBeStableThroughoutRead": true,
+          "directlyAddressedWithoutSetupCommand": true,
+          "pages": [
+            35,
+            36,
+            37
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 10,
+          "byteProgramMaxUs": 200,
+          "doubleQuadrupleByteProgramTypicalUs": 10,
+          "doubleQuadrupleByteProgramMaxUs": 200,
+          "multiByteTimingTestVppMv": 12000,
+          "blockProgramMaxMs": 5000,
+          "blockEraseVppVccMaxMs": 10000,
+          "blockEraseVpp12MaxMs": 8000,
+          "sectorEraseVppVccMaxMs": 5000,
+          "sectorEraseVpp12MaxMs": 4000,
+          "chipEraseTypicalMs": 10000,
+          "chipEraseMaximumSpecified": false,
+          "chipEraseRequiredMode": "A/A Mux",
+          "chipEraseRequiresVppHigh": true,
+          "programSuspendMaxUs": 5,
+          "eraseSuspendMaxUs": 30,
+          "typicalConditions": {
+            "ambientC": 25,
+            "supplyMv": 3300
+          },
+          "pages": [
+            38
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "slewMinVPerNs": 1,
+          "slewMaxVPerNs": 4,
+          "inputSetupMinNs": 7,
+          "inputHoldMinNs": 0,
+          "fwhFrameSetupMinNs": 10,
+          "fwhFrameHoldMinNs": 5,
+          "dataOutputMinNs": 2,
+          "dataOutputMaxNs": 11,
+          "outputDisableMaxNs": 28,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            43,
+            44
+          ]
+        },
+        "programmingSupply": {
+          "normalRangeMv": {
+            "min": 3000,
+            "max": 3600
+          },
+          "highRangeMv": {
+            "min": 11400,
+            "max": 12600
+          },
+          "highVoltageCumulativeMaximumHours": 80,
+          "configured": false,
+          "pages": [
+            1,
+            16,
+            40,
+            42
+          ]
+        },
+        "suspendPolicy": {
+          "programSuspendAllowsReadOtherBlocksOrSectors": true,
+          "eraseSuspendAllowsReadAndProgramOtherBlocksOrSectors": true,
+          "pollReadyThenSuspendBits": true,
+          "pages": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetReleaseToHostStartMinUs": 30,
+          "resetReleaseToAaMuxAccessMinUs": 50,
+          "hardwareResetAbortsProgramErase": true,
+          "lockRegistersReturnToDefaults": true,
+          "pages": [
+            18,
+            45
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "200081",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned tables",
+        "sourceConflicts": [],
+        "executorProfileConfigured": false,
+        "hardwareTestPerformed": false,
+        "clockMeaning": "0 means unset",
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 0,
+            "verifiedValue": 1,
+            "pages": [
+              26,
+              30
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "model": "M50FLW080A",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FLW080A.pdf",
+          "status": 404,
+          "bytes": 3340
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/669581/M50FLW080B.pdf",
+          "version": "October 2006 Rev 4",
+          "pageCount": 64,
+          "result": "Manufacturer-authored PDF title, exact A/B identity, revision and field-specific PDF pages checked."
+        }
+      ]
     },
     {
       "key": "fwh-m50fw002",
