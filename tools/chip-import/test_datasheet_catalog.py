@@ -4505,6 +4505,75 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(facts["parallelIdentification"]["value"]["transport"], "parallel software-ID bus cycles")
             self.assertFalse(record["reviewedFields"])
 
+    def test_sst49lf_ab_variant_program_units_and_interfaces(self):
+        chip = self.chips["SST49LF004A/B"]
+        record = self.reviews["SST49LF004A/B"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="BF0060", mask="FFFFFF")])
+        self.assertEqual((record["status"], record["remainingFields"]), ("reviewed", []))
+        a, b = (record["modelVariantFacts"]["SST49LF004" + suffix] for suffix in "AB")
+        self.assertEqual(a["interfaces"]["supportedSerialCycles"], ["Firmware Memory"])
+        self.assertEqual(b["interfaces"]["supportedSerialCycles"], ["Firmware Memory", "LPC Memory"])
+        self.assertEqual(a["ordering"]["packageCodes"]["WH"], "TSOP32 8x14mm")
+        self.assertEqual(b["ordering"]["packageCodes"]["EI"], "TSOP40 10x20mm")
+        self.assertEqual(a["programPolicy"]["erasedRegionRequired"], "sector containing the target byte")
+        self.assertEqual(b["programPolicy"]["erasedRegionRequired"], "target byte")
+        for variant in (a, b):
+            self.assertEqual(variant["programUnitBytes"], 1)
+            self.assertEqual(variant["geometry"]["sectorCount"], 128)
+            self.assertEqual(variant["geometry"]["overlayBlockCount"], 8)
+            self.assertEqual(variant["commands"]["sectorErase"][-1], ["SA", "30"])
+            self.assertEqual(variant["commands"]["blockErase"][-1], ["BA", "50"])
+            self.assertEqual(variant["commands"]["chipEraseInterface"], "PP only")
+            self.assertEqual(variant["identification"]["device"], "60")
+            self.assertTrue(variant["identification"]["idIsSeparateAddressReads"])
+            self.assertEqual(variant["reliability"]["enduranceMinimumCycles"], 10000)
+        self.assertFalse(record["protocolFacts"]["executorProfileConfigured"])
+        self.assertEqual(chip["clockHz"], 0)
+        self.assertNotIn("profile", chip)
+
+    def test_sst49lf_ab_variant_timing_and_protection(self):
+        variants = self.reviews["SST49LF004A/B"]["modelVariantFacts"]
+        for suffix, setup, delay, current, init in (("A", 50, 40, 24, 1000), ("B", 45, 60, 30, 1100)):
+            with self.subTest(suffix=suffix):
+                variant = variants["SST49LF004" + suffix]
+                self.assertEqual(variant["parallelTiming"]["writeAddressSetupMinNs"], setup)
+                self.assertEqual(variant["parallelTiming"]["dataPollDelayMinNs"], delay)
+                self.assertEqual(variant["electrical"]["writeCurrentMaxMa"], current)
+                self.assertEqual(variant["electrical"]["initHighMinMv"], init)
+                self.assertEqual(variant["operationTiming"]["byteProgramMaxUs"], 20)
+                self.assertEqual(variant["operationTiming"]["sectorEraseMaxMs"], 25)
+                self.assertEqual(variant["operationTiming"]["ppChipEraseMaxMs"], 100)
+                protection = variant["protection"]
+                self.assertEqual(protection["lockRegisterDefaultHex"], "01")
+                regions = protection["lockRegionsAscending"]
+                self.assertEqual(sum(x["lengthBytes"] for x in regions), 524288)
+                self.assertEqual(regions[0]["registerAddress"], "FFB80002")
+                self.assertEqual(regions[-1]["registerAddress"], "FFBF0002")
+                self.assertEqual(variant["reset"]["ppActiveChipEraseResetMaxUs"], 50)
+
+    def test_sst49lf_uncovered_b_variants_preserve_a_only_scope(self):
+        for number, capacity in (("002", 262144), ("003", 393216)):
+            with self.subTest(number=number):
+                record = self.reviews[f"SST49LF{number}A/B"]
+                candidate = record["candidateModelFacts"][f"SST49LF{number}A"]["facts"]
+                self.assertEqual(record["status"], "pending")
+                self.assertFalse(record["reviewedFields"])
+                self.assertNotIn("verifiedValues", record)
+                self.assertEqual(candidate["memoryOrganization"]["value"], f"{capacity} x 8 bits")
+                facts = candidate["protocolFacts"]
+                regions = facts["protection"]["lockRegionsAscending"]
+                self.assertEqual(sum(x["lengthBytes"] for x in regions), capacity)
+                self.assertEqual(facts["programUnitBytes"], 1)
+                self.assertEqual(facts["geometry"]["sectorCount"], capacity // 4096)
+                self.assertTrue(any(f"SST49LF{number}B" in field for field in record["remainingFields"]))
+                self.assertTrue(any("not accepted for B" in attempt["result"] for attempt in record["sourceAttempts"]))
+                if number == "002":
+                    self.assertEqual([x["lengthBytes"] for x in regions], [32768] * 6 + [49152, 16384])
+                else:
+                    self.assertEqual(facts["addressMapping"]["ppValidRangeHex"], dict(min="020000", max="07FFFF"))
+                    self.assertEqual(regions[0]["startByte"], 131072)
+
     def test_atmel_grouped_models_preserve_revision_specific_commands(self):
         for model, candidate, identifier, capacity in (
             ("AT25DF641(A)", "AT25DF641A", "1F4800", 8388608),
