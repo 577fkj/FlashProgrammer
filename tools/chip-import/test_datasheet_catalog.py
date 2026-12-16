@@ -2874,6 +2874,50 @@ class DatasheetReviewChecks(unittest.TestCase):
                 else:
                     self.assertEqual([limit.get("maxWordWriteMs") for limit in limits], [25, 10, None])
 
+    def test_exel_c_exact_scans_and_word_programming(self):
+        for model, words, address_bits, prefix, high_ns, first_printed in (
+            ("XL93C46", 64, 6, "", 400, 17),
+            ("XL93C56", 128, 8, "X", 250, 51),
+            ("XL93C66", 256, 8, "", 250, 89),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=2 * words, pageBytes=2))
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(record["remainingFields"], [])
+                document = record["documents"][0]
+                self.assertEqual(document["model"], model)
+                self.assertEqual(document["pages"], list(range(1, 10)))
+                self.assertEqual(document["pdfToPrintedPages"]["1"], f"2-{first_printed}")
+                self.assertEqual(document["pdfToPrintedPages"]["9"], f"2-{first_printed + 8}")
+                self.assertEqual("Preliminary" in document["version"], model != "XL93C46")
+                values = record["verifiedValues"]
+                self.assertEqual(values["voltageOperatingRangeMv"], dict(min=4500, max=5500))
+                limits = values["acLimitsByDocument"][0]["limits"][0]
+                self.assertEqual(limits["maxClockHz"], 1000000)
+                self.assertEqual(limits["minClockHighNs"], high_ns)
+                self.assertEqual(limits["minCsLowNs"], 250)
+                self.assertEqual(limits["maxWordWriteMs"], 10)
+                facts = record["protocolFacts"]
+                self.assertEqual((facts["addressBits"], facts["addressPrefixBits"]), (address_bits, prefix))
+                self.assertEqual(facts["instructionBits"], address_bits + 3)
+                self.assertEqual(facts["writeEnableClocks"], address_bits + 3)
+                self.assertEqual(facts["readDataTransition"], "SK rising edge")
+                self.assertEqual(facts["minPollDelayNs"], 250)
+                self.assertTrue(facts["autoEraseBeforeWrite"])
+                self.assertTrue(facts["powerUpWritesDisabled"])
+                if model == "XL93C46":
+                    self.assertTrue(facts["sequentialRead"]["value"])
+                else:
+                    self.assertTrue(facts["writeAllRequiresPriorErase"]["value"])
+                self.assertNotIn("profile", chip)
+                self.assertEqual(record["selectionSettings"]["clockHz"], 0)
+        self.assertEqual(self.reviews["XL93C56"]["protocolFacts"]["significantAddressBits"], 7)
+        self.assertEqual(
+            self.reviews["XL93C66"]["verifiedValues"]["writeInhibitThresholdMv"]["value"],
+            dict(min=3750, max=4000),
+        )
+
     def test_oki_serial_command_lengths_and_timing(self):
         for part, capacity, opcode, frequency, cycle in (
             ("MSM16811", 128, 2, 250000, 10), ("MSM16911", 128, 4, 250000, 10),
