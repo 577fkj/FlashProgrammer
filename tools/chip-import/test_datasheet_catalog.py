@@ -5508,6 +5508,58 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertGreaterEqual(len(record["verification"]["sourceConflicts"]), 5)
                 self.assertFalse(record["verification"]["executorProfileConfigured"])
 
+    def test_pmc_firmware_byte_program_is_not_an_erase_block(self):
+        for model, capacity, block_bytes, device in (
+            ("Pm49FL002", 262144, 16384, "6D"),
+            ("Pm49FL004", 524288, 65536, "6E"),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="9D00" + device, mask="FFFFFF")])
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["identification"]["device"], device)
+                self.assertFalse(facts["identification"]["continuationAddressAcrossModesResolved"])
+                self.assertEqual(facts["commands"]["chipEraseModes"], ["A/A Mux"])
+                self.assertEqual(facts["commands"]["blockEraseFinal"]["dataHex"], "50")
+                self.assertEqual(facts["commands"]["unlock"][1], dict(addressHex="2AAA", dataHex="55"))
+                self.assertEqual(facts["eraseGeometry"]["blockBytes"], block_bytes)
+                self.assertEqual(facts["eraseGeometry"]["sectorBytes"], 4096)
+                self.assertEqual(facts["eraseGeometry"]["blockCount"] * block_bytes, capacity)
+                self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 40)
+                self.assertEqual(facts["operationTiming"]["sectorEraseMaxMs"], 80)
+                self.assertEqual(facts["protection"]["blockRegisterModes"], ["FWH"])
+                self.assertEqual(facts["protection"]["tblProtectedTopBytes"], block_bytes)
+                self.assertFalse(facts["interface"]["fwh"]["frameAbortTerminatesInternalWrite"])
+                self.assertEqual(facts["reset"]["busyResetLatencyUs"], 10)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("A/A Mux continuation-manufacturer address", record["remainingFields"])
+                self.assertFalse(record["verification"]["executorProfileConfigured"])
+
+    def test_pmc_firmware_revisions_and_lock_table_conflicts_remain_separate(self):
+        for model in ("Pm49FL002", "Pm49FL004"):
+            record = self.reviews[model]
+            revisions = record["revisionDependentFacts"]
+            self.assertEqual(revisions["older"]["temperatureC"]["max"], 70)
+            self.assertEqual(revisions["newer"]["temperatureC"]["max"], 85)
+            self.assertEqual(revisions["older"]["vsopPin1"], "VCC")
+            self.assertEqual(revisions["newer"]["vsopPin1"], "NC")
+            self.assertEqual(revisions["older"]["environmentalSuffixE"], "lead-free (Pb-free)")
+            self.assertEqual(revisions["newer"]["environmentalSuffixE"], "halogen-free")
+            self.assertIsNone(revisions["selectedManualRevision"])
+        protection = self.reviews["Pm49FL002"]["protocolFacts"]["protection"]
+        self.assertFalse(protection["blockRegisterAddressMapResolved"])
+        self.assertEqual(len(protection["blockRegistersAsPrinted"]), 8)
+        self.assertEqual(len(protection["blockRegistersAsPrinted"][1]["protectedRangesHex"]), 3)
+        self.assertIn("Pm49FL002 block-lock register coverage", self.reviews["Pm49FL002"]["remainingFields"])
+        protection = self.reviews["Pm49FL004"]["protocolFacts"]["protection"]
+        self.assertTrue(protection["blockRegisterAddressMapResolved"])
+        self.assertEqual(len(protection["blockRegisters"]), 8)
+        self.assertEqual(protection["blockRegisters"][0]["addressHex"], "FFB80002")
+        self.assertEqual(protection["blockRegisters"][-1]["protectedRangeHex"], ["70000", "7FFFF"])
+
     def test_integral_spi_eeprom_package_independent_fields(self):
         for model, capacity, address_bytes, address_bits in (
             ("IN25AA020", 256, 1, 8), ("IN25AA040", 512, 1, 9),
