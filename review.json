@@ -54176,13 +54176,53 @@
             "statusWrite": [
               26,
               27
+            ],
+            "statusRead": [
+              17,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ],
+            "statusAccess": [
+              17,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ],
+            "pageProgram": [
+              42
+            ],
+            "erase": [
+              38,
+              39,
+              40,
+              41
+            ],
+            "reset": [
+              18,
+              57
+            ],
+            "timing": [
+              75
+            ],
+            "algorithmClock": [
+              68
             ]
           },
           "pageCount": 86,
           "version": "PM2113 Rev. 1.7, February 19, 2021",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM2113",
+          "publicationDate": "2021-02-19"
         }
       ],
       "reviewedFields": [
@@ -54192,7 +54232,16 @@
         "idMatch",
         "statusRegisters.registers[0].bits",
         "protocolFacts",
-        "statusRegisters"
+        "statusRegisters",
+        "statusRegisters.readTransaction",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.writeBehavior",
+        "protocolFacts.pageProgram",
+        "protocolFacts.erase",
+        "protocolFacts.reset",
+        "algorithmMaximumTimes",
+        "statusRegisters.layout",
+        "selectionSettings"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -54244,6 +54293,197 @@
           "pages": [
             24
           ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L3233F",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "QE",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "CR",
+              "readCommand": "15",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "ODS",
+                "",
+                "",
+                "TB(OTP)",
+                "",
+                "",
+                "DC",
+                ""
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "opcodes": [
+            "05",
+            "15"
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            17,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "sr1WritableMask": "FC",
+          "sr1NonvolatileMask": "FC",
+          "sr1OtpMask": "00",
+          "sr1ReservedMask": "00",
+          "qePermanentlyOne": false,
+          "crOtpMask": "08",
+          "crVolatileMask": "41",
+          "crReservedMask": "B6",
+          "crTbDefault": 0,
+          "crTbOneProtectsBottom": true,
+          "pages": [
+            17,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "documentedDataBytes": [
+            2
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "singleByteAcceptanceResolved": false,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "busySource": "SR1[0]",
+          "maxClockHz": 133000000,
+          "pages": [
+            26,
+            27,
+            68
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minimumDataBytes": 1,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageUnchangedAndWelCleared": true,
+          "pages": [
+            42
+          ]
+        },
+        "protocolFacts.erase": {
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "protectedArrayUnchangedAndWelCleared": true,
+          "pages": [
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "clearsVolatileSettings": true,
+          "recoveryDependsOnPreviousOperation": true,
+          "pages": [
+            18,
+            57
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "statusWriteMaxMs": 40,
+          "pageProgramMaxUs": 1200,
+          "byteProgramMaxUs": 50,
+          "sector4KiBEraseMaxMs": 200,
+          "block32KiBEraseMaxMs": 600,
+          "block64KiBEraseMaxMs": 1000,
+          "chipEraseMaxMs": 30000,
+          "maximumCondition": {
+            "supplyMv": 2650,
+            "temperature": "highest operating temperature",
+            "postProgramEraseCycling": true
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            75
+          ]
         }
       },
       "protocolFacts": {
@@ -54256,7 +54496,8 @@
         "normalArrayReadClockLimitHz": 50000000,
         "writeEnableCommand": "06",
         "statusReadCommands": [
-          "05"
+          "05",
+          "15"
         ],
         "writeStatusCommand": "01",
         "verifiedWrsrDataByteCounts": [
@@ -54267,7 +54508,211 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0
+        "catalogWrsrBytes": 0,
+        "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+        "selectionOnly": true,
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "15"
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            17,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "statusAccess": {
+          "sr1WritableMask": "FC",
+          "sr1NonvolatileMask": "FC",
+          "sr1OtpMask": "00",
+          "sr1ReservedMask": "00",
+          "qePermanentlyOne": false,
+          "crOtpMask": "08",
+          "crVolatileMask": "41",
+          "crReservedMask": "B6",
+          "crTbDefault": 0,
+          "crTbOneProtectsBottom": true,
+          "pages": [
+            17,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "documentedDataBytes": [
+            2
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "singleByteAcceptanceResolved": false,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "busySource": "SR1[0]",
+          "maxClockHz": 133000000,
+          "pages": [
+            26,
+            27,
+            68
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minimumDataBytes": 1,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageUnchangedAndWelCleared": true,
+          "pages": [
+            42
+          ]
+        },
+        "erase": {
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "protectedArrayUnchangedAndWelCleared": true,
+          "pages": [
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "clearsVolatileSettings": true,
+          "recoveryDependsOnPreviousOperation": true,
+          "pages": [
+            18,
+            57
+          ]
+        },
+        "timing": {
+          "statusWriteMaxMs": 40,
+          "pageProgramMaxUs": 1200,
+          "byteProgramMaxUs": 50,
+          "sector4KiBEraseMaxMs": 200,
+          "block32KiBEraseMaxMs": 600,
+          "block64KiBEraseMaxMs": 1000,
+          "chipEraseMaxMs": 30000,
+          "maximumCondition": {
+            "supplyMv": 2650,
+            "temperature": "highest operating temperature",
+            "postProgramEraseCycling": true
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            75
+          ]
+        }
+      },
+      "selectionSettings": {
+        "selectedSupplyMv": 0,
+        "supplyUnspecified": true,
+        "clockHz": 468750,
+        "clockIsDeviceMaximum": false,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": true,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "unresolvedItems": [
+        {
+          "field": "Single-data-byte WRSR acceptance",
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "pages": [
+            26,
+            27
+          ],
+          "description": "The waveform supplies SR1 followed by CR. A separate one-data-byte transaction is not explicitly established.",
+          "action": "Obtain an exact-model manufacturer specification for the shorter transaction before configuring status writes."
+        }
+      ],
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[1]",
+          "value": {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "ODS",
+              "",
+              "",
+              "TB(OTP)",
+              "",
+              "",
+              "DC",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "pages": [
+            25
+          ],
+          "reason": "RDCR 15h reads the configuration register, including the OTP top/bottom protection field."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8933/MX25L3233F%2C%203V%2C%2032Mb%2C%20v1.7.pdf",
+          "httpStatus": 200,
+          "result": "Exact-model manufacturer PDF obtained; publication number and revision match the cited local manual"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Configuration register, storage types, program/erase frames, algorithm maximum times and reset",
+        "method": "Exact-model manufacturer PDF text and cropped programming-performance tables",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -58908,13 +59353,53 @@
             "statusWrite": [
               25,
               26
+            ],
+            "statusRead": [
+              16,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "statusAccess": [
+              16,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "pageProgram": [
+              41
+            ],
+            "erase": [
+              37,
+              38,
+              39,
+              40
+            ],
+            "reset": [
+              17,
+              63
+            ],
+            "timing": [
+              81
+            ],
+            "algorithmClock": [
+              74
             ]
           },
           "pageCount": 92,
           "version": "PM1784 Rev. 1.8, October 24, 2019",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1784",
+          "publicationDate": "2019-10-24"
         }
       ],
       "reviewedFields": [
@@ -58924,7 +59409,16 @@
         "idMatch",
         "statusRegisters.registers[0].bits",
         "protocolFacts",
-        "statusRegisters"
+        "statusRegisters",
+        "statusRegisters.readTransaction",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.writeBehavior",
+        "protocolFacts.pageProgram",
+        "protocolFacts.erase",
+        "protocolFacts.reset",
+        "algorithmMaximumTimes",
+        "statusRegisters.layout",
+        "selectionSettings"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -58976,6 +59470,202 @@
           "pages": [
             23
           ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L6435E",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "QE",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "CR",
+              "readCommand": "15",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "",
+                "",
+                "",
+                "TB(OTP)",
+                "",
+                "",
+                "",
+                "DC"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "opcodes": [
+            "05",
+            "15"
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "sr1WritableMask": "FC",
+          "sr1NonvolatileMask": "FC",
+          "sr1OtpMask": "00",
+          "sr1ReservedMask": "00",
+          "qePermanentlyOne": false,
+          "crOtpMask": "08",
+          "crVolatileMask": "80",
+          "crReservedMask": "77",
+          "crTbDefault": 0,
+          "crTbOneProtectsBottom": true,
+          "pages": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "documentedDataBytes": [
+            2
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "singleByteAcceptanceResolved": false,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "busySource": "SR1[0]",
+          "maxClockHz": 104000000,
+          "pages": [
+            25,
+            26,
+            74
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minimumDataBytes": 1,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageUnchangedAndWelCleared": true,
+          "pages": [
+            41
+          ],
+          "protectionSelectionSource": "WPSEL"
+        },
+        "protocolFacts.erase": {
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "protectedArrayUnchangedAndWelCleared": true,
+          "pages": [
+            37,
+            38,
+            39,
+            40
+          ],
+          "protectionSelectionSource": "WPSEL",
+          "protectionModes": [
+            "BP[3:0]",
+            "individual lock"
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "clearsVolatileSettings": true,
+          "recoveryDependsOnPreviousOperation": true,
+          "pages": [
+            17,
+            63
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "statusWriteMaxMs": 40,
+          "pageProgramMaxUs": 3000,
+          "byteProgramMaxUs": 50,
+          "sector4KiBEraseMaxMs": 200,
+          "block32KiBEraseMaxMs": 1600,
+          "block64KiBEraseMaxMs": 2000,
+          "chipEraseMaxMs": 80000,
+          "maximumCondition": {
+            "supplyMv": 2700,
+            "temperatureC": 85
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            81
+          ]
         }
       },
       "protocolFacts": {
@@ -58988,7 +59678,8 @@
         "normalArrayReadClockLimitHz": 50000000,
         "writeEnableCommand": "06",
         "statusReadCommands": [
-          "05"
+          "05",
+          "15"
         ],
         "writeStatusCommand": "01",
         "verifiedWrsrDataByteCounts": [
@@ -58999,7 +59690,216 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0
+        "catalogWrsrBytes": 0,
+        "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+        "selectionOnly": true,
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "15"
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        "statusAccess": {
+          "sr1WritableMask": "FC",
+          "sr1NonvolatileMask": "FC",
+          "sr1OtpMask": "00",
+          "sr1ReservedMask": "00",
+          "qePermanentlyOne": false,
+          "crOtpMask": "08",
+          "crVolatileMask": "80",
+          "crReservedMask": "77",
+          "crTbDefault": 0,
+          "crTbOneProtectsBottom": true,
+          "pages": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "documentedDataBytes": [
+            2
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "singleByteAcceptanceResolved": false,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "busySource": "SR1[0]",
+          "maxClockHz": 104000000,
+          "pages": [
+            25,
+            26,
+            74
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minimumDataBytes": 1,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageUnchangedAndWelCleared": true,
+          "pages": [
+            41
+          ],
+          "protectionSelectionSource": "WPSEL"
+        },
+        "erase": {
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "protectedArrayUnchangedAndWelCleared": true,
+          "pages": [
+            37,
+            38,
+            39,
+            40
+          ],
+          "protectionSelectionSource": "WPSEL",
+          "protectionModes": [
+            "BP[3:0]",
+            "individual lock"
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "clearsVolatileSettings": true,
+          "recoveryDependsOnPreviousOperation": true,
+          "pages": [
+            17,
+            63
+          ]
+        },
+        "timing": {
+          "statusWriteMaxMs": 40,
+          "pageProgramMaxUs": 3000,
+          "byteProgramMaxUs": 50,
+          "sector4KiBEraseMaxMs": 200,
+          "block32KiBEraseMaxMs": 1600,
+          "block64KiBEraseMaxMs": 2000,
+          "chipEraseMaxMs": 80000,
+          "maximumCondition": {
+            "supplyMv": 2700,
+            "temperatureC": 85
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            81
+          ]
+        }
+      },
+      "selectionSettings": {
+        "selectedSupplyMv": 0,
+        "supplyUnspecified": true,
+        "clockHz": 468750,
+        "clockIsDeviceMaximum": false,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": true,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "unresolvedItems": [
+        {
+          "field": "Single-data-byte WRSR acceptance",
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "pages": [
+            25,
+            26
+          ],
+          "description": "The waveform supplies SR1 followed by CR. A separate one-data-byte transaction is not explicitly established.",
+          "action": "Obtain an exact-model manufacturer specification for the shorter transaction before configuring status writes."
+        }
+      ],
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[1]",
+          "value": {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "TB(OTP)",
+              "",
+              "",
+              "",
+              "DC"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "pages": [
+            24
+          ],
+          "reason": "RDCR 15h reads the configuration register, including the OTP top/bottom protection field."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8719/MX25L6435E%2C%203V%2C%2064Mb%2C%20v1.8.pdf",
+          "httpStatus": 200,
+          "result": "Exact-model manufacturer PDF obtained; publication number and revision match the cited local manual"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Configuration register, storage types, program/erase frames, algorithm maximum times and reset",
+        "method": "Exact-model manufacturer PDF text and cropped programming-performance tables",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -60178,13 +61078,53 @@
             "statusWrite": [
               23,
               24
+            ],
+            "statusRead": [
+              14,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "statusAccess": [
+              14,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "pageProgram": [
+              39
+            ],
+            "erase": [
+              35,
+              36,
+              37,
+              38
+            ],
+            "reset": [
+              15,
+              54
+            ],
+            "timing": [
+              71
+            ],
+            "algorithmClock": [
+              65
             ]
           },
           "pageCount": 77,
           "version": "PM2212 Rev. 1.3, October 21, 2016",
           "versionPages": [
             1
-          ]
+          ],
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM2212",
+          "publicationDate": "2016-10-21"
         }
       ],
       "reviewedFields": [
@@ -60194,7 +61134,16 @@
         "idMatch",
         "statusRegisters.registers[0].bits",
         "protocolFacts",
-        "statusRegisters"
+        "statusRegisters",
+        "statusRegisters.readTransaction",
+        "statusRegisters.deviceAccess",
+        "statusRegisters.writeBehavior",
+        "protocolFacts.pageProgram",
+        "protocolFacts.erase",
+        "protocolFacts.reset",
+        "algorithmMaximumTimes",
+        "statusRegisters.layout",
+        "selectionSettings"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -60246,6 +61195,196 @@
           "pages": [
             21
           ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L6473F",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "QE",
+                ""
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "CR",
+              "readCommand": "15",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "ODS",
+                "",
+                "",
+                "TB(OTP)",
+                "",
+                "",
+                "DC",
+                ""
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.readTransaction": {
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "opcodes": [
+            "05",
+            "15"
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            14,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        "statusRegisters.deviceAccess": {
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "sr1WritableMask": "3C",
+          "sr1NonvolatileMask": "3C",
+          "sr1OtpMask": "40",
+          "sr1ReservedMask": "80",
+          "qePermanentlyOne": true,
+          "crOtpMask": "08",
+          "crVolatileMask": "41",
+          "crReservedMask": "B6",
+          "crTbDefault": 0,
+          "crTbOneProtectsBottom": true,
+          "pages": [
+            14,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        "statusRegisters.writeBehavior": {
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "documentedDataBytes": [
+            2
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "singleByteAcceptanceResolved": false,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "busySource": "SR1[0]",
+          "maxClockHz": 133000000,
+          "pages": [
+            23,
+            24,
+            65
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minimumDataBytes": 1,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageUnchangedAndWelCleared": true,
+          "pages": [
+            39
+          ]
+        },
+        "protocolFacts.erase": {
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "protectedArrayUnchangedAndWelCleared": true,
+          "pages": [
+            35,
+            36,
+            37,
+            38
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "clearsVolatileSettings": true,
+          "recoveryDependsOnPreviousOperation": true,
+          "pages": [
+            15,
+            54
+          ]
+        },
+        "algorithmMaximumTimes": {
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "statusWriteMaxMs": 40,
+          "pageProgramMaxUs": 1200,
+          "byteProgramMaxUs": 50,
+          "sector4KiBEraseMaxMs": 200,
+          "block32KiBEraseMaxMs": 600,
+          "block64KiBEraseMaxMs": 1000,
+          "chipEraseMaxMs": 60000,
+          "maximumCondition": {
+            "supplyMv": 2650,
+            "temperatureC": 85
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            71
+          ]
         }
       },
       "protocolFacts": {
@@ -60258,7 +61397,8 @@
         "normalArrayReadClockLimitHz": 50000000,
         "writeEnableCommand": "06",
         "statusReadCommands": [
-          "05"
+          "05",
+          "15"
         ],
         "writeStatusCommand": "01",
         "verifiedWrsrDataByteCounts": [
@@ -60269,7 +61409,210 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0
+        "catalogWrsrBytes": 0,
+        "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+        "selectionOnly": true,
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "15"
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            14,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        "statusAccess": {
+          "sr1WritableMask": "3C",
+          "sr1NonvolatileMask": "3C",
+          "sr1OtpMask": "40",
+          "sr1ReservedMask": "80",
+          "qePermanentlyOne": true,
+          "crOtpMask": "08",
+          "crVolatileMask": "41",
+          "crReservedMask": "B6",
+          "crTbDefault": 0,
+          "crTbOneProtectsBottom": true,
+          "pages": [
+            14,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "documentedDataBytes": [
+            2
+          ],
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "singleByteAcceptanceResolved": false,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "busySource": "SR1[0]",
+          "maxClockHz": 133000000,
+          "pages": [
+            23,
+            24,
+            65
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minimumDataBytes": 1,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageUnchangedAndWelCleared": true,
+          "pages": [
+            39
+          ]
+        },
+        "erase": {
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "protectedArrayUnchangedAndWelCleared": true,
+          "pages": [
+            35,
+            36,
+            37,
+            38
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "clearsVolatileSettings": true,
+          "recoveryDependsOnPreviousOperation": true,
+          "pages": [
+            15,
+            54
+          ]
+        },
+        "timing": {
+          "statusWriteMaxMs": 40,
+          "pageProgramMaxUs": 1200,
+          "byteProgramMaxUs": 50,
+          "sector4KiBEraseMaxMs": 200,
+          "block32KiBEraseMaxMs": 600,
+          "block64KiBEraseMaxMs": 1000,
+          "chipEraseMaxMs": 60000,
+          "maximumCondition": {
+            "supplyMv": 2650,
+            "temperatureC": 85
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            71
+          ]
+        }
+      },
+      "selectionSettings": {
+        "selectedSupplyMv": 0,
+        "supplyUnspecified": true,
+        "clockHz": 468750,
+        "clockIsDeviceMaximum": false,
+        "transferPageBytes": 256,
+        "hardwarePageBufferVerified": true,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "unresolvedItems": [
+        {
+          "field": "Single-data-byte WRSR acceptance",
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "pages": [
+            23,
+            24
+          ],
+          "description": "The waveform supplies SR1 followed by CR. A separate one-data-byte transaction is not explicitly established.",
+          "action": "Obtain an exact-model manufacturer specification for the shorter transaction before configuring status writes."
+        }
+      ],
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters.registers[1]",
+          "value": {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "ODS",
+              "",
+              "",
+              "TB(OTP)",
+              "",
+              "",
+              "DC",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "pages": [
+            22
+          ],
+          "reason": "RDCR 15h reads the configuration register, including the OTP top/bottom protection field."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8667/MX25L6473F%2C%203V%2C%2064Mb%2C%20v1.3.pdf",
+          "httpStatus": 200,
+          "result": "Exact-model manufacturer PDF obtained; publication number and revision match the cited local manual"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Configuration register, storage types, program/erase frames, algorithm maximum times and reset",
+        "method": "Exact-model manufacturer PDF text and cropped programming-performance tables",
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false
       }
     },
     {
