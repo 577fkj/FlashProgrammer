@@ -37797,6 +37797,26 @@
             "editableMask": "00",
             "oneTimeMask": "00",
             "readOnlyMask": "FF"
+          },
+          {
+            "index": 2,
+            "name": "SR3",
+            "readCommand": "33",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "LC0",
+              "LC1",
+              "LC2",
+              "LC3",
+              "W4",
+              "W5",
+              "W6",
+              ""
+            ],
+            "editableMask": "00",
+            "oneTimeMask": "00",
+            "readOnlyMask": "FF"
           }
         ],
         "writeCommands": [],
@@ -37810,7 +37830,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078042/S25FL116K.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [50, 51, 65, 66, 67], \"id\": [60]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00497 Revision *I, 2018-07-04; exact-model geometry, ID, SPI, 05h/35h/33h status transactions, three-byte 01h status write, protection, program/erase commands, conditional timing and ordering checked by PDF page. The catalog retains read-only datasheet definitions and no program/erase executor."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/927483/S25FL116K.pdf",
+          "details": "Spansion S25FL1-K_00 Revision 03, 2014-12-04; PDF pages 33, 62, 68, 70, 71 and 73 confirm direct SR3 output and conditional register-write behavior."
         }
       ]
     },
@@ -38158,7 +38183,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078042/S25FL116K.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [50, 51, 65, 66, 67], \"id\": [60]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00497 Revision *I, 2018-07-04; exact-model geometry, ID, SPI, 05h/35h/33h status transactions, three-byte 01h status write, protection, program/erase commands, conditional timing and ordering checked by PDF page. The catalog retains read-only datasheet definitions and no program/erase executor."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/927483/S25FL116K.pdf",
+          "details": "Spansion S25FL1-K_00 Revision 03, 2014-12-04; PDF pages 33, 62, 68, 70, 71 and 73 confirm direct SR3 output and conditional register-write behavior."
         }
       ]
     },
@@ -38255,7 +38285,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078042/S25FL116K.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [50, 51, 65, 66, 67], \"id\": [60]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00497 Revision *I, 2018-07-04; exact-model geometry, ID, SPI, 05h/35h/33h status transactions, three-byte 01h status write, protection, program/erase commands, conditional timing and ordering checked by PDF page. The catalog retains read-only datasheet definitions and no program/erase executor."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/927483/S25FL116K.pdf",
+          "details": "Spansion S25FL1-K_00 Revision 03, 2014-12-04; PDF pages 33, 62, 68, 70, 71 and 73 confirm direct SR3 output and conditional register-write behavior."
         }
       ]
     },
@@ -166333,10 +166368,11 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
+        "source": "Datasheet",
+        "model": "S25FL116K/S25FL216K",
+        "match": "model",
         "regtype": 1,
+        "protocol": "catalog-status-v1",
         "registers": [
           {
             "index": 0,
@@ -166349,36 +166385,33 @@
               "WEL",
               "BP0",
               "BP1",
-              "S4",
+              "BP2",
               "S5",
               "S6",
               "S7"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "editableMask": "00",
+            "readOnlyMask": "FF",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
+        "writeCommands": []
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078041/S25FL216K.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1]}. Physical-model facts: S25FL216K."
+          "details": "Exact physical-model geometry, ID, status map, register-write behavior, SPI, program/erase commands and timing checked by PDF page. The common catalog entry uses read-only 05h and preserves all status bits."
         },
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078042/S25FL116K.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [50, 51, 65, 66, 67], \"id\": [60]}. Physical-model facts: S25FL116K."
+          "details": "Exact physical-model geometry, ID, status map, register-write behavior, SPI, program/erase commands and timing checked by PDF page. The common catalog entry uses read-only 05h and preserves all status bits."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/927483/S25FL116K.pdf",
+          "details": "Spansion S25FL1-K_00 Revision 03, 2014-12-04; explicitly covers S25FL116K, S25FL132K and S25FL164K."
         }
       ]
     },

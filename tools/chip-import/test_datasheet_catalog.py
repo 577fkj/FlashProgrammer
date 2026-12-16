@@ -1663,16 +1663,16 @@ class DatasheetReviewChecks(unittest.TestCase):
         status = self.chips["S25FL116K"]["statusRegisters"]
         self.assertEqual(status["protocol"], "datasheet-only")
         self.assertEqual(status["writeCommands"], [])
-        self.assertEqual([reg["readCommand"] for reg in status["registers"]], ["05", "35"])
+        self.assertEqual([reg["readCommand"] for reg in status["registers"]], ["05", "35", "33"])
         documented = self.reviews["S25FL116K"]["verifiedValues"]["statusRegisters.layout"]
-        self.assertEqual(documented["registers"][2]["readCommand"], "33000000")
+        self.assertEqual(documented["registers"][2]["readCommand"], "33")
         self.assertEqual(self.chips["S25FL127S-256kB"]["statusRegisters"]["registers"][1]["bits"][2], "")
         for model in ("S25FL032A/P", "S25FL064A/P", "S25FL116K/S25FL216K"):
             with self.subTest(model=model):
                 record = self.reviews[model]
                 self.assertNotIn("statusRegisters.layout", record["reviewedFields"])
                 self.assertEqual(len(record["modelDocuments"]), 2)
-                self.assertEqual(len(record["documents"]), 2)
+                self.assertEqual(len(record["documents"]), 3 if model == "S25FL116K/S25FL216K" else 2)
 
     def test_xicor_spi_eeprom_registers_and_addressing(self):
         for number in (20, 21, 40, 41, 43, 45, 128, 160, 170, 320, 330, 640, 642, 650):
@@ -6481,6 +6481,109 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertIn("Sector erase CS termination", record["remainingFields"])
                 self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
         self.assertIn("Bottom-boot unprotected sector labels", self.reviews["S25FL040A_BOT"]["remainingFields"])
+
+
+    def test_spansion_1xxk_direct_status_reads_and_conditional_writes(self):
+        models = (("S25FL116K", "014015", 2097152, 64000),
+                  ("S25FL132K", "014016", 4194304, 128000),
+                  ("S25FL164K", "014017", 8388608, 256000))
+        for model, identifier, capacity, chip_erase_ms in models:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                status, facts = chip["statusRegisters"], record["protocolFacts"]
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "33"])
+                self.assertEqual(status["writeCommands"], [])
+                self.assertTrue(all((r["editableMask"], r["readOnlyMask"]) == ("00", "FF")
+                                    for r in status["registers"]))
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+                self.assertEqual(facts["statusRead"]["addressBytes"], 0)
+                self.assertEqual(facts["statusRead"]["dummyBytes"], 0)
+                self.assertTrue(facts["statusRead"]["sr1AvailableWhileBusy"])
+                self.assertTrue(facts["statusRead"]["sr2Sr3StandbyOnly"])
+                self.assertEqual(facts["statusWrite"]["registerOrder"], ["SR1", "SR2", "SR3"])
+                self.assertEqual(facts["statusWrite"]["singleByteWhenSrp1ZeroClears"], ["CMP", "QE"])
+                self.assertTrue(facts["statusWrite"]["singleByteWhenSrp1OnePreservesSr2"])
+                self.assertTrue(facts["statusWrite"]["oneOrTwoBytesPreserveSr3"])
+                self.assertFalse(facts["statusWrite"]["volatileEnableSetsWel"])
+                self.assertFalse(facts["statusWrite"]["volatileSrp1WritableResolved"])
+                self.assertEqual(facts["statusAccess"]["sr1DeviceWritableMask"], "FC")
+                self.assertEqual(facts["statusAccess"]["sr2UserOtpMask"], "38")
+                self.assertEqual(facts["statusAccess"]["sr2FactoryOtpMask"], "04")
+                self.assertTrue(facts["statusAccess"]["lb0ReadDontCare"])
+                self.assertEqual(facts["statusAccess"]["q1QeFixedValue"], 1)
+                self.assertEqual(facts["timing"]["writeStatusMaxMsByCycleCount"],
+                                 {"10000": 30, "100000": 85})
+                self.assertFalse(facts["timing"]["otherWriteStatusCycleCountsSpecified"])
+                self.assertEqual(facts["timing"]["chipEraseMaxMs"], chip_erase_ms)
+                self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 450)
+                self.assertEqual(facts["uniqueId"]["addressHex"], "0000F8")
+                self.assertEqual(facts["uniqueId"]["responseBytes"], 8)
+                self.assertEqual(facts["uniqueId"]["dummyBytes"], 1)
+                self.assertEqual(facts["dualIoRead"]["legacyMaxClockHz"], 88000000)
+                self.assertEqual(facts["quadIoRead"]["legacyMaxClockHz"], 78000000)
+                self.assertEqual(facts["burstWrap"]["lengthMask"], "60")
+                self.assertEqual(facts["burstWrap"]["lengthBytesByCode"], [8, 16, 32, 64])
+                self.assertEqual([(e["opcode"], e["sizeBytes"]) for e in facts["erase"]],
+                                 [("20", 4096), ("D8", 65536)])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("WRSR maximum at other endurance counts", record["remainingFields"])
+                self.assertIn("Volatile SRP1 write permission", record["remainingFields"])
+                self.assertEqual(record["documents"][0]["publicationNumber"], "002-00497")
+                self.assertEqual(record["documents"][1]["publicationNumber"], "S25FL1-K_00")
+                self.assertEqual(record["documents"][1]["version"], ["03"])
+                self.assertFalse(record["verification"]["statusExecutorSupports33"])
+                if model == "S25FL116K":
+                    self.assertNotIn("pointerProtection", facts)
+                    self.assertTrue(facts["statusRead"]["sr3ContinuousUpdated"])
+                else:
+                    self.assertEqual(facts["statusRead"]["sr3ResponseOrder"],
+                                     ["SR3", "A23-A16", "A15-A8"])
+                    self.assertEqual(facts["statusRead"]["sr3DefinedResponseBytes"], 3)
+                    self.assertFalse(facts["statusRead"]["sr3SubsequentBytesDefined"])
+                    self.assertFalse(facts["protection"]["secOneBp110Specified"])
+                    self.assertIn("SEC=1 BP=110 protection coverage", record["remainingFields"])
+        self.assertIn("CMP=1 BP=101 protected-density column",
+                      self.reviews["S25FL164K"]["remainingFields"])
+
+    def test_spansion_116k_216k_common_status_is_read_only(self):
+        model = "S25FL116K/S25FL216K"
+        chip, record = self.chips[model], self.reviews[model]
+        status = chip["statusRegisters"]
+        register, = status["registers"]
+        self.assertEqual(status["source"], "Datasheet")
+        self.assertEqual(status["protocol"], "catalog-status-v1")
+        self.assertEqual(register["readCommand"], "05")
+        self.assertEqual(register["bits"], ["BUSY", "WEL", "BP0", "BP1", "BP2", "S5", "S6", "S7"])
+        self.assertEqual((register["editableMask"], register["readOnlyMask"]), ("00", "FF"))
+        self.assertEqual(status["writeCommands"], [])
+        self.assertEqual(record["verifiedValues"]["statusRegisters.commonReadLayout"], status)
+        self.assertNotIn("statusRegisters.layout", record["reviewedFields"])
+        physical = record["protocolFacts"]["ByModel"]
+        self.assertEqual(physical["S25FL116K"]["statusWrite"]["dataBytesMax"], 3)
+        two = physical["S25FL216K"]
+        self.assertEqual(two["statusWrite"]["dataBytes"], 1)
+        self.assertEqual(two["statusWrite"]["deviceWritableMask"], "BC")
+        self.assertEqual(two["statusLayout"]["registers"][0]["bits"],
+                         ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "", "SRP"])
+        self.assertEqual(two["protection"]["protectedBlocksByBpCode"],
+                         [0, 1, 2, 4, 8, 16, 32, 32, 32, 32, 16, 24, 28, 30, 31, 32])
+        self.assertEqual(two["timing"]["blockEraseMaxMsByCycleCondition"],
+                         {"lessThan10000": 1500, "greaterThan10000": 4000})
+        self.assertEqual(two["timing"]["chipEraseMaxMsByCycleCondition"],
+                         {"lessThan10000": 25000, "greaterThan10000": 30000})
+        self.assertFalse(two["timing"]["enduranceBoundaryMaxSpecified"])
+        self.assertEqual(two["powerOn"]["writeDelayMinMs"], 1)
+        self.assertEqual(two["powerOn"]["writeDelayMaxMs"], 10)
+        self.assertEqual(two["geometry"]["pageCount"], 8192)
+        self.assertEqual(two["readId"]["responseHex"], "014015")
+        self.assertEqual(record["selectionSettings"]["supplyMv"], 2700)
+        self.assertTrue(record["selectionSettings"]["withinBothReadClockLimits"])
+        self.assertIn("S25FL216K erase-time endurance boundary", record["remainingFields"])
+        self.assertTrue(record["verification"]["statusEditorReadOnly"])
+        self.assertEqual(len(record["documents"]), 3)
 
 
 if __name__ == "__main__":
