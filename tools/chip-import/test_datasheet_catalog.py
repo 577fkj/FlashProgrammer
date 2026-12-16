@@ -6144,6 +6144,54 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertIn("Power-down reinitialization limits", four["remainingFields"])
         self.assertEqual(four["documents"][1]["path"], "datasheets/spansion/S25FL004D-dzsc.pdf")
 
+    def test_spansion_040a_explicit_variants_and_sector_tables(self):
+        expected = {
+            "S25FL040A": ("010212", "00", [65536] * 8, "top",
+                          [0, 65536, 131072, 262144, 524288, 524288, 524288, 524288]),
+            "S25FL040A_TOP": ("010225", "01", [65536] * 7 + [12288, 12288, 4096, 4096, 16384, 16384],
+                              "top", [0, 16384, 32768, 65536, 131072, 262144, 524288, 524288]),
+            "S25FL040A_BOT": ("010226", "02", [16384, 16384, 4096, 4096, 12288, 12288] + [65536] * 7,
+                              "bottom", [0, 16384, 32768, 65536, 131072, 262144, 524288, 524288]),
+        }
+        for model, (jedec, code, sizes, protected_end, protected_bytes) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value=jedec, mask="FFFFFF")])
+                sr, = chip["statusRegisters"]["registers"]
+                self.assertEqual((sr["editableMask"], sr["readOnlyMask"]), ("1C", "E3"))
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["spiModes"], [0, 3])
+                self.assertEqual(facts["readId"]["responseHex"], jedec)
+                self.assertEqual((facts["readId"]["opcode"], facts["readId"]["responseBytes"]), ("9F", 3))
+                self.assertIn(26, facts["readId"]["pages"])
+                self.assertEqual(facts["read90"]["addressZeroResponseHex"], "01" + jedec[-2:])
+                self.assertEqual(facts["electronicSignature"]["responseHex"], "12")
+                self.assertEqual(facts["variant"]["orderingModelNumber"], code)
+                self.assertEqual(facts["geometry"]["sectorSizesAscendingAddress"], sizes)
+                self.assertEqual(facts["geometry"]["sectorCount"], len(sizes))
+                self.assertEqual(sum(sizes), 524288)
+                self.assertEqual(facts["erase"][0]["sectorSizesAscendingAddress"], sizes)
+                self.assertEqual(facts["erase"][0]["opcode"], "D8")
+                self.assertEqual(facts["protection"]["protectedEnd"], protected_end)
+                self.assertEqual(facts["protection"]["protectedBytesByBpCode"], protected_bytes)
+                self.assertEqual(facts["timing"]["read03TextMaxHz"], 33000000)
+                self.assertEqual(facts["timing"]["read03AcMaxHz"], 25000000)
+                self.assertEqual(facts["timing"]["writeStatusMaxMs"], 150)
+                self.assertEqual(facts["timing"]["chipEraseMaxMs"], 24000)
+                self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+                self.assertEqual(facts["powerOn"]["operationWaitMinMs"], 10)
+                self.assertEqual(record["documents"][0]["version"], ["B0"])
+                self.assertEqual(record["pdfToPrintedPages"]["29"], 27)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("READ maximum clock", record["remainingFields"])
+                self.assertIn("Sector-count summary", record["remainingFields"])
+                self.assertIn("Status BP-size summary", record["remainingFields"])
+                self.assertIn("Sector erase CS termination", record["remainingFields"])
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+        self.assertIn("Bottom-boot unprotected sector labels", self.reviews["S25FL040A_BOT"]["remainingFields"])
+
 
 if __name__ == "__main__":
     unittest.main()
