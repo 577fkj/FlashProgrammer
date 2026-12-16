@@ -3326,8 +3326,7 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model, capacity, page in (
             ("M29F002B", 262144, 1), ("M29F002T/NT", 262144, 1),
             ("M29F040B", 524288, 1), ("M29F400BB", 524288, 0),
-            ("M29F400BT", 524288, 0), ("M29W010B", 131072, 1),
-            ("M29W040B", 524288, 1),
+            ("M29F400BT", 524288, 0),
         ):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
@@ -3364,6 +3363,40 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(record["status"], "reviewed")
         self.assertEqual(record["remainingFields"], [])
 
+    def test_st_m29w_uniform_blocks_and_protection_status(self):
+        for model, capacity, block_size, erase_ms in (
+            ("M29W010B", 131072, 16384, 9000), ("M29W040B", 524288, 65536, 35000),
+        ):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=1))
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["eraseGeometry"]["blockCount"], 8)
+                self.assertEqual(facts["eraseGeometry"]["blockBytes"], block_size)
+                self.assertEqual(facts["commands"]["blockErase"][-1], ["BA", "30"])
+                self.assertEqual(facts["commands"]["eraseResume"], [["X", "30"]])
+                self.assertEqual(facts["protection"]["autoSelectAddressLowBits"], "2")
+                self.assertEqual(facts["protection"]["protectedResponseHex"], "01")
+                self.assertTrue(facts["protection"]["protectedProgramIgnoredWithoutError"])
+                self.assertEqual(facts["operationTiming"]["chipEraseMaxMs"], erase_ms)
+                self.assertEqual(facts["erasePolicy"]["additionalBlockWindowUs"], 50)
+                self.assertEqual(facts["erasePolicy"]["suspendMaxUs"], 15)
+                self.assertEqual(facts["status"]["eraseTimerMask"], "08")
+                self.assertEqual(facts["status"]["alternativeToggleMask"], "04")
+                procedure = facts["protection"]["programmerProcedure"]
+                self.assertEqual(procedure["protectAttemptLimit"], 25)
+                self.assertEqual(procedure["unprotectAttemptLimit"], 1000)
+                self.assertTrue(procedure["protectAllBeforeUnprotect"])
+                self.assertFalse(procedure["inSystemTechniqueAvailable"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(len(record["remainingFields"]), 1)
+        conflicts = self.reviews["M29W040B"]["verification"]["sourceConflicts"]
+        self.assertEqual(conflicts[0]["field"], "hardwareSignatureDeviceAddressA0")
+        conflicts = self.reviews["M29W010B"]["verification"]["sourceConflicts"]
+        self.assertEqual(conflicts[0]["field"], "grade3ElectricalAndTimingScope")
+
     def test_st_legacy_spi_eeprom(self):
         for model, capacity, bits in (("ST95P02", 256, 8), ("ST95P04", 512, 9), ("ST95P08", 1024, 10)):
             chip, record = self.chips[model], self.reviews[model]
@@ -3375,6 +3408,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(record["verifiedValues"]["statusFixedHighMask"]["value"], "F0")
             self.assertEqual(record["verifiedValues"]["memoryAddressing"]["value"],
                              dict(addressBytes=1, significantAddressBits=bits, addressBitsInOpcode=bits-8))
+
     def test_gigadevice_base_and_grouped_revision_facts(self):
         models = ["GD25LQ40", "GD25LQ80", "GD25Q16(B)", "GD25Q20(B)",
                   "GD25Q40(B)", "GD25Q80(B)",
