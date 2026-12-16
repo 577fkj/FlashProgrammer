@@ -761,6 +761,63 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual({c["field"] for c in record["verification"]["sourceConflicts"]},
                          {"completionPollingPseudocode", "quadrupleByteProgramAddressRule"})
 
+    def test_st_m50flw040_sector_geometry_and_block_wide_protection(self):
+        for suffix, device, sector_blocks in (("A", "08", [0, 6, 7]), ("B", "28", [0, 1, 7])):
+            with self.subTest(suffix=suffix):
+                model = "M50FLW040" + suffix
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="2000" + device, mask="FFFFFF")])
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["eraseGeometry"]["sectorizedBlockIndices"], sector_blocks)
+                self.assertEqual(facts["eraseGeometry"]["sectorCount"], 48)
+                self.assertEqual(facts["blockProtection"]["registerCount"], 8)
+                self.assertEqual(facts["blockProtection"]["scope"], "64 KiB block")
+                self.assertEqual(facts["blockProtection"]["lockRegisterAddressesAscending"],
+                                 ["FB80002", "FB90002", "FBA0002", "FBB0002",
+                                  "FBC0002", "FBD0002", "FBE0002", "FBF0002"])
+                self.assertEqual(facts["interface"]["lpc"]["idPins"], ["ID0", "ID1", "ID2"])
+                self.assertEqual(facts["interface"]["lpc"]["idAddressBits"], [19, 20, 21])
+                self.assertEqual(facts["interface"]["fwh"]["transferBytes"],
+                                 dict(read=[1, 2, 4, 16, 128], write=[1, 2, 4]))
+                self.assertEqual(facts["commands"]["fwhMultipleByteProgramSetup"], ["40", "10"])
+                self.assertEqual(facts["commands"]["aaMuxQuadrupleByteProgramSetup"], "30")
+                self.assertEqual(facts["commands"]["sectorErase"], ["32", "D0"])
+                self.assertEqual(facts["operationTiming"]["sectorEraseVppVccMaxMs"], 5000)
+                self.assertEqual(facts["operationTiming"]["chipEraseTypicalMs"], 5000)
+                self.assertEqual(record["status"], "reviewed")
+
+    def test_st_m50flw080_sector_locks_and_variant_packages(self):
+        for suffix, device, sector_blocks in (("A", "80", [0, 14, 15]), ("B", "81", [0, 1, 15])):
+            with self.subTest(suffix=suffix):
+                model = "M50FLW080" + suffix
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=1048576, pageBytes=1))
+                self.assertEqual(chip["idMatch"], [dict(value="2000" + device, mask="FFFFFF")])
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["eraseGeometry"]["sectorizedBlockIndices"], sector_blocks)
+                self.assertEqual(facts["blockProtection"]["registerCount"], 61)
+                self.assertEqual(facts["blockProtection"]["lockRegisterAddressesAscending"][:2],
+                                 ["FB00002", "FB01002"])
+                self.assertEqual(facts["blockProtection"]["lockRegisterAddressesAscending"][-2:],
+                                 ["FBFE002", "FBFF002"])
+                self.assertTrue(facts["blockProtection"]["sectorizedBlockEraseRequiresEverySectorUnlocked"])
+                self.assertEqual(facts["interface"]["lpc"]["idPins"], ["ID2", "ID3"])
+                self.assertEqual(facts["interface"]["lpc"]["reservedIdPins"], ["ID0", "ID1"])
+                self.assertEqual(facts["interface"]["lpc"]["idAddressBits"], [20, 21])
+                self.assertEqual(facts["operationTiming"]["chipEraseTypicalMs"], 10000)
+                self.assertFalse(facts["operationTiming"]["chipEraseMaximumSpecified"])
+                self.assertNotIn("resetDuringWriteMaxUs", facts["reset"])
+                self.assertNotIn("resetInactiveMaxNs", facts["reset"])
+                packages = record["verifiedValues"]["orderingScheme"]["packageCodes"]
+                self.assertEqual(set(packages), {"K", "NB", "N"} if suffix == "A" else {"K", "N"})
+                self.assertEqual(record["status"], "reviewed")
+                self.assertEqual(record["remainingFields"], [])
+
     def test_intel_fwh_and_amic_lpc_byte_programming_and_timing_scope(self):
         for model, device, capacity in (("AT82802AB", "AD", 524288), ("82802AC", "AC", 1048576),
                                          ("A49LF040A", "9D", 524288)):
@@ -3286,7 +3343,7 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.reviews["M29F002T/NT"]["verifiedValues"]["modelComponents"]["value"],
                          ["M29F002T", "M29F002NT"])
 
-    def test_st_legacy_spi_eeprom_and_firmware_memory(self):
+    def test_st_legacy_spi_eeprom(self):
         for model, capacity, bits in (("ST95P02", 256, 8), ("ST95P04", 512, 9), ("ST95P08", 1024, 10)):
             chip, record = self.chips[model], self.reviews[model]
             self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=16))
@@ -3297,18 +3354,6 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(record["verifiedValues"]["statusFixedHighMask"]["value"], "F0")
             self.assertEqual(record["verifiedValues"]["memoryAddressing"]["value"],
                              dict(addressBytes=1, significantAddressBits=bits, addressBitsInOpcode=bits-8))
-        for model, capacity in (("M50FLW040A", 524288), ("M50FLW040B", 524288),
-                                 ("M50FLW080A", 1048576), ("M50FLW080B", 1048576)):
-            with self.subTest(model=model):
-                chip, record = self.chips[model], self.reviews[model]
-                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=0))
-                self.assertEqual(chip["voltageMv"]["selected"], 3000)
-                self.assertNotIn("profile", chip)
-                self.assertEqual(record["status"], "fields-reviewed")
-                self.assertEqual(record["verifiedValues"]["voltageOperatingRangeMv"]["value"],
-                                 dict(min=3000, max=3600))
-                self.assertNotIn("idMatch", record["reviewedFields"])
-
     def test_gigadevice_base_and_grouped_revision_facts(self):
         models = ["GD25LQ40", "GD25LQ80", "GD25Q16(B)", "GD25Q20(B)",
                   "GD25Q40(B)", "GD25Q80(B)",
