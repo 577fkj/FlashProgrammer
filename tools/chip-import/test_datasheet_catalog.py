@@ -6144,6 +6144,91 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertIn("Power-down reinitialization limits", four["remainingFields"])
         self.assertEqual(four["documents"][1]["path"], "datasheets/spansion/S25FL004D-dzsc.pdf")
 
+    def test_spansion_204k_208k_exact_status_commands_and_cycle_conditions(self):
+        expected = {
+            "S25FL204K": (524288, "014013", "12", 85000000, "0T", 2048, 8, 128, 3500, 7000, 8400),
+            "S25FL208K": (1048576, "014014", "13", 76000000, "0R", 4096, 16, 256, 7000, 15000, 18000),
+        }
+        for model, (capacity, jedec, signature, clock, speed_code, pages, blocks, sectors,
+                    chip_typical, chip_low, chip_high) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value=jedec, mask="FFFFFF")])
+                self.assertEqual(chip["voltageMv"]["selected"], 2700)
+                self.assertEqual(chip["clockHz"], 468750)
+                self.assertNotIn("profile", chip)
+                sr, = chip["statusRegisters"]["registers"]
+                self.assertEqual(sr["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "", "SRP"])
+                self.assertEqual((sr["readCommand"], sr["editableMask"], sr["readOnlyMask"], sr["oneTimeMask"]),
+                                 ("05", "3C", "C3", "00"))
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [dict(command="01", registers=[0])])
+                facts = record["protocolFacts"]
+                self.assertTrue(facts["selectionOnly"])
+                self.assertEqual(facts["spiModes"], [0, 3])
+                self.assertEqual(facts["addressBytes"], 3)
+                self.assertEqual((facts["readId"]["opcode"], facts["readId"]["dummyBytes"],
+                                  facts["readId"]["responseBytes"], facts["readId"]["responseHex"]),
+                                 ("9F", 0, 3, jedec))
+                self.assertEqual(facts["read90"]["addressZeroResponseHex"], "01" + signature)
+                self.assertEqual(facts["read90"]["addressOneResponseHex"], signature + "01")
+                self.assertEqual((facts["electronicSignature"]["opcode"],
+                                  facts["electronicSignature"]["dummyBytes"],
+                                  facts["electronicSignature"]["responseHex"]), ("AB", 3, signature))
+                self.assertEqual((facts["read"]["opcode"], facts["read"]["maxClockHz"]), ("03", 44000000))
+                self.assertEqual((facts["fastRead"]["opcode"], facts["fastRead"]["dummyBytes"],
+                                  facts["fastRead"]["maxClockHz"]), ("0B", 1, clock))
+                self.assertEqual((facts["dualRead"]["opcode"], facts["dualRead"]["dummyBytes"],
+                                  facts["dualRead"]["dataLines"]), ("3B", 1, 2))
+                self.assertEqual(facts["statusWrite"]["deviceWritableMask"], "BC")
+                self.assertEqual(facts["statusWrite"]["editorEditableMask"], "3C")
+                self.assertEqual(facts["statusWrite"]["editorPreservedMask"], "C3")
+                self.assertEqual(facts["pageProgram"]["wrapBoundaryBytes"], 256)
+                self.assertEqual([(e["opcode"], e["sizeBytes"]) for e in facts["erase"]],
+                                 [("20", 4096), ("D8", 65536)])
+                self.assertEqual(facts["chipErase"]["opcodes"], ["C7", "60"])
+                self.assertTrue(facts["chipErase"]["requiresBpZero"])
+                self.assertEqual(facts["protection"]["noProtectionCodes"], ["0000", "1000"])
+                self.assertEqual(facts["geometry"]["pageCount"], pages)
+                self.assertEqual(facts["geometry"]["blockCount"], blocks)
+                self.assertEqual(facts["geometry"]["sectorCount"], sectors)
+                self.assertEqual(pages * 256, capacity)
+                self.assertEqual(blocks * 65536, capacity)
+                self.assertEqual(sectors * 4096, capacity)
+                timing = facts["timing"]
+                self.assertEqual(timing["writeStatusMaxMs"], 15)
+                self.assertEqual(timing["pageProgramMaxMs"], 5)
+                self.assertEqual(timing["sectorEraseMaxMs"], 300)
+                self.assertEqual(timing["blockEraseMaxMsByCycleCondition"],
+                                 {"lessThan10000": 2000, "greaterThan10000": 5300})
+                self.assertEqual(timing["chipEraseTypicalMs"], chip_typical)
+                self.assertEqual(timing["chipEraseMaxMsByCycleCondition"],
+                                 {"lessThan10000": chip_low, "greaterThan10000": chip_high})
+                self.assertFalse(timing["enduranceBoundaryMaxSpecified"])
+                self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+                self.assertEqual(facts["powerOn"]["csLowDelayMinUs"], 10)
+                self.assertEqual((facts["powerOn"]["writeDelayMinMs"], facts["powerOn"]["writeDelayMaxMs"]),
+                                 (1, 10))
+                self.assertEqual(facts["powerDown"]["releaseWithReadMaxUs"], 1.8)
+                self.assertEqual(record["documents"][0]["version"], ["05"])
+                self.assertEqual(record["documents"][0]["publicationDate"], "2012-08-14")
+                self.assertEqual(record["documents"][0]["pageCount"], 37)
+                self.assertEqual(record["orderingInformation"]["speedCode"], speed_code)
+                self.assertEqual(record["orderingInformation"]["modelNumberToSoBodyMils"], {"01": 208, "04": 150})
+                self.assertEqual(record["remainingFields"], ["Erase-time endurance boundary"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], chip["statusRegisters"])
+        self.assertEqual(self.reviews["S25FL204K"]["protocolFacts"]["protection"]["protectedBytesByBpCode"],
+                         [0, 65536, 131072, 262144, 524288, 524288, 524288, 524288,
+                          0, 516096, 507904, 491520, 458752, 393216, 262144, 524288])
+        eight = self.reviews["S25FL208K"]
+        self.assertEqual(eight["protocolFacts"]["protection"]["protectedBytesByBpCode"],
+                         [0, 65536, 131072, 262144, 524288, 1048576, 1048576, 1048576,
+                          0, 1040384, 1032192, 1015808, 983040, 917504, 786432, 1048576])
+        resolved = {d["field"] for d in eight["documentDiscrepancies"] if d.get("resolvedForCatalogFields")}
+        self.assertIn("Page-count statement", resolved)
+        self.assertIn("Protection-table full-array block counts", resolved)
+
     def test_spansion_128p_129p_common_fields_and_unresolved_variants(self):
         expected = {
             "S25FL128P": ("*M", "12", 44, 49, 100, 3000, 12000, 768000, "03"),
