@@ -230475,6 +230475,9 @@
           ],
           "pages": [
             1,
+            52,
+            55,
+            56,
             60,
             61,
             62,
@@ -230483,6 +230486,8 @@
             65,
             66,
             67,
+            68,
+            71,
             72,
             73,
             74,
@@ -230492,6 +230497,21 @@
             103,
             104,
             107,
+            111,
+            112,
+            113,
+            114,
+            116,
+            126,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            147,
+            148,
+            149,
             150,
             155,
             187,
@@ -230544,14 +230564,25 @@
         "readId.fields",
         "algorithmMaximumTimes",
         "operatingClockSelection",
-        "selectionSettings"
+        "selectionSettings",
+        "protocolFacts.addressing",
+        "protocolFacts.readAnyRegister",
+        "protocolFacts.writeAnyRegister",
+        "protocolFacts.pageProgram",
+        "protocolFacts.parameterErase",
+        "protocolFacts.sectorErase",
+        "protocolFacts.bulkErase",
+        "protocolFacts.evaluateErase",
+        "protocolFacts.reset",
+        "protocolFacts.deepPowerDown",
+        "programEraseExecutionPolicy"
       ],
       "remainingFields": [
         "Configured page-buffer and erase architecture",
-        "Addressing and erase-command transactions",
-        "Execution timeout policy",
         "Exact ordering speed and package options",
-        "WEL value in WRDI summary"
+        "WEL value in WRDI summary",
+        "Read-array overview address-length value",
+        "Condensed 256-KiB sector address patterns"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -230773,7 +230804,211 @@
         "bus": "SPI_NOR",
         "operatingClockSelection": 468750,
         "statusEditorConfigured": false,
-        "programEraseExecutorConfigured": false
+        "programEraseExecutorConfigured": false,
+        "protocolFacts.addressing": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ],
+          "mainArrayIgnoredAddressBitRange": [
+            31,
+            24
+          ]
+        },
+        "protocolFacts.readAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "protocolFacts.writeAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "protocolFacts.parameterErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "protocolFacts.sectorErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "protocolFacts.bulkErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "protocolFacts.evaluateErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "protocolFacts.deepPowerDown": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
+        },
+        "programEraseExecutionPolicy": {
+          "configured": false,
+          "catalogProgramEraseProfilePresent": false,
+          "manufacturerAlgorithmTimesRecorded": true,
+          "sourceFiles": [
+            "src/FlashProgrammer.Core/Programmers/NorProgrammer.cs"
+          ]
+        }
       },
       "protocolFacts": {
         "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
@@ -230781,8 +231016,19 @@
         "geometry": {
           "capacityBytes": 16777216,
           "pages": [
-            1
-          ]
+            1,
+            52,
+            55,
+            56
+          ],
+          "uniformPhysicalSectorBytes": 65536,
+          "uniformPhysicalSectorCount": 256,
+          "uniform256KiBEraseUnitCount": 64,
+          "hybridParameterSectorBytes": 4096,
+          "hybridParameterSectorCount": 8,
+          "hybridOverlayTotalBytes": 32768,
+          "parameterPositionSource": "CR1NV[2]",
+          "parameterArchitectureSource": "CR3V[3]"
         },
         "operatingRange": {
           "minSupplyMv": 1700,
@@ -230944,6 +231190,192 @@
             7,
             8
           ]
+        },
+        "addressing": {
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ],
+          "mainArrayIgnoredAddressBitRange": [
+            31,
+            24
+          ]
+        },
+        "readAnyRegister": {
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "writeAnyRegister": {
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "parameterErase": {
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "sectorErase": {
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "bulkErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "evaluateErase": {
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
         }
       },
       "unresolvedItems": [
@@ -230968,6 +231400,28 @@
           ],
           "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
           "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        },
+        {
+          "field": "Read-array overview address-length value",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            116,
+            52,
+            68,
+            71,
+            111
+          ],
+          "description": "The read-array overview states that setting AL to 0 activates four-byte mode; the register tables and B7 command specify AL=1.",
+          "action": "Use the register-table address-length definition and obtain a corrected overview."
+        },
+        {
+          "field": "Condensed 256-KiB sector address patterns",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            56
+          ],
+          "description": "The condensed note includes XX80000h-XXCFFFFh and XXD0000h-XXFFFFFh, spanning 320 KiB and 192 KiB; explicit uniform-sector rows specify 256 KiB.",
+          "action": "Use explicit uniform-sector rows and obtain corrected condensed patterns."
         }
       ],
       "selectionSettings": {
@@ -231037,8 +231491,8 @@
       ],
       "verification": {
         "date": "2026-12-17",
-        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
-        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "scope": "Volatile status, register access, configurable geometry, addressing, program/erase command frames, algorithm maxima, reset and deep power-down",
+        "method": "Exact-model Infineon PDF text and cropped sector-address tables",
         "statusEditorConfigured": false,
         "programEraseExecutorConfigured": false,
         "statusExecutorSupports07": false,
@@ -231093,6 +231547,10 @@
           ],
           "pages": [
             1,
+            52,
+            53,
+            54,
+            56,
             60,
             61,
             62,
@@ -231101,6 +231559,8 @@
             65,
             66,
             67,
+            68,
+            71,
             72,
             73,
             74,
@@ -231110,6 +231570,21 @@
             103,
             104,
             107,
+            111,
+            112,
+            113,
+            114,
+            116,
+            126,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            147,
+            148,
+            149,
             150,
             155,
             187,
@@ -231162,14 +231637,26 @@
         "readId.fields",
         "algorithmMaximumTimes",
         "operatingClockSelection",
-        "selectionSettings"
+        "selectionSettings",
+        "protocolFacts.addressing",
+        "protocolFacts.readAnyRegister",
+        "protocolFacts.writeAnyRegister",
+        "protocolFacts.pageProgram",
+        "protocolFacts.parameterErase",
+        "protocolFacts.sectorErase",
+        "protocolFacts.bulkErase",
+        "protocolFacts.evaluateErase",
+        "protocolFacts.reset",
+        "protocolFacts.deepPowerDown",
+        "programEraseExecutionPolicy"
       ],
       "remainingFields": [
         "Configured page-buffer and erase architecture",
-        "Addressing and erase-command transactions",
-        "Execution timeout policy",
         "Exact ordering speed and package options",
-        "WEL value in WRDI summary"
+        "WEL value in WRDI summary",
+        "Read-array overview address-length value",
+        "Condensed 256-KiB sector address patterns",
+        "Top-hybrid 224-KiB address range"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -231391,7 +231878,207 @@
         "bus": "SPI_NOR",
         "operatingClockSelection": 0,
         "statusEditorConfigured": false,
-        "programEraseExecutorConfigured": false
+        "programEraseExecutorConfigured": false,
+        "protocolFacts.addressing": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ]
+        },
+        "protocolFacts.readAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "protocolFacts.writeAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "protocolFacts.parameterErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "protocolFacts.sectorErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "protocolFacts.bulkErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "protocolFacts.evaluateErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "protocolFacts.deepPowerDown": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
+        },
+        "programEraseExecutionPolicy": {
+          "configured": false,
+          "catalogProgramEraseProfilePresent": false,
+          "manufacturerAlgorithmTimesRecorded": true,
+          "sourceFiles": [
+            "src/FlashProgrammer.Core/Programmers/NorProgrammer.cs"
+          ]
+        }
       },
       "protocolFacts": {
         "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
@@ -231399,8 +232086,19 @@
         "geometry": {
           "capacityBytes": 33554432,
           "pages": [
-            1
-          ]
+            1,
+            52,
+            53,
+            54
+          ],
+          "uniformPhysicalSectorBytes": 65536,
+          "uniformPhysicalSectorCount": 512,
+          "uniform256KiBEraseUnitCount": 128,
+          "hybridParameterSectorBytes": 4096,
+          "hybridParameterSectorCount": 8,
+          "hybridOverlayTotalBytes": 32768,
+          "parameterPositionSource": "CR1NV[2]",
+          "parameterArchitectureSource": "CR3V[3]"
         },
         "operatingRange": {
           "minSupplyMv": 1700,
@@ -231562,6 +232260,188 @@
             7,
             8
           ]
+        },
+        "addressing": {
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ]
+        },
+        "readAnyRegister": {
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "writeAnyRegister": {
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "parameterErase": {
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "sectorErase": {
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "bulkErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "evaluateErase": {
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
         }
       },
       "unresolvedItems": [
@@ -231586,6 +232466,37 @@
           ],
           "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
           "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        },
+        {
+          "field": "Read-array overview address-length value",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            116,
+            52,
+            68,
+            71,
+            111
+          ],
+          "description": "The read-array overview states that setting AL to 0 activates four-byte mode; the register tables and B7 command specify AL=1.",
+          "action": "Use the register-table address-length definition and obtain a corrected overview."
+        },
+        {
+          "field": "Condensed 256-KiB sector address patterns",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            56
+          ],
+          "description": "The condensed note includes XX80000h-XXCFFFFh and XXD0000h-XXFFFFFh, spanning 320 KiB and 192 KiB; explicit uniform-sector rows specify 256 KiB.",
+          "action": "Use explicit uniform-sector rows and obtain corrected condensed patterns."
+        },
+        {
+          "field": "Top-hybrid 224-KiB address range",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            54
+          ],
+          "description": "Table 21 labels SA127 as 224 KB but prints 01FC0000h-01FC7FFFh, a 32-KiB interval.",
+          "action": "Obtain a corrected exact-model top-hybrid sector address map."
         }
       ],
       "selectionSettings": {
@@ -231655,8 +232566,8 @@
       ],
       "verification": {
         "date": "2026-12-17",
-        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
-        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "scope": "Volatile status, register access, configurable geometry, addressing, program/erase command frames, algorithm maxima, reset and deep power-down",
+        "method": "Exact-model Infineon PDF text and cropped sector-address tables",
         "statusEditorConfigured": false,
         "programEraseExecutorConfigured": false,
         "statusExecutorSupports07": false,
@@ -231710,18 +232621,36 @@
           ],
           "pages": [
             1,
+            47,
+            48,
             52,
             53,
             54,
             55,
             56,
             57,
+            58,
+            60,
             61,
             62,
             79,
             86,
             87,
             88,
+            94,
+            95,
+            96,
+            97,
+            99,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            127,
+            128,
+            129,
             130,
             136,
             163
@@ -231773,13 +232702,24 @@
         "readId.fields",
         "algorithmMaximumTimes",
         "operatingClockSelection",
-        "selectionSettings"
+        "selectionSettings",
+        "protocolFacts.addressing",
+        "protocolFacts.readAnyRegister",
+        "protocolFacts.writeAnyRegister",
+        "protocolFacts.pageProgram",
+        "protocolFacts.parameterErase",
+        "protocolFacts.sectorErase",
+        "protocolFacts.bulkErase",
+        "protocolFacts.evaluateErase",
+        "protocolFacts.reset",
+        "protocolFacts.deepPowerDown",
+        "programEraseExecutionPolicy"
       ],
       "remainingFields": [
         "Configured page-buffer and erase architecture",
-        "Addressing and erase-command transactions",
-        "Execution timeout policy",
-        "Exact ordering speed and package options"
+        "Exact ordering speed and package options",
+        "Read-array overview address-length value",
+        "Condensed 256-KiB sector address patterns"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -231996,7 +232936,205 @@
         "bus": "SPI_NOR",
         "operatingClockSelection": 0,
         "statusEditorConfigured": false,
-        "programEraseExecutorConfigured": false
+        "programEraseExecutorConfigured": false,
+        "protocolFacts.addressing": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            47,
+            58,
+            60,
+            94
+          ]
+        },
+        "protocolFacts.readAnyRegister": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            94,
+            95,
+            96
+          ]
+        },
+        "protocolFacts.writeAnyRegister": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            96,
+            97
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            108
+          ]
+        },
+        "protocolFacts.parameterErase": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            109,
+            110
+          ]
+        },
+        "protocolFacts.sectorErase": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            110,
+            111
+          ]
+        },
+        "protocolFacts.bulkErase": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            112
+          ]
+        },
+        "protocolFacts.evaluateErase": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            113
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            127
+          ]
+        },
+        "protocolFacts.deepPowerDown": {
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "programEraseExecutionPolicy": {
+          "configured": false,
+          "catalogProgramEraseProfilePresent": false,
+          "manufacturerAlgorithmTimesRecorded": true,
+          "sourceFiles": [
+            "src/FlashProgrammer.Core/Programmers/NorProgrammer.cs"
+          ]
+        }
       },
       "protocolFacts": {
         "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
@@ -232004,8 +233142,18 @@
         "geometry": {
           "capacityBytes": 67108864,
           "pages": [
-            1
-          ]
+            1,
+            47,
+            48
+          ],
+          "uniformPhysicalSectorBytes": 262144,
+          "uniformPhysicalSectorCount": 256,
+          "uniform256KiBEraseUnitCount": 256,
+          "hybridParameterSectorBytes": 4096,
+          "hybridParameterSectorCount": 8,
+          "hybridOverlayTotalBytes": 32768,
+          "parameterPositionSource": "CR1NV[2]",
+          "parameterArchitectureSource": "CR3V[3]"
         },
         "operatingRange": {
           "minSupplyMv": 1700,
@@ -232161,6 +233309,186 @@
             7,
             8
           ]
+        },
+        "addressing": {
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            47,
+            58,
+            60,
+            94
+          ]
+        },
+        "readAnyRegister": {
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            94,
+            95,
+            96
+          ]
+        },
+        "writeAnyRegister": {
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            96,
+            97
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            108
+          ]
+        },
+        "parameterErase": {
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            109,
+            110
+          ]
+        },
+        "sectorErase": {
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            110,
+            111
+          ]
+        },
+        "bulkErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            112
+          ]
+        },
+        "evaluateErase": {
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            113
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            127
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            128,
+            129
+          ]
         }
       },
       "unresolvedItems": [
@@ -232174,6 +233502,28 @@
           ],
           "description": "The catalogue label and three-byte prefix do not establish the active page-buffer and parameter-sector settings.",
           "action": "Obtain exact ordering and register-configuration values before configuring execution."
+        },
+        {
+          "field": "Read-array overview address-length value",
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "pages": [
+            99,
+            47,
+            58,
+            60,
+            94
+          ],
+          "description": "The read-array overview states that setting AL to 0 activates four-byte mode; the register tables and B7 command specify AL=1.",
+          "action": "Use the register-table address-length definition and obtain a corrected overview."
+        },
+        {
+          "field": "Condensed 256-KiB sector address patterns",
+          "document": "datasheets/spansion/S25FS512S-Infineon-RevO.pdf",
+          "pages": [
+            48
+          ],
+          "description": "The condensed note includes XX80000h-XXCFFFFh and XXD0000h-XXFFFFFh, spanning 320 KiB and 192 KiB; explicit uniform-sector rows specify 256 KiB.",
+          "action": "Use explicit uniform-sector rows and obtain corrected condensed patterns."
         }
       ],
       "selectionSettings": {
@@ -232241,8 +233591,8 @@
       ],
       "verification": {
         "date": "2026-12-17",
-        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
-        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "scope": "Volatile status, register access, configurable geometry, addressing, program/erase command frames, algorithm maxima, reset and deep power-down",
+        "method": "Exact-model Infineon PDF text and cropped sector-address tables",
         "statusEditorConfigured": false,
         "programEraseExecutorConfigured": false,
         "statusExecutorSupports07": false,
@@ -542324,6 +543674,9 @@
           ],
           "pages": [
             1,
+            52,
+            55,
+            56,
             60,
             61,
             62,
@@ -542332,6 +543685,8 @@
             65,
             66,
             67,
+            68,
+            71,
             72,
             73,
             74,
@@ -542341,6 +543696,21 @@
             103,
             104,
             107,
+            111,
+            112,
+            113,
+            114,
+            116,
+            126,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            147,
+            148,
+            149,
             150,
             155,
             187,
@@ -542393,15 +543763,26 @@
         "readId.fields",
         "algorithmMaximumTimes",
         "operatingClockSelection",
-        "selectionSettings"
+        "selectionSettings",
+        "protocolFacts.addressing",
+        "protocolFacts.readAnyRegister",
+        "protocolFacts.writeAnyRegister",
+        "protocolFacts.pageProgram",
+        "protocolFacts.parameterErase",
+        "protocolFacts.sectorErase",
+        "protocolFacts.bulkErase",
+        "protocolFacts.evaluateErase",
+        "protocolFacts.reset",
+        "protocolFacts.deepPowerDown",
+        "programEraseExecutionPolicy"
       ],
       "remainingFields": [
         "Configured page-buffer and erase architecture",
-        "Addressing and erase-command transactions",
-        "Execution timeout policy",
         "Exact ordering speed and package options",
         "Full-width catalogue ID representation",
-        "WEL value in WRDI summary"
+        "WEL value in WRDI summary",
+        "Read-array overview address-length value",
+        "Condensed 256-KiB sector address patterns"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -542623,7 +544004,211 @@
         "bus": "SPI_NOR",
         "operatingClockSelection": 468750,
         "statusEditorConfigured": false,
-        "programEraseExecutorConfigured": false
+        "programEraseExecutorConfigured": false,
+        "protocolFacts.addressing": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ],
+          "mainArrayIgnoredAddressBitRange": [
+            31,
+            24
+          ]
+        },
+        "protocolFacts.readAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "protocolFacts.writeAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "protocolFacts.parameterErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "protocolFacts.sectorErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "protocolFacts.bulkErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "protocolFacts.evaluateErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "protocolFacts.deepPowerDown": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
+        },
+        "programEraseExecutionPolicy": {
+          "configured": false,
+          "catalogProgramEraseProfilePresent": false,
+          "manufacturerAlgorithmTimesRecorded": true,
+          "sourceFiles": [
+            "src/FlashProgrammer.Core/Programmers/NorProgrammer.cs"
+          ]
+        }
       },
       "protocolFacts": {
         "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
@@ -542631,8 +544216,19 @@
         "geometry": {
           "capacityBytes": 16777216,
           "pages": [
-            1
-          ]
+            1,
+            52,
+            55,
+            56
+          ],
+          "uniformPhysicalSectorBytes": 65536,
+          "uniformPhysicalSectorCount": 256,
+          "uniform256KiBEraseUnitCount": 64,
+          "hybridParameterSectorBytes": 4096,
+          "hybridParameterSectorCount": 8,
+          "hybridOverlayTotalBytes": 32768,
+          "parameterPositionSource": "CR1NV[2]",
+          "parameterArchitectureSource": "CR3V[3]"
         },
         "operatingRange": {
           "minSupplyMv": 1700,
@@ -542794,6 +544390,192 @@
             7,
             8
           ]
+        },
+        "addressing": {
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ],
+          "mainArrayIgnoredAddressBitRange": [
+            31,
+            24
+          ]
+        },
+        "readAnyRegister": {
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "writeAnyRegister": {
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "parameterErase": {
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "sectorErase": {
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "bulkErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "evaluateErase": {
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
         }
       },
       "unresolvedItems": [
@@ -542827,6 +544609,28 @@
           ],
           "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
           "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        },
+        {
+          "field": "Read-array overview address-length value",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            116,
+            52,
+            68,
+            71,
+            111
+          ],
+          "description": "The read-array overview states that setting AL to 0 activates four-byte mode; the register tables and B7 command specify AL=1.",
+          "action": "Use the register-table address-length definition and obtain a corrected overview."
+        },
+        {
+          "field": "Condensed 256-KiB sector address patterns",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            56
+          ],
+          "description": "The condensed note includes XX80000h-XXCFFFFh and XXD0000h-XXFFFFFh, spanning 320 KiB and 192 KiB; explicit uniform-sector rows specify 256 KiB.",
+          "action": "Use explicit uniform-sector rows and obtain corrected condensed patterns."
         }
       ],
       "selectionSettings": {
@@ -542896,8 +544700,8 @@
       ],
       "verification": {
         "date": "2026-12-17",
-        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
-        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "scope": "Volatile status, register access, configurable geometry, addressing, program/erase command frames, algorithm maxima, reset and deep power-down",
+        "method": "Exact-model Infineon PDF text and cropped sector-address tables",
         "statusEditorConfigured": false,
         "programEraseExecutorConfigured": false,
         "statusExecutorSupports07": false,
@@ -542952,6 +544756,9 @@
           ],
           "pages": [
             1,
+            52,
+            55,
+            56,
             60,
             61,
             62,
@@ -542960,6 +544767,8 @@
             65,
             66,
             67,
+            68,
+            71,
             72,
             73,
             74,
@@ -542969,6 +544778,21 @@
             103,
             104,
             107,
+            111,
+            112,
+            113,
+            114,
+            116,
+            126,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            147,
+            148,
+            149,
             150,
             155,
             187,
@@ -543021,15 +544845,26 @@
         "readId.fields",
         "algorithmMaximumTimes",
         "operatingClockSelection",
-        "selectionSettings"
+        "selectionSettings",
+        "protocolFacts.addressing",
+        "protocolFacts.readAnyRegister",
+        "protocolFacts.writeAnyRegister",
+        "protocolFacts.pageProgram",
+        "protocolFacts.parameterErase",
+        "protocolFacts.sectorErase",
+        "protocolFacts.bulkErase",
+        "protocolFacts.evaluateErase",
+        "protocolFacts.reset",
+        "protocolFacts.deepPowerDown",
+        "programEraseExecutionPolicy"
       ],
       "remainingFields": [
         "Configured page-buffer and erase architecture",
-        "Addressing and erase-command transactions",
-        "Execution timeout policy",
         "Exact ordering speed and package options",
         "Full-width catalogue ID representation",
-        "WEL value in WRDI summary"
+        "WEL value in WRDI summary",
+        "Read-array overview address-length value",
+        "Condensed 256-KiB sector address patterns"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -543251,7 +545086,211 @@
         "bus": "SPI_NOR",
         "operatingClockSelection": 468750,
         "statusEditorConfigured": false,
-        "programEraseExecutorConfigured": false
+        "programEraseExecutorConfigured": false,
+        "protocolFacts.addressing": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ],
+          "mainArrayIgnoredAddressBitRange": [
+            31,
+            24
+          ]
+        },
+        "protocolFacts.readAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "protocolFacts.writeAnyRegister": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "protocolFacts.parameterErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "protocolFacts.sectorErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "protocolFacts.bulkErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "protocolFacts.evaluateErase": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "protocolFacts.reset": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "protocolFacts.deepPowerDown": {
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
+        },
+        "programEraseExecutionPolicy": {
+          "configured": false,
+          "catalogProgramEraseProfilePresent": false,
+          "manufacturerAlgorithmTimesRecorded": true,
+          "sourceFiles": [
+            "src/FlashProgrammer.Core/Programmers/NorProgrammer.cs"
+          ]
+        }
       },
       "protocolFacts": {
         "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
@@ -543259,8 +545298,19 @@
         "geometry": {
           "capacityBytes": 16777216,
           "pages": [
-            1
-          ]
+            1,
+            52,
+            55,
+            56
+          ],
+          "uniformPhysicalSectorBytes": 65536,
+          "uniformPhysicalSectorCount": 256,
+          "uniform256KiBEraseUnitCount": 64,
+          "hybridParameterSectorBytes": 4096,
+          "hybridParameterSectorCount": 8,
+          "hybridOverlayTotalBytes": 32768,
+          "parameterPositionSource": "CR1NV[2]",
+          "parameterArchitectureSource": "CR3V[3]"
         },
         "operatingRange": {
           "minSupplyMv": 1700,
@@ -543422,6 +545472,192 @@
             7,
             8
           ]
+        },
+        "addressing": {
+          "register": "CR2V",
+          "addressLengthMask": "80",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "resetRestoresAddressLengthFrom": "CR2NV[7]",
+          "factoryDefaultAddressBytes": 3,
+          "enter4ByteOpcode": "B7",
+          "enter4ByteSetsAl": true,
+          "fixedSfdpAddressBytes": 3,
+          "fixed4ByteOpcodesIgnoreAl": true,
+          "pages": [
+            52,
+            68,
+            71,
+            111
+          ],
+          "mainArrayIgnoredAddressBitRange": [
+            31,
+            24
+          ]
+        },
+        "readAnyRegister": {
+          "opcode": "65",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dummyCycleSource": "CR2V[3:0]",
+          "firstResponseBytes": 1,
+          "continuousReadRepeatsSameRegister": true,
+          "undefinedAddressReturnsUndefinedData": true,
+          "sr1vReadableWhileBusy": true,
+          "registerAddresses": {
+            "SR1NV": "00000000",
+            "CR1NV": "00000002",
+            "CR2NV": "00000003",
+            "CR3NV": "00000004",
+            "CR4NV": "00000005",
+            "SR1V": "00800000",
+            "SR2V": "00800001",
+            "CR1V": "00800002",
+            "CR2V": "00800003",
+            "CR3V": "00800004",
+            "CR4V": "00800005"
+          },
+          "qpiSupported": true,
+          "pages": [
+            111,
+            112,
+            113
+          ]
+        },
+        "writeAnyRegister": {
+          "opcode": "71",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "dataBytes": 1,
+          "readOnlyWritesIgnoredWithoutError": true,
+          "otpReturnToDefaultIgnoredWithoutError": true,
+          "nonvolatileWriteUsesAlgorithmTime": true,
+          "volatileWriteUsesChipSelectTime": true,
+          "ppblWritableThroughThisCommand": false,
+          "pages": [
+            114
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "fixed4ByteOpcode": "12",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "pageBytesByCr3Bit4": [
+            256,
+            512
+          ],
+          "minimumDataBytes": 1,
+          "wrapsWithinSelectedPage": true,
+          "lastPageWorthOfDataProgrammed": true,
+          "eccRecommendedProgramAlignmentBytes": 16,
+          "pages": [
+            126
+          ]
+        },
+        "parameterErase": {
+          "opcode": "20",
+          "fixed4ByteOpcode": "21",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytes": 4096,
+          "architectureSource": "CR3V[3]",
+          "ignoredInUniformArchitecture": true,
+          "protectedParameterSectorSetsEraseError": true,
+          "nonParameterAddressSetsEraseError": false,
+          "pages": [
+            128,
+            129
+          ]
+        },
+        "sectorErase": {
+          "opcode": "D8",
+          "fixed4ByteOpcode": "DC",
+          "enableOpcode": "06",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "sizeBytesOptions": [
+            65536,
+            262144
+          ],
+          "preservesOverlaidParameterSectors": true,
+          "protectedSectorSetsEraseError": true,
+          "pages": [
+            130,
+            131
+          ],
+          "sizeSelectionSource": "CR3V[1]",
+          "protectedPhysical64KiBSectorBlocksEntireLogical256KiBErase": true
+        },
+        "bulkErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "enableOpcode": "06",
+          "addressBytes": 0,
+          "requiresBpZero": true,
+          "skipsDybPpbProtectedSectors": true,
+          "setsEraseErrorForProtectedSectors": false,
+          "pages": [
+            132
+          ]
+        },
+        "evaluateErase": {
+          "opcode": "D0",
+          "addressBytesByAl": [
+            3,
+            4
+          ],
+          "writeEnableRequired": false,
+          "checksLastEraseCompletion": true,
+          "resultSource": "SR2V[2]",
+          "successBitValue": 1,
+          "busySource": "SR1V[0]",
+          "deviceSetsAndClearsWel": true,
+          "qpiSupported": true,
+          "pages": [
+            133
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "immediatePrecedingEnableRequired": true,
+          "legacyOpcode": "F0",
+          "legacyEnableSource": "CR3V[0]",
+          "legacyEnabledByFactoryDefault": false,
+          "modeBitResetOpcode": "FF",
+          "pages": [
+            147
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterRequiresWipZero": true,
+          "releaseReadsElectronicId": false,
+          "hardwareResetAlsoReleases": true,
+          "qpiSupported": true,
+          "pages": [
+            148,
+            149
+          ]
         }
       },
       "unresolvedItems": [
@@ -543455,6 +545691,28 @@
           ],
           "description": "The SR1V summary and the opening WRDI sentence state WEL becomes one; the following WRDI paragraph states it is cleared to zero.",
           "action": "Seek an exact-model manufacturer clarification of the conflicting WEL descriptions."
+        },
+        {
+          "field": "Read-array overview address-length value",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            116,
+            52,
+            68,
+            71,
+            111
+          ],
+          "description": "The read-array overview states that setting AL to 0 activates four-byte mode; the register tables and B7 command specify AL=1.",
+          "action": "Use the register-table address-length definition and obtain a corrected overview."
+        },
+        {
+          "field": "Condensed 256-KiB sector address patterns",
+          "document": "datasheets/spansion/S25FS128S-S25FS256S-Infineon-RevO.pdf",
+          "pages": [
+            56
+          ],
+          "description": "The condensed note includes XX80000h-XXCFFFFh and XXD0000h-XXFFFFFh, spanning 320 KiB and 192 KiB; explicit uniform-sector rows specify 256 KiB.",
+          "action": "Use explicit uniform-sector rows and obtain corrected condensed patterns."
         }
       ],
       "selectionSettings": {
@@ -543524,8 +545782,8 @@
       ],
       "verification": {
         "date": "2026-12-17",
-        "scope": "Volatile status access, page-buffer configuration, ID fields, register-write frames and algorithm limits",
-        "method": "Exact-model manufacturer PDF text and layout-preserving tables; cropped timing-table inspection",
+        "scope": "Volatile status, register access, configurable geometry, addressing, program/erase command frames, algorithm maxima, reset and deep power-down",
+        "method": "Exact-model Infineon PDF text and cropped sector-address tables",
         "statusEditorConfigured": false,
         "programEraseExecutorConfigured": false,
         "statusExecutorSupports07": false,
