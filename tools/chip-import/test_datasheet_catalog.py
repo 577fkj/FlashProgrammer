@@ -2972,6 +2972,86 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(record["documents"][1]["pages"]["jedec"], 42 if model == "P25D80H" else 46)
                 self.assertEqual(record["status"], "fields-reviewed")
 
+    def test_puya_suspend_register_and_command_tables(self):
+        models = [model for model in self.reviews if model.startswith(("P25Q", "P25D"))
+                  and self.reviews[model].get("protocolFacts")]
+        self.assertEqual(len(models), 35)
+        for model in models:
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertTrue(any("S10 and S15" in field for field in record["remainingFields"]))
+                self.assertNotIn("eraseSuspendBit", facts)
+                self.assertNotIn("programSuspendBit", facts)
+                for document in record["documents"]:
+                    self.assertEqual(len(document["pages"]["suspendStatusTable"]), 2)
+                    self.assertEqual(len(document["pages"]["suspendSequence"]), 2)
+                suspend = facts["suspendStatus"]
+                self.assertEqual(suspend["statusTable"], {"S10": "SUS2", "S15": "SUS1"})
+                self.assertEqual(suspend["suspendSequence"], {"S10": "SUS1", "S15": "SUS2"})
+                sr2 = self.chips[model]["statusRegisters"]["registers"][1]
+                self.assertEqual(int(sr2["readOnlyMask"], 16) & 0x84, 0x84)
+        flash = self.reviews["P25D80H"]
+        self.assertEqual(flash["protocolFacts"]["sfdpReadSupport"], {"1-1-4": False, "1-4-4": False})
+        self.assertEqual([d["pages"]["sfdpReadSupport"] for d in flash["documents"]], [52, 48])
+
+    def test_puya_high_density_register_commands_and_protection(self):
+        for model, density, fast_mhz, read_cr in (
+                ("P25Q32H", 32, 104, None), ("P25Q64H", 64, 96, None),
+                ("P25Q128H", 128, 120, "15"), ("P25Q32U", 32, 85, "45"),
+                ("P25Q64U", 64, 70, None), ("P25Q32L", 32, 85, None),
+                ("P25Q64L", 64, 70, "15"), ("P25Q128L", 128, 85, "15")):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                config = facts["configuration"]
+                status = chip["statusRegisters"]
+                size = density * 131072
+                self.assertEqual(chip["geometry"], dict(capacityBytes=size, pageBytes=256))
+                self.assertEqual(chip["idMatch"][0]["value"], {32: "856016", 64: "856017", 128: "856018"}[density])
+                self.assertEqual(facts["fastReadHz"], fast_mhz * 1000000)
+                self.assertEqual(facts["maxTimeMs"]["chipErase"], 800 if density == 128 else 20)
+                self.assertEqual(facts["protection"]["bytesByBp2To0WhenBp4Zero"],
+                                 [0] + [size >> shift for shift in range(6, -1, -1)])
+                self.assertEqual(facts["protection"]["bytesByBp2To0WhenBp4One"],
+                                 [0, 4096, 8192, 16384, 32768, 32768, 32768, size])
+                self.assertEqual(config.get("read"), read_cr)
+                self.assertEqual([r["readCommand"] for r in status["registers"]],
+                                 ["05", "35", "15"] if read_cr == "15" else ["05", "35"])
+                if model == "P25Q32U":
+                    self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
+                    self.assertEqual(config["qpiStatusBitRead"], "15")
+                else:
+                    self.assertEqual(status["writeCommands"], [])
+                    self.assertEqual(status["protocol"], "datasheet-only")
+                    self.assertNotIn("statusWriteCommands", record["verifiedValues"])
+                    self.assertTrue(all(reg["editableMask"] == "00" for reg in status["registers"]))
+                if model in ("P25Q32H", "P25Q64H", "P25Q32L"):
+                    self.assertEqual(config["readByOrderOption"], {"default": "15", "D": "45"})
+                elif model == "P25Q64U":
+                    self.assertEqual((config["readByCommandTable"], config["readByFigure"]), ("15", "45"))
+                if density == 128:
+                    self.assertEqual(config["pageBytesByMpm1Mpm0"],
+                                     {"00": 256, "01": 512, "10": 1024, "11": "reserved"})
+                else:
+                    self.assertEqual(config["pageBytesByQP"], {"0": 256, "1": 1024})
+
+    def test_py25q64ha_config_and_status_write_lengths(self):
+        chip, record = self.chips["PY25Q64HA"], self.reviews["PY25Q64HA"]
+        self.assertEqual(record["status"], "reviewed")
+        self.assertEqual(chip["idMatch"], [dict(value="852017", mask="FFFFFF")])
+        status = chip["statusRegisters"]
+        self.assertEqual(status["registers"][1]["bits"][2], "EP_FAIL")
+        self.assertEqual(status["registers"][2]["bits"], ["DLP", "DC", "WPS", "", "", "DRV0", "DRV1", "HOLD/RST"])
+        self.assertEqual(status["registers"][2]["editableMask"], "00")
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["configuration"]["defaultDriveByOrderOption"], {"H": "00", "Y": "01"})
+        self.assertTrue(facts["oneByte01PreservesHighByte"])
+        self.assertEqual(facts["statusWriteDataBytesByOpcode"], {"01": [1, 2], "31": [1]})
+        self.assertEqual(facts["maxTimeMs"], dict(writeStatus=12, writeConfiguration=12, pageProgram=2.4,
+                                                  sectorErase=150, blockErase32K=600, blockErase64K=1000, chipErase=40000))
+
     def test_puya_q80_and_q16_configurable_page_and_status_frames(self):
         for density, capacity, identifier in (("80", 1048576, "856014"), ("16", 2097152, "856015")):
             for suffix, supply, read_mhz in (("H", (2300, 3600), 55), ("U", (1650, 3600), 33),
@@ -2979,7 +3059,8 @@ class DatasheetReviewChecks(unittest.TestCase):
                 model = f"P25Q{density}{suffix}"
                 with self.subTest(model=model):
                     chip, record = self.chips[model], self.reviews[model]
-                    self.assertEqual(record["status"], "reviewed")
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertEqual(len(record["remainingFields"]), 1)
                     self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
                     self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
                     self.assertEqual(record["verifiedValues"]["voltageMv"], dict(min=supply[0], max=supply[1]))
@@ -3007,7 +3088,8 @@ class DatasheetReviewChecks(unittest.TestCase):
             for index, model in enumerate(models):
                 with self.subTest(model=model):
                     chip, record = self.chips[model], self.reviews[model]
-                    self.assertEqual(record["status"], "reviewed")
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertEqual(len(record["remainingFields"]), 1)
                     self.assertEqual(chip["geometry"], dict(capacityBytes=65536 << index, pageBytes=256))
                     self.assertEqual(chip["idMatch"], [dict(value=ids[index], mask="FFFFFF")])
                     self.assertEqual(record["verifiedValues"]["jedecId"], ids[index])
