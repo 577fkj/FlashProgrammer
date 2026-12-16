@@ -37904,10 +37904,6 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
         "registers": [
           {
             "index": 0,
@@ -37916,17 +37912,17 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
+              "BP2",
               "S5",
-              "S6",
-              "S7"
+              "",
+              "SRWD"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "editableMask": "1C",
+            "readOnlyMask": "E3",
             "oneTimeMask": "00"
           }
         ],
@@ -37938,13 +37934,22 @@
             ]
           }
         ],
+        "source": "Datasheet",
+        "model": "S25FL128P",
+        "match": "model",
+        "regtype": 1,
         "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078046/S25FL128P.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [20, 21, 22], \"id\": [18]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00646 Rev *M, 2017-04-27; S25FL128P manual. Common BP0-BP2 permissions, SPI, IDs, timing and ordering checked by PDF page. Variant-dependent register bits are preserved. The catalog suffix association and document discrepancies remain unresolved in datasheets/review.json."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/613260/S25FL128P.pdf",
+          "details": "Spansion S25FL128P_00 Revision 12, 2013-01-29; earlier exact-family manual checked."
         }
       ]
     },
@@ -146129,10 +146134,6 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
         "registers": [
           {
             "index": 0,
@@ -146141,17 +146142,37 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "E_ERR",
+              "P_ERR",
+              "SRWD"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "editableMask": "1C",
+            "readOnlyMask": "E3",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR1",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "FREEZE",
+              "QUAD",
+              "C2",
+              "BPNV(OTP)",
+              "",
+              "TBPROT(OTP)",
+              "",
+              ""
+            ],
+            "editableMask": "00",
+            "readOnlyMask": "FF",
             "oneTimeMask": "00"
           }
         ],
@@ -146159,17 +146180,27 @@
           {
             "command": "01",
             "registers": [
-              0
+              0,
+              1
             ]
           }
         ],
+        "source": "Datasheet",
+        "model": "S25FL129P",
+        "match": "model",
+        "regtype": 1,
         "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078047/S25FL129P.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [10, 11, 34], \"id\": [29]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00648 Rev *J, 2017-11-15; S25FL129P manual. Common BP0-BP2 permissions, SPI, IDs, timing and ordering checked by PDF page. Variant-dependent register bits are preserved. The catalog suffix association and document discrepancies remain unresolved in datasheets/review.json."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/732747/S25FL129P.pdf",
+          "details": "Spansion S25FL129P_00 Revision 08, 2012-09-21; earlier exact-family manual checked."
         }
       ]
     },
@@ -166563,13 +166594,13 @@
               "BP0",
               "BP1",
               "BP2",
-              "",
+              "S5",
               "",
               "SRWD"
             ],
-            "editableMask": "0C",
-            "oneTimeMask": "00",
-            "readOnlyMask": "F3"
+            "editableMask": "1C",
+            "readOnlyMask": "E3",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [
@@ -166590,7 +166621,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078046/S25FL128P.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [20, 21, 22], \"id\": [18]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, voltageMv.selectedValid. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00646 Rev *M, 2017-04-27; S25FL128P manual. Common BP0-BP2 permissions, SPI, IDs, timing and ordering checked by PDF page. Variant-dependent register bits are preserved. The catalog suffix association and document discrepancies remain unresolved in datasheets/review.json."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/613260/S25FL128P.pdf",
+          "details": "Spansion S25FL128P_00 Revision 12, 2013-01-29; earlier exact-family manual checked."
         }
       ]
     },
@@ -166627,13 +166663,13 @@
               "BP0",
               "BP1",
               "BP2",
-              "BP3",
+              "S5",
               "",
               "SRWD"
             ],
-            "editableMask": "0C",
-            "oneTimeMask": "00",
-            "readOnlyMask": "F3"
+            "editableMask": "1C",
+            "readOnlyMask": "E3",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [
@@ -166654,7 +166690,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078046/S25FL128P.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [20, 21, 22], \"id\": [18]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, voltageMv.selectedValid. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00646 Rev *M, 2017-04-27; S25FL128P manual. Common BP0-BP2 permissions, SPI, IDs, timing and ordering checked by PDF page. Variant-dependent register bits are preserved. The catalog suffix association and document discrepancies remain unresolved in datasheets/review.json."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/613260/S25FL128P.pdf",
+          "details": "Spansion S25FL128P_00 Revision 12, 2013-01-29; earlier exact-family manual checked."
         }
       ]
     },
@@ -167083,9 +167124,9 @@
               "P_ERR",
               "SRWD"
             ],
-            "editableMask": "0C",
-            "oneTimeMask": "00",
-            "readOnlyMask": "F3"
+            "editableMask": "1C",
+            "readOnlyMask": "E3",
+            "oneTimeMask": "00"
           },
           {
             "index": 1,
@@ -167096,7 +167137,7 @@
             "bits": [
               "FREEZE",
               "QUAD",
-              "",
+              "C2",
               "BPNV(OTP)",
               "",
               "TBPROT(OTP)",
@@ -167104,8 +167145,8 @@
               ""
             ],
             "editableMask": "00",
-            "oneTimeMask": "00",
-            "readOnlyMask": "FF"
+            "readOnlyMask": "FF",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [
@@ -167127,7 +167168,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078047/S25FL129P.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [10, 11, 34], \"id\": [29]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, voltageMv.selectedValid. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00648 Rev *J, 2017-11-15; S25FL129P manual. Common BP0-BP2 permissions, SPI, IDs, timing and ordering checked by PDF page. Variant-dependent register bits are preserved. The catalog suffix association and document discrepancies remain unresolved in datasheets/review.json."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/732747/S25FL129P.pdf",
+          "details": "Spansion S25FL129P_00 Revision 08, 2012-09-21; earlier exact-family manual checked."
         }
       ]
     },
@@ -167168,9 +167214,9 @@
               "P_ERR",
               "SRWD"
             ],
-            "editableMask": "0C",
-            "oneTimeMask": "00",
-            "readOnlyMask": "F3"
+            "editableMask": "1C",
+            "readOnlyMask": "E3",
+            "oneTimeMask": "00"
           },
           {
             "index": 1,
@@ -167181,7 +167227,7 @@
             "bits": [
               "FREEZE",
               "QUAD",
-              "TBPARM(OTP)",
+              "C2",
               "BPNV(OTP)",
               "",
               "TBPROT(OTP)",
@@ -167189,8 +167235,8 @@
               ""
             ],
             "editableMask": "00",
-            "oneTimeMask": "00",
-            "readOnlyMask": "FF"
+            "readOnlyMask": "FF",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [
@@ -167212,7 +167258,12 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1078047/S25FL129P.pdf",
-          "details": "PDF pages by field: {\"geometry\": [1], \"voltage\": [1], \"statusRegisters\": [10, 11, 34], \"id\": [29]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageMv.operatingRange, idMatch.value, statusRegisters.layout, voltageMv.selectedValid. Operating supply 2700-3600 mV."
+          "details": "Cypress 002-00648 Rev *J, 2017-11-15; S25FL129P manual. Common BP0-BP2 permissions, SPI, IDs, timing and ordering checked by PDF page. Variant-dependent register bits are preserved. The catalog suffix association and document discrepancies remain unresolved in datasheets/review.json."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/732747/S25FL129P.pdf",
+          "details": "Spansion S25FL129P_00 Revision 08, 2012-09-21; earlier exact-family manual checked."
         }
       ]
     },

@@ -6144,6 +6144,105 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertIn("Power-down reinitialization limits", four["remainingFields"])
         self.assertEqual(four["documents"][1]["path"], "datasheets/spansion/S25FL004D-dzsc.pdf")
 
+    def test_spansion_128p_129p_common_fields_and_unresolved_variants(self):
+        expected = {
+            "S25FL128P": ("*M", "12", 44, 49, 100, 3000, 12000, 768000, "03"),
+            "S25FL129P": ("*J", "08", 65, 69, 50, 2000, 8000, 256000, "4D"),
+        }
+        for base, (version, earlier, pages, earlier_pages, status_ms, sector64_ms,
+                   sector256_ms, chip_ms, extended_length) in expected.items():
+            for suffix in ("", "......0", "......1"):
+                model = base + suffix
+                with self.subTest(model=model):
+                    chip, record = self.chips[model], self.reviews[model]
+                    self.assertEqual(chip["geometry"], dict(capacityBytes=16777216, pageBytes=256))
+                    self.assertEqual(chip["idMatch"], [dict(value="012018", mask="FFFFFF")])
+                    self.assertEqual(chip["clockHz"], 468750)
+                    self.assertNotIn("profile", chip)
+                    status = chip["statusRegisters"]
+                    sr = status["registers"][0]
+                    self.assertEqual(sr["bits"][:5], ["WIP", "WEL", "BP0", "BP1", "BP2"])
+                    self.assertEqual(sr["bits"][7], "SRWD")
+                    self.assertEqual((sr["editableMask"], sr["readOnlyMask"], sr["oneTimeMask"]),
+                                     ("1C", "E3", "00"))
+                    facts = record["protocolFacts"]
+                    self.assertTrue(facts["selectionOnly"])
+                    self.assertEqual(facts["spiModes"], [0, 3])
+                    self.assertEqual(facts["addressBytes"], 3)
+                    self.assertEqual((facts["readId"]["opcode"], facts["readId"]["dummyBytes"],
+                                      facts["readId"]["catalogResponseBytes"]), ("9F", 0, 3))
+                    self.assertEqual(facts["readId"]["sectorPrefixBytes"], 5)
+                    variants = facts["readId"]["variants"]
+                    self.assertEqual([(v["sectorBytes"], v["sectorCount"], v["responsePrefixHex"])
+                                      for v in variants],
+                                     [(262144, 64, "012018" + extended_length + "00"),
+                                      (65536, 256, "012018" + extended_length + "01")])
+                    for variant in variants:
+                        self.assertEqual(variant["sectorBytes"] * variant["sectorCount"], 16777216)
+                    self.assertEqual(facts["read90"]["addressZeroResponseHex"], "0117")
+                    self.assertEqual(facts["read90"]["addressOneResponseHex"], "1701")
+                    self.assertNotIn("responseHex", facts["electronicSignature"])
+                    self.assertEqual((facts["read"]["opcode"], facts["read"]["dummyBytes"],
+                                      facts["read"]["maxClockHz"]), ("03", 0, 40000000))
+                    self.assertEqual((facts["fastRead"]["opcode"], facts["fastRead"]["dummyBytes"]),
+                                     ("0B", 1))
+                    self.assertEqual((facts["pageProgram"]["opcode"], facts["pageProgram"]["dataBytesMax"]),
+                                     ("02", 256))
+                    timing = facts["timing"]
+                    self.assertEqual(timing["writeStatusMaxMs"], status_ms)
+                    self.assertEqual(timing["pageProgramMaxMs"], 3)
+                    self.assertEqual(timing["sector64EraseMaxMs"], sector64_ms)
+                    self.assertEqual(timing["sector256EraseMaxMs"], sector256_ms)
+                    self.assertEqual(timing["chipEraseMaxMs"], chip_ms)
+                    self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+                    self.assertGreaterEqual(1000, status_ms)
+                    self.assertEqual(facts["powerOn"]["operationWaitMinUs"], 300)
+                    ordering = record["orderingInformation"]
+                    self.assertEqual([ordering["orderingCodeToSectorBytes"][k] for k in ("00", "01")],
+                                     [65536, 262144])
+                    self.assertEqual(ordering["extendedIdByteToSectorBytes"],
+                                     {"00": 262144, "01": 65536})
+                    self.assertFalse(ordering["catalogVariantAssociationVerified"])
+                    self.assertEqual(record["documents"][0]["version"], [version])
+                    self.assertEqual(record["documents"][0]["pageCount"], pages)
+                    self.assertEqual(record["documents"][1]["version"], [earlier])
+                    self.assertEqual(record["documents"][1]["pageCount"], earlier_pages)
+                    self.assertEqual(record["documents"][1]["path"],
+                                     "datasheets/spansion/" + base + "-Spansion.pdf")
+                    self.assertEqual(record["pdfToPrintedPages"]["2"], 3)
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertIn("Catalog variant association", record["remainingFields"])
+                    self.assertIn("Electronic signature response byte", record["remainingFields"])
+                    self.assertNotIn("statusRegisters.layout", record["reviewedFields"])
+                    self.assertFalse(record["verification"]["exactCatalogVariantAssociationVerified"])
+                    if base == "S25FL128P":
+                        self.assertEqual(sr["bits"][5], "S5")
+                        self.assertEqual(len(status["registers"]), 1)
+                        self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0])])
+                        self.assertEqual(facts["statusLayoutReferences"]["preservedUnresolvedMask"], "20")
+                        self.assertEqual([(e["opcodes"], e["sizeBytes"]) for e in facts["erase"]],
+                                         [(["D8"], 262144), (["20", "D8"], 65536)])
+                        self.assertIn("64 KB status bit 5 write behavior", record["remainingFields"])
+                        self.assertIn("RDID data length", record["remainingFields"])
+                    else:
+                        self.assertEqual(sr["bits"][5:7], ["E_ERR", "P_ERR"])
+                        cr = status["registers"][1]
+                        self.assertEqual(cr["bits"][2], "C2")
+                        self.assertEqual((cr["readCommand"], cr["editableMask"], cr["readOnlyMask"]),
+                                         ("35", "00", "FF"))
+                        self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
+                        self.assertEqual(facts["statusWrite"]["registerOrder"], ["SR1", "CR1"])
+                        self.assertEqual(facts["configuration"]["oneTimeMaskByVariant"],
+                                         {"Uniform 256 KB": "28", "Uniform 64 KB": "2C"})
+                        self.assertEqual(facts["parameterErase"]["opcodes"], {"20": 4096, "40": 8192})
+                        self.assertEqual(timing["parameterEraseMaxMs"], 800)
+                        self.assertEqual(facts["clearStatus"]["opcode"], "30")
+                        self.assertFalse(facts["clearStatus"]["writeEnableRequired"])
+                        self.assertEqual(facts["otp"]["programDataBytes"], 1)
+                        self.assertTrue(facts["otp"]["lockBitOneMeansLocked"])
+                        self.assertIn("RDID extended-data length", record["remainingFields"])
+                        self.assertIn("Initial ESN data and lock state", record["remainingFields"])
+
     def test_spansion_040a_explicit_variants_and_sector_tables(self):
         expected = {
             "S25FL040A": ("010212", "00", [65536] * 8, "top",
