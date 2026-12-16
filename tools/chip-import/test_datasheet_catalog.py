@@ -3271,6 +3271,69 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(list(record["candidateModelFacts"]), ["BR24L01A-W"])
         self.assertTrue(record["documents"])
 
+    def test_boya_q_32_mbit_revisions_and_write_lengths(self):
+        for suffix, lengths in (("BS", [8]), ("CS", [8, 16])):
+            model = "BY25Q32" + suffix
+            with self.subTest(model=model):
+                chip, review = self.chips[model], self.reviews[model]
+                facts, sr = review["protocolFacts"], chip["statusRegisters"]
+                self.assertEqual(review["status"], "reviewed")
+                self.assertEqual(chip["idMatch"], [dict(value="684016", mask="FFFFFF")])
+                self.assertEqual(facts["statusWrite01DataBits"], lengths)
+                self.assertEqual(sr["writeCommands"], [dict(command="01", registers=[0]),
+                                                       dict(command="31", registers=[1])])
+                self.assertEqual([reg["editableMask"] for reg in sr["registers"]], ["7C", "40", "00"])
+                self.assertEqual((sr["registers"][1]["oneTimeMask"], sr["registers"][1]["readOnlyMask"]),
+                                 ("38", "87"))
+                self.assertEqual(facts["protection"]["cmp0KiBByBP2to0"], [
+                    [0, 64, 128, 256, 512, 1024, 2048, 4096], [0, 4, 8, 16, 32, 32, 32, 4096]])
+                self.assertEqual(facts["maxMsThrough85C"]["chipErase"], 30000)
+                self.assertEqual(facts["maxMsThrough105C"]["chipErase"], 35000)
+                self.assertNotIn("profile", chip)
+
+    def test_boya_q_dp_and_conflicting_register_or_protection_tables(self):
+        for suffix in ("80BS", "16BS", "64AS", "128AS", "40AW", "80AW", "16AW", "20AL",
+                       "80AL", "16AL", "64AL", "256FS"):
+            model = "BY25Q" + suffix
+            with self.subTest(model=model):
+                chip, review = self.chips[model], self.reviews[model]
+                sr, facts = chip["statusRegisters"], review["protocolFacts"]
+                self.assertEqual(review["status"], "fields-reviewed")
+                self.assertTrue(review["remainingFields"])
+                self.assertEqual(sr["writeCommands"], [])
+                self.assertTrue(all(r["editableMask"] == "00" for r in sr["registers"]))
+                self.assertEqual((sr["registers"][1]["oneTimeMask"], sr["registers"][1]["readOnlyMask"]),
+                                 ("38", "C7"))
+                self.assertNotIn("profile", chip)
+                if suffix in ("80AW", "80AL"):
+                    self.assertEqual(chip["geometry"]["pageBytes"], 256)
+                    self.assertEqual(sr["registers"][2]["bits"][7], "DP")
+                    self.assertEqual(facts["pageConfiguration"]["pageBytesByDP"], {"0": 256, "1": 512})
+                    self.assertEqual([(a["condition"], a["physicalPageBoundaryBytes"])
+                                      for a in review["verifiedValues"]["programAlgorithms"]],
+                                     [("DP=0", 256), ("DP=1", 512)])
+                    self.assertEqual(facts["maxMsThrough85C"]["chipErase"], 12)
+                if suffix in ("40AW", "20AL"):
+                    self.assertEqual(facts["singleByte01Clears"], ["CMP", "QE", "SRP1"])
+                if suffix == "256FS":
+                    self.assertEqual((facts["jedecId"], facts["qpiJedecId"]), ("684919", "684819"))
+                    self.assertEqual(facts["addressing"]["erase4ByteBytes"],
+                                     {"21": 4096, "5C": 32768, "DC": 65536})
+                    self.assertEqual(sr["registers"][2]["oneTimeMask"], "04")
+                    self.assertEqual(facts["host"]["statusDefaultClockHz"], 468750)
+
+    def test_boya_q_wps_is_not_a_fixed_protection_map(self):
+        for model, uid, erase_ms in (("BY25Q32AL", 64, 30000), ("BY25Q128BL", 128, 120000)):
+            with self.subTest(model=model):
+                chip, review = self.chips[model], self.reviews[model]
+                facts = review["protocolFacts"]
+                self.assertEqual(review["status"], "reviewed")
+                self.assertEqual(facts["uniqueId"]["bits"], uid)
+                self.assertEqual(facts["maxMs"]["chipErase"], erase_ms)
+                self.assertEqual(facts["protection"]["mapRequiresWPS"], 0)
+                self.assertEqual(facts["protection"]["individualLockWPS"], 1)
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+
     def test_boya_d_as_bp2_and_erase_limits_by_density(self):
         for density, ident, lower_kib, erase_ms in (
             ("10", "684011", [0, 120, 112, 96, 64, 128, 128, 128], 2000),
