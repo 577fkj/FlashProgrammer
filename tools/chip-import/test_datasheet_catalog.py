@@ -4603,6 +4603,68 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertNotIn("profile", chip)
         self.assertNotIn("timeoutsMs", chip)
 
+    def test_mosel_v29c_boot_geometry_identification_and_mode_conflicts(self):
+        for family, capacity, revision in (
+            ("V29C51000", 65536, "0.5"), ("V29C51400", 524288, "1.5"),
+        ):
+            large = family == "V29C51400"
+            for suffix, device in (("B", "B3" if large else "A0"), ("T", "13" if large else "00")):
+                with self.subTest(model=family + suffix):
+                    chip, record = self.chips[family + suffix], self.reviews[family + suffix]
+                    facts = record["protocolFacts"]
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertEqual(chip["geometry"],
+                                     dict(capacityBytes=capacity, pageBytes=0 if large else 1))
+                    self.assertEqual(chip["idMatch"], [dict(value="4000" + device, mask="FFFFFF")])
+                    self.assertEqual(record["documents"][0]["version"],
+                                     f"Preliminary Revision {revision}, October 2000")
+                    self.assertEqual(facts["programPolicy"]["unitBytes"], [1, 2] if large else 1)
+                    self.assertEqual(facts["commands"]["incompleteSequenceRecoveryExample"],
+                                     [["5555", "FF"]])
+                    self.assertFalse(facts["commands"]["incompleteSequenceResetFeatureDocumented"])
+                    self.assertEqual(facts["completionPolicy"]["dataPollingBit"], 7)
+                    self.assertEqual(facts["completionPolicy"]["toggleBit"], 6)
+                    self.assertEqual(facts["operationTiming"]["programMaxUs"], 20)
+                    self.assertEqual(facts["operationTiming"]["sectorEraseMaxMs"], 10)
+                    self.assertTrue(facts["operationTiming"]["chipEraseMaximumNotSpecified"])
+                    self.assertEqual(facts["operationTiming"]["chipEraseTypicalMs"], 2000 if large else 500)
+                    self.assertEqual(facts["writeTiming"]["wePulseHighMinNs"],
+                                     [20, 30, 35] if large else [20, 35, 38])
+                    self.assertEqual(facts["readTiming"]["outputDisableMaxNs"], [20, 20, 30])
+                    self.assertFalse(record["verification"]["executorProfileConfigured"])
+                    self.assertNotIn("profile", chip)
+                    self.assertNotIn("timeoutsMs", chip)
+                    conflicts = {item["field"] for item in record["verification"]["sourceConflicts"]}
+                    self.assertIn("eraseGeometry", conflicts)
+                    if large:
+                        self.assertEqual(facts["commands"]["word"]["program"][:3],
+                                         [["5555", "AA"], ["2AAA", "55"], ["5555", "A0"]])
+                        self.assertEqual(facts["commands"]["byte"]["program"][:3],
+                                         [["AAAA", "AA"], ["5555", "55"], ["AAAA", "A0"]])
+                        self.assertIsNone(facts["interface"]["organizationSelected"])
+                        self.assertEqual(facts["interface"]["byteModeLsbAddressPin"], "I/O15(A-1)")
+                        self.assertEqual(facts["eraseGeometry"]["featureSectorBytes"], 1024)
+                        self.assertEqual(facts["eraseGeometry"]["proseSectorBytes"], 512)
+                        self.assertEqual(facts["identification"]["autoselectTableDevice"], device)
+                        self.assertEqual(facts["protection"]["disableControls"]["CE#"], "VH")
+                        self.assertIn("ceHighVoltageUnprotect", conflicts)
+                        self.assertIn("bootProtectionReadAddress", conflicts)
+                        self.assertTrue(record["selectionSettings"]["idMatchFullyVerified"])
+                    else:
+                        self.assertEqual(facts["commands"]["byte"]["program"][:3],
+                                         [["5555", "AA"], ["2AAA", "55"], ["5555", "A0"]])
+                        self.assertEqual(facts["eraseGeometry"]["featureSectorCount"], 128)
+                        self.assertEqual(facts["eraseGeometry"]["proseSectorCount"], 256)
+                        self.assertEqual(facts["identification"]["commandTableManufacturer"], "40")
+                        self.assertEqual(facts["identification"]["autoselectTableManufacturer"], "A0")
+                        self.assertIn("identification", conflicts)
+                        self.assertIn("lowVccProgramInhibitMv", conflicts)
+                        self.assertFalse(record["selectionSettings"]["idMatchFullyVerified"])
+                        self.assertNotIn("idMatch", record["reviewedFields"])
+                        self.assertNotIn("readId.device", record["verifiedValues"])
+                        self.assertEqual(facts["protection"]["lowVccProgramInhibitFeatureMv"], 3200)
+                        self.assertEqual(facts["protection"]["lowVccProgramInhibitProseMv"], 2500)
+
     def test_mosel_v29lc_byte_program_and_model_specific_limits(self):
         for model, capacity, device, status in (
             ("V29LC51000", 65536, "20", "fields-reviewed"),
