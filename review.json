@@ -440534,17 +440534,54 @@
           "version": "S71292-00-000 1/06",
           "pageCount": 37,
           "pages": {
-            "geometry": [
+            "geometryAndSupply": [
               1,
               2
             ],
-            "supply": [
-              1
+            "interface": [
+              12,
+              13,
+              14,
+              15
+            ],
+            "commands": [
+              17,
+              18,
+              19,
+              20
             ],
             "identification": [
-              17
+              18
+            ],
+            "registers": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "protection": [
+              23
+            ],
+            "operationTiming": [
+              31
+            ],
+            "clock": [
+              29,
+              30
+            ],
+            "security": [
+              20,
+              24
+            ],
+            "ordering": [
+              34
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -440552,11 +440589,20 @@
         "voltageMv.operatingRange",
         "readId.manufacturer",
         "readId.device",
-        "geometry.eraseSectorBytes"
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "idMatch.value",
+        "readId.method",
+        "voltageMv.selectedValid",
+        "protocolFacts",
+        "orderingVariants",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "FWH and LPC transactions, protection, addressing and host transfer policy",
-        "host clock and timeout policy"
+        "Confirm register access during Program/Erase: PDF p. 21 gives conflicting rules for general register access and GPI_REG availability."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -440566,8 +440612,306 @@
         },
         "readId.manufacturer": "BF",
         "readId.device": "54",
-        "geometry.eraseSectorBytes": 4096
-      }
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase sectors and blocks are recorded separately.",
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "BF0054",
+        "readId.method": "Software product identification and mapped JEDEC ID registers",
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "SST49LF004C-33-4C-NHE",
+              "clockMaximumHz": 33000000
+            },
+            {
+              "orderCode": "SST49LF004C-33-4C-WHE",
+              "clockMaximumHz": 33000000
+            }
+          ],
+          "pages": [
+            34
+          ]
+        },
+        "busMeaning": "FWH denotes the Firmware Memory Read/Write transactions implemented by the LPC interface."
+      },
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "BF",
+          "device": "54",
+          "addresses": [
+            0,
+            1
+          ],
+          "registerAddresses": [
+            "FFBC0000",
+            "FFBC0001"
+          ],
+          "pages": [
+            18,
+            24
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "paddingHex": "00"
+        },
+        "eraseGeometry": {
+          "sectorBytes": 4096,
+          "blockSizesAscendingAddress": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            32768,
+            8192,
+            8192,
+            16384
+          ],
+          "pages": [
+            1,
+            2
+          ]
+        },
+        "blockProtection": {
+          "powerUpHex": "01",
+          "registerCount": 11,
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "lockDownClearedBy": [
+            "RST#",
+            "INIT#",
+            "power-down"
+          ],
+          "pages": [
+            23,
+            22
+          ],
+          "readLockMask": "04",
+          "readLockedDataHex": "00"
+        },
+        "operationTiming": {
+          "byteProgramMaxUs": 10,
+          "sectorEraseMaxMs": 25,
+          "blockEraseMaxMs": 25,
+          "pages": [
+            31
+          ],
+          "suspendLatencyMaxUs": 10
+        },
+        "transferBytes": {
+          "read": [
+            1,
+            2,
+            4,
+            16,
+            128
+          ],
+          "write": [
+            1,
+            2,
+            4
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "identify": "90",
+          "readStatus": "70",
+          "clearStatus": "50",
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "sectorErase": [
+            "30",
+            "D0"
+          ],
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "suspend": "B0",
+          "resume": "D0",
+          "securityProgram": "A5",
+          "securityLock": [
+            "85",
+            "00"
+          ],
+          "pages": [
+            17
+          ]
+        },
+        "status": {
+          "powerUpHex": "80",
+          "readyMask": "80",
+          "protectionFailureMask": "02",
+          "eraseSuspendMask": "40",
+          "protectionFlagContinuous": false,
+          "pages": [
+            18
+          ]
+        },
+        "interface": {
+          "startFields": {
+            "read": "1101",
+            "write": "1110"
+          },
+          "addressBits": 28,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "capabilityRegisterAddresses": [
+            "FFBC0005",
+            "FFBC0006",
+            "FFBC0007",
+            "FFBC0008"
+          ],
+          "capabilityRegisterDataHex": [
+            "4B",
+            "00",
+            "03",
+            "00"
+          ],
+          "aaiEntryPin": "WP#/AAI",
+          "aaiEntryVoltageMv": {
+            "min": 8500,
+            "max": 9500
+          },
+          "aaiExecutorConfigured": false,
+          "pages": [
+            12,
+            13,
+            14,
+            15,
+            21
+          ]
+        },
+        "securityId": {
+          "factoryBytes": 8,
+          "userBytes": 24,
+          "userProgramMemoryRange": [
+            "FFFC0188",
+            "FFFC019F"
+          ],
+          "registerRange": [
+            "FFBC0180",
+            "FFBC019F"
+          ],
+          "lockStatusRegister": "FFBC0102",
+          "lockStatusMask": "01",
+          "pages": [
+            17,
+            20,
+            24
+          ]
+        },
+        "suspendPolicy": {
+          "nestedSuspendSupported": false,
+          "programSuspendHasNoEffect": true,
+          "readOrProgramOtherBlocksDuringEraseSuspend": true,
+          "pages": [
+            19,
+            20
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": [
+            33000000
+          ],
+          "periodMinNs": [
+            30
+          ],
+          "pages": [
+            31
+          ]
+        },
+        "protectedDataArea": {
+          "sectorCount": 3,
+          "sectorBytes": 4096,
+          "hiddenAfterReset": true,
+          "openCommand": "62",
+          "hideCommand": "6D",
+          "programCommand": "42",
+          "eraseCommands": [
+            "32",
+            "D0"
+          ],
+          "writeRange": [
+            "FFFC8000",
+            "FFFCAFFF"
+          ],
+          "readRange": [
+            "FFBC8000",
+            "FFBCAFFF"
+          ],
+          "lockRegisters": [
+            "FFBC0202",
+            "FFBC1202",
+            "FFBC2202"
+          ],
+          "pages": [
+            17,
+            22
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "BF0054",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer PDF text and coordinate-grouped tables",
+        "sourceConflicts": [
+          {
+            "field": "registerAccessDuringProgramErase",
+            "pages": [
+              21
+            ],
+            "statements": [
+              "The opening register-access paragraph says read/write attempts during an internal Write operation are ignored.",
+              "The following list allows normal multi-byte configuration, GPI and block-lock register access during Program/Erase.",
+              "The GPI description subsequently says GPI_REG is not available during Program/Erase."
+            ],
+            "resolution": "Unresolved; no register-access executor behavior is configured for the busy state."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/datasheet/SST49LF004C/Silicon-Storage-Technology",
+          "result": "Exact-model manufacturer manual retained; title, publication identifier and page count checked.",
+          "version": "S71292-00-000 1/06",
+          "pageCount": 37
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.microchip.com/en-us/product/SST49LF004C",
+          "result": "HTTP 403; the retained SST-authored manual remains the available exact-model source."
+        },
+        {
+          "date": "2026-12-16",
+          "query": "site:microchip.com SST49LF004C errata GPI register access",
+          "result": "Search responses were empty or unrelated to the exact model; no usable manufacturer clarification was obtained. The documented conflict remains unresolved."
+        }
+      ]
     },
     {
       "key": "fwh-sst49lf008a",
@@ -440577,11 +440921,53 @@
         {
           "model": "SST49LF008A",
           "path": "datasheets/sst/SST49LF008A-1084968.pdf",
-          "url": "https://datasheet4u.com/pdf/1084968/SST49LF008A.pdf",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25085A.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1,
-            "identification": 8
+            "geometryAndSupply": [
+              1,
+              2
+            ],
+            "interface": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "commands": [
+              21
+            ],
+            "identification": [
+              8
+            ],
+            "registers": [
+              14,
+              15,
+              16
+            ],
+            "protection": [
+              15
+            ],
+            "operationTiming": [
+              25
+            ],
+            "clock": [
+              24,
+              25
+            ],
+            "security": [
+              21
+            ],
+            "ordering": [
+              40
+            ],
+            "completion": [
+              18,
+              19
+            ]
           },
           "pageCount": 45,
           "version": "DS25085A 10/11",
@@ -440592,14 +440978,21 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "idMatch.value",
+        "readId.method",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "protocolFacts",
+        "orderingVariants",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
+        "Confirm WP# hardware-protection scope: PDF p. 16 names blocks 0 to 6, while the p. 7 memory map labels WP# for blocks 0 through 14 and p. 15 lists sixteen blocks."
       ],
       "verifiedValues": {
         "capacityBytes": 1048576,
@@ -440611,8 +441004,242 @@
         "voltageMv": {
           "min": 3000,
           "max": 3600
+        },
+        "manufacturer": "SST",
+        "bus": "FWH",
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase sectors and blocks are recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "BF005A",
+        "readId.method": "Software product identification and mapped JEDEC ID registers",
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "SST49LF008A-33-4C-NHE",
+              "clockMaximumHz": 33000000
+            },
+            {
+              "orderCode": "SST49LF008A-33-4C-WHE",
+              "clockMaximumHz": 33000000
+            },
+            {
+              "orderCode": "SST49LF008A-33-4C-EIE",
+              "clockMaximumHz": 33000000
+            }
+          ],
+          "pages": [
+            40
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "BF",
+          "device": "5A",
+          "addresses": [
+            0,
+            1
+          ],
+          "registerAddresses": [
+            "FFBC0000",
+            "FFBC0001"
+          ],
+          "pages": [
+            8,
+            16
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "paddingHex": "00"
+        },
+        "eraseGeometry": {
+          "sectorBytes": 4096,
+          "blockSizesAscendingAddress": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536
+          ],
+          "pages": [
+            1,
+            2
+          ]
+        },
+        "blockProtection": {
+          "powerUpHex": "01",
+          "registerCount": 16,
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "lockDownClearedBy": [
+            "RST#",
+            "INIT#",
+            "power-down"
+          ],
+          "pages": [
+            15,
+            16
+          ]
+        },
+        "operationTiming": {
+          "byteProgramMaxUs": 20,
+          "sectorEraseMaxMs": 25,
+          "blockEraseMaxMs": 25,
+          "pages": [
+            25
+          ]
+        },
+        "commands": {
+          "unlock": [
+            [
+              "5555",
+              "AA"
+            ],
+            [
+              "2AAA",
+              "55"
+            ]
+          ],
+          "programSetup": [
+            "5555",
+            "A0"
+          ],
+          "eraseSetup": [
+            "5555",
+            "80"
+          ],
+          "eraseRequiresRepeatedUnlock": true,
+          "sectorEraseFinal": "30",
+          "blockEraseFinal": "50",
+          "chipEraseFinal": [
+            "5555",
+            "10"
+          ],
+          "chipEraseSupportedModes": [
+            "PP"
+          ],
+          "identifySetup": [
+            "5555",
+            "90"
+          ],
+          "identificationExit": "F0",
+          "pages": [
+            21
+          ]
+        },
+        "interface": {
+          "configurationPin": {
+            "low": "FWH",
+            "high": "PP"
+          },
+          "fwhTransferBytes": 1,
+          "ppAddressPins": 11,
+          "ppDataPins": 8,
+          "pages": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "completion": {
+          "dataPollingBit": 7,
+          "dataPollingDuringProgram": "Complement of programmed bit 7 while busy",
+          "toggleBit": 6,
+          "pages": [
+            18,
+            19
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": [
+            33000000
+          ],
+          "periodMinNs": [
+            30
+          ],
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "pages": [
+            24,
+            25
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "BF005A",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer PDF text and coordinate-grouped tables",
+        "sourceConflicts": [
+          {
+            "field": "hardwareWriteProtectScope",
+            "pages": [
+              7,
+              15,
+              16
+            ],
+            "protectedBlockRangeAsPrinted": [
+              0,
+              6
+            ],
+            "blockRegisterCount": 16,
+            "statements": [
+              "The device memory map labels WP# for blocks 0 through 14 outside the top Boot Block.",
+              "The block-lock table contains sixteen 64 KiB blocks.",
+              "The Write Lock prose names only blocks 0 to 6 for WP# protection."
+            ],
+            "resolution": "Unresolved; no inferred replacement range or executor protection policy."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25085A.pdf",
+          "result": "Exact-model manufacturer manual retained; title, publication identifier and page count checked.",
+          "version": "DS25085A 10/11",
+          "pageCount": 45
+        },
+        {
+          "date": "2026-12-16",
+          "query": "site:microchip.com SST49LF008A errata WP blocks",
+          "result": "Search responses were empty or unrelated to the exact model; no usable manufacturer clarification was obtained. The documented conflict remains unresolved."
+        }
+      ]
     },
     {
       "key": "fwh-sst49lf008c",
@@ -440625,17 +441252,54 @@
           "version": "S71292-00-000 1/06",
           "pageCount": 37,
           "pages": {
-            "geometry": [
+            "geometryAndSupply": [
               1,
               2
             ],
-            "supply": [
-              1
+            "interface": [
+              12,
+              13,
+              14,
+              15
+            ],
+            "commands": [
+              17,
+              18,
+              19,
+              20
             ],
             "identification": [
-              17
+              18
+            ],
+            "registers": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "protection": [
+              23
+            ],
+            "operationTiming": [
+              31
+            ],
+            "clock": [
+              29,
+              30
+            ],
+            "security": [
+              20,
+              24
+            ],
+            "ordering": [
+              34
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -440643,11 +441307,20 @@
         "voltageMv.operatingRange",
         "readId.manufacturer",
         "readId.device",
-        "geometry.eraseSectorBytes"
+        "geometry.eraseSectorBytes",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "idMatch.value",
+        "readId.method",
+        "voltageMv.selectedValid",
+        "protocolFacts",
+        "orderingVariants",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "FWH and LPC transactions, protection, addressing and host transfer policy",
-        "host clock and timeout policy"
+        "Confirm register access during Program/Erase: PDF p. 21 gives conflicting rules for general register access and GPI_REG availability."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -440657,8 +441330,314 @@
         },
         "readId.manufacturer": "BF",
         "readId.device": "59",
-        "geometry.eraseSectorBytes": 4096
-      }
+        "geometry.eraseSectorBytes": 4096,
+        "manufacturer": "SST",
+        "bus": "FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase sectors and blocks are recorded separately.",
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "BF0059",
+        "readId.method": "Software product identification and mapped JEDEC ID registers",
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "SST49LF008C-33-4C-NHE",
+              "clockMaximumHz": 33000000
+            },
+            {
+              "orderCode": "SST49LF008C-33-4C-WHE",
+              "clockMaximumHz": 33000000
+            }
+          ],
+          "pages": [
+            34
+          ]
+        },
+        "busMeaning": "FWH denotes the Firmware Memory Read/Write transactions implemented by the LPC interface."
+      },
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "BF",
+          "device": "59",
+          "addresses": [
+            0,
+            1
+          ],
+          "registerAddresses": [
+            "FFBC0000",
+            "FFBC0001"
+          ],
+          "pages": [
+            18,
+            24
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "paddingHex": "00"
+        },
+        "eraseGeometry": {
+          "sectorBytes": 4096,
+          "blockSizesAscendingAddress": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            32768,
+            8192,
+            8192,
+            16384
+          ],
+          "pages": [
+            1,
+            2
+          ]
+        },
+        "blockProtection": {
+          "powerUpHex": "01",
+          "registerCount": 19,
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "lockDownClearedBy": [
+            "RST#",
+            "INIT#",
+            "power-down"
+          ],
+          "pages": [
+            23,
+            22
+          ],
+          "readLockMask": "04",
+          "readLockedDataHex": "00"
+        },
+        "operationTiming": {
+          "byteProgramMaxUs": 10,
+          "sectorEraseMaxMs": 25,
+          "blockEraseMaxMs": 25,
+          "pages": [
+            31
+          ],
+          "suspendLatencyMaxUs": 10
+        },
+        "transferBytes": {
+          "read": [
+            1,
+            2,
+            4,
+            16,
+            128
+          ],
+          "write": [
+            1,
+            2,
+            4
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "identify": "90",
+          "readStatus": "70",
+          "clearStatus": "50",
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "sectorErase": [
+            "30",
+            "D0"
+          ],
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "suspend": "B0",
+          "resume": "D0",
+          "securityProgram": "A5",
+          "securityLock": [
+            "85",
+            "00"
+          ],
+          "pages": [
+            17
+          ]
+        },
+        "status": {
+          "powerUpHex": "80",
+          "readyMask": "80",
+          "protectionFailureMask": "02",
+          "eraseSuspendMask": "40",
+          "protectionFlagContinuous": false,
+          "pages": [
+            18
+          ]
+        },
+        "interface": {
+          "startFields": {
+            "read": "1101",
+            "write": "1110"
+          },
+          "addressBits": 28,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "capabilityRegisterAddresses": [
+            "FFBC0005",
+            "FFBC0006",
+            "FFBC0007",
+            "FFBC0008"
+          ],
+          "capabilityRegisterDataHex": [
+            "4B",
+            "00",
+            "03",
+            "00"
+          ],
+          "aaiEntryPin": "WP#/AAI",
+          "aaiEntryVoltageMv": {
+            "min": 8500,
+            "max": 9500
+          },
+          "aaiExecutorConfigured": false,
+          "pages": [
+            12,
+            13,
+            14,
+            15,
+            21
+          ]
+        },
+        "securityId": {
+          "factoryBytes": 8,
+          "userBytes": 24,
+          "userProgramMemoryRange": [
+            "FFFC0188",
+            "FFFC019F"
+          ],
+          "registerRange": [
+            "FFBC0180",
+            "FFBC019F"
+          ],
+          "lockStatusRegister": "FFBC0102",
+          "lockStatusMask": "01",
+          "pages": [
+            17,
+            20,
+            24
+          ]
+        },
+        "suspendPolicy": {
+          "nestedSuspendSupported": false,
+          "programSuspendHasNoEffect": true,
+          "readOrProgramOtherBlocksDuringEraseSuspend": true,
+          "pages": [
+            19,
+            20
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": [
+            33000000
+          ],
+          "periodMinNs": [
+            30
+          ],
+          "pages": [
+            31
+          ]
+        },
+        "protectedDataArea": {
+          "sectorCount": 3,
+          "sectorBytes": 4096,
+          "hiddenAfterReset": true,
+          "openCommand": "62",
+          "hideCommand": "6D",
+          "programCommand": "42",
+          "eraseCommands": [
+            "32",
+            "D0"
+          ],
+          "writeRange": [
+            "FFFC8000",
+            "FFFCAFFF"
+          ],
+          "readRange": [
+            "FFBC8000",
+            "FFBCAFFF"
+          ],
+          "lockRegisters": [
+            "FFBC0202",
+            "FFBC1202",
+            "FFBC2202"
+          ],
+          "pages": [
+            17,
+            22
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "BF0059",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer PDF text and coordinate-grouped tables",
+        "sourceConflicts": [
+          {
+            "field": "registerAccessDuringProgramErase",
+            "pages": [
+              21
+            ],
+            "statements": [
+              "The opening register-access paragraph says read/write attempts during an internal Write operation are ignored.",
+              "The following list allows normal multi-byte configuration, GPI and block-lock register access during Program/Erase.",
+              "The GPI description subsequently says GPI_REG is not available during Program/Erase."
+            ],
+            "resolution": "Unresolved; no register-access executor behavior is configured for the busy state."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.datasheetarchive.com/datasheet/SST49LF004C/Silicon-Storage-Technology",
+          "result": "Exact-model manufacturer manual retained; title, publication identifier and page count checked.",
+          "version": "S71292-00-000 1/06",
+          "pageCount": 37
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.microchip.com/en-us/product/SST49LF008C",
+          "result": "HTTP 403; the retained SST-authored manual remains the available exact-model source."
+        },
+        {
+          "date": "2026-12-16",
+          "query": "site:microchip.com SST49LF008C errata GPI register access",
+          "result": "Search responses were empty or unrelated to the exact model; no usable manufacturer clarification was obtained. The documented conflict remains unresolved."
+        }
+      ]
     },
     {
       "key": "fwh-sst49lf016c",
@@ -440668,10 +441647,55 @@
         {
           "model": "SST49LF016C",
           "path": "datasheets/sst/SST49LF016C-1094425.pdf",
-          "url": "https://datasheet4u.com/pdf/1094425/SST49LF016C.pdf",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005029B.pdf",
           "pages": {
-            "geometry": 1,
-            "voltage": 1
+            "geometryAndSupply": [
+              1,
+              2
+            ],
+            "interface": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "commands": [
+              16,
+              18,
+              19,
+              20
+            ],
+            "identification": [
+              17
+            ],
+            "registers": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "protection": [
+              24
+            ],
+            "operationTiming": [
+              34
+            ],
+            "clock": [
+              32,
+              33
+            ],
+            "security": [
+              19,
+              20,
+              25
+            ],
+            "ordering": [
+              38
+            ]
           },
           "pageCount": 43,
           "version": "DS20005029B 02/16",
@@ -440682,22 +441706,338 @@
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
-        "voltageOperatingRangeMv"
+        "voltageOperatingRangeMv",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "idMatch.value",
+        "readId.method",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "protocolFacts",
+        "orderingVariants",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "erase opcodes and transfer profile",
-        "host clock and timeouts",
-        "block protection register and security commands",
-        "pageBytes",
-        "catalog ID match and identification-command mapping"
+        "Confirm register access during Program/Erase: PDF p. 21 gives conflicting rules for general register access and GPI_REG availability."
       ],
       "verifiedValues": {
         "capacityBytes": 2097152,
         "voltageMv": {
           "min": 3000,
           "max": 3600
+        },
+        "manufacturer": "SST",
+        "bus": "FWH",
+        "geometry.capacityBytes": 2097152,
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase sectors and blocks are recorded separately.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "BF005C",
+        "readId.method": "Software product identification and mapped JEDEC ID registers",
+        "orderingVariants": {
+          "value": [
+            {
+              "orderCode": "SST49LF016C-33-4C-NHE",
+              "clockMaximumHz": 33000000
+            },
+            {
+              "orderCode": "SST49LF016C-33-4C-WHE",
+              "clockMaximumHz": 33000000
+            },
+            {
+              "orderCode": "SST49LF016C-33-4C-EIE",
+              "clockMaximumHz": 33000000
+            },
+            {
+              "orderCode": "SST49LF016C-66-4C-NHE",
+              "clockMaximumHz": 66000000
+            },
+            {
+              "orderCode": "SST49LF016C-66-4C-WHE",
+              "clockMaximumHz": 66000000
+            }
+          ],
+          "pages": [
+            38
+          ]
+        },
+        "busMeaning": "FWH denotes the Firmware Memory Read/Write transactions implemented by the LPC interface."
+      },
+      "protocolFacts": {
+        "identification": {
+          "manufacturer": "BF",
+          "device": "5C",
+          "addresses": [
+            0,
+            1
+          ],
+          "registerAddresses": [
+            "FFBC0000",
+            "FFBC0001"
+          ],
+          "pages": [
+            17,
+            26
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "paddingHex": "00"
+        },
+        "eraseGeometry": {
+          "sectorBytes": 4096,
+          "blockSizesAscendingAddress": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            32768,
+            8192,
+            8192,
+            16384
+          ],
+          "pages": [
+            1,
+            2
+          ]
+        },
+        "blockProtection": {
+          "powerUpHex": "01",
+          "registerCount": 35,
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "lockDownClearedBy": [
+            "RST#",
+            "INIT#",
+            "power-down"
+          ],
+          "pages": [
+            24,
+            23
+          ],
+          "readLockMask": "04",
+          "readLockedDataHex": "00"
+        },
+        "operationTiming": {
+          "byteProgramMaxUs": 10,
+          "sectorEraseMaxMs": 25,
+          "blockEraseMaxMs": 25,
+          "pages": [
+            34
+          ],
+          "suspendLatencyMaxUs": 10
+        },
+        "transferBytes": {
+          "read": [
+            1,
+            2,
+            4,
+            16,
+            128
+          ],
+          "write": [
+            1,
+            2,
+            4
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "identify": "90",
+          "readStatus": "70",
+          "clearStatus": "50",
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "sectorErase": [
+            "30",
+            "D0"
+          ],
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "suspend": "B0",
+          "resume": "D0",
+          "securityProgram": "A5",
+          "securityLock": [
+            "85",
+            "00"
+          ],
+          "pages": [
+            16
+          ]
+        },
+        "status": {
+          "powerUpHex": "80",
+          "readyMask": "80",
+          "protectionFailureMask": "02",
+          "eraseSuspendMask": "40",
+          "protectionFlagContinuous": false,
+          "pages": [
+            17,
+            18
+          ]
+        },
+        "interface": {
+          "startFields": {
+            "read": "1101",
+            "write": "1110"
+          },
+          "addressBits": 28,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "capabilityRegisterAddresses": [
+            "FFBC0005",
+            "FFBC0006",
+            "FFBC0007",
+            "FFBC0008"
+          ],
+          "capabilityRegisterDataHex": [
+            "4B",
+            "00",
+            "03",
+            "00"
+          ],
+          "aaiEntryPin": "WP#/AAI",
+          "aaiEntryVoltageMv": {
+            "min": 8500,
+            "max": 9500
+          },
+          "aaiExecutorConfigured": false,
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            22
+          ]
+        },
+        "securityId": {
+          "factoryBytes": 8,
+          "userBytes": 24,
+          "userProgramMemoryRange": [
+            "FFFC0188",
+            "FFFC019F"
+          ],
+          "registerRange": [
+            "FFBC0180",
+            "FFBC019F"
+          ],
+          "lockStatusRegister": "FFBC0102",
+          "lockStatusMask": "01",
+          "pages": [
+            19,
+            20,
+            25
+          ]
+        },
+        "suspendPolicy": {
+          "nestedSuspendSupported": false,
+          "programSuspendHasNoEffect": true,
+          "readOrProgramOtherBlocksDuringEraseSuspend": true,
+          "pages": [
+            18,
+            19
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": [
+            33000000,
+            66000000
+          ],
+          "periodMinNs": [
+            30,
+            15
+          ],
+          "pages": [
+            34
+          ]
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "BF005C",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer PDF text and coordinate-grouped tables",
+        "sourceConflicts": [
+          {
+            "field": "registerAccessDuringProgramErase",
+            "pages": [
+              21
+            ],
+            "statements": [
+              "The opening register-access paragraph says read/write attempts during an internal Write operation are ignored.",
+              "The following list allows normal multi-byte configuration, GPI and block-lock register access during Program/Erase.",
+              "The GPI description subsequently says GPI_REG is not available during Program/Erase."
+            ],
+            "resolution": "Unresolved; no register-access executor behavior is configured for the busy state."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005029B.pdf",
+          "result": "Exact-model manufacturer manual retained; title, publication identifier and page count checked.",
+          "version": "DS20005029B 02/16",
+          "pageCount": 43
+        },
+        {
+          "date": "2026-12-16",
+          "query": "site:microchip.com SST49LF016C errata GPI register access",
+          "result": "Search responses were empty or unrelated to the exact model; no usable manufacturer clarification was obtained. The documented conflict remains unresolved."
+        }
+      ]
     },
     {
       "key": "lpc-sst49lf020",
