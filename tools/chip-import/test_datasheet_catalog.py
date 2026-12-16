@@ -7233,5 +7233,94 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertNotIn("geometry.pageBytes", record["verifiedValues"])
 
 
+    def test_macronix_32_64_mbit_configuration_and_security_read_frames(self):
+        models = ("MX25L3235E", "MX25L3239E", "MX25L3273E", "MX25L3273F",
+                  "MX25L6439E", "MX25L6473E", "MX25L6475E")
+        for model in models:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                registers = chip["statusRegisters"]["registers"]
+                self.assertEqual([r["name"] for r in registers], ["SR1", "CR", "Security"])
+                self.assertEqual([r["readCommand"] for r in registers], ["05", "15", "2B"])
+                self.assertTrue(all((r["readLength"], r["readByteIndex"]) == (1, 0)
+                                    for r in registers))
+                self.assertTrue(all((r["readOnlyMask"], r["editableMask"], r["oneTimeMask"]) ==
+                                    ("FF", "00", "00") for r in registers))
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"],
+                                 chip["statusRegisters"])
+                read = record["protocolFacts"]["statusRead"]
+                self.assertEqual((read["addressBytes"], read["dummyBytes"],
+                                  read["firstResponseBytes"]), (0, 0, 1))
+                self.assertEqual(read["continuousReadOpcodes"], ["05", "2B"])
+                self.assertEqual(record["protocolFacts"]["statusAccess"]["crOtpMask"], "08")
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertFalse(record["protocolFacts"]["statusWrite"]["singleByteAcceptanceResolved"])
+                self.assertEqual(record["protocolFacts"]["statusWrite"]["documentedDataBytes"], [2])
+        for model, required in (("MX25L3235E", True), ("MX25L3239E", False),
+                                ("MX25L3273E", True), ("MX25L3273F", True),
+                                ("MX25L6439E", False), ("MX25L6473E", True),
+                                ("MX25L6475E", True)):
+            lock = self.reviews[model]["protocolFacts"]["securityLock"]
+            self.assertEqual((lock["opcode"], lock["dataBytes"], lock["setsBit"]), ("2F", 0, 1))
+            self.assertEqual(lock["writeEnableRequired"], required)
+        self.assertEqual(self.chips["MX25L3273F"]["statusRegisters"]["registers"][1]["bits"],
+                         ["ODS", "", "", "TB", "", "", "DC", ""])
+        self.assertEqual(self.chips["MX25L3273F"]["statusRegisters"]["registers"][2]["bits"],
+                         ["Secured OTP", "LDSO", "PSB", "ESB", "", "P_FAIL", "E_FAIL", ""])
+        self.assertEqual(self.chips["MX25L3239E"]["statusRegisters"]["registers"][2]["bits"],
+                         ["Secured OTP", "LDSO", "PSB", "ESB", "", "P_FAIL", "E_FAIL", "WPSEL"])
+
+    def test_macronix_32_64_mbit_individual_algorithm_maximum_times(self):
+        for model, page_us, block32_ms, block64_ms, chip_ms, timing_page in (
+                ("MX25L3235E", 3000, 1600, 2000, 50000, 80),
+                ("MX25L3239E", 3000, 1600, 2000, 50000, 85),
+                ("MX25L3273E", 3000, 1600, 2000, 50000, 76),
+                ("MX25L3273F", 1200, 600, 1000, 30000, 71),
+                ("MX25L6439E", 3000, 1600, 2000, 80000, 82),
+                ("MX25L6473E", 3000, 1600, 2000, 80000, 78),
+                ("MX25L6475E", 3000, 1600, 2000, 80000, 80)):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts, timing = record["protocolFacts"], record["protocolFacts"]["timing"]
+                self.assertEqual((timing["statusWriteMaxMs"], timing["pageProgramMaxUs"],
+                                  timing["byteProgramMaxUs"]), (40, page_us, 50))
+                self.assertEqual((timing["sector4KiBEraseMaxMs"], timing["block32KiBEraseMaxMs"],
+                                  timing["block64KiBEraseMaxMs"], timing["chipEraseMaxMs"]),
+                                 (200, block32_ms, block64_ms, chip_ms))
+                self.assertEqual(timing["pages"], [timing_page])
+                self.assertEqual(timing["maximumCondition"],
+                                 dict(temperatureC=85, supplyMv=2650 if model.endswith("3273F") else 2700))
+                self.assertEqual(facts["erase"]["opcodesByBytes"],
+                                 {"4096": "20", "32768": "52", "65536": "D8"})
+                self.assertEqual(facts["erase"]["chipEraseOpcodes"], ["60", "C7"])
+                self.assertEqual((facts["pageProgram"]["opcode"], facts["pageProgram"]["addressBytes"],
+                                  facts["pageProgram"]["pageBytes"]), ("02", 3, 256))
+                self.assertTrue(facts["pageProgram"]["wrapsWithinPage"])
+                self.assertEqual((facts["reset"]["enableOpcode"], facts["reset"]["opcode"]), ("66", "99"))
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+                self.assertEqual(facts["statusWrite"]["maxClockHz"],
+                                 133000000 if model.endswith("3273F") else 104000000)
+        self.assertEqual(self.reviews["MX25L3273F"]["protocolFacts"]["erase"]["protectionModes"],
+                         ["BP[3:0]"])
+        self.assertEqual(self.reviews["MX25L6473E"]["protocolFacts"]["erase"]["protectionModes"],
+                         ["BP[3:0]", "individual lock"])
+
+    def test_macronix_3273f_ods_default_remains_unresolved(self):
+        record = self.reviews["MX25L3273F"]
+        access = record["protocolFacts"]["statusAccess"]
+        self.assertEqual((access["crVolatileMask"], access["crReservedMask"]), ("41", "B6"))
+        self.assertFalse(access["odsDefaultResolved"])
+        self.assertEqual(access["odsDefaultByParagraph"], 1)
+        self.assertEqual(access["odsDefaultByTable"], 0)
+        self.assertNotIn("odsDefault", access)
+        self.assertIn("ODS factory default value", record["remainingFields"])
+        item = next(i for i in record["unresolvedItems"] if i["field"] == "ODS factory default value")
+        self.assertEqual(item["pages"], [22])
+        image = ROOT / access["visualReviewImages"][0]
+        self.assertTrue(image.is_file())
+        self.assertLess(image.stat().st_size, 1024 * 1024)
+
+
 if __name__ == "__main__":
     unittest.main()

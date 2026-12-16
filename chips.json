@@ -20807,6 +20807,46 @@
             "readOnlyMask": "FF",
             "editableMask": "00",
             "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "TB",
+              "",
+              "",
+              "",
+              "DC"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "",
+              "",
+              "CP",
+              "P_FAIL",
+              "E_FAIL",
+              "WPSEL"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [],
@@ -20816,7 +20856,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8627/MX25L3235E%2C%203V%2C%2032Mb%2C%20v1.6.pdf",
-          "details": "Macronix MX25L3235E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 50; statusRegisters.registers[0].bits: PDF pages 22. Operating supply 2700-3600 mV. PDF pp. 24-25 show 01h with SR and CR. A separate SR-only write is not confirmed."
+          "details": "Macronix MX25L3235E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 50; statusRegisters.registers[0].bits: PDF pages 22. Operating supply 2700-3600 mV. PDF pp. 24-25 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
         }
       ]
     },
@@ -20992,6 +21032,46 @@
             "readOnlyMask": "FF",
             "editableMask": "00",
             "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "TB",
+              "",
+              "",
+              "",
+              "DC"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "PSB",
+              "ESB",
+              "",
+              "P_FAIL",
+              "E_FAIL",
+              "WPSEL"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [],
@@ -21001,7 +21081,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8613/MX25L3239E%2C%203V%2C%2032Mb%2C%20v1.3.pdf",
-          "details": "Macronix MX25L3239E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 52; statusRegisters.registers[0].bits: PDF pages 25. Operating supply 2700-3600 mV. PDF pp. 27-28 show 01h with SR and CR. A separate SR-only write is not confirmed."
+          "details": "Macronix MX25L3239E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 52; statusRegisters.registers[0].bits: PDF pages 25. Operating supply 2700-3600 mV. PDF pp. 27-28 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh does not require WREN. Program/erase frames and maximum times are cited in datasheets/review.json."
         }
       ]
     },
@@ -21098,7 +21178,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/843201/MX25L3273E.pdf",
-          "details": "PDF pages by field: {\"geometry.capacityBytes\": [2], \"geometry.pageBytes\": [2], \"voltageOperatingRangeMv\": [2], \"idMatch\": [47], \"statusRegisters.registers[0].bits\": [19], \"statusRegisters.registers[0].readCommand\": [13], \"statusRegisters.writeCommands[0].command\": [13], \"statusRegisters.writeCommandFraming\": [21], \"statusRegisters.registers[0].fixedBits\": [19], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [19, 21], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [21]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommands[0].command, statusRegisters.writeCommandFraming, statusRegisters.registers[0].fixedBits, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [13, 20], \"statusRegisters.configuration.writeFraming\": [21], \"statusRegisters.configuration.bitDefinitions\": [20], \"statusRegisters.security\": [13, 48, 49], \"statusRegisters.security.lockCommand\": [13, 50]}. Security 2F is an opcode-only OTP lock command."
+          "details": "PDF pages by field: {\"geometry.capacityBytes\": [2], \"geometry.pageBytes\": [2], \"voltageOperatingRangeMv\": [2], \"idMatch\": [47], \"statusRegisters.registers[0].bits\": [19], \"statusRegisters.registers[0].readCommand\": [13], \"statusRegisters.writeCommands[0].command\": [13], \"statusRegisters.writeCommandFraming\": [21], \"statusRegisters.registers[0].fixedBits\": [19], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [19, 21], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [21]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommands[0].command, statusRegisters.writeCommandFraming, statusRegisters.registers[0].fixedBits, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [13, 20], \"statusRegisters.configuration.writeFraming\": [21], \"statusRegisters.configuration.bitDefinitions\": [20], \"statusRegisters.security\": [13, 48, 49], \"statusRegisters.security.lockCommand\": [13, 50]}. Security 2F is an opcode-only OTP lock command. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
         }
       ]
     },
@@ -21146,6 +21226,46 @@
             "readOnlyMask": "FF",
             "editableMask": "00",
             "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "ODS",
+              "",
+              "",
+              "TB",
+              "",
+              "",
+              "DC",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "PSB",
+              "ESB",
+              "",
+              "P_FAIL",
+              "E_FAIL",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [],
@@ -21155,7 +21275,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8661/MX25L3273F%2C%203V%2C%2032Mb%2C%20v1.2.pdf",
-          "details": "Macronix MX25L3273F. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 39; idMatch: PDF pages 47; statusRegisters.registers[0].bits: PDF pages 21. Operating supply 2650-3600 mV. PDF pp. 23-24 show 01h with SR and CR. A separate SR-only write is not confirmed."
+          "details": "Macronix MX25L3273F. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 39; idMatch: PDF pages 47; statusRegisters.registers[0].bits: PDF pages 21. Operating supply 2650-3600 mV. PDF pp. 23-24 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
         }
       ]
     },
@@ -22332,7 +22452,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1601991/MX25L6439E.pdf",
-          "details": "PDF pages by field: {\"geometry.capacityBytes\": [2], \"geometry.pageBytes\": [2], \"voltageOperatingRangeMv\": [2], \"idMatch\": [49], \"statusRegisters.registers[0].bits\": [22], \"statusRegisters.registers[0].readCommand\": [16], \"statusRegisters.writeCommands[0].command\": [16], \"statusRegisters.writeCommandFraming\": [24], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [22, 24], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommands[0].command, statusRegisters.writeCommandFraming, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [16, 23], \"statusRegisters.configuration.writeFraming\": [24], \"statusRegisters.configuration.bitDefinitions\": [23], \"statusRegisters.security\": [16, 50, 51], \"statusRegisters.security.lockCommand\": [16, 52]}. Security 2F is an opcode-only OTP lock command."
+          "details": "PDF pages by field: {\"geometry.capacityBytes\": [2], \"geometry.pageBytes\": [2], \"voltageOperatingRangeMv\": [2], \"idMatch\": [49], \"statusRegisters.registers[0].bits\": [22], \"statusRegisters.registers[0].readCommand\": [16], \"statusRegisters.writeCommands[0].command\": [16], \"statusRegisters.writeCommandFraming\": [24], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [22, 24], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommands[0].command, statusRegisters.writeCommandFraming, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [16, 23], \"statusRegisters.configuration.writeFraming\": [24], \"statusRegisters.configuration.bitDefinitions\": [23], \"statusRegisters.security\": [16, 50, 51], \"statusRegisters.security.lockCommand\": [16, 52]}. Security 2F is an opcode-only OTP lock command. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh does not require WREN. Program/erase frames and maximum times are cited in datasheets/review.json."
         }
       ]
     },
@@ -22508,6 +22628,46 @@
             "readOnlyMask": "FF",
             "editableMask": "00",
             "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "TB",
+              "",
+              "",
+              "",
+              "DC"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "",
+              "",
+              "CP",
+              "P_FAIL",
+              "E_FAIL",
+              "WPSEL"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [],
@@ -22517,7 +22677,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8640/MX25L6473E%2C%203V%2C%2064Mb%2C%20v1.4.pdf",
-          "details": "Macronix MX25L6473E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 49; statusRegisters.registers[0].bits: PDF pages 21. Operating supply 2700-3600 mV. PDF pp. 23-24 show 01h with SR and CR. A separate SR-only write is not confirmed."
+          "details": "Macronix MX25L6473E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 49; statusRegisters.registers[0].bits: PDF pages 21. Operating supply 2700-3600 mV. PDF pp. 23-24 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
         }
       ]
     },
@@ -22691,7 +22851,7 @@
         {
           "kind": "datasheet",
           "location": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-2/36368.pdf?h=50b10098bab1eab7d9c0811f8fa3b34a%3A9fd1debd501a69a2fe3177c2425f62f35060f8b64c74d0aa27d4936951d6e579cac7aaeec137f5335c1b10f50ad4ee%3Ad55f64c2d7f2f2fb7efb689701129153",
-          "details": "PDF pages by field: {\"geometry.capacityBytes\": [6], \"geometry.pageBytes\": [4], \"voltageOperatingRangeMv\": [4], \"idMatch\": [50], \"statusRegisters.registers[0].bits\": [22], \"statusRegisters.registers[0].readCommand\": [16], \"statusRegisters.writeCommandFraming\": [24], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [22, 24], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommandFraming, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [16, 23], \"statusRegisters.configuration.writeFraming\": [24], \"statusRegisters.configuration.bitDefinitions\": [23], \"statusRegisters.security\": [16, 51, 52], \"statusRegisters.security.lockCommand\": [16, 53]}. Security 2F is an opcode-only OTP lock command."
+          "details": "PDF pages by field: {\"geometry.capacityBytes\": [6], \"geometry.pageBytes\": [4], \"voltageOperatingRangeMv\": [4], \"idMatch\": [50], \"statusRegisters.registers[0].bits\": [22], \"statusRegisters.registers[0].readCommand\": [16], \"statusRegisters.writeCommandFraming\": [24], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [22, 24], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommandFraming, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [16, 23], \"statusRegisters.configuration.writeFraming\": [24], \"statusRegisters.configuration.bitDefinitions\": [23], \"statusRegisters.security\": [16, 51, 52], \"statusRegisters.security.lockCommand\": [16, 53]}. Security 2F is an opcode-only OTP lock command. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
         }
       ]
     },
