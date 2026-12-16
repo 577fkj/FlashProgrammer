@@ -609,6 +609,40 @@ class DatasheetReviewChecks(unittest.TestCase):
             values = self.reviews[model]["verifiedValues"]
             self.assertEqual(values["voltageMv.operatingRange"], dict(min=low, max=high))
 
+    def test_intel_fwh_and_amic_lpc_byte_programming_and_timing_scope(self):
+        for model, device, capacity in (("AT82802AB", "AD", 524288), ("82802AC", "AC", 1048576),
+                                         ("A49LF040A", "9D", 524288)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=1))
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["identification"]["device"], device)
+                self.assertEqual(facts["eraseGeometry"]["blockBytes"], 65536)
+                self.assertEqual(facts["transferBytes"], dict(read=[1], write=[1]))
+                self.assertEqual(facts["clock"]["periodMinNs"], 30)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertTrue(record["verification"]["sourceConflicts"])
+                if model == "A49LF040A":
+                    self.assertEqual(chip["idMatch"], [dict(value="37009D", mask="FFFFFF")])
+                    self.assertEqual(facts["commands"]["blockEraseFinal"], ["30", "50"])
+                    self.assertEqual(facts["commands"]["chipEraseSupportedModes"], ["A/A Mux"])
+                    self.assertEqual(facts["operationTiming"]["documentedMode"], "A/A Mux")
+                    self.assertEqual(facts["operationTiming"]["blockEraseMaxMs"], 8000)
+                    self.assertFalse(facts["operationTiming"]["lpcMaximumSpecified"])
+                else:
+                    self.assertEqual(chip["idMatch"], [dict(value="8900" + device, mask="FFFFFF")])
+                    self.assertEqual(facts["commands"]["blockErase"], ["20", "D0"])
+                    self.assertEqual(facts["interface"]["addressBits"], 28)
+                    self.assertEqual(facts["interface"]["startFields"], {"read": "1101", "write": "1110"})
+                    self.assertEqual(facts["operationTiming"]["vpp3V3"]["byteProgramMaxUs"], 300)
+                    self.assertEqual(facts["operationTiming"]["vpp3V3"]["blockEraseMaxMs"], 6000)
+                    self.assertEqual(facts["operationTiming"]["vpp12"]["byteProgramMaxUs"], 125)
+                    self.assertEqual(facts["operationTiming"]["vpp12"]["blockEraseMaxMs"], 4000)
+                    self.assertFalse(facts["peripherals"]["rngExecutorConfigured"])
+
     def test_sst_lpc_byte_programming_addressing_and_register_variants(self):
         for model, device, capacity, block in (
                 ("SST49LF020", "61", 262144, 16384), ("SST49LF020A", "52", 262144, 16384),
