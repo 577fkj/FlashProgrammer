@@ -6080,6 +6080,7 @@ class DatasheetReviewChecks(unittest.TestCase):
     def test_spansion_d_exact_model_protocol_and_unresolved_identification(self):
         expected = {
             "S25FL001D": (131072, 32768, "0C", "F3", "8C", 10, 400, 1600, 30),
+            "S25FL002D": (262144, 65536, "0C", "F3", "8C", 10, 800, 3200, 30),
             "S25FL004D": (524288, 65536, "1C", "E3", "9C", 2, 800, 7000, 31),
         }
         for model, (capacity, sector, editable, preserved, writable, program_ms, sector_ms, chip_ms, ac) in expected.items():
@@ -6125,6 +6126,14 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(one["protocolFacts"]["powerMode"]["releaseMaxUs"], 1)
         self.assertIn("Electronic signature model mapping", one["remainingFields"])
         self.assertNotIn("Status-register drawing", one["remainingFields"])
+        two = self.reviews["S25FL002D"]
+        self.assertEqual(two["protocolFacts"]["protection"]["protectedBytesByBpCode"],
+                         [0, 65536, 131072, 262144])
+        self.assertEqual(two["protocolFacts"]["timing"]["writeStatusMaxMs"], 15)
+        self.assertNotIn("responseHex", two["protocolFacts"]["electronicSignature"])
+        self.assertNotIn("READ unused address bit A17", two["remainingFields"])
+        self.assertEqual(two["orderingInformation"]["modelNumbers"], ["00", "01"])
+        self.assertEqual(two["verification"]["modelSpecificTables"]["pages"], [1, 6, 10, 12, 30])
         four = self.reviews["S25FL004D"]
         self.assertEqual(four["protocolFacts"]["electronicSignature"]["responseHex"], "12")
         self.assertEqual(four["protocolFacts"]["timing"]["writeStatusAsPrinted"], dict(maximum=20, unit="ns"))
