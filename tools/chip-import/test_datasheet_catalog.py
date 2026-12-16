@@ -6679,5 +6679,74 @@ class DatasheetReviewChecks(unittest.TestCase):
                     self.assertFalse(record["protocolFacts"]["timing"]["multiByteFormulaResolved"])
 
 
+    def test_spansion_127s_status_contains_architecture_and_buffer_options(self):
+        for model in ("S25FL127S-256kB", "S25FL127S-64kB"):
+            with self.subTest(model=model):
+                status = self.chips[model]["statusRegisters"]
+                self.assertEqual(status["registers"][2]["bits"],
+                                 ["PS", "ES", "", "", "", "IO3R_O(OTP)", "02h_O(OTP)", "D8h_O(OTP)"])
+                self.assertEqual(status["registers"][1]["bits"][4], "DNU(OTP)")
+                self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35", "07"])
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertEqual(status["writeCommands"], [])
+                self.assertTrue(all(r["editableMask"] == "00" and r["readOnlyMask"] == "FF"
+                                    for r in status["registers"]))
+                self.assertEqual(self.reviews[model]["verifiedValues"]["statusRegisters.layout"], status)
+
+    def test_spansion_127s_geometry_is_selected_by_independent_otp_bits(self):
+        for model, architecture, page_bytes in (("S25FL127S-256kB", 1, 512),
+                                                ("S25FL127S-64kB", 0, 256)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(chip["geometry"]["pageBytes"], page_bytes)
+                self.assertEqual(facts["configuration"]["pageBytesBySr2Bit6"], [256, 512])
+                self.assertEqual(facts["configuration"]["eraseBytesBySr2Bit7"], [65536, 262144])
+                self.assertEqual(facts["configuration"]["pageBufferOtpMask"], "40")
+                self.assertEqual(facts["configuration"]["eraseSizeOtpMask"], "80")
+                self.assertFalse(facts["configuration"]["sectorSizeDeterminesPageBufferSize"])
+                self.assertEqual(record["selectionSettings"]["architectureSr2Bit7"], architecture)
+                self.assertNotIn("geometry.pageBytes", record["reviewedFields"])
+                self.assertNotIn("geometry.pageBytes", record["verifiedValues"])
+                self.assertIn("Page-buffer setting for selected catalogue variant", record["remainingFields"])
+                self.assertEqual(facts["readId"]["responseHex"], "012018")
+                self.assertEqual(facts["readId"]["extendedPrefixByArchitecture"],
+                                 ["0120184D0180", "0120184D0080"])
+                self.assertFalse(facts["readId"]["catalogPrefixDistinguishesArchitecture"])
+
+    def test_spansion_127s_register_write_erase_and_conditional_timing(self):
+        for model, bulk_ms in (("S25FL127S-256kB", 200000), ("S25FL127S-64kB", 210000)):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                write = facts["statusWrite"]
+                self.assertEqual(write["registerOrder"], ["SR1", "CR1", "SR2"])
+                self.assertEqual(write["dataBytesByQuad"], [[1, 2, 3], [2, 3]])
+                self.assertEqual(write["enableOpcode"], "06")
+                self.assertEqual(facts["addressing"]["register"], "BAR")
+                self.assertEqual(facts["addressing"]["writeOpcode"], "17")
+                self.assertFalse(facts["addressing"]["writeEnableRequired"])
+                self.assertEqual(facts["addressing"]["extendedAddressMask"], "80")
+                self.assertEqual(facts["parameterErase"]["opcode"], "20")
+                self.assertTrue(facts["parameterErase"]["ignoredWhenSr2Bit7One"])
+                self.assertEqual(facts["sectorErase"]["opcode"], "D8")
+                self.assertEqual(facts["sectorErase"]["fixed4ByteOpcode"], "DC")
+                self.assertTrue(facts["bulkErase"]["skipsDybPpbProtectedSectors"])
+                self.assertFalse(facts["bulkErase"]["setsEraseErrorForProtectedSectors"])
+                timing = facts["timing"]
+                self.assertEqual(timing["registerWriteMaxMs"], 780)
+                self.assertEqual(timing["pageProgramMaxUsByBufferSize"], {"256": 1185, "512": 1480})
+                self.assertEqual(timing["physicalSectorEraseMaxMs"], 780)
+                self.assertEqual(timing["logical64KiBParameterEraseMaxMs"], 12600)
+                self.assertEqual(timing["logical256KiBEraseMaxMs"], 3120)
+                self.assertEqual(timing["selectedArchitectureBulkEraseMaxMs"], bulk_ms)
+                self.assertEqual(timing["maximumConditionTemperatureC"], 90)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("ECCRD maximum clock", record["remainingFields"])
+                document = next(d for d in record["documents"] if d["path"] == facts["document"])
+                self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                                 (["*K"], "2022-07-25", 174))
+
+
 if __name__ == "__main__":
     unittest.main()
