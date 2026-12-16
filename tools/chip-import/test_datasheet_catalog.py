@@ -5996,6 +5996,87 @@ class DatasheetReviewChecks(unittest.TestCase):
                          "datasheets/spansion/S25FL064A-C4.pdf")
         self.assertEqual(self.reviews["S25FL016A"]["protocolFacts"]["timing"]["pageProgramTypicalMs"], 1.4)
 
+    def test_spansion_p_exact_model_protocol_and_status_permissions(self):
+        expected = {
+            "S25FL032P": (4194304, "010215", 50, 64000, ["*L"], ["09"], 49),
+            "S25FL064P": (8388608, "010216", 100, 128000, ["*J"], ["08"], 53),
+        }
+        for model, (capacity, jedec, status_ms, erase_ms, version, earlier, ac_page) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value=jedec, mask="FFFFFF")])
+                sr, cr = chip["statusRegisters"]["registers"]
+                self.assertEqual(sr["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "E_ERR", "P_ERR", "SRWD"])
+                self.assertEqual((sr["editableMask"], sr["readOnlyMask"]), ("1C", "E3"))
+                self.assertEqual((cr["editableMask"], cr["readOnlyMask"]), ("00", "FF"))
+                self.assertEqual(cr["bits"],
+                                 ["FREEZE", "QUAD", "TBPARM(OTP)", "BPNV(OTP)", "", "TBPROT(OTP)", "", ""])
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [dict(command="01", registers=[0, 1])])
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["spiModes"], [0, 3])
+                self.assertEqual(facts["readId"]["responseHex"], jedec)
+                self.assertFalse(facts["readIdExtension"]["completeResponseLengthVerified"])
+                self.assertEqual(facts["readIdExtension"]["tableLengthByteHex"], "4D")
+                self.assertEqual((facts["read"]["opcode"], facts["read"]["dummyBytes"],
+                                  facts["read"]["maxClockHz"]), ("03", 0, 40000000))
+                self.assertEqual((facts["fastRead"]["opcode"], facts["fastRead"]["dummyBytes"],
+                                  facts["fastRead"]["maxClockHz"]), ("0B", 1, 104000000))
+                self.assertEqual((facts["dualIoRead"]["opcode"], facts["dualIoRead"]["modeBits"],
+                                  facts["dualIoRead"]["dummyClocks"]), ("BB", 8, 0))
+                self.assertEqual((facts["quadIoRead"]["opcode"], facts["quadIoRead"]["modeBits"],
+                                  facts["quadIoRead"]["dummyClocks"]), ("EB", 8, 4))
+                self.assertEqual((facts["pageProgram"]["dataBytesMax"], facts["pageProgram"]["wrapBoundaryBytes"]),
+                                 (256, 256))
+                self.assertEqual(facts["quadPageProgram"]["opcode"], "32")
+                self.assertEqual([(e["opcode"], e["sizeBytes"]) for e in facts["erase"]],
+                                 [("20", 4096), ("40", 8192), ("D8", 65536)])
+                self.assertTrue(all(e["parameterRegionOnly"] for e in facts["erase"][:2]))
+                self.assertEqual(facts["chipErase"]["opcodes"], ["60", "C7"])
+                self.assertEqual((facts["statusWrite"]["srDeviceWritableMask"],
+                                  facts["statusWrite"]["srEditorEditableMask"],
+                                  facts["statusWrite"]["crEditorPreservedMask"]), ("9C", "1C", "FF"))
+                self.assertEqual(facts["statusWrite"]["supportedDataBytes"], [1, 2])
+                self.assertEqual(facts["hostStatusEditor"]["dataBytes"], 2)
+                self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+                self.assertGreaterEqual(facts["hostStatusEditor"]["writeTimeoutMs"], status_ms)
+                self.assertEqual(facts["configuration"]["permanentZeroToOneMask"], "2C")
+                self.assertEqual(facts["timing"]["writeStatusMaxMs"], status_ms)
+                self.assertEqual(facts["timing"]["pageProgramMaxMs"], 3)
+                self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 2000)
+                self.assertEqual(facts["timing"]["parameterEraseMaxMs"], 800)
+                self.assertEqual(facts["timing"]["chipEraseMaxMs"], erase_ms)
+                self.assertIn(ac_page, facts["timing"]["pages"])
+                self.assertEqual(facts["powerOn"]["operationWaitUs"], 300)
+                self.assertEqual((facts["powerDown"]["enterMaxUs"], facts["powerDown"]["releaseMaxUs"]), (10, 30))
+                otp = facts["otp"]
+                self.assertEqual((otp["programOpcode"], otp["programDataBytes"], otp["readOpcode"],
+                                  otp["readDummyBytes"], otp["dataBytes"]), ("42", 1, "4B", 1, 506))
+                self.assertEqual([b["address"] for b in otp["lockBytes"]],
+                                 ["0100", "0112", "0113", "0214", "0215"])
+                self.assertEqual(otp["ranges"]["otp31"], ["02F6", "02FF"])
+                self.assertEqual(record["documents"][0]["version"], version)
+                self.assertEqual(record["documents"][1]["version"], earlier)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("RDID extended response length", record["remainingFields"])
+                self.assertIn("AC clock-period inequality", record["remainingFields"])
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+        partial = self.reviews["S25FL032P"]
+        self.assertFalse(partial["protocolFacts"]["otp"]["lockBitValueVerified"])
+        self.assertNotIn("lockBitValue", partial["protocolFacts"]["otp"])
+        self.assertFalse(partial["protocolFacts"]["erase"][1]["sectorPairVerified"])
+        self.assertFalse(partial["protocolFacts"]["erase"][2]["protectedSectorRuleVerified"])
+        self.assertIn("OTP locking polarity and initial ESN data", partial["remainingFields"])
+        self.assertEqual(partial["orderingInformation"]["modelNumbers"], ["00", "01", "02", "03"])
+        checked = self.reviews["S25FL064P"]["protocolFacts"]
+        self.assertEqual(checked["otp"]["lockBitValue"], 0)
+        self.assertEqual(checked["otp"]["standardEsnDataHex"], "FF")
+        self.assertEqual(checked["erase"][1]["ignoredAddressBit"], 12)
+        self.assertEqual(checked["configuration"]["mustConfigureBeforeFirstMainArrayProgramErase"],
+                         ["TBPARM", "TBPROT"])
+        self.assertEqual(self.reviews["S25FL064P"]["orderingInformation"]["modelNumbers"], ["00", "02", "03"])
+
 
 if __name__ == "__main__":
     unittest.main()
