@@ -96512,31 +96512,57 @@
     {
       "key": "spi-nor-s25fl004a",
       "model": "S25FL004A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spansion/S25FL004A.pdf",
           "url": "https://datasheet4u.com/pdf/564626/S25FL004A.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/SPANSION/S25FL004A/564626",
-          "title": "www.DataSheet4U.com Publication Number S25FL004A Revision A Amendment 1 Issue Date March 28, 2005 S25FL Family (Serial Peripheral Interface) S25FL004A 4-Megabit CMOS 3.0 Volt Flash Memory with 50 Mhz SPI Bus Interface ADVANCE INFORMATION Notice to Readers: The Advance Information status indicates that this document contains information on one or more products under development at Spansion LLC. The information is intended to help you evaluate this product. Do not design in this product without contacting the factory. Spansion LLC reserves the right to change or discontinue work on this proposed product without notice. ",
+          "title": "S25FL004A CMOS 3.0 Volt Flash Memory with 50 MHz SPI Bus",
           "version": [
-            "A"
+            "A Amendment 1"
           ],
           "pageCount": 39,
-          "pages": {
-            "geometry": [
-              3
-            ],
-            "voltage": [
-              3
-            ],
-            "statusRegisters": [
-              19
-            ],
-            "id": [
-              23
-            ]
-          }
+          "pages": [
+            1,
+            3,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            39
+          ],
+          "publisher": "Spansion LLC",
+          "publicationNumber": "S25FL004A",
+          "publicationDate": "2005-03-28",
+          "versionPages": [
+            1,
+            39
+          ],
+          "models": [
+            "S25FL004A"
+          ],
+          "publicationStatus": "Advance Information"
         }
       ],
       "reviewedFields": [
@@ -96544,13 +96570,20 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "statusRegisters.access",
+        "readId.transaction",
+        "operatingClockSelection",
+        "voltageMv.selected",
+        "statusRegisters.writeBehavior",
+        "statusRegisters.hostTimeout",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
         "geometry.pageBytes": 256,
@@ -96575,7 +96608,10 @@
                 "",
                 "",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             }
           ],
           "writeCommands": [
@@ -96585,10 +96621,544 @@
                 0
               ]
             }
+          ],
+          "source": "Datasheet",
+          "model": "S25FL004A",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "idMatch.value": "010212",
+        "manufacturer": "SPANSION",
+        "bus": "SPI_NOR",
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/spansion/S25FL004A.pdf",
+          "pages": [
+            19,
+            20,
+            21
           ]
         },
-        "idMatch.value": "010212"
-      }
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "010212",
+            "ignoredWhileBusy": true,
+            "pages": [
+              23,
+              24,
+              17
+            ]
+          },
+          "document": "datasheets/spansion/S25FL004A.pdf",
+          "pages": [
+            23,
+            24,
+            17
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validAtMinimumSupply": true,
+          "document": "datasheets/spansion/S25FL004A.pdf",
+          "pages": [
+            34
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 0,
+          "meaning": "Unspecified host supply selection; operating range is 2700-3600 mV"
+        },
+        "statusRegisters.writeBehavior": {
+          "value": {
+            "opcode": "01",
+            "dataBytes": 1,
+            "writeEnableOpcode": "06",
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorPreservedMask": "E3",
+            "ignoredMask": "63",
+            "unusedReadZeroMask": "60",
+            "srwdMask": "80",
+            "bpMask": "1C",
+            "hardwareProtection": {
+              "srwd": 1,
+              "writeProtectPinLevel": 0,
+              "effect": "WRSR rejected"
+            },
+            "welClearedByCompletion": true,
+            "start": "CS# rising at the byte boundary",
+            "pages": [
+              19,
+              20,
+              21,
+              17
+            ]
+          },
+          "document": "datasheets/spansion/S25FL004A.pdf",
+          "pages": [
+            19,
+            20,
+            21
+          ]
+        },
+        "statusRegisters.hostTimeout": {
+          "value": 1000,
+          "datasheetMaxMs": 65,
+          "document": "datasheets/spansion/S25FL004A.pdf",
+          "pages": [
+            34
+          ]
+        },
+        "orderingInformation": {
+          "document": "datasheets/spansion/S25FL004A.pdf",
+          "baseModel": "S25FL004A",
+          "speedCode": "0L",
+          "temperatureCode": "I",
+          "temperatureMinC": -40,
+          "temperatureMaxC": 85,
+          "materialCodes": [
+            "A",
+            "F"
+          ],
+          "modelNumbers": [
+            "00"
+          ],
+          "packingCodes": [
+            "0",
+            "1",
+            "3"
+          ],
+          "pages": [
+            9
+          ],
+          "packageTemperatureCodes": [
+            "MAI",
+            "MFI",
+            "NAI",
+            "NFI"
+          ],
+          "packageTypes": {
+            "M": "8-pin SO",
+            "N": "8-contact USON"
+          }
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FL004A.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "bitOrder": "MSB first",
+        "csActiveLevel": 0,
+        "inputSampleEdge": "rising SCK",
+        "outputChangeEdge": "falling SCK",
+        "interfacePages": [
+          10,
+          11
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "010212",
+          "ignoredWhileBusy": true,
+          "pages": [
+            23,
+            24,
+            17
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "12",
+          "repeatUntilCsHigh": true,
+          "pages": [
+            27,
+            28,
+            29,
+            30,
+            17
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            21,
+            22,
+            17
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            22,
+            23,
+            17
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "busyMask": "01",
+          "welMask": "02",
+          "pages": [
+            19,
+            20,
+            21,
+            17
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableOpcode": "06",
+          "deviceWritableMask": "9C",
+          "editorEditableMask": "1C",
+          "editorPreservedMask": "E3",
+          "ignoredMask": "63",
+          "unusedReadZeroMask": "60",
+          "srwdMask": "80",
+          "bpMask": "1C",
+          "hardwareProtection": {
+            "srwd": 1,
+            "writeProtectPinLevel": 0,
+            "effect": "WRSR rejected"
+          },
+          "welClearedByCompletion": true,
+          "start": "CS# rising at the byte boundary",
+          "pages": [
+            19,
+            20,
+            21,
+            17
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "requiredBefore": [
+            "01",
+            "02",
+            "D8",
+            "C7"
+          ],
+          "pages": [
+            17,
+            17
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "clearsWel": true,
+          "pages": [
+            18,
+            17
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBitOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "protectedEnd": "top",
+          "protectedBytesByBpCode": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            524288,
+            524288,
+            524288
+          ],
+          "blocksPageProgramAndSectorErase": true,
+          "bulkEraseRequiresBpZero": true,
+          "srwdMask": "80",
+          "srwdPreservedByEditor": true,
+          "pages": [
+            13,
+            19,
+            20,
+            21
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "dataBytesMin": 1,
+          "dataBytesMax": 256,
+          "wrapBoundaryBytes": 256,
+          "excessInputEffect": "Only the final 256 data bytes are programmed within the selected page",
+          "programmingTransition": "1 to 0",
+          "writeEnableRequired": true,
+          "protectedPagesIgnored": true,
+          "welClearedByCompletion": true,
+          "start": "CS# rising after the final full data byte",
+          "pages": [
+            24,
+            25,
+            17
+          ]
+        },
+        "erase": [
+          {
+            "opcode": "D8",
+            "sizeBytes": 65536,
+            "addressBytes": 3,
+            "writeEnableRequired": true,
+            "addressMayBeAnywhereInSector": true,
+            "count": 8,
+            "protectedSectorsIgnored": true,
+            "pages": [
+              25,
+              26,
+              17
+            ]
+          }
+        ],
+        "chipErase": {
+          "opcodes": [
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresBpZero": true,
+          "pages": [
+            26,
+            27,
+            17
+          ]
+        },
+        "powerDown": {
+          "opcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseMaxUs": 30,
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "ignoredWhileBusy": true,
+          "pages": [
+            27,
+            28,
+            29,
+            30,
+            34
+          ]
+        },
+        "powerOn": {
+          "factoryStatusHex": "00",
+          "factoryArrayByteHex": "FF",
+          "wel": 0,
+          "csTracksSupply": true,
+          "operationWaitMs": 10,
+          "mode": "standby",
+          "pages": [
+            30,
+            31
+          ]
+        },
+        "geometry": {
+          "capacityBytes": 524288,
+          "pageBytes": 256,
+          "sectorBytes": 65536,
+          "pages": [
+            3,
+            15
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 2700,
+          "maxSupplyMv": 3600,
+          "industrialMinC": -40,
+          "industrialMaxC": 85,
+          "pages": [
+            31,
+            32
+          ]
+        },
+        "hold": {
+          "activeLevel": 0,
+          "suspendsSerialTransfer": true,
+          "terminatesInternalOperation": false,
+          "changesEffectiveWhenClockLow": true,
+          "requiresCsLow": true,
+          "pages": [
+            13,
+            14
+          ]
+        },
+        "timing": {
+          "read03AcMaxHz": 33000000,
+          "read03TextMaxHz": 33000000,
+          "otherCommandsMaxHz": 50000000,
+          "writeStatusTypicalMs": null,
+          "writeStatusMaxMs": 65,
+          "pageProgramTypicalMs": 1.5,
+          "pageProgramMaxMs": 3,
+          "sectorEraseTypicalMs": 1500,
+          "sectorEraseMaxMs": 3000,
+          "chipEraseTypicalMs": 12000,
+          "chipEraseMaxMs": 24000,
+          "clockHighLowMinNs": 9,
+          "csHighMinNs": 100,
+          "csSetupHoldMinNs": 5,
+          "dataSetupHoldMinNs": 5,
+          "writeProtectSetupHoldMinNs": 15,
+          "outputValidMaxNs": 10,
+          "outputDisableMaxNs": 10,
+          "pages": [
+            34
+          ]
+        },
+        "testConditions": {
+          "loadPf": 30,
+          "inputRiseFallMaxNs": 5,
+          "inputPulseLevels": [
+            "0.2 VCC",
+            "0.8 VCC"
+          ],
+          "inputTimingLevels": [
+            "0.3 VCC",
+            "0.7 VCC"
+          ],
+          "outputTimingLevel": "0.5 VCC",
+          "pages": [
+            33
+          ]
+        },
+        "hostStatusEditor": {
+          "strategy": "catalog-status-v1",
+          "writeEnableOpcode": "06",
+          "writeOpcode": "01",
+          "dataBytes": 1,
+          "readOpcode": "05",
+          "writeTimeoutMs": 1000,
+          "datasheetWriteMaxMs": 65,
+          "editableMask": "1C",
+          "preservedMask": "E3",
+          "source": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs:43-67,195-217"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "010212",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "document": "datasheets/spansion/S25FL004A.pdf",
+        "baseModel": "S25FL004A",
+        "speedCode": "0L",
+        "temperatureCode": "I",
+        "temperatureMinC": -40,
+        "temperatureMaxC": 85,
+        "materialCodes": [
+          "A",
+          "F"
+        ],
+        "modelNumbers": [
+          "00"
+        ],
+        "packingCodes": [
+          "0",
+          "1",
+          "3"
+        ],
+        "pages": [
+          9
+        ],
+        "packageTemperatureCodes": [
+          "MAI",
+          "MFI",
+          "NAI",
+          "NFI"
+        ],
+        "packageTypes": {
+          "M": "8-pin SO",
+          "N": "8-contact USON"
+        }
+      },
+      "documentDiscrepancies": [],
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "document": "datasheets/spansion/S25FL004A.pdf",
+          "pages": [
+            19,
+            20,
+            21
+          ],
+          "reason": "BP2, BP1 and BP0 are nonvolatile read/write block-protection bits. The editor preserves SRWD, unused bits, WEL and WIP."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog fields, SPI, IDs, programming, erase commands, protection, status permissions, timing and ordering",
+        "method": "Manufacturer-authored PDF text; AC columns and inconsistent ordering tables inspected in individual compressed page images below 1 MiB",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified; the operating range is verified independently"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/564626/S25FL004A.pdf",
+          "result": "Exact-model manufacturer-authored manual reviewed with PDF-page references"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/search.php?sWord=S25FL004A",
+          "result": "Search returned only the already saved exact-model manual"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/view.jsp?Searchword=S25FL004A",
+          "result": "403 Client Error: Forbidden for url: https://www.alldatasheet.com/view.jsp?Searchword=S25FL004A"
+        }
+      ]
     },
     {
       "key": "spi-nor-s25fl004d",
@@ -97555,31 +98125,50 @@
     {
       "key": "spi-nor-s25fl008a",
       "model": "S25FL008A",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/spansion/S25FL008A.pdf",
           "url": "https://datasheet4u.com/pdf/564628/S25FL008A.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/SPANSION/S25FL008A/564628",
-          "title": "www.DataSheet4U.com Publication Number S25FL008A_00 Revision B0 Issue Date August 31, 2006 S25FL008A S25FL008A Cover Sheet 8-Megabit CMOS 3.0 Volt Flash Memory with 50 MHz SPI (Serial Peripheral Interface) Bus Data Sheet Notice to Readers: This document states the current technical specifications regarding the Spansion product(s) described herein. Each product described herein may be designated as Advance Information, Preliminary, or Full Production. See Notice On Data Sheet Designations for definitions. ",
+          "title": "S25FL008A CMOS 3.0 Volt Flash Memory with 50 MHz SPI Bus",
           "version": [
             "B0"
           ],
           "pageCount": 32,
-          "pages": {
-            "geometry": [
-              3
-            ],
-            "voltage": [
-              3
-            ],
-            "statusRegisters": [
-              18
-            ],
-            "id": [
-              17
-            ]
-          }
+          "pages": [
+            1,
+            3,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            32
+          ],
+          "publisher": "Spansion Inc.",
+          "publicationNumber": "S25FL008A_00",
+          "publicationDate": "2006-08-31",
+          "versionPages": [
+            1,
+            32
+          ],
+          "models": [
+            "S25FL008A"
+          ],
+          "publicationStatus": "Data Sheet"
         }
       ],
       "reviewedFields": [
@@ -97587,13 +98176,20 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "statusRegisters.access",
+        "readId.transaction",
+        "operatingClockSelection",
+        "voltageMv.selected",
+        "statusRegisters.writeBehavior",
+        "statusRegisters.hostTimeout",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
         "geometry.pageBytes": 256,
@@ -97618,7 +98214,10 @@
                 "",
                 "",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             }
           ],
           "writeCommands": [
@@ -97628,10 +98227,541 @@
                 0
               ]
             }
+          ],
+          "source": "Datasheet",
+          "model": "S25FL008A",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "idMatch.value": "010213",
+        "manufacturer": "SPANSION",
+        "bus": "SPI_NOR",
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/spansion/S25FL008A.pdf",
+          "pages": [
+            18,
+            19,
+            20
           ]
         },
-        "idMatch.value": "010213"
-      }
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "010213",
+            "ignoredWhileBusy": true,
+            "pages": [
+              16,
+              17,
+              24
+            ]
+          },
+          "document": "datasheets/spansion/S25FL008A.pdf",
+          "pages": [
+            16,
+            17,
+            24
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validAtMinimumSupply": true,
+          "document": "datasheets/spansion/S25FL008A.pdf",
+          "pages": [
+            27
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 0,
+          "meaning": "Unspecified host supply selection; operating range is 2700-3600 mV"
+        },
+        "statusRegisters.writeBehavior": {
+          "value": {
+            "opcode": "01",
+            "dataBytes": 1,
+            "writeEnableOpcode": "06",
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorPreservedMask": "E3",
+            "ignoredMask": "63",
+            "unusedReadZeroMask": "60",
+            "srwdMask": "80",
+            "bpMask": "1C",
+            "hardwareProtection": {
+              "srwd": 1,
+              "writeProtectPinLevel": 0,
+              "effect": "WRSR rejected"
+            },
+            "welClearedByCompletion": true,
+            "start": "CS# rising at the byte boundary",
+            "pages": [
+              18,
+              19,
+              20,
+              24
+            ]
+          },
+          "document": "datasheets/spansion/S25FL008A.pdf",
+          "pages": [
+            18,
+            19,
+            20
+          ]
+        },
+        "statusRegisters.hostTimeout": {
+          "value": 1000,
+          "datasheetMaxMs": 150,
+          "document": "datasheets/spansion/S25FL008A.pdf",
+          "pages": [
+            27
+          ]
+        },
+        "orderingInformation": {
+          "document": "datasheets/spansion/S25FL008A.pdf",
+          "baseModel": "S25FL008A",
+          "speedCode": "0L",
+          "temperatureCode": "I",
+          "temperatureMinC": -40,
+          "temperatureMaxC": 85,
+          "materialCodes": [
+            "A",
+            "F"
+          ],
+          "modelNumbers": [
+            "00"
+          ],
+          "packingCodes": [
+            "0",
+            "1",
+            "3"
+          ],
+          "pages": [
+            10
+          ],
+          "packageTemperatureCodes": [
+            "MAI",
+            "MFI",
+            "NAI",
+            "NFI"
+          ],
+          "packageTypes": {
+            "M": "8-pin SO",
+            "N": "8-contact USON"
+          }
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FL008A.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "bitOrder": "MSB first",
+        "csActiveLevel": 0,
+        "inputSampleEdge": "rising SCK",
+        "outputChangeEdge": "falling SCK",
+        "interfacePages": [
+          11
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "010213",
+          "ignoredWhileBusy": true,
+          "pages": [
+            16,
+            17,
+            24
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "13",
+          "repeatUntilCsHigh": true,
+          "pages": [
+            22,
+            23,
+            24,
+            24
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            15,
+            24
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            16,
+            24
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "busyMask": "01",
+          "welMask": "02",
+          "pages": [
+            18,
+            19,
+            20,
+            24
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableOpcode": "06",
+          "deviceWritableMask": "9C",
+          "editorEditableMask": "1C",
+          "editorPreservedMask": "E3",
+          "ignoredMask": "63",
+          "unusedReadZeroMask": "60",
+          "srwdMask": "80",
+          "bpMask": "1C",
+          "hardwareProtection": {
+            "srwd": 1,
+            "writeProtectPinLevel": 0,
+            "effect": "WRSR rejected"
+          },
+          "welClearedByCompletion": true,
+          "start": "CS# rising at the byte boundary",
+          "pages": [
+            18,
+            19,
+            20,
+            24
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "requiredBefore": [
+            "01",
+            "02",
+            "D8",
+            "C7"
+          ],
+          "pages": [
+            17,
+            24
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "clearsWel": true,
+          "pages": [
+            17,
+            24
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBitOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "protectedEnd": "top",
+          "protectedBytesByBpCode": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            1048576,
+            1048576,
+            1048576
+          ],
+          "blocksPageProgramAndSectorErase": true,
+          "bulkEraseRequiresBpZero": true,
+          "srwdMask": "80",
+          "srwdPreservedByEditor": true,
+          "pages": [
+            13,
+            18,
+            19,
+            20
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "dataBytesMin": 1,
+          "dataBytesMax": 256,
+          "wrapBoundaryBytes": 256,
+          "excessInputEffect": "Only the final 256 data bytes are programmed within the selected page",
+          "programmingTransition": "1 to 0",
+          "writeEnableRequired": true,
+          "protectedPagesIgnored": true,
+          "welClearedByCompletion": true,
+          "start": "CS# rising after the final full data byte",
+          "pages": [
+            20,
+            21,
+            24
+          ]
+        },
+        "erase": [
+          {
+            "opcode": "D8",
+            "sizeBytes": 65536,
+            "addressBytes": 3,
+            "writeEnableRequired": true,
+            "addressMayBeAnywhereInSector": true,
+            "count": 16,
+            "protectedSectorsIgnored": true,
+            "pages": [
+              21,
+              24
+            ]
+          }
+        ],
+        "chipErase": {
+          "opcodes": [
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresBpZero": true,
+          "pages": [
+            22,
+            24
+          ]
+        },
+        "powerDown": {
+          "opcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseMaxUs": 30,
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "ignoredWhileBusy": true,
+          "pages": [
+            22,
+            23,
+            24,
+            27
+          ]
+        },
+        "powerOn": {
+          "factoryStatusHex": "00",
+          "factoryArrayByteHex": "FF",
+          "wel": 0,
+          "csTracksSupply": true,
+          "operationWaitMs": 10,
+          "mode": "standby",
+          "pages": [
+            24,
+            25
+          ]
+        },
+        "geometry": {
+          "capacityBytes": 1048576,
+          "pageBytes": 256,
+          "sectorBytes": 65536,
+          "pages": [
+            3,
+            14
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 2700,
+          "maxSupplyMv": 3600,
+          "industrialMinC": -40,
+          "industrialMaxC": 85,
+          "pages": [
+            26
+          ]
+        },
+        "hold": {
+          "activeLevel": 0,
+          "suspendsSerialTransfer": true,
+          "terminatesInternalOperation": false,
+          "changesEffectiveWhenClockLow": true,
+          "requiresCsLow": true,
+          "pages": [
+            13
+          ]
+        },
+        "timing": {
+          "read03AcMaxHz": 33000000,
+          "read03TextMaxHz": 33000000,
+          "otherCommandsMaxHz": 50000000,
+          "writeStatusTypicalMs": 67,
+          "writeStatusMaxMs": 150,
+          "pageProgramTypicalMs": 1.5,
+          "pageProgramMaxMs": 3,
+          "sectorEraseTypicalMs": 500,
+          "sectorEraseMaxMs": 3000,
+          "chipEraseTypicalMs": 6000,
+          "chipEraseMaxMs": 48000,
+          "clockHighLowMinNs": 9,
+          "csHighMinNs": 100,
+          "csSetupHoldMinNs": 5,
+          "dataSetupHoldMinNs": 5,
+          "writeProtectSetupHoldMinNs": 15,
+          "outputValidMaxNs": 10,
+          "outputDisableMaxNs": 10,
+          "pages": [
+            27
+          ]
+        },
+        "testConditions": {
+          "loadPf": 30,
+          "inputRiseFallMaxNs": 5,
+          "inputPulseLevels": [
+            "0.2 VCC",
+            "0.8 VCC"
+          ],
+          "inputTimingLevels": [
+            "0.3 VCC",
+            "0.7 VCC"
+          ],
+          "outputTimingLevel": "0.5 VCC",
+          "pages": [
+            26,
+            27
+          ]
+        },
+        "hostStatusEditor": {
+          "strategy": "catalog-status-v1",
+          "writeEnableOpcode": "06",
+          "writeOpcode": "01",
+          "dataBytes": 1,
+          "readOpcode": "05",
+          "writeTimeoutMs": 1000,
+          "datasheetWriteMaxMs": 150,
+          "editableMask": "1C",
+          "preservedMask": "E3",
+          "source": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs:43-67,195-217"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "010213",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "document": "datasheets/spansion/S25FL008A.pdf",
+        "baseModel": "S25FL008A",
+        "speedCode": "0L",
+        "temperatureCode": "I",
+        "temperatureMinC": -40,
+        "temperatureMaxC": 85,
+        "materialCodes": [
+          "A",
+          "F"
+        ],
+        "modelNumbers": [
+          "00"
+        ],
+        "packingCodes": [
+          "0",
+          "1",
+          "3"
+        ],
+        "pages": [
+          10
+        ],
+        "packageTemperatureCodes": [
+          "MAI",
+          "MFI",
+          "NAI",
+          "NFI"
+        ],
+        "packageTypes": {
+          "M": "8-pin SO",
+          "N": "8-contact USON"
+        }
+      },
+      "documentDiscrepancies": [],
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "document": "datasheets/spansion/S25FL008A.pdf",
+          "pages": [
+            18,
+            19,
+            20
+          ],
+          "reason": "BP2, BP1 and BP0 are nonvolatile read/write block-protection bits. The editor preserves SRWD, unused bits, WEL and WIP."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog fields, SPI, IDs, programming, erase commands, protection, status permissions, timing and ordering",
+        "method": "Manufacturer-authored PDF text; AC columns and inconsistent ordering tables inspected in individual compressed page images below 1 MiB",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified; the operating range is verified independently"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/564628/S25FL008A.pdf",
+          "result": "Exact-model manufacturer-authored manual reviewed with PDF-page references"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mouser.com/datasheet/2/100/spansion%20inc._s25fl008a_00-933781.pdf",
+          "result": "HTTPSConnectionPool(host='www.mouser.com', port=443): Read timed out. (read timeout=45)"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/search.php?sWord=S25FL008A",
+          "result": "Search returned only the already saved exact-model manual"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/view.jsp?Searchword=S25FL008A",
+          "result": "403 Client Error: Forbidden for url: https://www.alldatasheet.com/view.jsp?Searchword=S25FL008A"
+        }
+      ]
     },
     {
       "key": "spi-nor-s25fl008d",
@@ -98546,25 +99676,46 @@
           "path": "datasheets/spansion/S25FL016A.pdf",
           "url": "https://datasheet4u.com/pdf/564629/S25FL016A.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/SPANSION/S25FL016A/564629",
-          "title": "Publication Number S25FL016A_00 Revision C Amendment 4 Issue Date February 27, 2009 V S25FL016A S25FL016A Cover Sheet 16 Megabit CMOS 3.0 Volt Flash Memory with 50-MHz SPI (Serial Peripheral Interface) Bus Data Sheet This product has been retired and is not recommended for designs. For new and current designs, S25FL032P supercedes S25FL016A. This is the factory-recommended migration path. Please refer to the S25FL032P data sheet for specifications and ordering information. Availability of this document is retained for reference and historical purposes only. Notice to Readers: This document states the current technical specifications regarding the Spansion product(s) described herein. Spansion Inc. deems the products to have been in sufficient production volume such that subsequent versions of this document are not expected to change. However, typographical or specification corrections, or modifications to the valid combinations offered may occur. ",
+          "title": "S25FL016A CMOS 3.0 Volt Flash Memory with 50 MHz SPI Bus",
           "version": [
-            "C"
+            "C Amendment 4"
           ],
           "pageCount": 37,
-          "pages": {
-            "geometry": [
-              3
-            ],
-            "voltage": [
-              3
-            ],
-            "statusRegisters": [
-              19
-            ],
-            "id": [
-              18
-            ]
-          }
+          "pages": [
+            1,
+            3,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            35
+          ],
+          "publisher": "Spansion Inc.",
+          "publicationNumber": "S25FL016A_00",
+          "publicationDate": "2009-02-27",
+          "versionPages": [
+            1,
+            35
+          ],
+          "models": [
+            "S25FL016A"
+          ],
+          "publicationStatus": "Data Sheet"
         }
       ],
       "reviewedFields": [
@@ -98572,12 +99723,21 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "statusRegisters.access",
+        "readId.transaction",
+        "operatingClockSelection",
+        "voltageMv.selected",
+        "statusRegisters.writeBehavior",
+        "statusRegisters.hostTimeout",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "protection-size summary"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -98603,7 +99763,10 @@
                 "",
                 "",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             }
           ],
           "writeCommands": [
@@ -98613,10 +99776,565 @@
                 0
               ]
             }
+          ],
+          "source": "Datasheet",
+          "model": "S25FL016A",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "idMatch.value": "010214",
+        "manufacturer": "SPANSION",
+        "bus": "SPI_NOR",
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "pages": [
+            19,
+            20,
+            21
           ]
         },
-        "idMatch.value": "010214"
-      }
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "010214",
+            "ignoredWhileBusy": true,
+            "pages": [
+              17,
+              18,
+              25
+            ]
+          },
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "pages": [
+            17,
+            18,
+            25
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validAtMinimumSupply": true,
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "pages": [
+            29
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 0,
+          "meaning": "Unspecified host supply selection; operating range is 2700-3600 mV"
+        },
+        "statusRegisters.writeBehavior": {
+          "value": {
+            "opcode": "01",
+            "dataBytes": 1,
+            "writeEnableOpcode": "06",
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorPreservedMask": "E3",
+            "ignoredMask": "63",
+            "unusedReadZeroMask": "60",
+            "srwdMask": "80",
+            "bpMask": "1C",
+            "hardwareProtection": {
+              "srwd": 1,
+              "writeProtectPinLevel": 0,
+              "effect": "WRSR rejected"
+            },
+            "welClearedByCompletion": true,
+            "start": "CS# rising at the byte boundary",
+            "pages": [
+              19,
+              20,
+              21,
+              25
+            ]
+          },
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "pages": [
+            19,
+            20,
+            21
+          ]
+        },
+        "statusRegisters.hostTimeout": {
+          "value": 1000,
+          "datasheetMaxMs": 150,
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "pages": [
+            29
+          ]
+        },
+        "orderingInformation": {
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "baseModel": "S25FL016A",
+          "speedCode": "0L",
+          "temperatureCode": "I",
+          "temperatureMinC": -40,
+          "temperatureMaxC": 85,
+          "materialCodes": [
+            "A",
+            "F"
+          ],
+          "modelNumbers": [
+            "00",
+            "01"
+          ],
+          "packingCodes": [
+            "0",
+            "1",
+            "3"
+          ],
+          "pages": [
+            10
+          ],
+          "packageTemperatureCodes": [
+            "MAI",
+            "MFI",
+            "NAI",
+            "NFI"
+          ],
+          "packageTypes": {
+            "M": "8-pin or 16-pin SO",
+            "N": "8-contact WSON"
+          },
+          "validModelNumbersByPackage": {
+            "M": [
+              "00",
+              "01"
+            ],
+            "N": [
+              "00"
+            ]
+          },
+          "modelNumberMeaning": {
+            "00": "16-pin SO or 8-contact WSON",
+            "01": "8-pin SO"
+          }
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FL016A.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "bitOrder": "MSB first",
+        "csActiveLevel": 0,
+        "inputSampleEdge": "rising SCK",
+        "outputChangeEdge": "falling SCK",
+        "interfacePages": [
+          11
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "010214",
+          "ignoredWhileBusy": true,
+          "pages": [
+            17,
+            18,
+            25
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "14",
+          "repeatUntilCsHigh": true,
+          "pages": [
+            23,
+            24,
+            25,
+            25
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            16,
+            25
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            17,
+            25
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "busyMask": "01",
+          "welMask": "02",
+          "pages": [
+            19,
+            20,
+            21,
+            25
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableOpcode": "06",
+          "deviceWritableMask": "9C",
+          "editorEditableMask": "1C",
+          "editorPreservedMask": "E3",
+          "ignoredMask": "63",
+          "unusedReadZeroMask": "60",
+          "srwdMask": "80",
+          "bpMask": "1C",
+          "hardwareProtection": {
+            "srwd": 1,
+            "writeProtectPinLevel": 0,
+            "effect": "WRSR rejected"
+          },
+          "welClearedByCompletion": true,
+          "start": "CS# rising at the byte boundary",
+          "pages": [
+            19,
+            20,
+            21,
+            25
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "requiredBefore": [
+            "01",
+            "02",
+            "D8",
+            "C7"
+          ],
+          "pages": [
+            18,
+            25
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "clearsWel": true,
+          "pages": [
+            19,
+            25
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBitOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "protectedEnd": "top",
+          "protectedBytesByBpCode": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            1048576,
+            2097152,
+            2097152
+          ],
+          "blocksPageProgramAndSectorErase": true,
+          "bulkEraseRequiresBpZero": true,
+          "srwdMask": "80",
+          "srwdPreservedByEditor": true,
+          "pages": [
+            13,
+            19,
+            20,
+            21
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "dataBytesMin": 1,
+          "dataBytesMax": 256,
+          "wrapBoundaryBytes": 256,
+          "excessInputEffect": "Only the final 256 data bytes are programmed within the selected page",
+          "programmingTransition": "1 to 0",
+          "writeEnableRequired": true,
+          "protectedPagesIgnored": true,
+          "welClearedByCompletion": true,
+          "start": "CS# rising after the final full data byte",
+          "pages": [
+            21,
+            22,
+            25
+          ]
+        },
+        "erase": [
+          {
+            "opcode": "D8",
+            "sizeBytes": 65536,
+            "addressBytes": 3,
+            "writeEnableRequired": true,
+            "addressMayBeAnywhereInSector": true,
+            "count": 32,
+            "protectedSectorsIgnored": true,
+            "pages": [
+              22,
+              25
+            ]
+          }
+        ],
+        "chipErase": {
+          "opcodes": [
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresBpZero": true,
+          "pages": [
+            23,
+            25
+          ]
+        },
+        "powerDown": {
+          "opcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseMaxUs": 30,
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "ignoredWhileBusy": true,
+          "pages": [
+            23,
+            24,
+            25,
+            29
+          ]
+        },
+        "powerOn": {
+          "factoryStatusHex": "00",
+          "factoryArrayByteHex": "FF",
+          "wel": 0,
+          "csTracksSupply": true,
+          "operationWaitMs": 10,
+          "mode": "standby",
+          "pages": [
+            26
+          ]
+        },
+        "geometry": {
+          "capacityBytes": 2097152,
+          "pageBytes": 256,
+          "sectorBytes": 65536,
+          "pages": [
+            3,
+            14,
+            15
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 2700,
+          "maxSupplyMv": 3600,
+          "industrialMinC": -40,
+          "industrialMaxC": 85,
+          "pages": [
+            27,
+            28
+          ]
+        },
+        "hold": {
+          "activeLevel": 0,
+          "suspendsSerialTransfer": true,
+          "terminatesInternalOperation": false,
+          "changesEffectiveWhenClockLow": true,
+          "requiresCsLow": true,
+          "pages": [
+            13,
+            14
+          ]
+        },
+        "timing": {
+          "read03AcMaxHz": 33000000,
+          "read03TextMaxHz": 33000000,
+          "otherCommandsMaxHz": 50000000,
+          "writeStatusTypicalMs": 67,
+          "writeStatusMaxMs": 150,
+          "pageProgramTypicalMs": 1.4,
+          "pageProgramMaxMs": 3,
+          "sectorEraseTypicalMs": 500,
+          "sectorEraseMaxMs": 3000,
+          "chipEraseTypicalMs": 10000,
+          "chipEraseMaxMs": 96000,
+          "clockHighLowMinNs": 9,
+          "csHighMinNs": 100,
+          "csSetupHoldMinNs": 5,
+          "dataSetupHoldMinNs": 5,
+          "writeProtectSetupHoldMinNs": 15,
+          "outputValidMaxNs": 10,
+          "outputDisableMaxNs": 10,
+          "pages": [
+            29
+          ]
+        },
+        "testConditions": {
+          "loadPf": 30,
+          "inputRiseFallMaxNs": 5,
+          "inputPulseLevels": [
+            "0.2 VCC",
+            "0.8 VCC"
+          ],
+          "inputTimingLevels": [
+            "0.3 VCC",
+            "0.7 VCC"
+          ],
+          "outputTimingLevel": "0.5 VCC",
+          "pages": [
+            28
+          ]
+        },
+        "hostStatusEditor": {
+          "strategy": "catalog-status-v1",
+          "writeEnableOpcode": "06",
+          "writeOpcode": "01",
+          "dataBytes": 1,
+          "readOpcode": "05",
+          "writeTimeoutMs": 1000,
+          "datasheetWriteMaxMs": 150,
+          "editableMask": "1C",
+          "preservedMask": "E3",
+          "source": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs:43-67,195-217"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "010214",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "document": "datasheets/spansion/S25FL016A.pdf",
+        "baseModel": "S25FL016A",
+        "speedCode": "0L",
+        "temperatureCode": "I",
+        "temperatureMinC": -40,
+        "temperatureMaxC": 85,
+        "materialCodes": [
+          "A",
+          "F"
+        ],
+        "modelNumbers": [
+          "00",
+          "01"
+        ],
+        "packingCodes": [
+          "0",
+          "1",
+          "3"
+        ],
+        "pages": [
+          10
+        ],
+        "packageTemperatureCodes": [
+          "MAI",
+          "MFI",
+          "NAI",
+          "NFI"
+        ],
+        "packageTypes": {
+          "M": "8-pin or 16-pin SO",
+          "N": "8-contact WSON"
+        },
+        "validModelNumbersByPackage": {
+          "M": [
+            "00",
+            "01"
+          ],
+          "N": [
+            "00"
+          ]
+        },
+        "modelNumberMeaning": {
+          "00": "16-pin SO or 8-contact WSON",
+          "01": "8-pin SO"
+        }
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "protection-size summary",
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "pages": [
+            13,
+            19
+          ],
+          "description": "Status-register Table 9.2 describes five protection sizes. Protected-area Table 7.1 lists 6 distinct nonzero sizes. The complete address table is recorded separately; the summary count remains unresolved."
+        }
+      ],
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "document": "datasheets/spansion/S25FL016A.pdf",
+          "pages": [
+            19,
+            20,
+            21
+          ],
+          "reason": "BP2, BP1 and BP0 are nonvolatile read/write block-protection bits. The editor preserves SRWD, unused bits, WEL and WIP."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog fields, SPI, IDs, programming, erase commands, protection, status permissions, timing and ordering",
+        "method": "Manufacturer-authored PDF text; AC columns and inconsistent ordering tables inspected in individual compressed page images below 1 MiB",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified; the operating range is verified independently"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/564629/S25FL016A.pdf",
+          "result": "Exact-model manufacturer-authored manual reviewed with PDF-page references"
+        }
+      ]
     },
     {
       "key": "spi-nor-s25fl016k",
@@ -99541,25 +101259,49 @@
           "path": "datasheets/spansion/S25FL032A.pdf",
           "url": "https://datasheet4u.com/pdf/564630/S25FL032A.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/SPANSION/S25FL032A/564630",
-          "title": "www.DataSheet4U.com Publication Number S25FL032A_00 Revision C0 Issue Date September 1, 2006 S25FL032A S25FL032A Cover Sheet 32 Megabit CMOS 3.0 Volt Flash Memory with 50MHz SPI (Serial Peripheral Interface) Bus Data Sheet (Preliminary) Notice to Readers: This document states the current technical specifications regarding the Spansion product(s) described herein. Each product described herein may be designated as Advance Information, Preliminary, or Full Production. See Notice On Data Sheet Designations for definitions. ",
+          "title": "S25FL032A CMOS 3.0 Volt Flash Memory with 50 MHz SPI Bus",
           "version": [
             "C0"
           ],
           "pageCount": 36,
-          "pages": {
-            "geometry": [
-              3
-            ],
-            "voltage": [
-              3
-            ],
-            "statusRegisters": [
-              20
-            ],
-            "id": [
-              18
-            ]
-          }
+          "pages": [
+            1,
+            3,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            36
+          ],
+          "publisher": "Spansion Inc.",
+          "publicationNumber": "S25FL032A_00",
+          "publicationDate": "2006-09-01",
+          "versionPages": [
+            1,
+            36
+          ],
+          "models": [
+            "S25FL032A"
+          ],
+          "publicationStatus": "Preliminary"
         }
       ],
       "reviewedFields": [
@@ -99567,12 +101309,22 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "statusRegisters.access",
+        "readId.transaction",
+        "operatingClockSelection",
+        "voltageMv.selected",
+        "statusRegisters.writeBehavior",
+        "statusRegisters.hostTimeout",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "protection-size summary",
+        "packing-code availability"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -99598,7 +101350,10 @@
                 "",
                 "",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             }
           ],
           "writeCommands": [
@@ -99608,10 +101363,556 @@
                 0
               ]
             }
+          ],
+          "source": "Datasheet",
+          "model": "S25FL032A",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "idMatch.value": "010215",
+        "manufacturer": "SPANSION",
+        "bus": "SPI_NOR",
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            20,
+            21,
+            22
           ]
         },
-        "idMatch.value": "010215"
-      }
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "010215",
+            "ignoredWhileBusy": true,
+            "pages": [
+              18,
+              28
+            ]
+          },
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            18,
+            28
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validAtMinimumSupply": true,
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            32
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 0,
+          "meaning": "Unspecified host supply selection; operating range is 2700-3600 mV"
+        },
+        "statusRegisters.writeBehavior": {
+          "value": {
+            "opcode": "01",
+            "dataBytes": 1,
+            "writeEnableOpcode": "06",
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorPreservedMask": "E3",
+            "ignoredMask": "63",
+            "unusedReadZeroMask": "60",
+            "srwdMask": "80",
+            "bpMask": "1C",
+            "hardwareProtection": {
+              "srwd": 1,
+              "writeProtectPinLevel": 0,
+              "effect": "WRSR rejected"
+            },
+            "welClearedByCompletion": true,
+            "start": "CS# rising at the byte boundary",
+            "pages": [
+              20,
+              21,
+              22,
+              28
+            ]
+          },
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            20,
+            21,
+            22
+          ]
+        },
+        "statusRegisters.hostTimeout": {
+          "value": 1000,
+          "datasheetMaxMs": 150,
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            32
+          ]
+        },
+        "orderingInformation": {
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "baseModel": "S25FL032A",
+          "speedCode": "0L",
+          "temperatureCode": "I",
+          "temperatureMinC": -40,
+          "temperatureMaxC": 85,
+          "materialCodes": [
+            "A",
+            "F"
+          ],
+          "modelNumbers": [
+            "00"
+          ],
+          "packingCodes": [
+            "1",
+            "3"
+          ],
+          "pages": [
+            10
+          ],
+          "packageTemperatureCodes": [
+            "MAI",
+            "MFI"
+          ],
+          "packageTypes": {
+            "M": "16-pin SO"
+          },
+          "packingCodesInBreakdown": [
+            "0",
+            "1",
+            "3"
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FL032A.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "bitOrder": "MSB first",
+        "csActiveLevel": 0,
+        "inputSampleEdge": "rising SCK",
+        "outputChangeEdge": "falling SCK",
+        "interfacePages": [
+          11
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "010215",
+          "ignoredWhileBusy": true,
+          "pages": [
+            18,
+            28
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "15",
+          "repeatUntilCsHigh": true,
+          "pages": [
+            26,
+            27,
+            28,
+            28
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            16,
+            28
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            17,
+            28
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "busyMask": "01",
+          "welMask": "02",
+          "pages": [
+            20,
+            21,
+            22,
+            28
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableOpcode": "06",
+          "deviceWritableMask": "9C",
+          "editorEditableMask": "1C",
+          "editorPreservedMask": "E3",
+          "ignoredMask": "63",
+          "unusedReadZeroMask": "60",
+          "srwdMask": "80",
+          "bpMask": "1C",
+          "hardwareProtection": {
+            "srwd": 1,
+            "writeProtectPinLevel": 0,
+            "effect": "WRSR rejected"
+          },
+          "welClearedByCompletion": true,
+          "start": "CS# rising at the byte boundary",
+          "pages": [
+            20,
+            21,
+            22,
+            28
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "requiredBefore": [
+            "01",
+            "02",
+            "D8",
+            "C7"
+          ],
+          "pages": [
+            19,
+            28
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "clearsWel": true,
+          "pages": [
+            19,
+            28
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBitOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "protectedEnd": "top",
+          "protectedBytesByBpCode": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            1048576,
+            2097152,
+            4194304
+          ],
+          "blocksPageProgramAndSectorErase": true,
+          "bulkEraseRequiresBpZero": true,
+          "srwdMask": "80",
+          "srwdPreservedByEditor": true,
+          "pages": [
+            13,
+            20,
+            21,
+            22
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "dataBytesMin": 1,
+          "dataBytesMax": 256,
+          "wrapBoundaryBytes": 256,
+          "excessInputEffect": "Only the final 256 data bytes are programmed within the selected page",
+          "programmingTransition": "1 to 0",
+          "writeEnableRequired": true,
+          "protectedPagesIgnored": true,
+          "welClearedByCompletion": true,
+          "start": "CS# rising after the final full data byte",
+          "pages": [
+            23,
+            28
+          ]
+        },
+        "erase": [
+          {
+            "opcode": "D8",
+            "sizeBytes": 65536,
+            "addressBytes": 3,
+            "writeEnableRequired": true,
+            "addressMayBeAnywhereInSector": true,
+            "count": 64,
+            "protectedSectorsIgnored": true,
+            "pages": [
+              24,
+              28
+            ]
+          }
+        ],
+        "chipErase": {
+          "opcodes": [
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresBpZero": true,
+          "pages": [
+            25,
+            28
+          ]
+        },
+        "powerDown": {
+          "opcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseMaxUs": 30,
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "ignoredWhileBusy": true,
+          "pages": [
+            26,
+            27,
+            28,
+            32
+          ]
+        },
+        "powerOn": {
+          "factoryStatusHex": "00",
+          "factoryArrayByteHex": "FF",
+          "wel": 0,
+          "csTracksSupply": true,
+          "operationWaitMs": 10,
+          "mode": "standby",
+          "pages": [
+            29
+          ]
+        },
+        "geometry": {
+          "capacityBytes": 4194304,
+          "pageBytes": 256,
+          "sectorBytes": 65536,
+          "pages": [
+            3,
+            14,
+            15
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 2700,
+          "maxSupplyMv": 3600,
+          "industrialMinC": -40,
+          "industrialMaxC": 85,
+          "pages": [
+            30
+          ]
+        },
+        "hold": {
+          "activeLevel": 0,
+          "suspendsSerialTransfer": true,
+          "terminatesInternalOperation": false,
+          "changesEffectiveWhenClockLow": true,
+          "requiresCsLow": true,
+          "pages": [
+            13
+          ]
+        },
+        "timing": {
+          "read03AcMaxHz": 33000000,
+          "read03TextMaxHz": 33000000,
+          "otherCommandsMaxHz": 50000000,
+          "writeStatusTypicalMs": 67,
+          "writeStatusMaxMs": 150,
+          "pageProgramTypicalMs": 1.5,
+          "pageProgramMaxMs": 3,
+          "sectorEraseTypicalMs": 500,
+          "sectorEraseMaxMs": 3000,
+          "chipEraseTypicalMs": 25000,
+          "chipEraseMaxMs": 192000,
+          "clockHighLowMinNs": 9,
+          "csHighMinNs": 100,
+          "csSetupHoldMinNs": 5,
+          "dataSetupHoldMinNs": 5,
+          "writeProtectSetupHoldMinNs": 15,
+          "outputValidMaxNs": 10,
+          "outputDisableMaxNs": 10,
+          "pages": [
+            32
+          ]
+        },
+        "testConditions": {
+          "loadPf": 30,
+          "inputRiseFallMaxNs": 5,
+          "inputPulseLevels": [
+            "0.2 VCC",
+            "0.8 VCC"
+          ],
+          "inputTimingLevels": [
+            "0.3 VCC",
+            "0.7 VCC"
+          ],
+          "outputTimingLevel": "0.5 VCC",
+          "pages": [
+            31
+          ]
+        },
+        "hostStatusEditor": {
+          "strategy": "catalog-status-v1",
+          "writeEnableOpcode": "06",
+          "writeOpcode": "01",
+          "dataBytes": 1,
+          "readOpcode": "05",
+          "writeTimeoutMs": 1000,
+          "datasheetWriteMaxMs": 150,
+          "editableMask": "1C",
+          "preservedMask": "E3",
+          "source": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs:43-67,195-217"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "010215",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "document": "datasheets/spansion/S25FL032A.pdf",
+        "baseModel": "S25FL032A",
+        "speedCode": "0L",
+        "temperatureCode": "I",
+        "temperatureMinC": -40,
+        "temperatureMaxC": 85,
+        "materialCodes": [
+          "A",
+          "F"
+        ],
+        "modelNumbers": [
+          "00"
+        ],
+        "packingCodes": [
+          "1",
+          "3"
+        ],
+        "pages": [
+          10
+        ],
+        "packageTemperatureCodes": [
+          "MAI",
+          "MFI"
+        ],
+        "packageTypes": {
+          "M": "16-pin SO"
+        },
+        "packingCodesInBreakdown": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "protection-size summary",
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            13,
+            20
+          ],
+          "description": "Status-register Table 9.2 describes five protection sizes. Protected-area Table 7.1 lists 7 distinct nonzero sizes. The complete address table is recorded separately; the summary count remains unresolved."
+        },
+        {
+          "field": "packing-code availability",
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            10
+          ],
+          "description": "The ordering breakdown defines packing code 0 for trays, but valid-combination Table 5.1 lists only 1 and 3. Tray availability for this exact model remains unresolved."
+        }
+      ],
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "document": "datasheets/spansion/S25FL032A.pdf",
+          "pages": [
+            20,
+            21,
+            22
+          ],
+          "reason": "BP2, BP1 and BP0 are nonvolatile read/write block-protection bits. The editor preserves SRWD, unused bits, WEL and WIP."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog fields, SPI, IDs, programming, erase commands, protection, status permissions, timing and ordering",
+        "method": "Manufacturer-authored PDF text; AC columns and inconsistent ordering tables inspected in individual compressed page images below 1 MiB",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified; the operating range is verified independently"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/564630/S25FL032A.pdf",
+          "result": "Exact-model manufacturer-authored manual reviewed with PDF-page references"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mouser.com/datasheet/2/196/spansion_inc__s25fl032a_00-3004238.pdf",
+          "result": "HTTPSConnectionPool(host='www.mouser.com', port=443): Read timed out. (read timeout=45)"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/search.php?sWord=S25FL032A",
+          "result": "Search returned only the already saved exact-model manual"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/view.jsp?Searchword=S25FL032A",
+          "result": "403 Client Error: Forbidden for url: https://www.alldatasheet.com/view.jsp?Searchword=S25FL032A"
+        }
+      ]
     },
     {
       "key": "spi-nor-s25fl032k",
@@ -100864,6 +103165,54 @@
               18
             ]
           }
+        },
+        {
+          "path": "datasheets/spansion/S25FL064A-C4.pdf",
+          "url": "https://cms.nacsemi.com/content/AuthDatasheets/FASLS02580-1.pdf",
+          "landingUrl": "https://cms.nacsemi.com/content/AuthDatasheets/FASLS02580-1.pdf",
+          "title": "S25FL064A CMOS 3.0 Volt Flash Memory with 50 MHz SPI Bus",
+          "publisher": "Spansion Inc.",
+          "publicationNumber": "S25FL064A_00",
+          "publicationDate": "2009-02-27",
+          "version": [
+            "C Amendment 4"
+          ],
+          "versionPages": [
+            1,
+            35
+          ],
+          "pageCount": 36,
+          "models": [
+            "S25FL064A"
+          ],
+          "publicationStatus": "Data Sheet",
+          "pages": [
+            1,
+            3,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            35
+          ]
         }
       ],
       "reviewedFields": [
@@ -100871,12 +103220,23 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "idMatch.value"
+        "idMatch.value",
+        "manufacturer",
+        "bus",
+        "statusRegisters.access",
+        "readId.transaction",
+        "operatingClockSelection",
+        "voltageMv.selected",
+        "statusRegisters.writeBehavior",
+        "statusRegisters.hostTimeout",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "protection-size summary",
+        "READ maximum clock",
+        "ordering package N"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -100902,7 +103262,10 @@
                 "",
                 "",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             }
           ],
           "writeCommands": [
@@ -100912,10 +103275,607 @@
                 0
               ]
             }
+          ],
+          "source": "Datasheet",
+          "model": "S25FL064A",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "idMatch.value": "010216",
+        "manufacturer": "SPANSION",
+        "bus": "SPI_NOR",
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "oneTimeMask": "00"
+          },
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            19,
+            20,
+            21
           ]
         },
-        "idMatch.value": "010216"
-      }
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "010216",
+            "ignoredWhileBusy": true,
+            "pages": [
+              17,
+              27
+            ]
+          },
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            17,
+            27
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validAtMinimumSupply": true,
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            31
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 0,
+          "meaning": "Unspecified host supply selection; operating range is 2700-3600 mV"
+        },
+        "statusRegisters.writeBehavior": {
+          "value": {
+            "opcode": "01",
+            "dataBytes": 1,
+            "writeEnableOpcode": "06",
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorPreservedMask": "E3",
+            "ignoredMask": "63",
+            "unusedReadZeroMask": "60",
+            "srwdMask": "80",
+            "bpMask": "1C",
+            "hardwareProtection": {
+              "srwd": 1,
+              "writeProtectPinLevel": 0,
+              "effect": "WRSR rejected"
+            },
+            "welClearedByCompletion": true,
+            "start": "CS# rising at the byte boundary",
+            "pages": [
+              19,
+              20,
+              21,
+              27
+            ]
+          },
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            19,
+            20,
+            21
+          ]
+        },
+        "statusRegisters.hostTimeout": {
+          "value": 1000,
+          "datasheetMaxMs": 150,
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            31
+          ]
+        },
+        "orderingInformation": {
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "baseModel": "S25FL064A",
+          "speedCode": "0L",
+          "temperatureCode": "I",
+          "temperatureMinC": -40,
+          "temperatureMaxC": 85,
+          "materialCodes": [
+            "A",
+            "F"
+          ],
+          "modelNumbers": [
+            "00"
+          ],
+          "packingCodes": [
+            "0",
+            "1",
+            "3"
+          ],
+          "pages": [
+            9
+          ],
+          "packageTemperatureCodes": [
+            "MAI",
+            "MFI",
+            "NAI",
+            "NFI"
+          ],
+          "packageTypes": {
+            "M": "16-pin SO"
+          },
+          "undefinedPackageCodes": [
+            "N"
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/spansion/S25FL064A-C4.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "addressBytes": 3,
+        "bitOrder": "MSB first",
+        "csActiveLevel": 0,
+        "inputSampleEdge": "rising SCK",
+        "outputChangeEdge": "falling SCK",
+        "interfacePages": [
+          10
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "010216",
+          "ignoredWhileBusy": true,
+          "pages": [
+            17,
+            27
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "16",
+          "repeatUntilCsHigh": true,
+          "pages": [
+            25,
+            26,
+            27,
+            27
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            15,
+            27
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "sequential": true,
+          "wrapAddress": 0,
+          "ignoredWhileBusy": true,
+          "pages": [
+            16,
+            27
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "busyMask": "01",
+          "welMask": "02",
+          "pages": [
+            19,
+            20,
+            21,
+            27
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableOpcode": "06",
+          "deviceWritableMask": "9C",
+          "editorEditableMask": "1C",
+          "editorPreservedMask": "E3",
+          "ignoredMask": "63",
+          "unusedReadZeroMask": "60",
+          "srwdMask": "80",
+          "bpMask": "1C",
+          "hardwareProtection": {
+            "srwd": 1,
+            "writeProtectPinLevel": 0,
+            "effect": "WRSR rejected"
+          },
+          "welClearedByCompletion": true,
+          "start": "CS# rising at the byte boundary",
+          "pages": [
+            19,
+            20,
+            21,
+            27
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "requiredBefore": [
+            "01",
+            "02",
+            "D8",
+            "C7"
+          ],
+          "pages": [
+            18,
+            27
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "clearsWel": true,
+          "pages": [
+            18,
+            27
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBitOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "protectedEnd": "top",
+          "protectedBytesByBpCode": [
+            0,
+            131072,
+            262144,
+            524288,
+            1048576,
+            2097152,
+            4194304,
+            8388608
+          ],
+          "blocksPageProgramAndSectorErase": true,
+          "bulkEraseRequiresBpZero": true,
+          "srwdMask": "80",
+          "srwdPreservedByEditor": true,
+          "pages": [
+            12,
+            19,
+            20,
+            21
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "dataBytesMin": 1,
+          "dataBytesMax": 256,
+          "wrapBoundaryBytes": 256,
+          "excessInputEffect": "Only the final 256 data bytes are programmed within the selected page",
+          "programmingTransition": "1 to 0",
+          "writeEnableRequired": true,
+          "protectedPagesIgnored": true,
+          "welClearedByCompletion": true,
+          "start": "CS# rising after the final full data byte",
+          "pages": [
+            22,
+            27
+          ]
+        },
+        "erase": [
+          {
+            "opcode": "D8",
+            "sizeBytes": 65536,
+            "addressBytes": 3,
+            "writeEnableRequired": true,
+            "addressMayBeAnywhereInSector": true,
+            "count": 128,
+            "protectedSectorsIgnored": true,
+            "pages": [
+              23,
+              27
+            ]
+          }
+        ],
+        "chipErase": {
+          "opcodes": [
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresBpZero": true,
+          "pages": [
+            24,
+            27
+          ]
+        },
+        "powerDown": {
+          "opcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseMaxUs": 30,
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "ignoredWhileBusy": true,
+          "pages": [
+            25,
+            26,
+            27,
+            31
+          ]
+        },
+        "powerOn": {
+          "factoryStatusHex": "00",
+          "factoryArrayByteHex": "FF",
+          "wel": 0,
+          "csTracksSupply": true,
+          "operationWaitMs": 10,
+          "mode": "standby",
+          "pages": [
+            28
+          ]
+        },
+        "geometry": {
+          "capacityBytes": 8388608,
+          "pageBytes": 256,
+          "sectorBytes": 65536,
+          "pages": [
+            3,
+            13,
+            14
+          ]
+        },
+        "operatingRange": {
+          "minSupplyMv": 2700,
+          "maxSupplyMv": 3600,
+          "industrialMinC": -40,
+          "industrialMaxC": 85,
+          "pages": [
+            29,
+            30
+          ]
+        },
+        "hold": {
+          "activeLevel": 0,
+          "suspendsSerialTransfer": true,
+          "terminatesInternalOperation": false,
+          "changesEffectiveWhenClockLow": true,
+          "requiresCsLow": true,
+          "pages": [
+            13
+          ]
+        },
+        "timing": {
+          "read03AcMaxHz": 25000000,
+          "read03TextMaxHz": 33000000,
+          "otherCommandsMaxHz": 50000000,
+          "writeStatusTypicalMs": 67,
+          "writeStatusMaxMs": 150,
+          "pageProgramTypicalMs": 1.5,
+          "pageProgramMaxMs": 3,
+          "sectorEraseTypicalMs": 500,
+          "sectorEraseMaxMs": 3000,
+          "chipEraseTypicalMs": 192000,
+          "chipEraseMaxMs": 384000,
+          "clockHighLowMinNs": 9,
+          "csHighMinNs": 100,
+          "csSetupHoldMinNs": 5,
+          "dataSetupHoldMinNs": 5,
+          "writeProtectSetupHoldMinNs": 15,
+          "outputValidMaxNs": 9,
+          "outputDisableMaxNs": 10,
+          "pages": [
+            31
+          ]
+        },
+        "testConditions": {
+          "loadPf": 30,
+          "inputRiseFallMaxNs": 5,
+          "inputPulseLevels": [
+            "0.2 VCC",
+            "0.8 VCC"
+          ],
+          "inputTimingLevels": [
+            "0.3 VCC",
+            "0.7 VCC"
+          ],
+          "outputTimingLevel": "0.5 VCC",
+          "pages": [
+            30
+          ]
+        },
+        "hostStatusEditor": {
+          "strategy": "catalog-status-v1",
+          "writeEnableOpcode": "06",
+          "writeOpcode": "01",
+          "dataBytes": 1,
+          "readOpcode": "05",
+          "writeTimeoutMs": 1000,
+          "datasheetWriteMaxMs": 150,
+          "editableMask": "1C",
+          "preservedMask": "E3",
+          "source": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs:43-67,195-217"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "010216",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "documentComparison": {
+        "earlierDocument": "datasheets/spansion/S25FL064A.pdf",
+        "earlierVersion": [
+          "C0"
+        ],
+        "currentDocument": "datasheets/spansion/S25FL064A-C4.pdf",
+        "currentVersion": [
+          "C Amendment 4"
+        ],
+        "earlierSectorEraseTypicalMs": 1500,
+        "currentSectorEraseTypicalMs": 500,
+        "changeListedInRevision": "C1",
+        "pages": [
+          35
+        ]
+      },
+      "pdfToPrintedPages": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 5,
+        "5": 6,
+        "6": 7,
+        "7": 8,
+        "8": 9,
+        "9": 10,
+        "10": 11,
+        "11": 12,
+        "12": 13,
+        "13": 14,
+        "14": 15,
+        "15": 16,
+        "16": 17,
+        "17": 18,
+        "18": 19,
+        "19": 20,
+        "20": 21,
+        "21": 22,
+        "22": 23,
+        "23": 24,
+        "24": 25,
+        "25": 26,
+        "26": 27,
+        "27": 28,
+        "28": 29,
+        "29": 30,
+        "30": 31,
+        "31": 32,
+        "32": 33,
+        "33": 34,
+        "34": 35,
+        "35": 36,
+        "36": 37
+      },
+      "orderingInformation": {
+        "document": "datasheets/spansion/S25FL064A-C4.pdf",
+        "baseModel": "S25FL064A",
+        "speedCode": "0L",
+        "temperatureCode": "I",
+        "temperatureMinC": -40,
+        "temperatureMaxC": 85,
+        "materialCodes": [
+          "A",
+          "F"
+        ],
+        "modelNumbers": [
+          "00"
+        ],
+        "packingCodes": [
+          "0",
+          "1",
+          "3"
+        ],
+        "pages": [
+          9
+        ],
+        "packageTemperatureCodes": [
+          "MAI",
+          "MFI",
+          "NAI",
+          "NFI"
+        ],
+        "packageTypes": {
+          "M": "16-pin SO"
+        },
+        "undefinedPackageCodes": [
+          "N"
+        ]
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "protection-size summary",
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            12,
+            19
+          ],
+          "description": "Status-register Table 9.2 describes five protection sizes. Protected-area Table 7.1 lists 7 distinct nonzero sizes. The complete address table is recorded separately; the summary count remains unresolved."
+        },
+        {
+          "field": "READ maximum clock",
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            15,
+            31
+          ],
+          "description": "READ section 9.1 specifies 33 MHz; AC Table 16.1 specifies 25 MHz. The selected 468750 Hz is below both stated limits. The maximum READ clock remains unresolved."
+        },
+        {
+          "field": "ordering package N",
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            9
+          ],
+          "description": "Valid-combination Table 5.1 includes NAI and NFI. The ordering breakdown defines only package code M for 16-pin SO and gives no definition for N. No package type is assigned to N."
+        }
+      ],
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "document": "datasheets/spansion/S25FL064A-C4.pdf",
+          "pages": [
+            19,
+            20,
+            21
+          ],
+          "reason": "BP2, BP1 and BP0 are nonvolatile read/write block-protection bits. The editor preserves SRWD, unused bits, WEL and WIP."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog fields, SPI, IDs, programming, erase commands, protection, status permissions, timing and ordering",
+        "method": "Manufacturer-authored PDF text; AC columns and inconsistent ordering tables inspected in individual compressed page images below 1 MiB",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": true,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified; the operating range is verified independently"
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://cms.nacsemi.com/content/AuthDatasheets/FASLS02580-1.pdf",
+          "result": "Exact-model manufacturer-authored manual reviewed with PDF-page references"
+        }
+      ]
     },
     {
       "key": "spi-nor-s25fl064k",
@@ -100925,6 +103885,23 @@
       "reviewedFields": [],
       "remainingFields": [
         "Exact model/suffix datasheet not yet obtained"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mouser.com/datasheet/2/100/spansion%20inc._s25fl064k_00-1161216.pdf",
+          "result": "HTTPSConnectionPool(host='www.mouser.com', port=443): Read timed out. (read timeout=45)"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/search.php?sWord=S25FL064K",
+          "result": "No exact-model search result"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/view.jsp?Searchword=S25FL064K",
+          "result": "403 Client Error: Forbidden for url: https://www.alldatasheet.com/view.jsp?Searchword=S25FL064K"
+        }
       ]
     },
     {
