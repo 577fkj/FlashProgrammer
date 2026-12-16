@@ -47,6 +47,14 @@ public static class CatalogChecks
         Require(importedNor.Manufacturer == "MACRONIX" && importedNor.IdText == "C22017" &&
             importedNor.CapacityBytes == 8388608 && importedNor.PageBytes == 256 && importedNor.VoltageText == "",
             "normalized chip fields supply selection parameters and preserve unknown voltage");
+        foreach (string model in new[] { "F25L16PA", "F25L08QA", "F25L32QA", "F25L64QA" })
+        {
+            ChipEntry chip = catalog.SelectableChips.Single(candidate => candidate.Model == model);
+            NorStatusProfile status = NorStatusProfile.FromCatalog(catalog, chip);
+            Require(!status.CanWriteProtection && chip.StatusRegisters!.WriteCommands.Count == 0 &&
+                status.Registers.All(register => register.EditableMask == 0 && register.ReadOnlyMask == 0xFF),
+                model + " permits status reads with an executor that inserts RDSR after WREN");
+        }
         Require(catalog.SelectableChips.Any(c => c.Model == "ATtiny12" && c.IdText == "1E9005" &&
                 c.CapacityBytes == 1024 && c.PageBytes == 1) &&
             catalog.SelectableChips.Any(c => c.Model == "ATO25D1GA" && c.Bus == "SPI_NAND" && c.CapacityBytes == 134217728) &&

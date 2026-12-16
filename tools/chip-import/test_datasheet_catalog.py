@@ -1372,15 +1372,72 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(status["registers"][0]["editableMask"], "00")
                 self.assertEqual(status["registers"][0]["readOnlyMask"], "FF")
                 self.assertIn("immediately", row["verifiedValues"]["statusRegisters.hostWriteRestriction"])
-                self.assertEqual(row["status"], "fields-reviewed")
+                self.assertEqual(row["status"], "reviewed")
+                self.assertEqual(row["remainingFields"], [])
+                self.assertEqual(row["protocolFacts"]["powerOnProtection"]["bpValue"],
+                                 3 if model == "F25L04UA" else 7)
+                self.assertTrue(row["protocolFacts"]["powerOnProtection"]["allArrayProtected"])
+                self.assertEqual(row["protocolFacts"]["powerOnProtection"]["bplValue"], 0)
 
         self.assertEqual(self.chips["F25L004A"]["statusRegisters"]["protocol"], "catalog-status-v1")
         self.assertEqual(self.chips["F25L08PA"]["statusRegisters"]["protocol"], "datasheet-only")
         self.assertIsNone(self.reviews["F25L004A"]["verifiedValues"]["geometry.physicalPageBoundaryBytes"])
         self.assertIsNone(self.reviews["F25L04UA"]["verifiedValues"]["geometry.physicalPageBoundaryBytes"])
-        self.assertIn("ambiguous", " ".join(self.reviews["F25L04UA"]["remainingFields"]))
         self.assertEqual(self.reviews["F25L008A"]["verifiedValues"]["idMatch.valuesByProtectionOrientation"],
                          {"top": "8C2014", "bottom": "8C2114"})
+
+    def test_esmt_operation_time_units_and_single_byte_programming(self):
+        for model, sector_ms, chip_ms, byte_us in (
+            ("F25L004A", 200, 30_000, 30),
+            ("F25L008A", 120, 30_000, 30),
+            ("F25L016A", 200, 30_000, 30),
+            ("F25L04UA", 15_000, 50_000, 300),
+            ("F25L08PA", 200, 30_000, 30),
+            ("F25L32PA", 300, 50_000, 30),
+        ):
+            with self.subTest(model=model):
+                facts = self.reviews[model]["protocolFacts"]
+                self.assertEqual(facts["operationTimingMs"]["sectorEraseMax"], sector_ms)
+                self.assertEqual(facts["operationTimingMs"]["chipEraseMax"], chip_ms)
+                self.assertEqual(facts["byteProgramMaxUs"], byte_us)
+                if model in ("F25L08PA", "F25L32PA"):
+                    self.assertEqual(facts["operationTimingMs"]["pageProgramMax"], 5)
+
+    def test_esmt_four_bit_protection_and_immediate_status_write(self):
+        for model, identifier, block_counts, clock_limit, sector_ms, chip_ms, status_ms in (
+            ("F25L16PA", "8C2115", [0, 2, 4, 8, 16, 32, 32, 32, 32, 32, 16, 24, 28, 30, 31, 32],
+             50_000_000, 250, 30_000, 15),
+            ("F25L08QA", "8C4014", [0, 1, 2, 4, 8, 14, 15, 16, 0, 1, 2, 4, 8, 14, 15, 16],
+             33_000_000, 250, 15_000, 15),
+            ("F25L32QA", "8C4116", [0, 1, 2, 4, 8, 16, 32, 64, 64, 32, 48, 56, 60, 62, 63, 64],
+             50_000_000, 250, 50_000, 15),
+            ("F25L64QA", "8C4117", [0, 2, 4, 8, 16, 32, 64, 128, 128, 64, 96, 112, 120, 124, 126, 128],
+             50_000_000, 400, 80_000, 40),
+        ):
+            with self.subTest(model=model):
+                chip, row = self.chips[model], self.reviews[model]
+                facts, status = row["protocolFacts"], chip["statusRegisters"]
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
+                self.assertEqual(chip["geometry"]["pageBytes"], 256)
+                self.assertEqual(facts["programPageWrapBytes"], 256)
+                self.assertEqual(facts["protection"]["protectedBlockCountByBp"], block_counts)
+                for count, block_range in zip(block_counts, facts["protection"]["protectedBlockRangesByBp"]):
+                    self.assertEqual(0 if block_range is None else block_range[1] - block_range[0] + 1, count)
+                self.assertEqual(facts["maxClockHz"], clock_limit)
+                self.assertLessEqual(chip["clockHz"], clock_limit)
+                self.assertEqual(facts["maxTimeMs"]["pageProgram"], 5)
+                self.assertEqual(facts["maxTimeMs"]["sectorErase"], sector_ms)
+                self.assertEqual(facts["maxTimeMs"]["chipErase"], chip_ms)
+                self.assertEqual(facts["maxTimeMs"]["writeStatus"], status_ms)
+                self.assertEqual(facts["statusWriteImmediateSequence"], ["06", "01"])
+                self.assertEqual(status["writeCommands"], [])
+                self.assertTrue(all(reg["editableMask"] == "00" and reg["readOnlyMask"] == "FF"
+                                    for reg in status["registers"]))
+                self.assertEqual(row["status"], "reviewed")
+                self.assertEqual(row["remainingFields"], [])
+                self.assertEqual(row["selectionSettings"]["supplyMv"], 0)
+                self.assertNotIn("profile", chip)
+                self.assertNotIn("timeoutsMs", chip)
 
     def test_zd25lq128a_datasheet_status_layout(self):
         chip = self.chips["ZD25LQ128A"]
