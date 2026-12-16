@@ -5923,6 +5923,79 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertIsNone(self.reviews[model]["protocolFacts"]["timing"]["chipEraseMaxMs"])
         self.assertIn("low-voltage fast clock limit", self.reviews["S25FL016K"]["remainingFields"])
 
+    def test_spansion_a_exact_model_protocol_and_status_permissions(self):
+        # Independent values from each exact-model manual's command and AC tables.
+        expected = {
+            "S25FL004A": (524288, "010212", "12", 65, 24000, ["A Amendment 1"], 34),
+            "S25FL008A": (1048576, "010213", "13", 150, 48000, ["B0"], 27),
+            "S25FL016A": (2097152, "010214", "14", 150, 96000, ["C Amendment 4"], 29),
+            "S25FL032A": (4194304, "010215", "15", 150, 192000, ["C0"], 32),
+            "S25FL064A": (8388608, "010216", "16", 150, 384000, ["C Amendment 4"], 31),
+        }
+        protected_bytes = {
+            "S25FL004A": [0, 65536, 131072, 262144, 524288, 524288, 524288, 524288],
+            "S25FL008A": [0, 65536, 131072, 262144, 524288, 1048576, 1048576, 1048576],
+            "S25FL016A": [0, 65536, 131072, 262144, 524288, 1048576, 2097152, 2097152],
+            "S25FL032A": [0, 65536, 131072, 262144, 524288, 1048576, 2097152, 4194304],
+            "S25FL064A": [0, 131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608],
+        }
+        for model, (capacity, jedec, signature, status_ms, erase_ms, version, ac_page) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value=jedec, mask="FFFFFF")])
+                self.assertEqual((chip["voltageMv"]["selected"], chip["clockHz"]), (0, 468750))
+                register, = chip["statusRegisters"]["registers"]
+                self.assertEqual(register["bits"], ["WIP", "WEL", "BP0", "BP1", "BP2", "", "", "SRWD"])
+                self.assertEqual((register["editableMask"], register["readOnlyMask"]), ("1C", "E3"))
+                self.assertEqual(register["oneTimeMask"], "00")
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [dict(command="01", registers=[0])])
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["spiModes"], [0, 3])
+                self.assertEqual(facts["readId"]["responseHex"], jedec)
+                self.assertEqual(facts["readId"]["dummyBytes"], 0)
+                self.assertEqual(facts["electronicSignature"]["responseHex"], signature)
+                self.assertEqual(facts["electronicSignature"]["dummyBytes"], 3)
+                self.assertEqual((facts["read"]["opcode"], facts["read"]["addressBytes"],
+                                  facts["read"]["dummyBytes"]), ("03", 3, 0))
+                self.assertEqual((facts["fastRead"]["opcode"], facts["fastRead"]["dummyBytes"]), ("0B", 1))
+                self.assertEqual(facts["read"]["wrapAddress"], 0)
+                self.assertEqual((facts["pageProgram"]["opcode"], facts["pageProgram"]["dataBytesMax"],
+                                  facts["pageProgram"]["wrapBoundaryBytes"]), ("02", 256, 256))
+                self.assertEqual([(e["opcode"], e["sizeBytes"]) for e in facts["erase"]], [("D8", 65536)])
+                self.assertEqual(facts["chipErase"]["opcodes"], ["C7"])
+                self.assertEqual(facts["protection"]["protectedBytesByBpCode"], protected_bytes[model])
+                self.assertEqual(facts["statusWrite"]["deviceWritableMask"], "9C")
+                self.assertEqual(facts["statusWrite"]["editorEditableMask"], "1C")
+                self.assertEqual(facts["statusWrite"]["editorPreservedMask"], "E3")
+                self.assertEqual(facts["statusWrite"]["dataBytes"], 1)
+                self.assertEqual(facts["timing"]["writeStatusMaxMs"], status_ms)
+                self.assertEqual(facts["timing"]["pageProgramMaxMs"], 3)
+                self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 3000)
+                self.assertEqual(facts["timing"]["chipEraseMaxMs"], erase_ms)
+                self.assertEqual(facts["timing"]["clockHighLowMinNs"], 9)
+                self.assertEqual(facts["timing"]["pages"], [ac_page])
+                self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+                self.assertGreaterEqual(facts["hostStatusEditor"]["writeTimeoutMs"], status_ms)
+                self.assertEqual(facts["powerDown"]["enterMaxUs"], 3)
+                self.assertEqual(facts["powerDown"]["releaseMaxUs"], 30)
+                self.assertEqual(facts["powerOn"]["factoryStatusHex"], "00")
+                self.assertEqual(record["documents"][-1]["version"], version)
+                self.assertNotIn("profile", chip)
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+        for model in ("S25FL004A", "S25FL008A"):
+            self.assertEqual(self.reviews[model]["status"], "reviewed")
+            self.assertEqual(self.reviews[model]["remainingFields"], [])
+        for model in ("S25FL016A", "S25FL032A", "S25FL064A"):
+            self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
+            self.assertIn("protection-size summary", self.reviews[model]["remainingFields"])
+        self.assertIn("packing-code availability", self.reviews["S25FL032A"]["remainingFields"])
+        self.assertIn("READ maximum clock", self.reviews["S25FL064A"]["remainingFields"])
+        self.assertIn("ordering package N", self.reviews["S25FL064A"]["remainingFields"])
+        self.assertEqual(self.reviews["S25FL064A"]["documents"][-1]["path"],
+                         "datasheets/spansion/S25FL064A-C4.pdf")
+        self.assertEqual(self.reviews["S25FL016A"]["protocolFacts"]["timing"]["pageProgramTypicalMs"], 1.4)
+
 
 if __name__ == "__main__":
     unittest.main()
