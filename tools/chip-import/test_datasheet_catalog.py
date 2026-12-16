@@ -5774,5 +5774,47 @@ class DatasheetReviewChecks(unittest.TestCase):
                              dict(temperatureC=25, supplyMv=3000, cycles=10000, pattern="checkerboard"))
 
 
+    def test_khic_exact_density_protocols_and_protection_bits(self):
+        expected = {
+            "KH25L512": (65536, "C22010", "05", "0C", ["52", "D8"], 2000),
+            "KH25L1005": (131072, "C22011", "10", "0C", ["D8"], 2000),
+            "KH25L2005": (262144, "C22012", "11", "0C", ["D8"], 3800),
+            "KH25L4005A": (524288, "C22013", "12", "1C", ["52", "D8"], 7500),
+            "KH25L8005": (1048576, "C22014", "13", "1C", ["52", "D8"], 15000),
+        }
+        for model, (capacity, jedec, signature, bp_mask, block_opcodes, erase_ms) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["manufacturer"], "KHIC")
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                register = chip["statusRegisters"]["registers"][0]
+                self.assertEqual(register["editableMask"], bp_mask)
+                self.assertEqual(int(register["readOnlyMask"], 16), 255 ^ int(bp_mask, 16))
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["readId"]["responseHex"], jedec)
+                self.assertEqual(facts["electronicSignature"]["responseHex"], signature)
+                self.assertEqual(facts["manufacturerDeviceId"]["address00ResponseHex"], "C2" + signature)
+                self.assertEqual(facts["manufacturerDeviceId"]["address01ResponseHex"], signature + "C2")
+                self.assertEqual(facts["manufacturerDeviceId"]["dummyBytes"], 2)
+                self.assertEqual(facts["manufacturerDeviceId"]["addressBytes"], 1)
+                self.assertEqual(facts["blockErase"]["opcodes"], block_opcodes)
+                self.assertEqual(facts["blockErase"]["blockBytes"], 65536)
+                self.assertEqual(facts["sectorErase"]["opcode"], "20")
+                self.assertEqual(facts["sectorErase"]["sectorBytes"], 4096)
+                self.assertEqual(facts["sectorErase"]["sectorCount"], capacity // 4096)
+                self.assertEqual(facts["timing"]["chipEraseMaxMs"], erase_ms)
+                self.assertEqual(facts["timing"]["read03MaxHz"], 25000000)
+                self.assertEqual(facts["timing"]["otherMaxHz"], 66000000)
+                self.assertEqual(facts["timing"]["pageProgramMaxMs"], 5)
+                self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 120)
+                self.assertEqual(facts["statusWrite"]["enduranceTiming"]["exampleAt20000CyclesMs"], 30)
+                self.assertEqual(record["verification"]["hostStatusWriteTimeoutMs"], 1000)
+                self.assertEqual(record["selectionSettings"], dict(supplyMv=0, clockHz=468750,
+                                                                 idMatch=chip["idMatch"]))
+                self.assertNotIn("profile", chip)
+                self.assertTrue(record["remainingFields"])
+
+
 if __name__ == "__main__":
     unittest.main()
