@@ -42438,25 +42438,33 @@
           "path": "datasheets/khic/KH25L1005.pdf",
           "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS26/DSA00503694.pdf",
           "landingUrl": "https://www.datasheetarchive.com/datasheet/a0c38006af9e3ff2?term=KH25L1005",
-          "title": "REV. 1.0, AUG. 18, 2006 1 P/N: PM1304 1M-BIT [x 1] CMOS SERIAL FLASH FEATURES GENERAL • Serial Peripheral Interface (SPI) compatible -- Mode 0 and Mode 3 • 1,048,576 x 1 bit structure • 32 Equal Sectors with 4K byte each - Any Sector can be erased individually • 2 Equal Blocks with 64K byte each - Any Block can be erased individually • Single Power Supply Operation - 2.7 to 3.6 volt for read, erase, and program operations • Latch-up protected to 100mA from -1V to Vcc +1V • Low Vcc write inhibit is from 1.5V to 2.5V PERFORMANCE • High Performance - Fast access time: 66MHz serial clock (30pF + 1TTL Load) - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/sector (4K-byte per sector) ; 1s(typ.) and 2s(max.)/block (64K-byte per block) • Low Power Consumption - Low active read current: 8mA(max.) at 66MHz and 4mA(max.) at 25MHz - Low active programming current: 15mA (max.) - Low active erase current: 15mA (max.) - Low standby current: 10uA (max.) - Deep power-down mode 1uA (typical) • Minimum 100,000 erase/program cycles SOFTWARE FEATURES • Input Data Format - 1-byte Command code • Block Lock protection - The BP0~BP1 status bit defines the size of the area to be software protected against Program and Erase instructions. • Auto Erase and Auto Program Algorithm - Automatically erases and verifies data at selected sector - Automatically programs and verifies data at selected page by an internal algorithm that automatically times the program pulse widths (Any page to be programed should have page in the erased state first) • Status Register Feature • Electronic Identification - JEDEC 2-byte Device ID - RES command, 1-byte Device ID HARDWARE FEATURES • SCLK Input - Serial clock input • SI Input - Serial Data Input K",
+          "title": "KH25L1005 CMOS Serial Flash",
           "version": "PM1304 Rev. 1.0, August 18, 2006",
           "pageCount": 37,
-          "pages": {
-            "geometry": [
-              1
-            ],
-            "voltage": [
-              1
-            ],
-            "id": [
-              9
-            ],
-            "statusRegisters": [
-              8,
-              10,
-              11
-            ]
-          }
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            20,
+            21,
+            30,
+            33,
+            34,
+            37
+          ],
+          "publisher": "KH-branded specification with Macronix International Co., Ltd. legal and contact notice",
+          "model": "KH25L1005"
         }
       ],
       "reviewedFields": [
@@ -42465,12 +42473,19 @@
         "idMatch.value",
         "readId.command",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.hardwareWritableBits",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "manufacturer identity",
+        "release without electronic signature timing"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 131072,
@@ -42509,8 +42524,413 @@
               ]
             }
           ]
+        },
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22011",
+            "pages": [
+              6,
+              9,
+              15
+            ]
+          },
+          "pages": [
+            6,
+            9,
+            15
+          ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            7
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "8C",
+            "editorEditableMask": "0C",
+            "editorReadOnlyMask": "F3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            10,
+            11
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed clock checked against the 25 MHz READ maximum and 7 ns clock-high/low minima.",
+          "pages": [
+            20
+          ]
+        },
+        "orderingInformation": {
+          "value": [
+            "KH25L1005MC-15G"
+          ],
+          "pages": [
+            34
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "interfacePages": [
+          1,
+          8
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22011",
+          "pages": [
+            6,
+            9,
+            15
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "10",
+          "repeats": true,
+          "pages": [
+            6,
+            15
+          ]
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C210",
+          "address01ResponseHex": "10C2",
+          "repeatsAlternating": true,
+          "pages": [
+            6,
+            15
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            6,
+            9
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            6,
+            9
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "busyMask": "01",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "pages": [
+            6,
+            10
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "8C",
+          "ignoredMask": "73",
+          "bpBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "enduranceTiming": {
+            "baseMaxMs": 15,
+            "thresholdCycles": 10000,
+            "printedRule": "After 10000 cycles, tW = N x 15 ms where N counts 10000-cycle multiples.",
+            "exampleAt20000CyclesMs": 30,
+            "derivedAt100000CyclesMs": 150,
+            "pages": [
+              10
+            ]
+          },
+          "pages": [
+            10,
+            11
+          ]
+        },
+        "protection": {
+          "bpMask": "0C",
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBlockCount": 0,
+              "firstBlock": null
+            },
+            {
+              "code": 1,
+              "protectedBlockCount": 1,
+              "firstBlock": 1
+            },
+            {
+              "code": 2,
+              "protectedBlockCount": 2,
+              "firstBlock": 0
+            },
+            {
+              "code": 3,
+              "protectedBlockCount": 2,
+              "firstBlock": 0
+            }
+          ],
+          "pages": [
+            5,
+            10
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "boundaryBytes": 131072,
+          "rolloverToAddress": 0,
+          "pages": [
+            6,
+            12
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "boundaryBytes": 131072,
+          "rolloverToAddress": 0,
+          "pages": [
+            6,
+            12
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "writeEnableRequired": true,
+          "requiresErasedData": true,
+          "overflow": "wrap within the same 256-byte page; only the last 256 input bytes are retained",
+          "partialPage": "other bytes in the page are unchanged",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "pages": [
+            1,
+            6,
+            13,
+            14
+          ]
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "sectorBytes": 4096,
+          "sectorCount": 32,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            6,
+            12
+          ]
+        },
+        "blockErase": {
+          "opcodes": [
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "blockCount": 2,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            6,
+            13
+          ]
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true,
+          "pages": [
+            6,
+            13
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "pages": [
+            6,
+            14
+          ]
+        },
+        "powerOn": {
+          "mode": "standby",
+          "wel": 0,
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "pages": [
+            16,
+            21
+          ]
+        },
+        "timing": {
+          "read03MaxHz": 25000000,
+          "otherMaxHz": 66000000,
+          "loadPf": 30,
+          "minClockHighNs": 7,
+          "minClockLowNs": 7,
+          "minCsHighNs": 100,
+          "minDataSetupNs": 2,
+          "minDataHoldNs": 5,
+          "maxOutputValidNs": 8,
+          "outputValidConditions": "25 MHz clock and 30 pF load",
+          "maxOutputDisableNs": 6,
+          "minWpSetupNs": 20,
+          "minWpHoldNs": 100,
+          "deepPowerDownMaxUs": 3,
+          "releaseWithoutSignatureMaxUs": 3,
+          "releaseWithSignatureMaxUs": 1.8,
+          "vccMinToCsLowMinUs": 10,
+          "powerUpWriteDelayMinMs": 1,
+          "powerUpWriteDelayMaxMs": 10,
+          "writeInhibitVoltageMv": {
+            "min": 1500,
+            "max": 2500
+          },
+          "statusWriteBaseMaxMs": 15,
+          "pageProgramTypicalMs": 1.4,
+          "pageProgramMaxMs": 5,
+          "sectorEraseTypicalMs": 60,
+          "sectorEraseMaxMs": 120,
+          "blockEraseTypicalMs": 1000,
+          "blockEraseMaxMs": 2000,
+          "chipEraseTypicalMs": 1000,
+          "chipEraseMaxMs": 2000,
+          "acConditions": {
+            "temperatureMinC": 0,
+            "temperatureMaxC": 70,
+            "minSupplyMv": 2700,
+            "maxSupplyMv": 3600
+          },
+          "performanceTypicalConditions": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "pattern": "checkerboard"
+          },
+          "performanceMaxConditions": {
+            "temperatureC": 70,
+            "supplyMv": 3000
+          },
+          "pages": [
+            20,
+            21,
+            33
+          ]
+        }
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "manufacturer identity",
+          "pages": [
+            2,
+            15,
+            37
+          ],
+          "description": "The catalog uses KHIC and the specification carries the KH mark, but its text assigns C2 to MXIC and gives Macronix legal/contact information. The catalog manufacturer label is retained; no separate KHIC-to-Macronix identity reference is available."
+        },
+        {
+          "field": "release without electronic signature timing",
+          "pages": [
+            14,
+            20,
+            30
+          ],
+          "description": "The RDP prose refers to tRES2 even without reading a signature. The AC table and release waveform distinguish tRES1 without signature from tRES2 with signature. Both table values are recorded; no release executor is configured."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22011",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "baseModel": "KH25L1005",
+        "commercialTemperatureC": {
+          "min": 0,
+          "max": 70
+        },
+        "clockMHz": 66,
+        "orderCodes": [
+          "KH25L1005MC-15G"
+        ],
+        "pages": [
+          34
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact model, SPI transactions, protection permissions, endurance-dependent status timing and erase/program timing",
+        "method": "Manufacturer PDF text with small cropped AC, performance and endurance-note image checks.",
+        "hostStatusWriteTimeoutMs": 1000,
+        "hostStatusWriteSource": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs, BuildCatalogEditor",
+        "statusEditorConfigured": true,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified, not zero volts; no operating supply is selected.",
+        "statusTimeoutScope": "The 1000 ms editor timeout exceeds the documented 15 ms base and 150 ms at 100000 protection-bit cycles.",
+        "timingConditionsMeaning": "AC limits cover 0-70 C and 2.7-3.6 V; the performance table explicitly qualifies maxima at 70 C and 3.0 V."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS26/DSA00503694.pdf",
+          "result": "Read exact-model command, protection, timing and ordering sections; retained KHIC label and RDP prose/table disagreements without guessing."
+        }
+      ]
     },
     {
       "key": "spi-nor-kh25l1005a",
@@ -42531,25 +42951,33 @@
           "path": "datasheets/khic/KH25L2005.pdf",
           "url": "https://datasheet4u.com/pdf/1564495/KH25L2005.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/macronix/KH25L2005/1564495",
-          "title": "REV. 1.0, AUG. 18, 2006 1 P/N: PM1305 2M-BIT [x 1] CMOS SERIAL FLASH FEATURES GENERAL • Serial Peripheral Interface (SPI) compatible -- Mode 0 and Mode 3 • 2,097,152 x 1 bit structure • 64 Equal Sectors with 4K byte each - Any Sector can be erased individually • 4 Equal Blocks with 64K byte each - Any Block can be erased individually • Single Power Supply Operation - 2.7 to 3.6 volt for read, erase, and program operations • Latch-up protected to 100mA from -1V to Vcc +1V • Low Vcc write inhibit is from 1.5V to 2.5V PERFORMANCE • High Performance - Fast access time: 66MHz serial clock (30pF + 1TTL Load) - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/sector (4K-byte per sector) ; 1s(typ.) and 2s(max.)/block (64K-byte per block) • Low Power Consumption - Low active read current: 8mA(max.) at 66MHz and 4mA(max.) at 25MHz - Low active programming current: 15mA (max.) - Low active erase current: 15mA (max.) - Low standby current: 10uA (max.) - Deep power-down mode 1uA (typical) • Minimum 100,000 erase/program cycles SOFTWARE FEATURES • Input Data Format - 1-byte Command code • Block Lock protection - The BP0~BP1 status bit defines the size of the area to be software protected against Program and Erase instructions • Auto Erase and Auto Program Algorithm - Automatically erases and verifies data at selected sector - Automatically programs and verifies data at selected page by an internal algorithm that automatically times the program pulse widths (Any page to be programed should have page in the erased state first) • Status Register Feature • Electronic Identification - JEDEC 2-byte Device ID - RES command, 1-byte Device ID HARDWARE FEATURES • SCLK Input - Serial clock input • SI Input - Serial Data Input KH",
+          "title": "KH25L2005 CMOS Serial Flash",
           "version": "PM1305 Rev. 1.0, August 18, 2006",
           "pageCount": 37,
-          "pages": {
-            "geometry": [
-              1
-            ],
-            "voltage": [
-              1
-            ],
-            "id": [
-              9
-            ],
-            "statusRegisters": [
-              8,
-              10,
-              11
-            ]
-          }
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            20,
+            21,
+            30,
+            33,
+            34,
+            37
+          ],
+          "publisher": "KH-branded specification with Macronix International Co., Ltd. legal and contact notice",
+          "model": "KH25L2005"
         }
       ],
       "reviewedFields": [
@@ -42559,12 +42987,18 @@
         "readId.command",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "statusRegisters.hardwareWritableBits"
+        "statusRegisters.hardwareWritableBits",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "manufacturer identity",
+        "release without electronic signature timing"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -42610,8 +43044,406 @@
             3,
             7
           ]
+        },
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22012",
+            "pages": [
+              6,
+              9,
+              15
+            ]
+          },
+          "pages": [
+            6,
+            9,
+            15
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "8C",
+            "editorEditableMask": "0C",
+            "editorReadOnlyMask": "F3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            10,
+            11
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed clock checked against the 25 MHz READ maximum and 7 ns clock-high/low minima.",
+          "pages": [
+            20
+          ]
+        },
+        "orderingInformation": {
+          "value": [
+            "KH25L2005MC-15G"
+          ],
+          "pages": [
+            34
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "interfacePages": [
+          1,
+          8
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22012",
+          "pages": [
+            6,
+            9,
+            15
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "11",
+          "repeats": true,
+          "pages": [
+            6,
+            15
+          ]
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C211",
+          "address01ResponseHex": "11C2",
+          "repeatsAlternating": true,
+          "pages": [
+            6,
+            15
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            6,
+            9
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            6,
+            9
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "busyMask": "01",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "pages": [
+            6,
+            10
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "8C",
+          "ignoredMask": "73",
+          "bpBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "enduranceTiming": {
+            "baseMaxMs": 15,
+            "thresholdCycles": 10000,
+            "printedRule": "After 10000 cycles, tW = N x 15 ms where N counts 10000-cycle multiples.",
+            "exampleAt20000CyclesMs": 30,
+            "derivedAt100000CyclesMs": 150,
+            "pages": [
+              10
+            ]
+          },
+          "pages": [
+            10,
+            11
+          ]
+        },
+        "protection": {
+          "bpMask": "0C",
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBlockCount": 0,
+              "firstBlock": null
+            },
+            {
+              "code": 1,
+              "protectedBlockCount": 1,
+              "firstBlock": 3
+            },
+            {
+              "code": 2,
+              "protectedBlockCount": 2,
+              "firstBlock": 2
+            },
+            {
+              "code": 3,
+              "protectedBlockCount": 4,
+              "firstBlock": 0
+            }
+          ],
+          "pages": [
+            5,
+            10
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "boundaryBytes": 262144,
+          "rolloverToAddress": 0,
+          "pages": [
+            6,
+            12
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "boundaryBytes": 262144,
+          "rolloverToAddress": 0,
+          "pages": [
+            6,
+            12
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "writeEnableRequired": true,
+          "requiresErasedData": true,
+          "overflow": "wrap within the same 256-byte page; only the last 256 input bytes are retained",
+          "partialPage": "other bytes in the page are unchanged",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "pages": [
+            1,
+            6,
+            13,
+            14
+          ]
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "sectorBytes": 4096,
+          "sectorCount": 64,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            6,
+            12
+          ]
+        },
+        "blockErase": {
+          "opcodes": [
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "blockCount": 4,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            6,
+            13
+          ]
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true,
+          "pages": [
+            6,
+            13
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "pages": [
+            6,
+            14
+          ]
+        },
+        "powerOn": {
+          "mode": "standby",
+          "wel": 0,
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "pages": [
+            16,
+            21
+          ]
+        },
+        "timing": {
+          "read03MaxHz": 25000000,
+          "otherMaxHz": 66000000,
+          "loadPf": 30,
+          "minClockHighNs": 7,
+          "minClockLowNs": 7,
+          "minCsHighNs": 100,
+          "minDataSetupNs": 2,
+          "minDataHoldNs": 5,
+          "maxOutputValidNs": 8,
+          "outputValidConditions": "25 MHz clock and 30 pF load",
+          "maxOutputDisableNs": 6,
+          "minWpSetupNs": 20,
+          "minWpHoldNs": 100,
+          "deepPowerDownMaxUs": 3,
+          "releaseWithoutSignatureMaxUs": 3,
+          "releaseWithSignatureMaxUs": 1.8,
+          "vccMinToCsLowMinUs": 10,
+          "powerUpWriteDelayMinMs": 1,
+          "powerUpWriteDelayMaxMs": 10,
+          "writeInhibitVoltageMv": {
+            "min": 1500,
+            "max": 2500
+          },
+          "statusWriteBaseMaxMs": 15,
+          "pageProgramTypicalMs": 1.4,
+          "pageProgramMaxMs": 5,
+          "sectorEraseTypicalMs": 60,
+          "sectorEraseMaxMs": 120,
+          "blockEraseTypicalMs": 1000,
+          "blockEraseMaxMs": 2000,
+          "chipEraseTypicalMs": 1800,
+          "chipEraseMaxMs": 3800,
+          "acConditions": {
+            "temperatureMinC": 0,
+            "temperatureMaxC": 70,
+            "minSupplyMv": 2700,
+            "maxSupplyMv": 3600
+          },
+          "performanceTypicalConditions": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "pattern": "checkerboard"
+          },
+          "performanceMaxConditions": {
+            "temperatureC": 70,
+            "supplyMv": 3000
+          },
+          "pages": [
+            20,
+            21,
+            33
+          ]
+        }
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "manufacturer identity",
+          "pages": [
+            2,
+            15,
+            37
+          ],
+          "description": "The catalog uses KHIC and the specification carries the KH mark, but its text assigns C2 to MXIC and gives Macronix legal/contact information. The catalog manufacturer label is retained; no separate KHIC-to-Macronix identity reference is available."
+        },
+        {
+          "field": "release without electronic signature timing",
+          "pages": [
+            14,
+            20,
+            30
+          ],
+          "description": "The RDP prose refers to tRES2 even without reading a signature. The AC table and release waveform distinguish tRES1 without signature from tRES2 with signature. Both table values are recorded; no release executor is configured."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22012",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "baseModel": "KH25L2005",
+        "commercialTemperatureC": {
+          "min": 0,
+          "max": 70
+        },
+        "clockMHz": 66,
+        "orderCodes": [
+          "KH25L2005MC-15G"
+        ],
+        "pages": [
+          34
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact model, SPI transactions, protection permissions, endurance-dependent status timing and erase/program timing",
+        "method": "Manufacturer PDF text with small cropped AC, performance and endurance-note image checks.",
+        "hostStatusWriteTimeoutMs": 1000,
+        "hostStatusWriteSource": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs, BuildCatalogEditor",
+        "statusEditorConfigured": true,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified, not zero volts; no operating supply is selected.",
+        "statusTimeoutScope": "The 1000 ms editor timeout exceeds the documented 15 ms base and 150 ms at 100000 protection-bit cycles.",
+        "timingConditionsMeaning": "AC limits cover 0-70 C and 2.7-3.6 V; the performance table explicitly qualifies maxima at 70 C and 3.0 V."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/1564495/KH25L2005.pdf",
+          "result": "Read exact-model command, protection, timing and ordering sections; retained KHIC label and RDP prose/table disagreements without guessing."
+        }
+      ]
     },
     {
       "key": "spi-nor-kh25l4005",
@@ -42632,25 +43464,33 @@
           "path": "datasheets/khic/KH25L4005A.pdf",
           "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS26/DSA00503668.pdf",
           "landingUrl": "https://www.datasheetarchive.com/datasheet/a0ca8006af9abff2?term=KH25L4005A",
-          "title": "REV. 1.1, DEC. 19, 2006 1 P/N: PM1306 KH25L4005A 4M-BIT [x 1] CMOS SERIAL FLASH FEATURES GENERAL • Serial Peripheral Interface (SPI) compatible -- Mode 0 and Mode 3 • 4,194,304 x 1 bit structure • 128 Equal Sectors with 4K byte each - Any Sector can be erased individually • 8 Equal Blocks with 64K byte each - Any Block can be erased individually • Single Power Supply Operation - 2.7 to 3.6 volt for read, erase, and program operations • Latch-up protected to 100mA from -1V to Vcc +1V • Low Vcc write inhibit is from 1.5V to 2.5V PERFORMANCE • High Performance - Fast access time: 66MHz serial clock (30pF + 1TTL Load) - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/sector (4K-byte per sector) ; 1s(typ.) and 2s(max.)/block (64K-byte per block) • Low Power Consumption - Low active read current: 8mA(max.) at 66MHz and 4mA(max.) at 25MHz - Low active programming current: 15mA (max.) - Low active erase current: 15mA (max.) - Low standby current: 10uA (max.) - Deep power-down mode 1uA (typical) • Minimum 100,000 erase/program cycles SOFTWARE FEATURES • Input Data Format - 1-byte Command code • Block Lock protection - The BP0~BP2 status bit defines the size of the area to be software protected against Program and Erase instructions. • Auto Erase and Auto Program Algorithm - Automatically erases and verifies data at selected sector - Automatically programs and verifies data at selected page by an internal algorithm that automatically times the program pulse widths (Any page to be programed should have page in the erased state first) • Status Register Feature • Electronic Identification - JEDEC 2-byte Device ID - RES command, 1-byte Device ID HARDWARE FEATURES • SCLK Input - Serial clock input • SI Input - Serial ",
+          "title": "KH25L4005A CMOS Serial Flash",
           "version": "PM1306 Rev. 1.1, December 19, 2006",
           "pageCount": 40,
-          "pages": {
-            "geometry": [
-              1
-            ],
-            "voltage": [
-              1
-            ],
-            "id": [
-              10
-            ],
-            "statusRegisters": [
-              9,
-              11,
-              12
-            ]
-          }
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            21,
+            22,
+            31,
+            34,
+            35,
+            40
+          ],
+          "publisher": "KH-branded specification with Macronix International Co., Ltd. legal and contact notice",
+          "model": "KH25L4005A"
         }
       ],
       "reviewedFields": [
@@ -42659,12 +43499,19 @@
         "idMatch.value",
         "readId.command",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.hardwareWritableBits",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "manufacturer identity",
+        "release without electronic signature timing"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -42703,8 +43550,456 @@
               ]
             }
           ]
+        },
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22013",
+            "pages": [
+              7,
+              10,
+              16
+            ]
+          },
+          "pages": [
+            7,
+            10,
+            16
+          ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            11,
+            12
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed clock checked against the 25 MHz READ maximum and 7 ns clock-high/low minima.",
+          "pages": [
+            21
+          ]
+        },
+        "orderingInformation": {
+          "value": [
+            "KH25L4005AMC-15G",
+            "KH25L4005AM2C-15G"
+          ],
+          "pages": [
+            35
+          ]
         }
-      }
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "pages": [
+            5,
+            11,
+            12
+          ],
+          "reason": "The three nonvolatile protection bits are BP0-BP2 in bits 2-4. SRWD remains preserved by the editor."
+        }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "interfacePages": [
+          1,
+          9
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22013",
+          "pages": [
+            7,
+            10,
+            16
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "12",
+          "repeats": true,
+          "pages": [
+            7,
+            16
+          ]
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C212",
+          "address01ResponseHex": "12C2",
+          "repeatsAlternating": true,
+          "pages": [
+            7,
+            16
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            7,
+            10
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            7,
+            10
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "busyMask": "01",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "pages": [
+            7,
+            11
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "9C",
+          "ignoredMask": "63",
+          "bpBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "enduranceTiming": {
+            "baseMaxMs": 15,
+            "thresholdCycles": 10000,
+            "printedRule": "After 10000 cycles, tW = N x 15 ms where N counts 10000-cycle multiples.",
+            "exampleAt20000CyclesMs": 30,
+            "derivedAt100000CyclesMs": 150,
+            "pages": [
+              11
+            ]
+          },
+          "pages": [
+            11,
+            12
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBlockCount": 0,
+              "firstBlock": null
+            },
+            {
+              "code": 1,
+              "protectedBlockCount": 1,
+              "firstBlock": 7
+            },
+            {
+              "code": 2,
+              "protectedBlockCount": 2,
+              "firstBlock": 6
+            },
+            {
+              "code": 3,
+              "protectedBlockCount": 4,
+              "firstBlock": 4
+            },
+            {
+              "code": 4,
+              "protectedBlockCount": 8,
+              "firstBlock": 0
+            },
+            {
+              "code": 5,
+              "protectedBlockCount": 8,
+              "firstBlock": 0
+            },
+            {
+              "code": 6,
+              "protectedBlockCount": 8,
+              "firstBlock": 0
+            },
+            {
+              "code": 7,
+              "protectedBlockCount": 8,
+              "firstBlock": 0
+            }
+          ],
+          "pages": [
+            5,
+            11
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "boundaryBytes": 524288,
+          "rolloverToAddress": 0,
+          "pages": [
+            7,
+            13
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "boundaryBytes": 524288,
+          "rolloverToAddress": 0,
+          "pages": [
+            7,
+            13
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "writeEnableRequired": true,
+          "requiresErasedData": true,
+          "overflow": "wrap within the same 256-byte page; only the last 256 input bytes are retained",
+          "partialPage": "other bytes in the page are unchanged",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "pages": [
+            1,
+            7,
+            14,
+            15
+          ]
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "sectorBytes": 4096,
+          "sectorCount": 128,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            7,
+            13
+          ]
+        },
+        "blockErase": {
+          "opcodes": [
+            "52",
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "blockCount": 8,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            7,
+            14
+          ]
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true,
+          "pages": [
+            7,
+            14
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "pages": [
+            7,
+            15
+          ]
+        },
+        "powerOn": {
+          "mode": "standby",
+          "wel": 0,
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "pages": [
+            17,
+            22
+          ]
+        },
+        "timing": {
+          "read03MaxHz": 25000000,
+          "otherMaxHz": 66000000,
+          "loadPf": 30,
+          "minClockHighNs": 7,
+          "minClockLowNs": 7,
+          "minCsHighNs": 100,
+          "minDataSetupNs": 2,
+          "minDataHoldNs": 5,
+          "maxOutputValidNs": 8,
+          "outputValidConditions": "25 MHz clock and 30 pF load",
+          "maxOutputDisableNs": 6,
+          "minWpSetupNs": 20,
+          "minWpHoldNs": 100,
+          "deepPowerDownMaxUs": 3,
+          "releaseWithoutSignatureMaxUs": 3,
+          "releaseWithSignatureMaxUs": 1.8,
+          "vccMinToCsLowMinUs": 10,
+          "powerUpWriteDelayMinMs": 1,
+          "powerUpWriteDelayMaxMs": 10,
+          "writeInhibitVoltageMv": {
+            "min": 1500,
+            "max": 2500
+          },
+          "statusWriteBaseMaxMs": 15,
+          "pageProgramTypicalMs": 1.4,
+          "pageProgramMaxMs": 5,
+          "sectorEraseTypicalMs": 60,
+          "sectorEraseMaxMs": 120,
+          "blockEraseTypicalMs": 1000,
+          "blockEraseMaxMs": 2000,
+          "chipEraseTypicalMs": 3500,
+          "chipEraseMaxMs": 7500,
+          "acConditions": {
+            "temperatureMinC": 0,
+            "temperatureMaxC": 70,
+            "minSupplyMv": 2700,
+            "maxSupplyMv": 3600
+          },
+          "performanceTypicalConditions": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "pattern": "checkerboard"
+          },
+          "performanceMaxConditions": {
+            "temperatureC": 70,
+            "supplyMv": 3000
+          },
+          "pages": [
+            21,
+            22,
+            34
+          ]
+        }
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "manufacturer identity",
+          "pages": [
+            2,
+            16,
+            40
+          ],
+          "description": "The catalog uses KHIC and the specification carries the KH mark, but its text assigns C2 to MXIC and gives Macronix legal/contact information. The catalog manufacturer label is retained; no separate KHIC-to-Macronix identity reference is available."
+        },
+        {
+          "field": "release without electronic signature timing",
+          "pages": [
+            15,
+            21,
+            31
+          ],
+          "description": "The RDP prose refers to tRES2 even without reading a signature. The AC table and release waveform distinguish tRES1 without signature from tRES2 with signature. Both table values are recorded; no release executor is configured."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22013",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "baseModel": "KH25L4005A",
+        "commercialTemperatureC": {
+          "min": 0,
+          "max": 70
+        },
+        "clockMHz": 66,
+        "orderCodes": [
+          "KH25L4005AMC-15G",
+          "KH25L4005AM2C-15G"
+        ],
+        "pages": [
+          35
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact model, SPI transactions, protection permissions, endurance-dependent status timing and erase/program timing",
+        "method": "Manufacturer PDF text with small cropped AC, performance and endurance-note image checks.",
+        "hostStatusWriteTimeoutMs": 1000,
+        "hostStatusWriteSource": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs, BuildCatalogEditor",
+        "statusEditorConfigured": true,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified, not zero volts; no operating supply is selected.",
+        "statusTimeoutScope": "The 1000 ms editor timeout exceeds the documented 15 ms base and 150 ms at 100000 protection-bit cycles.",
+        "timingConditionsMeaning": "AC limits cover 0-70 C and 2.7-3.6 V; the performance table explicitly qualifies maxima at 70 C and 3.0 V."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS26/DSA00503668.pdf",
+          "result": "Read exact-model command, protection, timing and ordering sections; retained KHIC label and RDP prose/table disagreements without guessing."
+        }
+      ]
     },
     {
       "key": "spi-nor-kh25l512",
@@ -42715,25 +44010,33 @@
           "path": "datasheets/khic/KH25L512.pdf",
           "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS26/DSA00503696.pdf",
           "landingUrl": "https://www.datasheetarchive.com/datasheet/a0c28006af9ebff2?term=KH25L512",
-          "title": "REV. 1.1, APR. 19, 2007 1 P/N: PM1302 512K-BIT [x 1] CMOS SERIAL FLASH FEATURES GENERAL • Serial Peripheral Interface (SPI) compatible -- Mode 0 and Mode 3 • 524,288 x 1 bit structure • 16 Equal Sectors with 4K byte each - Any Sector can be erased individually • Single Power Supply Operation - 2.7 to 3.6 volt for read, erase, and program operations • Latch-up protected to 100mA from -1V to Vcc +1V • Low Vcc write inhibit is from 1.5V to 2.5V PERFORMANCE • High Performance - Fast access time: 66MHz serial clock (30pF + 1TTL Load) - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/sector (4K-byte per sector) ; 1s(typ.) and 2s(max.)/chip(512Kb) • Low Power Consumption - Low active read current: 8mA(max.) at 66MHz and 4mA(max.) at 25MHz - Low active programming current: 15mA (max.) - Low active erase current: 15mA (max.) - Low standby current: 10uA (max.) - Deep power-down mode 1uA (typical) • Minimum 100,000 erase/program cycles SOFTWARE FEATURES • Input Data Format - 1-byte Command code • Block Lock protection - The BP0~BP1 status bit defines the size of the area to be software protected against Program and Erase instructions. • Auto Erase and Auto Program Algorithm - Automatically erases and verifies data at selected sector - Automatically programs and verifies data at selected page by an internal algorithm that automatically times the program pulse widths (Any page to be programed should have page in the erased state first) • Status Register Feature • Electronic Identification - JEDEC 2-byte Device ID - RES command, 1-byte Device ID HARDWARE FEATURES • SCLK Input - Serial clock input • SI Input - Serial Data Input • SO Output - Serial Data Output • WP# pin - Hardware write protection KH25L512",
+          "title": "KH25L512 CMOS Serial Flash",
           "version": "PM1302 Rev. 1.1, April 19, 2007",
           "pageCount": 37,
-          "pages": {
-            "geometry": [
-              1
-            ],
-            "voltage": [
-              1
-            ],
-            "id": [
-              8
-            ],
-            "statusRegisters": [
-              7,
-              9,
-              10
-            ]
-          }
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            29,
+            32,
+            33,
+            37
+          ],
+          "publisher": "KH-branded specification with Macronix International Co., Ltd. legal and contact notice",
+          "model": "KH25L512"
         }
       ],
       "reviewedFields": [
@@ -42742,12 +44045,19 @@
         "idMatch.value",
         "readId.command",
         "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.hardwareWritableBits",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "manufacturer identity",
+        "release without electronic signature timing"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
@@ -42786,8 +44096,415 @@
               ]
             }
           ]
+        },
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22010",
+            "pages": [
+              6,
+              8,
+              14
+            ]
+          },
+          "pages": [
+            6,
+            8,
+            14
+          ]
+        },
+        "statusRegisters.hardwareWritableBits": {
+          "SR1": [
+            2,
+            3,
+            7
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "8C",
+            "editorEditableMask": "0C",
+            "editorReadOnlyMask": "F3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            9,
+            10
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed clock checked against the 25 MHz READ maximum and 7 ns clock-high/low minima.",
+          "pages": [
+            19
+          ]
+        },
+        "orderingInformation": {
+          "value": [
+            "KH25L512MC-15G"
+          ],
+          "pages": [
+            33
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "interfacePages": [
+          1,
+          7
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22010",
+          "pages": [
+            6,
+            8,
+            14
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "05",
+          "repeats": true,
+          "pages": [
+            6,
+            14
+          ]
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C205",
+          "address01ResponseHex": "05C2",
+          "repeatsAlternating": true,
+          "pages": [
+            6,
+            14
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            6,
+            8
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            6,
+            8
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "busyMask": "01",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "pages": [
+            6,
+            9
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "8C",
+          "ignoredMask": "73",
+          "bpBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "enduranceTiming": {
+            "baseMaxMs": 15,
+            "thresholdCycles": 10000,
+            "printedRule": "After 10000 cycles, tW = N x 15 ms where N counts 10000-cycle multiples.",
+            "exampleAt20000CyclesMs": 30,
+            "derivedAt100000CyclesMs": 150,
+            "pages": [
+              9
+            ]
+          },
+          "pages": [
+            9,
+            10
+          ]
+        },
+        "protection": {
+          "bpMask": "0C",
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBlockCount": 0,
+              "firstBlock": null
+            },
+            {
+              "code": 1,
+              "protectedBlockCount": 1,
+              "firstBlock": 0
+            },
+            {
+              "code": 2,
+              "protectedBlockCount": 1,
+              "firstBlock": 0
+            },
+            {
+              "code": 3,
+              "protectedBlockCount": 1,
+              "firstBlock": 0
+            }
+          ],
+          "pages": [
+            5,
+            9
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "boundaryBytes": 65536,
+          "rolloverToAddress": 0,
+          "pages": [
+            6,
+            11
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "boundaryBytes": 65536,
+          "rolloverToAddress": 0,
+          "pages": [
+            6,
+            11
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "writeEnableRequired": true,
+          "requiresErasedData": true,
+          "overflow": "wrap within the same 256-byte page; only the last 256 input bytes are retained",
+          "partialPage": "other bytes in the page are unchanged",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "pages": [
+            1,
+            6,
+            12,
+            13
+          ]
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "sectorBytes": 4096,
+          "sectorCount": 16,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            6,
+            11
+          ]
+        },
+        "blockErase": {
+          "opcodes": [
+            "52",
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "blockCount": 1,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            6,
+            12
+          ],
+          "scopeNote": "Table 2 note 2 explicitly permits BE to erase the whole 512 Kbit chip."
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true,
+          "pages": [
+            6,
+            12
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "pages": [
+            6,
+            13
+          ]
+        },
+        "powerOn": {
+          "mode": "standby",
+          "wel": 0,
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "pages": [
+            15,
+            20
+          ]
+        },
+        "timing": {
+          "read03MaxHz": 25000000,
+          "otherMaxHz": 66000000,
+          "loadPf": 30,
+          "minClockHighNs": 7,
+          "minClockLowNs": 7,
+          "minCsHighNs": 100,
+          "minDataSetupNs": 2,
+          "minDataHoldNs": 5,
+          "maxOutputValidNs": 8,
+          "outputValidConditions": "25 MHz clock and 30 pF load",
+          "maxOutputDisableNs": 6,
+          "minWpSetupNs": 20,
+          "minWpHoldNs": 100,
+          "deepPowerDownMaxUs": 3,
+          "releaseWithoutSignatureMaxUs": 3,
+          "releaseWithSignatureMaxUs": 1.8,
+          "vccMinToCsLowMinUs": 10,
+          "powerUpWriteDelayMinMs": 1,
+          "powerUpWriteDelayMaxMs": 10,
+          "writeInhibitVoltageMv": {
+            "min": 1500,
+            "max": 2500
+          },
+          "statusWriteBaseMaxMs": 15,
+          "pageProgramTypicalMs": 1.4,
+          "pageProgramMaxMs": 5,
+          "sectorEraseTypicalMs": 60,
+          "sectorEraseMaxMs": 120,
+          "blockEraseTypicalMs": 1000,
+          "blockEraseMaxMs": 2000,
+          "chipEraseTypicalMs": 1000,
+          "chipEraseMaxMs": 2000,
+          "acConditions": {
+            "temperatureMinC": 0,
+            "temperatureMaxC": 70,
+            "minSupplyMv": 2700,
+            "maxSupplyMv": 3600
+          },
+          "performanceTypicalConditions": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "pattern": "checkerboard"
+          },
+          "performanceMaxConditions": {
+            "temperatureC": 70,
+            "supplyMv": 3000
+          },
+          "pages": [
+            19,
+            20,
+            32
+          ]
+        }
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "manufacturer identity",
+          "pages": [
+            2,
+            14,
+            37
+          ],
+          "description": "The catalog uses KHIC and the specification carries the KH mark, but its text assigns C2 to MXIC and gives Macronix legal/contact information. The catalog manufacturer label is retained; no separate KHIC-to-Macronix identity reference is available."
+        },
+        {
+          "field": "release without electronic signature timing",
+          "pages": [
+            13,
+            19,
+            29
+          ],
+          "description": "The RDP prose refers to tRES2 even without reading a signature. The AC table and release waveform distinguish tRES1 without signature from tRES2 with signature. Both table values are recorded; no release executor is configured."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22010",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "baseModel": "KH25L512",
+        "commercialTemperatureC": {
+          "min": 0,
+          "max": 70
+        },
+        "clockMHz": 66,
+        "orderCodes": [
+          "KH25L512MC-15G"
+        ],
+        "pages": [
+          33
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact model, SPI transactions, protection permissions, endurance-dependent status timing and erase/program timing",
+        "method": "Manufacturer PDF text with small cropped AC, performance and endurance-note image checks.",
+        "hostStatusWriteTimeoutMs": 1000,
+        "hostStatusWriteSource": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs, BuildCatalogEditor",
+        "statusEditorConfigured": true,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified, not zero volts; no operating supply is selected.",
+        "statusTimeoutScope": "The 1000 ms editor timeout exceeds the documented 15 ms base and 150 ms at 100000 protection-bit cycles.",
+        "timingConditionsMeaning": "AC limits cover 0-70 C and 2.7-3.6 V; the performance table explicitly qualifies maxima at 70 C and 3.0 V."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS26/DSA00503696.pdf",
+          "result": "Read exact-model command, protection, timing and ordering sections; retained KHIC label and RDP prose/table disagreements without guessing."
+        }
+      ]
     },
     {
       "key": "spi-nor-kh25l512a",
@@ -42808,25 +44525,33 @@
           "path": "datasheets/khic/KH25L8005.pdf",
           "url": "https://datasheet4u.com/pdf/664492/KH25L8005.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/macronix/KH25L8005/664492",
-          "title": "REV. 1.1, DEC. 06, 2007 1 P/N: PM1307 KH25L8005 8M-BIT [x 1] CMOS SERIAL FLASH FEATURES GENERAL • Serial Peripheral Interface (SPI) compatible -- Mode 0 and Mode 3 • 8,388,608 x 1 bit structure • 256 Equal Sectors with 4K byte each - Any Sector can be erased individually • 16 Equal Blocks with 64K byte each - Any Block can be erased individually • Single Power Supply Operation - 2.7 to 3.6 volt for read, erase, and program operations • Latch-up protected to 100mA from -1V to Vcc +1V • Low Vcc write inhibit is from 1.5V to 2.5V PERFORMANCE • High Performance - Fast access time: 66MHz serial clock (30pF + 1TTL Load) - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/sector (4K-byte per sector) ; 1s(typ.) and 2s(max.)/block (64K-byte per block) • Low Power Consumption - Low active read current: 8mA(max.) at 66MHz and 4mA(max.) at 25MHz - Low active programming current: 15mA (max.) - Low active erase current: 15mA (max.) - Low standby current: 10uA (max.) - Deep power-down mode 1uA (typical) • Minimum 100,000 erase/program cycles SOFTWARE FEATURES • Input Data Format - 1-byte Command code • Block Lock protection - The BP0~BP2 status bit defines the size of the area to be software protected against Program and Erase instructions. • Auto Erase and Auto Program Algorithm - Automatically erases and verifies data at selected sector - Automatically programs and verifies data at selected page by an internal algorithm that automatically times the program pulse widths (Any page to be programed should have page in the erased state first) • Status Register Feature • Electronic Identification - JEDEC 2-byte Device ID - RES command, 1-byte Device ID HARDWARE FEATURES • SCLK Input - Serial clock input • SI Input - Serial ",
+          "title": "KH25L8005 CMOS Serial Flash",
           "version": "PM1307 Rev. 1.1, December 6, 2007",
           "pageCount": 40,
-          "pages": {
-            "geometry": [
-              1
-            ],
-            "voltage": [
-              1
-            ],
-            "id": [
-              10
-            ],
-            "statusRegisters": [
-              9,
-              11,
-              12
-            ]
-          }
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            21,
+            22,
+            31,
+            34,
+            35,
+            40
+          ],
+          "publisher": "KH-branded specification with Macronix International Co., Ltd. legal and contact notice",
+          "model": "KH25L8005"
         }
       ],
       "reviewedFields": [
@@ -42836,12 +44561,18 @@
         "readId.command",
         "voltageMv.operatingRange",
         "statusRegisters.layout",
-        "statusRegisters.hardwareWritableBits"
+        "statusRegisters.hardwareWritableBits",
+        "bus",
+        "readId.transaction",
+        "statusRegisters.access",
+        "operatingClockSelection",
+        "orderingInformation",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "manufacturer identity",
+        "release without electronic signature timing"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -42888,8 +44619,448 @@
             4,
             7
           ]
+        },
+        "bus": "SPI_NOR",
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "C22014",
+            "pages": [
+              7,
+              10,
+              16
+            ]
+          },
+          "pages": [
+            7,
+            10,
+            16
+          ]
+        },
+        "statusRegisters.access": {
+          "value": {
+            "deviceWritableMask": "9C",
+            "editorEditableMask": "1C",
+            "editorReadOnlyMask": "E3",
+            "editorPreservesSrwd": true
+          },
+          "pages": [
+            11,
+            12
+          ]
+        },
+        "operatingClockSelection": {
+          "value": 468750,
+          "validForRead03": true,
+          "scope": "Selected low-speed clock checked against the 25 MHz READ maximum and 7 ns clock-high/low minima.",
+          "pages": [
+            21
+          ]
+        },
+        "orderingInformation": {
+          "value": [
+            "KH25L8005M2C-15G",
+            "KH25L8005PC-15G"
+          ],
+          "pages": [
+            35
+          ]
         }
-      }
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters.registers[0].editableMask/readOnlyMask",
+          "previous": {
+            "editableMask": "0C",
+            "readOnlyMask": "F3"
+          },
+          "value": {
+            "editableMask": "1C",
+            "readOnlyMask": "E3"
+          },
+          "pages": [
+            5,
+            11,
+            12
+          ],
+          "reason": "The three nonvolatile protection bits are BP0-BP2 in bits 2-4. SRWD remains preserved by the editor."
+        }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "addressBytes": 3,
+        "interfacePages": [
+          1,
+          9
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "C22014",
+          "pages": [
+            7,
+            10,
+            16
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "13",
+          "repeats": true,
+          "pages": [
+            7,
+            16
+          ]
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "C213",
+          "address01ResponseHex": "13C2",
+          "repeatsAlternating": true,
+          "pages": [
+            7,
+            16
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            7,
+            10
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            7,
+            10
+          ]
+        },
+        "readStatus": {
+          "opcode": "05",
+          "busyMask": "01",
+          "responseBytes": 1,
+          "continuous": true,
+          "allowedWhileBusy": true,
+          "pages": [
+            7,
+            11
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 1,
+          "writeEnableRequired": true,
+          "deviceWritableMask": "9C",
+          "ignoredMask": "63",
+          "bpBitsNonvolatile": true,
+          "srwdNonvolatile": true,
+          "hardwareWriteInhibit": "SRWD=1 and WP# low",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "enduranceTiming": {
+            "baseMaxMs": 15,
+            "thresholdCycles": 10000,
+            "printedRule": "After 10000 cycles, tW = N x 15 ms where N counts 10000-cycle multiples.",
+            "exampleAt20000CyclesMs": 30,
+            "derivedAt100000CyclesMs": 150,
+            "pages": [
+              11
+            ]
+          },
+          "pages": [
+            11,
+            12
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "rangesByCode": [
+            {
+              "code": 0,
+              "protectedBlockCount": 0,
+              "firstBlock": null
+            },
+            {
+              "code": 1,
+              "protectedBlockCount": 1,
+              "firstBlock": 15
+            },
+            {
+              "code": 2,
+              "protectedBlockCount": 2,
+              "firstBlock": 14
+            },
+            {
+              "code": 3,
+              "protectedBlockCount": 4,
+              "firstBlock": 12
+            },
+            {
+              "code": 4,
+              "protectedBlockCount": 8,
+              "firstBlock": 8
+            },
+            {
+              "code": 5,
+              "protectedBlockCount": 16,
+              "firstBlock": 0
+            },
+            {
+              "code": 6,
+              "protectedBlockCount": 16,
+              "firstBlock": 0
+            },
+            {
+              "code": 7,
+              "protectedBlockCount": 16,
+              "firstBlock": 0
+            }
+          ],
+          "pages": [
+            5,
+            11
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "boundaryBytes": 1048576,
+          "rolloverToAddress": 0,
+          "pages": [
+            7,
+            13
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "boundaryBytes": 1048576,
+          "rolloverToAddress": 0,
+          "pages": [
+            7,
+            13
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "pageBytes": 256,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "writeEnableRequired": true,
+          "requiresErasedData": true,
+          "overflow": "wrap within the same 256-byte page; only the last 256 input bytes are retained",
+          "partialPage": "other bytes in the page are unchanged",
+          "start": "CS# rising at the byte boundary",
+          "welClearedOnCompletion": true,
+          "pages": [
+            1,
+            7,
+            14,
+            15
+          ]
+        },
+        "sectorErase": {
+          "opcode": "20",
+          "sectorBytes": 4096,
+          "sectorCount": 256,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            7,
+            13
+          ]
+        },
+        "blockErase": {
+          "opcodes": [
+            "52",
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "blockCount": 16,
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "pages": [
+            1,
+            7,
+            14
+          ]
+        },
+        "chipErase": {
+          "opcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 0,
+          "writeEnableRequired": true,
+          "requiresAllBpBitsZero": true,
+          "pages": [
+            7,
+            14
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "acceptedWhileAsleep": [
+            "AB"
+          ],
+          "pages": [
+            7,
+            15
+          ]
+        },
+        "powerOn": {
+          "mode": "standby",
+          "wel": 0,
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "pages": [
+            17,
+            22
+          ]
+        },
+        "timing": {
+          "read03MaxHz": 25000000,
+          "otherMaxHz": 66000000,
+          "loadPf": 30,
+          "minClockHighNs": 7,
+          "minClockLowNs": 7,
+          "minCsHighNs": 100,
+          "minDataSetupNs": 2,
+          "minDataHoldNs": 5,
+          "maxOutputValidNs": 8,
+          "outputValidConditions": "25 MHz clock and 30 pF load",
+          "maxOutputDisableNs": 6,
+          "minWpSetupNs": 20,
+          "minWpHoldNs": 100,
+          "deepPowerDownMaxUs": 3,
+          "releaseWithoutSignatureMaxUs": 3,
+          "releaseWithSignatureMaxUs": 1.8,
+          "vccMinToCsLowMinUs": 10,
+          "powerUpWriteDelayMinMs": 1,
+          "powerUpWriteDelayMaxMs": 10,
+          "writeInhibitVoltageMv": {
+            "min": 1500,
+            "max": 2500
+          },
+          "statusWriteBaseMaxMs": 15,
+          "pageProgramTypicalMs": 1.4,
+          "pageProgramMaxMs": 5,
+          "sectorEraseTypicalMs": 60,
+          "sectorEraseMaxMs": 120,
+          "blockEraseTypicalMs": 1000,
+          "blockEraseMaxMs": 2000,
+          "chipEraseTypicalMs": 7000,
+          "chipEraseMaxMs": 15000,
+          "acConditions": {
+            "temperatureMinC": 0,
+            "temperatureMaxC": 70,
+            "minSupplyMv": 2700,
+            "maxSupplyMv": 3600
+          },
+          "performanceTypicalConditions": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "pattern": "checkerboard"
+          },
+          "performanceMaxConditions": {
+            "temperatureC": 70,
+            "supplyMv": 3000
+          },
+          "pages": [
+            21,
+            22,
+            34
+          ]
+        }
+      },
+      "documentDiscrepancies": [
+        {
+          "field": "manufacturer identity",
+          "pages": [
+            2,
+            16,
+            40
+          ],
+          "description": "The catalog uses KHIC and the specification carries the KH mark, but its text assigns C2 to MXIC and gives Macronix legal/contact information. The catalog manufacturer label is retained; no separate KHIC-to-Macronix identity reference is available."
+        },
+        {
+          "field": "release without electronic signature timing",
+          "pages": [
+            15,
+            21,
+            31
+          ],
+          "description": "The RDP prose refers to tRES2 even without reading a signature. The AC table and release waveform distinguish tRES1 without signature from tRES2 with signature. Both table values are recorded; no release executor is configured."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22014",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "orderingInformation": {
+        "baseModel": "KH25L8005",
+        "commercialTemperatureC": {
+          "min": 0,
+          "max": 70
+        },
+        "clockMHz": 66,
+        "orderCodes": [
+          "KH25L8005M2C-15G",
+          "KH25L8005PC-15G"
+        ],
+        "pages": [
+          35
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact model, SPI transactions, protection permissions, endurance-dependent status timing and erase/program timing",
+        "method": "Manufacturer PDF text with small cropped AC, performance and endurance-note image checks.",
+        "hostStatusWriteTimeoutMs": 1000,
+        "hostStatusWriteSource": "src/FlashProgrammer.Core/Programmers/NorStatusRegisters.cs, BuildCatalogEditor",
+        "statusEditorConfigured": true,
+        "programEraseExecutorConfigured": false,
+        "hardwareTestPerformed": false,
+        "supplySelectionMeaning": "0 means unspecified, not zero volts; no operating supply is selected.",
+        "statusTimeoutScope": "The 1000 ms editor timeout exceeds the documented 15 ms base and 150 ms at 100000 protection-bit cycles.",
+        "timingConditionsMeaning": "AC limits cover 0-70 C and 2.7-3.6 V; the performance table explicitly qualifies maxima at 70 C and 3.0 V."
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/664492/KH25L8005.pdf",
+          "result": "Read exact-model command, protection, timing and ordering sections; retained KHIC label and RDP prose/table disagreements without guessing."
+        }
+      ]
     },
     {
       "key": "spi-nor-kh25l8036d",
