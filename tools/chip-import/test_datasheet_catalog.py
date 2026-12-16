@@ -6897,6 +6897,30 @@ class DatasheetReviewChecks(unittest.TestCase):
                 if model == "S25FS256S":
                     self.assertIn("Top-hybrid 224-KiB address range", record["remainingFields"])
 
+    def test_holtek_lc128_lc256_manufacturer_guide_scope(self):
+        for model, capacity in (("HT24LC128", 16384), ("HT24LC256", 32768)):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"], capacity)
+                self.assertEqual(record["verifiedValues"]["voltageMv.operatingRange"],
+                                 dict(min=2200, max=5500))
+                self.assertEqual(record["protocolFacts"]["guideClockRateHz"], 400000)
+                self.assertEqual(record["protocolFacts"]["guideWriteSpeedAt2400MvMs"], 5)
+                self.assertFalse(record["protocolFacts"]["writeSpeedIsExplicitMaximum"])
+                self.assertFalse(record["selectionSettings"]["programEraseExecutorConfigured"])
+                self.assertEqual(chip["clockHz"], 0)
+                self.assertEqual(chip["idMatch"], [])
+                self.assertNotIn("geometry.pageBytes", record["reviewedFields"])
+                self.assertIn("Exact-model page-write and address transactions", record["remainingFields"])
+                document = record["documents"][0]
+                self.assertEqual(document["documentType"], "manufacturer-selection-guide")
+                self.assertEqual((document["publicationDate"], document["pageCount"]),
+                                 ("2014-05-30", 43))
+                self.assertIn(26, document["pages"])
+        self.assertEqual(self.chips["HT24LC128"]["geometry"]["pageBytes"], 0)
+        self.assertEqual(self.chips["HT24LC256"]["geometry"]["pageBytes"], 64)
+
     def test_spansion_fl128s_fl256s_register_layout_and_ordering_options(self):
         models = [m for m in self.chips if m.startswith(("S25FL128S", "S25FL256S"))]
         self.assertEqual(len(models), 9)
