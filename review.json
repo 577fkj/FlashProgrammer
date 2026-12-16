@@ -131265,33 +131265,72 @@
     {
       "key": "spi-nand-f50l1g41lb",
       "model": "F50L1G41LB",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/esmt/F50L1G41LB.pdf",
           "url": "https://www.esmt.com.tw/download/F50L1G41LB-2M?open=1",
           "landingUrl": "https://www.esmt.com.tw/tw/product/item/F50L1G41LB-2M",
           "title": "ESMT F50L1G41LB (2M) Elite Semiconductor Microelectronics Technology Inc. Publication Date: Sep. 2025 Revision: 1.7 1/49 Flash 3.3V 1 Gbit SPI-NAND Flash Memory PRODUCT LIST Note: 1. x2 PROGRAM operation is not defined. FEATURES  Voltage Supply: 3.3V (2.7V~3.6V)  Organization - Memory Cell Array: (128M + 4M) x 8bit - Data Register: (2K + 64) x 8bit  Automatic Program and Erase - Page Program: (2K + 64) Byte - Block Erase: (128K + 4K) Byte  Page Read Operation - Page Size: (2K + 64) Byte - Read from Cell to Register with Internal ECC: 100us  Memory Cell: 1bit/Memory Cell  Support SPI-Mode 0 and SPI-Mode 31  Fast Write Cycle Time - Program time:400us - Block Erase time: 4ms  Hardware Data Protection - Program/Erase Lockout During Power Transitions  Reliable CMOS Floating Gate Technology - Internal ECC Requirement: 1bit/512Byte - Endurance: 100K Program/Erase cycles - Data Retention: 10 years  Command Register Operation  NOP: 4 cycles  OTP Operation  Bad-Block-Protect  Boot Read Note: 1. Mode 0: CPOL = 0, CPHA = 0; Mode 3: CPOL = 1, CPHA = 1 ORDERING INFORMATION Product ID Speed Package Comments F50L1G41LB-104YG2M 104MHz 8-contact WSON 8x6mm Pb-free F50L1G41LB-104YG2ME 104MHz 8-contact WSON (without expose metal pad) 8x6mm Pb-free Parameters Values VCC 3.3V Width x1, x21, x4 Frequency 104MHz Internal ECC Correction 1-bit Transfer Rate 9.6ns Loading Throughput 104MT/s Power-up Ready Time 1ms (maximum value) Max Reset Busy Time 1ms (maximum value)",
-          "version": [
-            "1.7"
-          ],
+          "version": "Rev. 1.7, 2025-09",
           "pageCount": 49,
           "pages": {
             "geometry": [
-              1
+              1,
+              4
             ],
             "voltage": [
-              1
+              6
+            ],
+            "commands": [
+              5
             ],
             "statusRegisters": [
               10,
               11,
-              12
+              12,
+              13,
+              14,
+              15
+            ],
+            "badBlocks": [
+              7,
+              17,
+              18
+            ],
+            "eccAndProgrammingRestrictions": [
+              20,
+              21
+            ],
+            "readAddressing": [
+              22,
+              23,
+              24
+            ],
+            "programAddressing": [
+              32,
+              34,
+              35
+            ],
+            "erase": [
+              38
             ],
             "id": [
               39
+            ],
+            "operationTiming": [
+              7
+            ],
+            "spiTiming": [
+              8
+            ],
+            "powerUp": [
+              42
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -131301,14 +131340,22 @@
         "idMatch.value",
         "readId.method",
         "geometry.spareBytes",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDie",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.dies",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "ECC, OOB, bad-block and die-selection execution profile"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
         "geometry.pageBytes": 2048,
@@ -131390,39 +131437,357 @@
               ]
             }
           ]
+        },
+        "manufacturer": "ESMT",
+        "bus": "SPI_NAND",
+        "nandGeometry.oobBytes": 64,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDie": 1024,
+        "nandGeometry.dies": 1,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandGeometry.blocksPerDevice": 1024,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocksPerDie": 1004,
+          "mustPreserveFactoryMarks": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 1,
+          "statusFeatureAddress": "C0",
+          "statusMask": "30",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "00": "no errors",
+            "01": "1 bit corrected",
+            "10": "at least 2 bits uncorrectable",
+            "11": "reserved"
+          },
+          "ratedSegmentBytes": 512
+        },
+        "nandOob.layout": [
+          {
+            "firstColumn": 2048,
+            "lastColumn": 2049,
+            "kind": "bad-block-marker",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2050,
+            "lastColumn": 2051,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2052,
+            "lastColumn": 2055,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2056,
+            "lastColumn": 2061,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2062,
+            "lastColumn": 2063,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2064,
+            "lastColumn": 2065,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2066,
+            "lastColumn": 2067,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2068,
+            "lastColumn": 2071,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2072,
+            "lastColumn": 2077,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2078,
+            "lastColumn": 2079,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2080,
+            "lastColumn": 2081,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2082,
+            "lastColumn": 2083,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2084,
+            "lastColumn": 2087,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2088,
+            "lastColumn": 2093,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2094,
+            "lastColumn": 2095,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2096,
+            "lastColumn": 2097,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2098,
+            "lastColumn": 2099,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2100,
+            "lastColumn": 2103,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2104,
+            "lastColumn": 2109,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2110,
+            "lastColumn": 2111,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          }
+        ]
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "responseHex": "C8017F7F7F",
+          "responseLength": 5,
+          "addressHex": "00"
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "rowAddressBitsPerDie": 16,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "programLoadRandomOpcode": "84",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "statusMasks": {
+          "busy": "01",
+          "writeEnableLatch": "02",
+          "eraseFail": "04",
+          "programFail": "08"
+        },
+        "spiModes": [
+          0,
+          3
+        ],
+        "pageProgramMaxUs": 900,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 100
+        },
+        "partialProgramLimitPerPage": 4,
+        "singleProgramPerEccProtectedUserArea": true,
+        "eccParityWritesProhibitedWhenEnabled": true,
+        "protectionPowerUp": {
+          "A0Hex": "7C",
+          "allBlocksProtected": true
+        },
+        "hostPolicy": "Selection-only SPI NAND entry with clockHz 0 and no transfer, read/program/erase executor, timeout, ECC, OOB, bad-block, or die-selection execution profile. Datasheet facts are recorded separately and do not enable an executor. Supply 0 denotes unset; 1800 mV denotes the selected nominal supply within the documented 1.7-1.95 V range.",
+        "readIdSummaryTableDataBytes": 2,
+        "readIdLengthBasis": "The command summary lists two data bytes; the Read ID description and ID definition table explicitly show five output cycles, including three 7F continuation bytes. The catalog matches their first three bytes.",
+        "maxClockHzBySpeedGrade": {
+          "104": 104000000
+        },
+        "maxClockHzByOpcode": {
+          "BB": 50000000,
+          "EB": 50000000
+        },
+        "cacheCapacityBytes": 2112,
+        "cacheReadStartingColumnMaxAsPrinted": 2011,
+        "cacheReadWraps": false,
+        "cacheReadEndBehavior": "SO becomes high impedance at the cache end.",
+        "programPagesAscendingWithinBlock": true,
+        "firstProgrammedPageNeedNotBeZero": true,
+        "configurationPowerUpHex": "10",
+        "driverStrength": {
+          "address": "D0",
+          "mask": "60",
+          "percentByCode": [
+            100,
+            75,
+            50,
+            25
+          ],
+          "powerUpHex": "20"
+        },
+        "resetMaxUs": {
+          "idle": 5,
+          "read": 5,
+          "program": 10,
+          "erase": 500,
+          "firstAfterPowerUp": 1000
+        },
+        "powerUp": {
+          "thresholdMvAsPrinted": 2500,
+          "delayFromThresholdToWpHighUs": 250,
+          "delayFromWpHighToAccessUs": 1000
+        },
+        "dieSelection": {
+          "dies": 1,
+          "required": false
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C8017F",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model manufacturer PDF, catalog fields, feature-register layout, commands, ECC/OOB, bad blocks, addressing, and timing.",
+        "notes": [
+          "Selected clock 0 and absent executor profiles are explicit catalog settings. Datasheet maxima do not select a host clock or execution timeout."
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.esmt.com.tw/download/F50L1G41LB-2M?open=1",
+          "result": "HTTP 200 PDF; exact-model title, version and page count verified against the retained manual.",
+          "version": "Rev. 1.7, 2025-09",
+          "pageCount": 49
+        }
+      ]
     },
     {
       "key": "spi-nand-f50d1g41lb",
       "model": "F50D1G41LB",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/esmt/F50D1G41LB.pdf",
           "url": "https://www.esmt.com.tw/download/F50D1G41LB-2M?open=1",
           "landingUrl": "https://www.esmt.com.tw/tw/product/item/F50D1G41LB-2M",
           "title": "ESMT F50D1G41LB (2M) Elite Semiconductor Microelectronics Technology Inc. Publication Date: Sep. 2025 Revision: 1.6 1/49 Flash 1.8V 1 Gbit SPI-NAND Flash Memory PRODUCT LIST Note: 1. x2 PROGRAM operation is not defined. FEATURES  Voltage Supply: 1.8V (1.7V~1.95V)  Organization - Memory Cell Array: (128M + 4M) x 8bit - Data Register: (2K + 64) x 8bit  Automatic Program and Erase - Page Program: (2K + 64) Byte - Block Erase: (128K + 4K) Byte  Page Read Operation - Page Size: (2K + 64) Byte - Read from Cell to Register with Internal ECC: 100us  Memory Cell: 1bit/Memory Cell  Support SPI-Mode 0 and SPI-Mode 31  Fast Write Cycle Time - Program time:400us - Block Erase time: 4ms  Hardware Data Protection - Program/Erase Lockout During Power Transitions  Reliable CMOS Floating Gate Technology - Internal ECC Requirement: 1bit/512Byte - Endurance: 100K Program/Erase cycles - Data Retention: 10 years  Command Register Operation  NOP: 4 cycles  OTP Operation  Bad-Block-Protect  Boot Read Note: 1. Mode 0: CPOL = 0, CPHA = 0; Mode 3: CPOL = 1, CPHA = 1 ORDERING INFORMATION Product ID Speed Package Comments F50D1G41LB-83YG2M 83MHz 8-contact WSON 8x6mm Pb-free F50D1G41LB-66YG2M 66MHz F50D1G41LB-83YG2ME 83MHz 8-contact WSON (without expose metal pad) 8x6mm Pb-free F50D1G41LB-66YG2ME 66MHz Parameters Values VCC 1.8V Width x1, x21, x4 Frequency 66/83MHz Internal ECC Correction 1-bit Transfer Rate 20/15ns Power-up Ready Time 1ms (maximum value) Max Reset Busy Time 1ms (maximum value)",
-          "version": [
-            "1.6"
-          ],
+          "version": "Rev. 1.6, 2025-09",
           "pageCount": 49,
           "pages": {
             "geometry": [
-              1
+              1,
+              4
             ],
             "voltage": [
-              1
+              6
+            ],
+            "commands": [
+              5
             ],
             "statusRegisters": [
               10,
               11,
-              12
+              12,
+              13,
+              14,
+              15
+            ],
+            "badBlocks": [
+              7,
+              17,
+              18
+            ],
+            "eccAndProgrammingRestrictions": [
+              20,
+              21
+            ],
+            "readAddressing": [
+              22,
+              23,
+              24
+            ],
+            "programAddressing": [
+              32,
+              34,
+              35
+            ],
+            "erase": [
+              38
             ],
             "id": [
               39
+            ],
+            "operationTiming": [
+              7
+            ],
+            "spiTiming": [
+              8
+            ],
+            "powerUp": [
+              42
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -131433,13 +131798,22 @@
         "idMatch.value",
         "readId.method",
         "geometry.spareBytes",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDie",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.dies",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "ECC, OOB, bad-block and die-selection execution profile"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
         "geometry.pageBytes": 2048,
@@ -131522,41 +131896,363 @@
               ]
             }
           ]
+        },
+        "manufacturer": "ESMT",
+        "bus": "SPI_NAND",
+        "nandGeometry.oobBytes": 64,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDie": 1024,
+        "nandGeometry.dies": 1,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandGeometry.blocksPerDevice": 1024,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocksPerDie": 1004,
+          "mustPreserveFactoryMarks": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 1,
+          "statusFeatureAddress": "C0",
+          "statusMask": "30",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "00": "no errors",
+            "01": "1 bit corrected",
+            "10": "at least 2 bits uncorrectable",
+            "11": "reserved"
+          },
+          "ratedSegmentBytes": 512
+        },
+        "nandOob.layout": [
+          {
+            "firstColumn": 2048,
+            "lastColumn": 2049,
+            "kind": "bad-block-marker",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2050,
+            "lastColumn": 2051,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2052,
+            "lastColumn": 2055,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2056,
+            "lastColumn": 2061,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2062,
+            "lastColumn": 2063,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2064,
+            "lastColumn": 2065,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2066,
+            "lastColumn": 2067,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2068,
+            "lastColumn": 2071,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2072,
+            "lastColumn": 2077,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2078,
+            "lastColumn": 2079,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2080,
+            "lastColumn": 2081,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2082,
+            "lastColumn": 2083,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2084,
+            "lastColumn": 2087,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2088,
+            "lastColumn": 2093,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2094,
+            "lastColumn": 2095,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2096,
+            "lastColumn": 2097,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2098,
+            "lastColumn": 2099,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2100,
+            "lastColumn": 2103,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2104,
+            "lastColumn": 2109,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2110,
+            "lastColumn": 2111,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          }
+        ]
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "responseHex": "C8117F7F7F",
+          "responseLength": 5,
+          "addressHex": "00"
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "rowAddressBitsPerDie": 16,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "programLoadRandomOpcode": "84",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "statusMasks": {
+          "busy": "01",
+          "writeEnableLatch": "02",
+          "eraseFail": "04",
+          "programFail": "08"
+        },
+        "spiModes": [
+          0,
+          3
+        ],
+        "pageProgramMaxUs": 900,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 100
+        },
+        "partialProgramLimitPerPage": 4,
+        "singleProgramPerEccProtectedUserArea": true,
+        "eccParityWritesProhibitedWhenEnabled": true,
+        "protectionPowerUp": {
+          "A0Hex": "7C",
+          "allBlocksProtected": true
+        },
+        "hostPolicy": "Selection-only SPI NAND entry with clockHz 0 and no transfer, read/program/erase executor, timeout, ECC, OOB, bad-block, or die-selection execution profile. Datasheet facts are recorded separately and do not enable an executor. Supply 0 denotes unset; 1800 mV denotes the selected nominal supply within the documented 1.7-1.95 V range.",
+        "readIdSummaryTableDataBytes": 2,
+        "readIdLengthBasis": "The command summary lists two data bytes; the Read ID description and ID definition table explicitly show five output cycles, including three 7F continuation bytes. The catalog matches their first three bytes.",
+        "maxClockHzBySpeedGrade": {
+          "66": 66000000,
+          "83": 83000000
+        },
+        "maxClockHzByOpcode": {
+          "BB": 40000000,
+          "BC": 40000000,
+          "EB": 40000000,
+          "EC": 40000000
+        },
+        "cacheCapacityBytes": 2112,
+        "cacheReadStartingColumnMaxAsPrinted": 2011,
+        "cacheReadWraps": false,
+        "cacheReadEndBehavior": "SO becomes high impedance at the cache end.",
+        "programPagesAscendingWithinBlock": true,
+        "firstProgrammedPageNeedNotBeZero": true,
+        "configurationPowerUpHex": "10",
+        "driverStrength": {
+          "address": "D0",
+          "mask": "60",
+          "percentByCode": [
+            100,
+            75,
+            50,
+            25
+          ],
+          "powerUpHex": "20"
+        },
+        "resetMaxUs": {
+          "idle": 5,
+          "read": 5,
+          "program": 10,
+          "erase": 500,
+          "firstAfterPowerUp": 1000
+        },
+        "powerUp": {
+          "thresholdMvAsPrinted": 1700,
+          "delayFromThresholdToWpHighUs": 250,
+          "delayFromWpHighToAccessUs": 1000
+        },
+        "dieSelection": {
+          "dies": 1,
+          "required": false
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C8117F",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model manufacturer PDF, catalog fields, feature-register layout, commands, ECC/OOB, bad blocks, addressing, and timing.",
+        "notes": [
+          "Selected clock 0 and absent executor profiles are explicit catalog settings. Datasheet maxima do not select a host clock or execution timeout."
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.esmt.com.tw/download/F50D1G41LB-2M?open=1",
+          "result": "HTTP 200 PDF; exact-model title, version and page count verified against the retained manual.",
+          "version": "Rev. 1.6, 2025-09",
+          "pageCount": 49
+        }
+      ]
     },
     {
       "key": "spi-nand-f50l2g41lb",
       "model": "F50L2G41LB",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/esmt/F50L2G41LB.pdf",
           "url": "https://datasheet4u.com/pdf/1347191/F50L2G41LB-104YG2M.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/ESMT/F50L2G41LB-104YG2M/1347191",
           "title": "ESMT F50L2G41LB (2M) Elite Semiconductor Memory Technology Inc. Publication Date: Jan. 2019 Revision: 1.2 1/50 Flash 3.3V 2 Gbit (2 x 1 Gbit) SPI-NAND Flash Memory PRODUCT LIST Note: 1. x2 PROGRAM operation is not defined. FEATURES  Voltage Supply: 3.3V (2.7V~3.6V)  Organization - Memory Cell Array: (128M + 4M) x 8bit - Data Register: (2K + 64) x 8bit  Automatic Program and Erase - Page Program: (2K + 64) Byte - Block Erase: (128K + 4K) Byte  Page Read Operation - Page Size: (2K + 64) Byte - Read from Cell to Register with Internal ECC: 100us  Memory Cell: 1bit/Memory Cell  Support SPI-Mode 0 and SPI-Mode 31  Fast Write Cycle Time - Program time:400us - Block Erase time: 4ms  Hardware Data Protection - Program/Erase Lockout During Power Transitions  Reliable CMOS Floating Gate Technology - Internal ECC Requirement: 1bit/512Byte - Endurance: 100K Program/Erase cycles - Data Retention: 10 years  Command Register Operation  NOP: 4 cycles  OTP Operation  Bad-Block-Protect  Boot Read  Double Die Operation  Operating temperature -Commercial: 0°C to +70°C Note: 1. Mode 0: CPOL = 0, CPHA = 0; Mode 3: CPOL = 1, CPHA = 1 ORDERING INFORMATION Product ID Speed Package Comments F50L2G41LB-104YG2M 104MHz 8-contact WSON 8x6mm Pb-free F50L2G41LB-104YG2ME 104MHz 8-contact WSON (without expose metal pad) 8x6mm Pb-free Parameters Values VCC 3.3V Width x1, x21, x4 Frequency 104MHz Internal ECC Correction 1-bit Transfer Rate 9.6ns Loading Throughput 104MT/s Power-up Ready Time 1ms (maximum value) Max Reset Busy Time 1ms (maximum value) ",
-          "version": [
-            "1.2"
-          ],
+          "version": "Rev. 1.2, 2019-01",
           "pageCount": 50,
           "pages": {
             "geometry": [
               1,
-              4,
               5
             ],
             "voltage": [
-              1
+              7
+            ],
+            "commands": [
+              6
             ],
             "statusRegisters": [
               11,
               12,
-              13
+              13,
+              14,
+              15,
+              16
+            ],
+            "badBlocks": [
+              8,
+              18,
+              19
+            ],
+            "eccAndProgrammingRestrictions": [
+              21,
+              22
+            ],
+            "readAddressing": [
+              23,
+              24,
+              25
+            ],
+            "programAddressing": [
+              33,
+              35,
+              36
+            ],
+            "erase": [
+              39
             ],
             "id": [
               40
+            ],
+            "operationTiming": [
+              9
+            ],
+            "spiTiming": [
+              9
+            ],
+            "powerUp": [
+              43
+            ],
+            "dieSelect": [
+              4
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -131567,14 +132263,22 @@
         "voltageMv.operatingRange",
         "idMatch.value",
         "readId.method",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDie",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.dies",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "ECC, OOB, bad-block and die-selection execution profile"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 268435456,
         "geometry.pageBytes": 2048,
@@ -131657,8 +132361,300 @@
               ]
             }
           ]
+        },
+        "manufacturer": "ESMT",
+        "bus": "SPI_NAND",
+        "nandGeometry.oobBytes": 64,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDie": 1024,
+        "nandGeometry.dies": 2,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocksPerDie": 1004,
+          "mustPreserveFactoryMarks": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 1,
+          "statusFeatureAddress": "C0",
+          "statusMask": "30",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "00": "no errors",
+            "01": "1 bit corrected",
+            "10": "at least 2 bits uncorrectable",
+            "11": "reserved"
+          },
+          "ratedSegmentBytes": 512
+        },
+        "nandOob.layout": [
+          {
+            "firstColumn": 2048,
+            "lastColumn": 2049,
+            "kind": "bad-block-marker",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2050,
+            "lastColumn": 2051,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2052,
+            "lastColumn": 2055,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2056,
+            "lastColumn": 2061,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2062,
+            "lastColumn": 2063,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2064,
+            "lastColumn": 2065,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2066,
+            "lastColumn": 2067,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2068,
+            "lastColumn": 2071,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2072,
+            "lastColumn": 2077,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2078,
+            "lastColumn": 2079,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2080,
+            "lastColumn": 2081,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2082,
+            "lastColumn": 2083,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2084,
+            "lastColumn": 2087,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2088,
+            "lastColumn": 2093,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2094,
+            "lastColumn": 2095,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2096,
+            "lastColumn": 2097,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2098,
+            "lastColumn": 2099,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2100,
+            "lastColumn": 2103,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2104,
+            "lastColumn": 2109,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2110,
+            "lastColumn": 2111,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          }
+        ]
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "responseHex": "C80A7F7F7F",
+          "responseLength": 5,
+          "addressHex": "00"
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "rowAddressBitsPerDie": 16,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "programLoadRandomOpcode": "84",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "statusMasks": {
+          "busy": "01",
+          "writeEnableLatch": "02",
+          "eraseFail": "04",
+          "programFail": "08"
+        },
+        "spiModes": [
+          0,
+          3
+        ],
+        "pageProgramMaxUs": 900,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 100
+        },
+        "partialProgramLimitPerPage": 4,
+        "singleProgramPerEccProtectedUserArea": true,
+        "eccParityWritesProhibitedWhenEnabled": true,
+        "protectionPowerUp": {
+          "A0Hex": "7C",
+          "allBlocksProtected": true
+        },
+        "hostPolicy": "Selection-only SPI NAND entry with clockHz 0 and no transfer, read/program/erase executor, timeout, ECC, OOB, bad-block, or die-selection execution profile. Datasheet facts are recorded separately and do not enable an executor. Supply 0 denotes unset; 1800 mV denotes the selected nominal supply within the documented 1.7-1.95 V range.",
+        "readIdSummaryTableDataBytes": 2,
+        "readIdLengthBasis": "The command summary lists two data bytes; the Read ID description and ID definition table explicitly show five output cycles, including three 7F continuation bytes. The catalog matches their first three bytes.",
+        "maxClockHzBySpeedGrade": {
+          "104": 104000000
+        },
+        "cacheCapacityBytes": 2112,
+        "cacheReadStartingColumnMaxAsPrinted": 2011,
+        "cacheReadWraps": false,
+        "cacheReadEndBehavior": "SO becomes high impedance at the cache end.",
+        "programPagesAscendingWithinBlock": true,
+        "firstProgrammedPageNeedNotBeZero": true,
+        "configurationPowerUpHex": "10",
+        "driverStrength": {
+          "address": "D0",
+          "mask": "60",
+          "percentByCode": [
+            100,
+            75,
+            50,
+            25
+          ],
+          "powerUpHex": "20"
+        },
+        "resetMaxUs": {
+          "idle": 5,
+          "read": 5,
+          "program": 10,
+          "erase": 500,
+          "firstAfterPowerUp": 1000
+        },
+        "powerUp": {
+          "thresholdMvAsPrinted": 2500,
+          "delayFromThresholdToWpHighUs": 250,
+          "delayFromWpHighToAccessUs": 1000
+        },
+        "dieSelection": {
+          "opcode": "C2",
+          "addressBytes": 1,
+          "validDieIds": [
+            "00",
+            "01"
+          ],
+          "powerUpAndResetActiveDie": "00",
+          "resetAffectsBothDies": true,
+          "inactiveDieAcceptsOnly": [
+            "C2",
+            "FF"
+          ],
+          "selectionInterruptsProgramErase": false
+        },
+        "dualQuadIoReadStatus": "BBh and EBh are listed in the command table but marked TBD in the read-operation description. No extended-I/O executor is configured."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C80A7F",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model manufacturer PDF, catalog fields, feature-register layout, commands, ECC/OOB, bad blocks, addressing, and timing.",
+        "notes": [
+          "Selected clock 0 and absent executor profiles are explicit catalog settings. Datasheet maxima do not select a host clock or execution timeout."
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/1347191/F50L2G41LB-104YG2M.pdf",
+          "result": "HTTP 200 PDF; exact-model title, version and page count verified against the retained manual.",
+          "version": "Rev. 1.2, 2019-01",
+          "pageCount": 50
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.esmt.com.tw/download/F50L2G41LB-2M?open=1",
+          "result": "HTTP 404; retained the exact-model ESMT manual from the documented distributor mirror."
         }
-      }
+      ]
     },
     {
       "key": "spi-nand-f50d2g41lb",
@@ -131670,28 +132666,68 @@
           "url": "https://datasheet4u.com/pdf/1347194/F50D2G41LB-50YG2M.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/ESMT/F50D2G41LB-50YG2M/1347194",
           "title": "ESMT (Preliminary) F50D2G41LB (2M) Elite Semiconductor Memory Technology Inc. Publication Date: Feb. 2019 Revision: 0.3 1/50 Flash 1.8V 2 Gbit (2 x 1 Gbit) SPI-NAND Flash Memory PRODUCT LIST Note: 1. x2 PROGRAM operation is not defined. FEATURES  Voltage Supply: 1.8V (1.7V~1.95V)  Organization - Memory Cell Array: (128M + 4M) x 8bit - Data Register: (2K + 64) x 8bit  Automatic Program and Erase - Page Program: (2K + 64) Byte - Block Erase: (128K + 4K) Byte  Page Read Operation - Page Size: (2K + 64) Byte - Read from Cell to Register with Internal ECC: 100us  Memory Cell: 1bit/Memory Cell  Support SPI-Mode 0 and SPI-Mode 31  Fast Write Cycle Time - Program time:400us - Block Erase time: 4ms  Hardware Data Protection - Program/Erase Lockout During Power Transitions  Reliable CMOS Floating Gate Technology - Internal ECC Requirement: 1bit/512Byte - Endurance: 100K Program/Erase cycles - Data Retention: 10 years  Command Register Operation  NOP: 4 cycles  OTP Operation  Bad-Block-Protect  Boot Read  Double Die Operation Note: 1. Mode 0: CPOL = 0, CPHA = 0; Mode 3: CPOL = 1, CPHA = 1 ORDERING INFORMATION Product ID Speed Package Comments F50D2G41LB-50YG2M 50MHz 8-contact WSON 8x6mm Pb-free F50L2G41LB-50YG2ME 50MHz 8-contact WSON (without expose metal pad) 8x6mm Pb-free F50D2G41LB-66YG2M 66MHz 8-contact WSON 8x6mm Pb-free F50L2G41LB-66YG2ME 66MHz 8-contact WSON (without expose metal pad) 8x6mm Pb-free Parameters Values VCC 1.8V Width x1, x21, x4 Frequency 50/66MHz Internal ECC Correction 1-bit Transfer Rate 20/15ns Power-up Ready Time 1ms (maximum value) Max Reset Busy Time 1ms (maximum value) ",
-          "version": [
-            "0.3"
-          ],
+          "version": "Preliminary Rev. 0.3, 2019-02",
           "pageCount": 50,
           "pages": {
             "geometry": [
               1,
-              4,
               5
             ],
             "voltage": [
-              1
+              7
+            ],
+            "commands": [
+              6
             ],
             "statusRegisters": [
               11,
               12,
-              13
+              13,
+              14,
+              15,
+              16
+            ],
+            "badBlocks": [
+              8,
+              18,
+              19
+            ],
+            "eccAndProgrammingRestrictions": [
+              21,
+              22
+            ],
+            "readAddressing": [
+              23,
+              24,
+              25
+            ],
+            "programAddressing": [
+              33,
+              35,
+              36
+            ],
+            "erase": [
+              39
             ],
             "id": [
               40
+            ],
+            "operationTiming": [
+              9
+            ],
+            "spiTiming": [
+              9
+            ],
+            "powerUp": [
+              43
+            ],
+            "dieSelect": [
+              4
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -131703,12 +132739,23 @@
         "idMatch.value",
         "readId.method",
         "statusRegisters.layout",
-        "voltageMv.selectedValid"
+        "voltageMv.selectedValid",
+        "manufacturer",
+        "bus",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDie",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.dies",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "ECC, OOB, bad-block and die-selection execution profile"
+        "Confirm power-up threshold: PDF p. 43 prints 2.5 V, outside the 1.7-1.95 V operating supply on p. 7; manufacturer erratum or corrected exact-model manual is required."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 268435456,
@@ -131793,8 +132840,321 @@
             }
           ]
         },
-        "voltageMv.selectedValid": true
-      }
+        "voltageMv.selectedValid": true,
+        "manufacturer": "ESMT",
+        "bus": "SPI_NAND",
+        "nandGeometry.oobBytes": 64,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDie": 1024,
+        "nandGeometry.dies": 2,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocksPerDie": 1004,
+          "mustPreserveFactoryMarks": true
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 1,
+          "statusFeatureAddress": "C0",
+          "statusMask": "30",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "00": "no errors",
+            "01": "1 bit corrected",
+            "10": "at least 2 bits uncorrectable",
+            "11": "reserved"
+          },
+          "ratedSegmentBytes": 512
+        },
+        "nandOob.layout": [
+          {
+            "firstColumn": 2048,
+            "lastColumn": 2049,
+            "kind": "bad-block-marker",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2050,
+            "lastColumn": 2051,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2052,
+            "lastColumn": 2055,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2056,
+            "lastColumn": 2061,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2062,
+            "lastColumn": 2063,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2064,
+            "lastColumn": 2065,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2066,
+            "lastColumn": 2067,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2068,
+            "lastColumn": 2071,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2072,
+            "lastColumn": 2077,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2078,
+            "lastColumn": 2079,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2080,
+            "lastColumn": 2081,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2082,
+            "lastColumn": 2083,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2084,
+            "lastColumn": 2087,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2088,
+            "lastColumn": 2093,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2094,
+            "lastColumn": 2095,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2096,
+            "lastColumn": 2097,
+            "kind": "reserved",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2098,
+            "lastColumn": 2099,
+            "kind": "user-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2100,
+            "lastColumn": 2103,
+            "kind": "user-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2104,
+            "lastColumn": 2109,
+            "kind": "main-ECC-parity",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2110,
+            "lastColumn": 2111,
+            "kind": "spare-ECC-parity",
+            "eccProtected": false
+          }
+        ]
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 1,
+          "dummyBytes": 0,
+          "responseHex": "C81A7F7F7F",
+          "responseLength": 5,
+          "addressHex": "00"
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "rowAddressBitsPerDie": 16,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "programLoadRandomOpcode": "84",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "statusMasks": {
+          "busy": "01",
+          "writeEnableLatch": "02",
+          "eraseFail": "04",
+          "programFail": "08"
+        },
+        "spiModes": [
+          0,
+          3
+        ],
+        "pageProgramMaxUs": 900,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 100
+        },
+        "partialProgramLimitPerPage": 4,
+        "singleProgramPerEccProtectedUserArea": true,
+        "eccParityWritesProhibitedWhenEnabled": true,
+        "protectionPowerUp": {
+          "A0Hex": "7C",
+          "allBlocksProtected": true
+        },
+        "hostPolicy": "Selection-only SPI NAND entry with clockHz 0 and no transfer, read/program/erase executor, timeout, ECC, OOB, bad-block, or die-selection execution profile. Datasheet facts are recorded separately and do not enable an executor. Supply 0 denotes unset; 1800 mV denotes the selected nominal supply within the documented 1.7-1.95 V range.",
+        "readIdSummaryTableDataBytes": 2,
+        "readIdLengthBasis": "The command summary lists two data bytes; the Read ID description and ID definition table explicitly show five output cycles, including three 7F continuation bytes. The catalog matches their first three bytes.",
+        "maxClockHzBySpeedGrade": {
+          "50": 50000000,
+          "66": 66000000
+        },
+        "cacheCapacityBytes": 2112,
+        "cacheReadStartingColumnMaxAsPrinted": 2011,
+        "cacheReadWraps": false,
+        "cacheReadEndBehavior": "SO becomes high impedance at the cache end.",
+        "programPagesAscendingWithinBlock": true,
+        "firstProgrammedPageNeedNotBeZero": true,
+        "configurationPowerUpHex": "10",
+        "driverStrength": {
+          "address": "D0",
+          "mask": "60",
+          "percentByCode": [
+            100,
+            75,
+            50,
+            25
+          ],
+          "powerUpHex": "20"
+        },
+        "resetMaxUs": {
+          "idle": 5,
+          "read": 5,
+          "program": 10,
+          "erase": 500,
+          "firstAfterPowerUp": 1000
+        },
+        "powerUp": {
+          "thresholdMvAsPrinted": 2500,
+          "delayFromThresholdToWpHighUs": 250,
+          "delayFromWpHighToAccessUs": 1000
+        },
+        "dieSelection": {
+          "opcode": "C2",
+          "addressBytes": 1,
+          "validDieIds": [
+            "00",
+            "01"
+          ],
+          "powerUpAndResetActiveDie": "00",
+          "resetAffectsBothDies": true,
+          "inactiveDieAcceptsOnly": [
+            "C2",
+            "FF"
+          ],
+          "selectionInterruptsProgramErase": false
+        },
+        "dualQuadIoReadStatus": "BBh and EBh are listed in the command table but marked TBD in the read-operation description. No extended-I/O executor is configured."
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "C81A7F",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model manufacturer PDF, catalog fields, feature-register layout, commands, ECC/OOB, bad blocks, addressing, and timing.",
+        "notes": [
+          "Selected clock 0 and absent executor profiles are explicit catalog settings. Datasheet maxima do not select a host clock or execution timeout."
+        ],
+        "sourceConflicts": [
+          {
+            "field": "powerUp.threshold",
+            "pages": [
+              7,
+              43
+            ],
+            "operatingRangeMv": {
+              "min": 1700,
+              "max": 1950
+            },
+            "thresholdMvAsPrinted": 2500,
+            "resolution": "Unresolved; no inferred replacement or executor setting."
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://datasheet4u.com/pdf/1347194/F50D2G41LB-50YG2M.pdf",
+          "result": "HTTP 200 PDF; exact-model title, version and page count verified against the retained manual.",
+          "version": "Preliminary Rev. 0.3, 2019-02",
+          "pageCount": 50
+        },
+        {
+          "date": "2026-12-16",
+          "query": "site:esmt.com.tw F50D2G41LB errata 2.5V",
+          "result": "No exact-model manufacturer erratum located; retain the documented conflict."
+        },
+        {
+          "date": "2026-12-16",
+          "url": "https://www.esmt.com.tw/download/F50D2G41LB-2M?open=1",
+          "result": "HTTP 404; retained the exact-model ESMT manual from the documented distributor mirror."
+        }
+      ]
     },
     {
       "key": "spi-nand-f50l2g41xa",
@@ -131806,24 +133166,68 @@
           "url": "https://www.esmt.com.tw/download/F50L2G41XA-2B?open=1",
           "landingUrl": "https://www.esmt.com.tw/tw/product/item/F50L2G41XA-2B",
           "title": "ESMT F50L2G41XA (2B) Elite Semiconductor Microelectronics Technology Inc. Publication Date: Sep. 2026 Revision: 1.8 1/52 Flash 3.3V 2 Gbit SPI-NAND Flash Memory FEATURES ⚫ Single-level cell (SLC) technology ⚫ Organization - Page size x1: 2176 bytes (2048 + 128 bytes) - Block size: 64 pages (128K + 8K bytes) - Device size: 2Gb (2 planes, 1024 blocks per plane) ⚫ Standard and extended SPI-compatible serial bus interface - Instruction, address on 1 pin; data out on 1, 2, or 4 pins - Instruction on 1 pin; address, data out on 2 or 4 pins - Instruction, address on 1 pin; data in on 1 or 4 pins ⚫ User-selectable internal ECC supported - 8 bits/sector ⚫ Array performance - 104 MHz clock frequency (MAX) - Page read: 25μs (MAX) with on-die ECC disabled; 70μs (MAX) with on-die ECC enabled - Page program: 200μs (TYP) with on-die ECC disabled; 220μs (TYP) with on-die ECC enabled - Block erase: 2ms (TYP) ⚫ Advanced features - Read page cache mode - Read unique ID - Read parameter page ⚫ Device initialization - Automatic device initialization after power-up ⚫ Security - The 1st block is valid when shipped from factory with ECC enabled - Software write protection with lock register - Hardware write protection to freeze BP bits - Lock tight to freeze BP bits during one power cycle ⚫ Permanent block lock protection - OTP Space: 10 pages one-time programmable NAND Flash memory area ⚫ Operating voltage range - VCC = 2.7–3.6V ⚫ Operating temperature - Commercial: 0°C to +70°C ⚫ Quality and reliability - Endurance: 100,000 PROGRAM/ERASE cycles - Data retention: JESD47H-compliant; see qualification report - Additional: Uncycled data retention: 10 years of real time use at 55°C ORDERING INFORMATION Product ID Speed Package Comments F50L2G41XA -104YG2B 104MHz 8-contact WSON 8x6mm Pb-free F50L2G41XA -104BBG2B 104MHz 24 ball BGA 6x8mm Pb-free",
-          "version": [
-            "1.8"
-          ],
+          "version": "Rev. 1.8, 2026-09",
           "pageCount": 52,
           "pages": {
             "geometry": [
-              1
+              1,
+              7
             ],
             "voltage": [
-              1
+              44
             ],
-            "statusRegisters": [
-              32
+            "commands": [
+              9
             ],
             "id": [
               21
+            ],
+            "readAddressing": [
+              12,
+              14
+            ],
+            "cacheRead": [
+              19,
+              21
+            ],
+            "programAddressing": [
+              25,
+              26,
+              27
+            ],
+            "erase": [
+              29
+            ],
+            "statusRegisters": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "eccAndBadBlocks": [
+              39,
+              40,
+              41
+            ],
+            "powerUp": [
+              42,
+              43
+            ],
+            "spiTiming": [
+              46
+            ],
+            "operationTiming": [
+              47
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -131833,13 +133237,23 @@
         "idMatch.value",
         "readId.method",
         "geometry.spareBytes",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDie",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.dies",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "ECC, OOB, bad-block and die-selection execution profile"
+        "Confirm the write-inhibit voltage specification: PDF p. 47 gives VWI = 2.5 with unit us; p. 42 describes a voltage. Do not infer a voltage unit."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 268435456,
@@ -131922,8 +133336,228 @@
               ]
             }
           ]
+        },
+        "manufacturer": "ESMT",
+        "bus": "SPI_NAND",
+        "nandGeometry.oobBytes": 128,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDie": 2048,
+        "nandGeometry.dies": 1,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocksPerDie": 2008,
+          "mustPreserveFactoryMarks": true,
+          "factoryProgrammedHex": "00"
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 8,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "1-3 bits corrected",
+            "010": "more than 8 bits uncorrectable",
+            "011": "4-6 bits corrected; refresh might be taken",
+            "101": "7-8 bits corrected; refresh required",
+            "others": "reserved"
+          },
+          "minimumRequiredSectorBytesInErrorTable": 544,
+          "internalCodewordBytesInErrorTable": {
+            "main": 512,
+            "spare": 8,
+            "parity": 16
+          }
+        },
+        "nandOob.layout": [
+          {
+            "firstColumn": 2048,
+            "lastColumn": 2051,
+            "kind": "bad-block-marker",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2052,
+            "lastColumn": 2079,
+            "kind": "user-meta-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2080,
+            "lastColumn": 2111,
+            "kind": "user-meta-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2112,
+            "lastColumn": 2175,
+            "kind": "ECC-parity",
+            "eccProtected": true
+          }
+        ]
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "2C24",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "rowAddressBitsPerDie": 17,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "programLoadRandomOpcode": "84",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "statusMasks": {
+          "busy": "01",
+          "writeEnableLatch": "02",
+          "eraseFail": "04",
+          "programFail": "08"
+        },
+        "spiModes": [
+          0,
+          3
+        ],
+        "pageProgramMaxUs": 600,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 70,
+          "eccDisabled": 25
+        },
+        "partialProgramLimitPerPage": 4,
+        "singleProgramPerEccProtectedUserArea": true,
+        "eccParityWritesProhibitedWhenEnabled": true,
+        "protectionPowerUp": {
+          "A0Hex": "7C",
+          "allBlocksProtected": true
+        },
+        "hostPolicy": "Selection-only SPI NAND entry with clockHz 0 and no transfer, read/program/erase executor, timeout, ECC, OOB, bad-block, or die-selection execution profile. Datasheet facts are recorded separately and do not enable an executor. Supply 0 denotes unset; 1800 mV denotes the selected nominal supply within the documented 1.7-1.95 V range.",
+        "maxClockHzBySpeedGrade": {
+          "104": 104000000
+        },
+        "cacheCapacityBytes": 2176,
+        "highestValidColumn": 2175,
+        "planes": 2,
+        "blocksPerPlane": 1024,
+        "planeSelection": {
+          "rowAddressBit": 6,
+          "programLoadColumnFieldBit": 12,
+          "programLoadPrefix": "3 dummy bits, plane select, 12-bit column"
+        },
+        "cacheReadRandomOpcode": "30",
+        "cacheReadLastOpcode": "3F",
+        "cacheReadBusyMask": "80",
+        "eccConfigurationPowerUp": {
+          "B0Mask": "10",
+          "B0Value": "10"
+        },
+        "resetClearsConfigurationMask": "C2",
+        "resetPreservesBlockProtection": true,
+        "deviceLockTight": {
+          "featureAddress": "B0",
+          "mask": "20",
+          "release": "power cycle"
+        },
+        "permanentBlockProtection": {
+          "opcode": "2C",
+          "irreversible": true,
+          "blocksPerGroup": 4,
+          "groups": 12,
+          "blockRange": [
+            0,
+            47
+          ]
+        },
+        "powerUpTimingAsPrinted": {
+          "resetCommandAfterWriteInhibitUs": 250,
+          "delayAfterExplicitResetUs": 1250,
+          "automaticInitializationDelayUs": 1250,
+          "initializationMaxUsInTimingTable": 1250
+        },
+        "resetMaxUs": {
+          "eccDisabled": {
+            "read": 30,
+            "program": 35,
+            "erase": 525
+          },
+          "eccEnabled": {
+            "read": 75,
+            "program": 80,
+            "erase": 570
+          },
+          "firstAfterPowerUpInFootnote": 1250
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "2C24",
+            "mask": "FFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model manufacturer PDF, catalog fields, feature-register layout, commands, ECC/OOB, bad blocks, addressing, and timing.",
+        "notes": [
+          "Selected clock 0 and absent executor profiles are explicit catalog settings. Datasheet maxima do not select a host clock or execution timeout."
+        ],
+        "sourceConflicts": [
+          {
+            "field": "powerUp.writeInhibitVoltage",
+            "pages": [
+              42,
+              47
+            ],
+            "valueAsPrinted": 2.5,
+            "unitAsPrinted": "us",
+            "resolution": "Unresolved; no inferred voltage value."
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.esmt.com.tw/download/F50L2G41XA-2B?open=1",
+          "result": "HTTP 200 PDF; exact-model title, version and page count verified against the retained manual.",
+          "version": "Rev. 1.8, 2026-09",
+          "pageCount": 52
+        },
+        {
+          "date": "2026-12-16",
+          "query": "site:esmt.com.tw F50L2G41XA \"Write inhibit\"",
+          "result": "No exact-model manufacturer erratum located; retain the documented conflict."
+        }
+      ]
     },
     {
       "key": "spi-nand-f50d2g41xa",
@@ -131935,24 +133569,68 @@
           "url": "https://www.esmt.com.tw/download/F50D2G41XA-2B?open=1",
           "landingUrl": "https://www.esmt.com.tw/tw/product/item/F50D2G41XA-2B",
           "title": "ESMT F50D2G41XA (2B) Elite Semiconductor Microelectronics Technology Inc. Publication Date: Sep. 2026 Revision: 1.6 1/50 Flash 1.8V 2 Gbit SPI-NAND Flash Memory FEATURES ⚫ Single-level cell (SLC) technology ⚫ Organization - Page size x1: 2176 bytes (2048 + 128 bytes) - Block size: 64 pages (128K + 8K bytes) - Device size: 2Gb (2 planes, 1024 blocks per plane) ⚫ Standard and extended SPI-compatible serial bus interface - Instruction, address on 1 pin; data out on 1, 2, or 4 pins - Instruction on 1 pin; address, data out on 2 or 4 pins - Instruction, address on 1 pin; data in on 1 or 4 pins ⚫ User-selectable internal ECC supported - 8 bits/512 bytes ⚫ Array performance - 104 MHz clock frequency (MAX) - Page read: 30μs (MAX) with on-die ECC disabled; 80μs (MAX) with on-die ECC enabled - Page program: 200μs (TYP) with on-die ECC disabled; 220μs (TYP) with on-die ECC enabled - Block erase: 2ms (TYP) ⚫ Advanced features - Read page cache mode - Read unique ID - Read parameter page ⚫ Device initialization - Automatic device initialization after power-up ⚫ Security - Block 0 is valid when shipped from factory with ECC enabled - Software write protection with lock register - Hardware write protection to freeze BP bits - Lock tight to freeze BP bits during one power cycle instead of WP# ⚫ Permanent block lock protection - OTP Space: 10 pages one-time programmable NAND Flash memory area ⚫ Operating voltage range - VCC = 1.7–1.95V ⚫ Operating temperature - Commercial: 0°C to +70°C ⚫ Quality and reliability - Endurance: 100,000 PROGRAM/ERASE cycles - Data retention: JESD47H-compliant; see qualification report - Additional: Uncycled data retention: 10 years of real time use at 55°C ORDERING INFORMATION Product ID Speed Package Comments F50D2G41XA-104YG2B 104 MHz 8-contact WSON 8x6mm Pb-free F50D2G41XA-83YG2B 83 MHz",
-          "version": [
-            "1.6"
-          ],
+          "version": "Rev. 1.6, 2026-09",
           "pageCount": 50,
           "pages": {
             "geometry": [
-              1
+              1,
+              5
             ],
             "voltage": [
-              1
+              42
             ],
-            "statusRegisters": [
-              30
+            "commands": [
+              7
             ],
             "id": [
               19
+            ],
+            "readAddressing": [
+              10,
+              12
+            ],
+            "cacheRead": [
+              17,
+              19
+            ],
+            "programAddressing": [
+              23,
+              24,
+              25
+            ],
+            "erase": [
+              27
+            ],
+            "statusRegisters": [
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "eccAndBadBlocks": [
+              37,
+              38,
+              39
+            ],
+            "powerUp": [
+              40,
+              41
+            ],
+            "spiTiming": [
+              44
+            ],
+            "operationTiming": [
+              45
             ]
-          }
+          },
+          "versionPages": [
+            1
+          ]
         }
       ],
       "reviewedFields": [
@@ -131963,12 +133641,24 @@
         "idMatch.value",
         "readId.method",
         "geometry.spareBytes",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "nandGeometry.oobBytes",
+        "nandGeometry.pagesPerBlock",
+        "nandGeometry.blocksPerDie",
+        "nandGeometry.blocksPerDevice",
+        "nandGeometry.dies",
+        "nandGeometry.eraseBlockBytes",
+        "nandBadBlockMark",
+        "nandEcc.status",
+        "nandOob.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy",
-        "ECC, OOB, bad-block and die-selection execution profile"
+        "Confirm power-up initialization timing: PDF pp. 40-41 and p. 45 note 1 specify 1.25 ms, while the p. 45 tPOR maximum is 2 ms. Manufacturer clarification is required.",
+        "Confirm 104 MHz AC limits: PDF p. 44 lists 104/83 MHz but specifies both clock-high and clock-low minima as 5.4 ns without a separate 104 MHz timing row."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 268435456,
@@ -132052,8 +133742,246 @@
               ]
             }
           ]
+        },
+        "manufacturer": "ESMT",
+        "bus": "SPI_NAND",
+        "nandGeometry.oobBytes": 128,
+        "nandGeometry.pagesPerBlock": 64,
+        "nandGeometry.blocksPerDie": 2048,
+        "nandGeometry.dies": 1,
+        "nandGeometry.eraseBlockBytes": 131072,
+        "nandGeometry.blocksPerDevice": 2048,
+        "nandBadBlockMark": {
+          "pageIndices": [
+            0,
+            1
+          ],
+          "columnAddress": 2048,
+          "badIfNotHex": "FF",
+          "minimumValidBlocksPerDie": 2008,
+          "mustPreserveFactoryMarks": true,
+          "factoryProgrammedHex": "00"
+        },
+        "nandEcc.status": {
+          "enabledFeatureAddress": "B0",
+          "enabledMask": "10",
+          "defaultEnabled": true,
+          "correctableBits": 8,
+          "statusFeatureAddress": "C0",
+          "statusMask": "70",
+          "statusShift": 4,
+          "disabledStatusValid": false,
+          "codes": {
+            "000": "no errors",
+            "001": "1-3 bits corrected",
+            "010": "more than 8 bits uncorrectable",
+            "011": "4-6 bits corrected; refresh might be taken",
+            "101": "7-8 bits corrected; refresh required",
+            "others": "reserved"
+          },
+          "ratedSegmentBytesInFeatureList": 512,
+          "minimumRequiredSectorBytesInErrorTable": 544,
+          "internalCodewordBytesInErrorTable": {
+            "main": 512,
+            "spare": 8,
+            "parity": 16
+          }
+        },
+        "nandOob.layout": [
+          {
+            "firstColumn": 2048,
+            "lastColumn": 2051,
+            "kind": "bad-block-marker",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2052,
+            "lastColumn": 2079,
+            "kind": "user-meta-data-II",
+            "eccProtected": false
+          },
+          {
+            "firstColumn": 2080,
+            "lastColumn": 2111,
+            "kind": "user-meta-data-I",
+            "eccProtected": true
+          },
+          {
+            "firstColumn": 2112,
+            "lastColumn": 2175,
+            "kind": "ECC-parity",
+            "eccProtected": true
+          }
+        ]
+      },
+      "protocolFacts": {
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 1,
+          "responseHex": "2C25",
+          "responseLength": 2
+        },
+        "pageReadOpcode": "13",
+        "cacheReadOpcodes": [
+          "03",
+          "0B"
+        ],
+        "rowAddressBytes": 3,
+        "rowAddressBitsPerDie": 17,
+        "columnAddressBytes": 2,
+        "columnAddressBits": 12,
+        "cacheReadDummyBytesAfterColumn": 1,
+        "getFeaturesOpcode": "0F",
+        "setFeaturesOpcode": "1F",
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "programLoadOpcode": "02",
+        "programExecuteOpcode": "10",
+        "programLoadRandomOpcode": "84",
+        "blockEraseOpcode": "D8",
+        "resetOpcode": "FF",
+        "statusC0WritableBySetFeatures": false,
+        "statusMasks": {
+          "busy": "01",
+          "writeEnableLatch": "02",
+          "eraseFail": "04",
+          "programFail": "08"
+        },
+        "spiModes": [
+          0,
+          3
+        ],
+        "pageProgramMaxUs": 600,
+        "blockEraseMaxMs": 10,
+        "pageReadMaxUs": {
+          "eccEnabled": 80,
+          "eccDisabled": 30
+        },
+        "partialProgramLimitPerPage": 4,
+        "singleProgramPerEccProtectedUserArea": true,
+        "eccParityWritesProhibitedWhenEnabled": true,
+        "protectionPowerUp": {
+          "A0Hex": "7C",
+          "allBlocksProtected": true
+        },
+        "hostPolicy": "Selection-only SPI NAND entry with clockHz 0 and no transfer, read/program/erase executor, timeout, ECC, OOB, bad-block, or die-selection execution profile. Datasheet facts are recorded separately and do not enable an executor. Supply 0 denotes unset; 1800 mV denotes the selected nominal supply within the documented 1.7-1.95 V range.",
+        "maxClockHzBySpeedGrade": {
+          "83": 83000000,
+          "104": 104000000
+        },
+        "cacheCapacityBytes": 2176,
+        "highestValidColumn": 2175,
+        "planes": 2,
+        "blocksPerPlane": 1024,
+        "planeSelection": {
+          "rowAddressBit": 6,
+          "programLoadColumnFieldBit": 12,
+          "programLoadPrefix": "3 dummy bits, plane select, 12-bit column"
+        },
+        "cacheReadRandomOpcode": "30",
+        "cacheReadLastOpcode": "3F",
+        "cacheReadBusyMask": "80",
+        "eccConfigurationPowerUp": {
+          "B0Mask": "10",
+          "B0Value": "10"
+        },
+        "resetClearsConfigurationMask": "C2",
+        "resetPreservesBlockProtection": true,
+        "deviceLockTight": {
+          "featureAddress": "B0",
+          "mask": "20",
+          "release": "power cycle"
+        },
+        "permanentBlockProtection": {
+          "opcode": "2C",
+          "irreversible": true,
+          "blocksPerGroup": 4,
+          "groups": 12,
+          "blockRange": [
+            0,
+            47
+          ]
+        },
+        "powerUpTimingAsPrinted": {
+          "resetCommandAfterWriteInhibitUs": 250,
+          "delayAfterExplicitResetUs": 1250,
+          "automaticInitializationDelayUs": 1250,
+          "initializationMaxUsInTimingTable": 2000
+        },
+        "resetMaxUs": {
+          "eccDisabled": {
+            "read": 30,
+            "program": 35,
+            "erase": 525
+          },
+          "eccEnabled": {
+            "read": 85,
+            "program": 90,
+            "erase": 580
+          },
+          "firstAfterPowerUpInFootnote": 1250
+        },
+        "maxClockHzByOpcode": {
+          "BB": 50000000,
+          "EB": 50000000
         }
-      }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "2C25",
+            "mask": "FFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "scope": "Exact-model manufacturer PDF, catalog fields, feature-register layout, commands, ECC/OOB, bad blocks, addressing, and timing.",
+        "notes": [
+          "Selected clock 0 and absent executor profiles are explicit catalog settings. Datasheet maxima do not select a host clock or execution timeout."
+        ],
+        "sourceConflicts": [
+          {
+            "field": "powerUp.initializationTime",
+            "pages": [
+              40,
+              41,
+              45
+            ],
+            "proseAndFootnoteUs": 1250,
+            "tableMaximumUs": 2000,
+            "resolution": "Unresolved; both values are retained without creating a host timeout."
+          },
+          {
+            "field": "spiClock.104MHzTiming",
+            "pages": [
+              1,
+              44
+            ],
+            "maximumClockHzAsPrinted": 104000000,
+            "clockHighMinNsAsPrinted": 5.4,
+            "clockLowMinNsAsPrinted": 5.4,
+            "resolution": "Unresolved; no host clock or inferred 104 MHz pulse widths are configured."
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://www.esmt.com.tw/download/F50D2G41XA-2B?open=1",
+          "result": "HTTP 200 PDF; exact-model title, version and page count verified against the retained manual.",
+          "version": "Rev. 1.6, 2026-09",
+          "pageCount": 50
+        },
+        {
+          "date": "2026-12-16",
+          "query": "site:esmt.com.tw F50D2G41XA 2ms 1.25ms",
+          "result": "No exact-model manufacturer erratum located; retain the documented conflict."
+        }
+      ]
     },
     {
       "key": "spi-nand-fm25s01",
