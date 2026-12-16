@@ -2969,6 +2969,54 @@ class DatasheetReviewChecks(unittest.TestCase):
                                  {"DP=0": 256, "DP=1": 512})
                 self.assertEqual(record["status"], "fields-reviewed")
 
+    def test_puya_h_u_l_and_p25d_low_density_manual_identity(self):
+        shared = ("856010", "856011", "856012", "856013")
+        for models, ids, selected_mv, supply in (
+                (("P25Q05H", "P25Q10H", "P25Q20H", "P25Q40H"), shared, 0, (2300, 3600)),
+                (("P25Q05U", "P25Q10U", "P25Q20U", "P25Q40U"), shared, 0, (1650, 3600)),
+                (("P25Q05L", "P25Q10L", "P25Q20L", "P25Q40L"), shared, 1800, (1650, 2000)),
+                (("P25D05H", "P25D10H", "P25D20H", "P25D40H"), shared, 0, (2300, 3600)),
+                (("P25Q06H", "P25Q11H", "P25Q21H"), ("854010", "854011", "854012"), 0, (2300, 3600))):
+            for index, model in enumerate(models):
+                with self.subTest(model=model):
+                    chip, record = self.chips[model], self.reviews[model]
+                    self.assertEqual(record["status"], "reviewed")
+                    self.assertEqual(chip["geometry"], dict(capacityBytes=65536 << index, pageBytes=256))
+                    self.assertEqual(chip["idMatch"], [dict(value=ids[index], mask="FFFFFF")])
+                    self.assertEqual(record["verifiedValues"]["jedecId"], ids[index])
+                    self.assertEqual(chip["voltageMv"]["selected"], selected_mv)
+                    self.assertEqual(chip["clockHz"], 468750)
+                    self.assertEqual(record["verifiedValues"]["voltageMv"],
+                                     dict(min=supply[0], max=supply[1]))
+                    facts = record["protocolFacts"]
+                    legacy = ("09", "10", "11", "12")[index]
+                    self.assertEqual((facts["readId"], facts["electronicIdAB"], facts["manufacturerDeviceId90"]),
+                                     ("9F", legacy, "85" + legacy))
+                    self.assertEqual(facts["maxTimeMs"]["writeStatus"], 12)
+                    self.assertEqual(facts["pageWrapBytes"], 256)
+                    status = chip["statusRegisters"]
+                    registers = status["registers"]
+                    config = model in ("P25Q06H", "P25Q11H", "P25Q21H")
+                    self.assertEqual([reg["readCommand"] for reg in registers],
+                                     ["05", "35", "15"] if config else ["05", "35"])
+                    if model.startswith("P25D"):
+                        self.assertEqual(facts["ioWidths"], [1, 2])
+                        self.assertEqual(facts["statusWriteRequiredZeroBits"], [9])
+                        self.assertEqual(facts["oneByteWriteClears"], ["CMP", "SRP1"])
+                        self.assertEqual(registers[1]["bits"][1], "")
+                        self.assertEqual(status["protocol"], "datasheet-only")
+                        self.assertEqual(status["writeCommands"], [])
+                        self.assertEqual([reg["editableMask"] for reg in registers], ["00", "00"])
+                        continue
+                    self.assertEqual((status["source"], status["model"], status["protocol"]),
+                                     ("Datasheet", model, "catalog-status-v1"))
+                    self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
+                    self.assertEqual([reg["editableMask"] for reg in registers[:2]], ["7C", "40"])
+                    self.assertEqual(registers[1]["bits"][1], "QE")
+                    if config:
+                        self.assertEqual(registers[2]["bits"][5:7], ["DRV0", "DRV1"])
+                        self.assertEqual(registers[2]["editableMask"], "00")
+
     def test_everspin_mram_classification_and_byte_writes(self):
         for model, capacity in (("MR25H256", 32768), ("MR25H10", 131072), ("MR25H40", 524288)):
             with self.subTest(model=model):
