@@ -45425,12 +45425,596 @@
     {
       "key": "spi-nor-mx25l1005c",
       "model": "MX25L1005C",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "model": "MX25L1005C",
+          "path": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8553/MX25L1005C%2C%203V%2C%201Mb%2C%20v1.3.pdf",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1465",
+          "publicationDate": "2010-04-15",
+          "version": "1.3",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 42,
+          "pages": {
+            "geometry.capacityBytes": [
+              2,
+              3
+            ],
+            "geometry.pageBytes": [
+              2,
+              3,
+              15,
+              16
+            ],
+            "voltageOperatingRangeMv": [
+              2
+            ],
+            "idMatch": [
+              11,
+              17,
+              26
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              14,
+              27
+            ],
+            "protection": [
+              7,
+              13,
+              14
+            ],
+            "read": [
+              8,
+              14,
+              27,
+              28
+            ],
+            "programErase": [
+              8,
+              14,
+              15,
+              16,
+              28,
+              29,
+              30
+            ],
+            "clock": [
+              22
+            ],
+            "timing": [
+              22,
+              36
+            ],
+            "power": [
+              16,
+              17,
+              18,
+              22
+            ],
+            "ordering": [
+              38
+            ]
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "model",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "statusRegisters.layout",
+        "protocolFacts.readId",
+        "protocolFacts.statusRead",
+        "protocolFacts.statusAccess",
+        "protocolFacts.statusWrite",
+        "protocolFacts.arrayRead",
+        "protocolFacts.pageProgram",
+        "protocolFacts.erase",
+        "protocolFacts.protection",
+        "protocolFacts.timing",
+        "protocolFacts.power"
+      ],
       "remainingFields": [
-        "datasheet field review"
-      ]
+        "Exact-model manufacturer maximum 4 KiB sector-erase time"
+      ],
+      "verifiedValues": {
+        "manufacturer": "MACRONIX",
+        "model": "MX25L1005C",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": {
+          "value": 131072,
+          "pages": [
+            2,
+            3
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "pages": [
+            2,
+            3,
+            15,
+            16
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "pages": [
+            2
+          ]
+        },
+        "idMatch": {
+          "value": [
+            {
+              "value": "C22011",
+              "mask": "FFFFFF"
+            }
+          ],
+          "pages": [
+            11,
+            17,
+            26
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L1005C",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "protocolFacts.readId": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseHex": "C22011",
+          "pages": [
+            11,
+            17,
+            26
+          ]
+        },
+        "protocolFacts.statusRead": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "opcode": "05",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "registerBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            12,
+            27
+          ]
+        },
+        "protocolFacts.statusAccess": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "sr1WritableMask": "8C",
+          "sr1VolatileMask": "03",
+          "sr1NonvolatileMask": "8C",
+          "otpMask": "00",
+          "hardwareProtection": {
+            "srwd": 1,
+            "wpPin": 0
+          },
+          "pages": [
+            12,
+            13,
+            14
+          ]
+        },
+        "protocolFacts.statusWrite": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "dataBytes": 1,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "pages": [
+            13,
+            27
+          ]
+        },
+        "protocolFacts.arrayRead": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "opcode": "03",
+          "fastOpcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "fastDummyBytes": 1,
+          "wrapsAtCapacity": true,
+          "normalClockLimitHz": 33000000,
+          "fastClockLimitHz": 85000000,
+          "minClockHz": 1000,
+          "pages": [
+            8,
+            14,
+            22,
+            27,
+            28
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "minimumDataBytes": 1,
+          "pageBytes": 256,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageNotProgrammed": true,
+          "pages": [
+            15,
+            16,
+            28
+          ]
+        },
+        "protocolFacts.erase": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "sectorOpcode": "20",
+          "sectorBytes": 4096,
+          "blockOpcodes": [
+            "52",
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 3,
+          "chipEraseAddressBytes": 0,
+          "enableOpcode": "06",
+          "protectedAreaNotErased": true,
+          "pages": [
+            8,
+            14,
+            15,
+            29,
+            30
+          ]
+        },
+        "protocolFacts.protection": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "bpOrder": [
+            "BP1",
+            "BP0"
+          ],
+          "protectedBytesByBpValue": [
+            0,
+            65536,
+            131072,
+            131072
+          ],
+          "protectsTop": true,
+          "pages": [
+            7
+          ]
+        },
+        "protocolFacts.timing": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "statusWriteMaxMs": 150,
+          "pageProgramMaxMs": 5,
+          "block64KiBEraseMaxMs": 2000,
+          "chipEraseMaxMs": 2000,
+          "sector4KiBEraseTypicalMs": 60,
+          "sector4KiBEraseMaximumSpecified": false,
+          "statusWriteCycleDependence": {
+            "unitMs": 15,
+            "cycleUnit": 10000
+          },
+          "maximumCondition": {
+            "temperatureC": 85,
+            "supplyMv": 2700
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            12,
+            22,
+            36
+          ]
+        },
+        "protocolFacts.power": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "enterDeepPowerDownOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseWithoutIdMaxUs": 3,
+          "releaseWithIdMaxUs": 1.8,
+          "pages": [
+            16,
+            17,
+            22
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseHex": "C22011",
+          "pages": [
+            11,
+            17,
+            26
+          ]
+        },
+        "statusRead": {
+          "opcode": "05",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "registerBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            12,
+            27
+          ]
+        },
+        "statusAccess": {
+          "sr1WritableMask": "8C",
+          "sr1VolatileMask": "03",
+          "sr1NonvolatileMask": "8C",
+          "otpMask": "00",
+          "hardwareProtection": {
+            "srwd": 1,
+            "wpPin": 0
+          },
+          "pages": [
+            12,
+            13,
+            14
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "dataBytes": 1,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "pages": [
+            13,
+            27
+          ]
+        },
+        "arrayRead": {
+          "opcode": "03",
+          "fastOpcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "fastDummyBytes": 1,
+          "wrapsAtCapacity": true,
+          "normalClockLimitHz": 33000000,
+          "fastClockLimitHz": 85000000,
+          "minClockHz": 1000,
+          "pages": [
+            8,
+            14,
+            22,
+            27,
+            28
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "minimumDataBytes": 1,
+          "pageBytes": 256,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageNotProgrammed": true,
+          "pages": [
+            15,
+            16,
+            28
+          ]
+        },
+        "erase": {
+          "sectorOpcode": "20",
+          "sectorBytes": 4096,
+          "blockOpcodes": [
+            "52",
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 3,
+          "chipEraseAddressBytes": 0,
+          "enableOpcode": "06",
+          "protectedAreaNotErased": true,
+          "pages": [
+            8,
+            14,
+            15,
+            29,
+            30
+          ]
+        },
+        "protection": {
+          "bpOrder": [
+            "BP1",
+            "BP0"
+          ],
+          "protectedBytesByBpValue": [
+            0,
+            65536,
+            131072,
+            131072
+          ],
+          "protectsTop": true,
+          "pages": [
+            7
+          ]
+        },
+        "timing": {
+          "statusWriteMaxMs": 150,
+          "pageProgramMaxMs": 5,
+          "block64KiBEraseMaxMs": 2000,
+          "chipEraseMaxMs": 2000,
+          "sector4KiBEraseTypicalMs": 60,
+          "sector4KiBEraseMaximumSpecified": false,
+          "statusWriteCycleDependence": {
+            "unitMs": 15,
+            "cycleUnit": 10000
+          },
+          "maximumCondition": {
+            "temperatureC": 85,
+            "supplyMv": 2700
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            12,
+            22,
+            36
+          ]
+        },
+        "power": {
+          "enterDeepPowerDownOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseWithoutIdMaxUs": 3,
+          "releaseWithIdMaxUs": 1.8,
+          "pages": [
+            16,
+            17,
+            22
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "supplyUnspecified": true,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "unresolvedItems": [
+        {
+          "field": "sector4KiBEraseMaxMs",
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "pages": [
+            22,
+            36
+          ],
+          "description": "Both timing tables specify 60 ms as typical and leave the maximum cell empty.",
+          "action": "Obtain an exact-model manufacturer maximum-time specification before configuring sector erase."
+        }
+      ],
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters",
+          "value": {
+            "source": "Datasheet",
+            "model": "MX25L1005C",
+            "match": "model",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "",
+                  "",
+                  "",
+                  "SRWD"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "pages": [
+            12,
+            13,
+            27
+          ],
+          "reason": "Exact-model status register names and block-protection fields."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8553/MX25L1005C%2C%203V%2C%201Mb%2C%20v1.3.pdf",
+          "httpStatus": 200,
+          "result": "Exact-model manufacturer PDF obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "method": "Manufacturer PDF text and cropped timing table",
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-mx25l1006e",
@@ -57171,12 +57755,606 @@
     {
       "key": "spi-nor-mx25l4005c",
       "model": "MX25L4005C",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "model": "MX25L4005C",
+          "path": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8573/MX25L4005C%2C%203V%2C%204Mb%2C%20v1.4.pdf",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1475",
+          "publicationDate": "2010-01-26",
+          "version": "1.4",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 43,
+          "pages": {
+            "geometry.capacityBytes": [
+              2,
+              3
+            ],
+            "geometry.pageBytes": [
+              2,
+              3,
+              15,
+              16
+            ],
+            "voltageOperatingRangeMv": [
+              2
+            ],
+            "idMatch": [
+              11,
+              17,
+              26
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              14,
+              27
+            ],
+            "protection": [
+              6,
+              13,
+              14
+            ],
+            "read": [
+              8,
+              14,
+              27,
+              28
+            ],
+            "programErase": [
+              8,
+              14,
+              15,
+              16,
+              28,
+              29,
+              30
+            ],
+            "clock": [
+              22
+            ],
+            "timing": [
+              22,
+              35
+            ],
+            "power": [
+              16,
+              17,
+              18,
+              22
+            ],
+            "ordering": [
+              37
+            ]
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "model",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "statusRegisters.layout",
+        "protocolFacts.readId",
+        "protocolFacts.statusRead",
+        "protocolFacts.statusAccess",
+        "protocolFacts.statusWrite",
+        "protocolFacts.arrayRead",
+        "protocolFacts.pageProgram",
+        "protocolFacts.erase",
+        "protocolFacts.protection",
+        "protocolFacts.timing",
+        "protocolFacts.power"
+      ],
       "remainingFields": [
-        "datasheet field review"
-      ]
+        "Exact-model manufacturer maximum 4 KiB sector-erase time"
+      ],
+      "verifiedValues": {
+        "manufacturer": "MACRONIX",
+        "model": "MX25L4005C",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": {
+          "value": 524288,
+          "pages": [
+            2,
+            3
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "pages": [
+            2,
+            3,
+            15,
+            16
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "pages": [
+            2
+          ]
+        },
+        "idMatch": {
+          "value": [
+            {
+              "value": "C22013",
+              "mask": "FFFFFF"
+            }
+          ],
+          "pages": [
+            11,
+            17,
+            26
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L4005C",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "protocolFacts.readId": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseHex": "C22013",
+          "pages": [
+            11,
+            17,
+            26
+          ]
+        },
+        "protocolFacts.statusRead": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "opcode": "05",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "registerBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            12,
+            27
+          ]
+        },
+        "protocolFacts.statusAccess": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "sr1WritableMask": "9C",
+          "sr1VolatileMask": "03",
+          "sr1NonvolatileMask": "9C",
+          "otpMask": "00",
+          "hardwareProtection": {
+            "srwd": 1,
+            "wpPin": 0
+          },
+          "pages": [
+            12,
+            13,
+            14
+          ]
+        },
+        "protocolFacts.statusWrite": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "opcode": "01",
+          "enableOpcode": "06",
+          "dataBytes": 1,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "pages": [
+            13,
+            27
+          ]
+        },
+        "protocolFacts.arrayRead": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "opcode": "03",
+          "fastOpcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "fastDummyBytes": 1,
+          "wrapsAtCapacity": true,
+          "normalClockLimitHz": 33000000,
+          "fastClockLimitHz": 85000000,
+          "minClockHz": 1000,
+          "pages": [
+            8,
+            14,
+            22,
+            27,
+            28
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "minimumDataBytes": 1,
+          "pageBytes": 256,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageNotProgrammed": true,
+          "pages": [
+            15,
+            16,
+            28
+          ]
+        },
+        "protocolFacts.erase": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "sectorOpcode": "20",
+          "sectorBytes": 4096,
+          "blockOpcodes": [
+            "52",
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 3,
+          "chipEraseAddressBytes": 0,
+          "enableOpcode": "06",
+          "protectedAreaNotErased": true,
+          "pages": [
+            8,
+            14,
+            15,
+            29,
+            30
+          ]
+        },
+        "protocolFacts.protection": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "bpOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "protectedBytesByBpValue": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            524288,
+            524288,
+            524288
+          ],
+          "protectsTop": true,
+          "pages": [
+            6
+          ]
+        },
+        "protocolFacts.timing": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "statusWriteMaxMs": 150,
+          "pageProgramMaxMs": 5,
+          "block64KiBEraseMaxMs": 2000,
+          "chipEraseMaxMs": 7500,
+          "sector4KiBEraseTypicalMs": 60,
+          "sector4KiBEraseMaximumSpecified": false,
+          "statusWriteCycleDependence": {
+            "unitMs": 15,
+            "cycleUnit": 10000
+          },
+          "maximumCondition": {
+            "temperatureC": 85,
+            "supplyMv": 2700
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            12,
+            22,
+            35
+          ]
+        },
+        "protocolFacts.power": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "enterDeepPowerDownOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseWithoutIdMaxUs": 3,
+          "releaseWithIdMaxUs": 1.8,
+          "pages": [
+            16,
+            17,
+            22
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+        "selectionOnly": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseHex": "C22013",
+          "pages": [
+            11,
+            17,
+            26
+          ]
+        },
+        "statusRead": {
+          "opcode": "05",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "registerBytes": 1,
+          "continuous": true,
+          "availableWhileBusy": true,
+          "pages": [
+            12,
+            27
+          ]
+        },
+        "statusAccess": {
+          "sr1WritableMask": "9C",
+          "sr1VolatileMask": "03",
+          "sr1NonvolatileMask": "9C",
+          "otpMask": "00",
+          "hardwareProtection": {
+            "srwd": 1,
+            "wpPin": 0
+          },
+          "pages": [
+            12,
+            13,
+            14
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "enableOpcode": "06",
+          "dataBytes": 1,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "pages": [
+            13,
+            27
+          ]
+        },
+        "arrayRead": {
+          "opcode": "03",
+          "fastOpcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "fastDummyBytes": 1,
+          "wrapsAtCapacity": true,
+          "normalClockLimitHz": 33000000,
+          "fastClockLimitHz": 85000000,
+          "minClockHz": 1000,
+          "pages": [
+            8,
+            14,
+            22,
+            27,
+            28
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "enableOpcode": "06",
+          "addressBytes": 3,
+          "minimumDataBytes": 1,
+          "pageBytes": 256,
+          "last256DataBytesAccepted": true,
+          "wrapsWithinPage": true,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "protectedPageNotProgrammed": true,
+          "pages": [
+            15,
+            16,
+            28
+          ]
+        },
+        "erase": {
+          "sectorOpcode": "20",
+          "sectorBytes": 4096,
+          "blockOpcodes": [
+            "52",
+            "D8"
+          ],
+          "blockBytes": 65536,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "addressBytes": 3,
+          "chipEraseAddressBytes": 0,
+          "enableOpcode": "06",
+          "protectedAreaNotErased": true,
+          "pages": [
+            8,
+            14,
+            15,
+            29,
+            30
+          ]
+        },
+        "protection": {
+          "bpOrder": [
+            "BP2",
+            "BP1",
+            "BP0"
+          ],
+          "protectedBytesByBpValue": [
+            0,
+            65536,
+            131072,
+            262144,
+            524288,
+            524288,
+            524288,
+            524288
+          ],
+          "protectsTop": true,
+          "pages": [
+            6
+          ]
+        },
+        "timing": {
+          "statusWriteMaxMs": 150,
+          "pageProgramMaxMs": 5,
+          "block64KiBEraseMaxMs": 2000,
+          "chipEraseMaxMs": 7500,
+          "sector4KiBEraseTypicalMs": 60,
+          "sector4KiBEraseMaximumSpecified": false,
+          "statusWriteCycleDependence": {
+            "unitMs": 15,
+            "cycleUnit": 10000
+          },
+          "maximumCondition": {
+            "temperatureC": 85,
+            "supplyMv": 2700
+          },
+          "typicalCondition": {
+            "temperatureC": 25,
+            "supplyMv": 3300,
+            "dataPattern": "checkerboard"
+          },
+          "pages": [
+            12,
+            22,
+            35
+          ]
+        },
+        "power": {
+          "enterDeepPowerDownOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseWithoutIdMaxUs": 3,
+          "releaseWithIdMaxUs": 1.8,
+          "pages": [
+            16,
+            17,
+            22
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "supplyUnspecified": true,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "unresolvedItems": [
+        {
+          "field": "sector4KiBEraseMaxMs",
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "pages": [
+            22,
+            35
+          ],
+          "description": "Both timing tables specify 60 ms as typical and leave the maximum cell empty.",
+          "action": "Obtain an exact-model manufacturer maximum-time specification before configuring sector erase."
+        }
+      ],
+      "catalogCorrections": [
+        {
+          "field": "statusRegisters",
+          "value": {
+            "source": "Datasheet",
+            "model": "MX25L4005C",
+            "match": "model",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "",
+                  "",
+                  "SRWD"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "pages": [
+            12,
+            13,
+            27
+          ],
+          "reason": "Exact-model status register names and block-protection fields."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8573/MX25L4005C%2C%203V%2C%204Mb%2C%20v1.4.pdf",
+          "httpStatus": 200,
+          "result": "Exact-model manufacturer PDF obtained"
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "method": "Manufacturer PDF text and cropped timing table",
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-mx25l4006e",
@@ -473723,13 +474901,13 @@
     {
       "key": "spi-nor-mx25l1005-c-mx25l1006e",
       "model": "MX25L1005(C)/MX25L1006E",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
           "model": "MX25L1005",
           "path": "datasheets/macronix/MX25L1005-653679.pdf",
           "url": "https://datasheet4u.com/pdf/653679/MX25L1005.pdf",
-          "version": "MX25L1005-653679",
+          "version": "2.0",
           "pageCount": 41,
           "pages": {
             "geometry.capacityBytes": [
@@ -473743,15 +474921,32 @@
             ],
             "idMatch": [
               17
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              27
+            ],
+            "clock": [
+              22
+            ],
+            "timing": [
+              35
             ]
           },
-          "identityScope": "Applies to MX25L1005 only; no evidence for MX25L1005C."
+          "identityScope": "Applies to MX25L1005.",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1238",
+          "publicationDate": "2009-04-15",
+          "versionPages": [
+            1
+          ]
         },
         {
           "model": "MX25L1006E",
           "path": "datasheets/macronix/MX25L1006E, 3V, 1Mb, v1.4.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8623/MX25L1006E%2C%203V%2C%201Mb%2C%20v1.4.pdf",
-          "version": "MX25L1006E, 3V, 1Mb, v1.4",
+          "version": "1.4",
           "pageCount": 51,
           "pages": {
             "geometry.capacityBytes": [
@@ -473765,15 +474960,119 @@
             ],
             "idMatch": [
               19
+            ],
+            "statusRegisters": [
+              14,
+              15,
+              35
+            ],
+            "clock": [
+              30
+            ],
+            "timing": [
+              44
             ]
           },
-          "identityScope": "Applies to MX25L1006E only; no evidence for MX25L1005C."
+          "identityScope": "Applies to MX25L1006E.",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1670",
+          "publicationDate": "2014-04-10",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "MX25L1005C",
+          "path": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8553/MX25L1005C%2C%203V%2C%201Mb%2C%20v1.3.pdf",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1465",
+          "publicationDate": "2010-04-15",
+          "version": "1.3",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 42,
+          "pages": {
+            "geometry.capacityBytes": [
+              2,
+              3
+            ],
+            "geometry.pageBytes": [
+              2,
+              3,
+              15,
+              16
+            ],
+            "voltageOperatingRangeMv": [
+              2
+            ],
+            "idMatch": [
+              11,
+              17,
+              26
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              14,
+              27
+            ],
+            "protection": [
+              7,
+              13,
+              14
+            ],
+            "read": [
+              8,
+              14,
+              27,
+              28
+            ],
+            "programErase": [
+              8,
+              14,
+              15,
+              16,
+              28,
+              29,
+              30
+            ],
+            "clock": [
+              22
+            ],
+            "timing": [
+              22,
+              36
+            ],
+            "power": [
+              16,
+              17,
+              18,
+              22
+            ],
+            "ordering": [
+              38
+            ]
+          },
+          "identityScope": "Applies to MX25L1005C."
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "manufacturer",
+        "modelComponents",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "statusRegisters.layout",
+        "selectionSettings",
+        "statusRegisters.variantLayouts"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "device-specific fields"
+        "MX25L1005C manufacturer maximum 4 KiB sector-erase time",
+        "Member-specific program/erase, power and status timing comparison"
       ],
       "modelVariantFacts": {
         "MX25L1005": {
@@ -473783,15 +475082,13 @@
               "value": 131072,
               "pages": [
                 2
-              ],
-              "excerpt": "1,048,576 x 1 bit structure"
+              ]
             },
             "geometry.pageBytes": {
               "value": 256,
               "pages": [
                 2
-              ],
-              "excerpt": " Load) - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/se"
+              ]
             },
             "voltageOperatingRangeMv": {
               "value": {
@@ -473800,8 +475097,7 @@
               },
               "pages": [
                 2
-              ],
-              "excerpt": "2.7 to 3.6 v"
+              ]
             },
             "idMatch": {
               "value": [
@@ -473812,8 +475108,32 @@
               ],
               "pages": [
                 17
+              ]
+            },
+            "statusRegisters.registers[0].bits": {
+              "value": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
               ],
-              "excerpt": "C22011"
+              "pages": [
+                12
+              ],
+              "document": "datasheets/macronix/MX25L1005-653679.pdf"
+            },
+            "statusWrite": {
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "pages": [
+                13,
+                27
+              ]
             }
           }
         },
@@ -473851,13 +475171,576 @@
               "pages": [
                 19
               ]
+            },
+            "statusRegisters.registers[0].bits": {
+              "value": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ],
+              "pages": [
+                14
+              ],
+              "document": "datasheets/macronix/MX25L1006E, 3V, 1Mb, v1.4.pdf"
+            },
+            "statusWrite": {
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "pages": [
+                15,
+                35
+              ]
+            }
+          }
+        },
+        "MX25L1005C": {
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "facts": {
+            "manufacturer": "MACRONIX",
+            "model": "MX25L1005C",
+            "bus": "SPI_NOR",
+            "geometry.capacityBytes": {
+              "value": 131072,
+              "pages": [
+                2,
+                3
+              ]
+            },
+            "geometry.pageBytes": {
+              "value": 256,
+              "pages": [
+                2,
+                3,
+                15,
+                16
+              ]
+            },
+            "voltageOperatingRangeMv": {
+              "value": {
+                "min": 2700,
+                "max": 3600
+              },
+              "pages": [
+                2
+              ]
+            },
+            "idMatch": {
+              "value": [
+                {
+                  "value": "C22011",
+                  "mask": "FFFFFF"
+                }
+              ],
+              "pages": [
+                11,
+                17,
+                26
+              ]
+            },
+            "statusRegisters.layout": {
+              "source": "Datasheet",
+              "model": "MX25L1005C",
+              "match": "model",
+              "regtype": 1,
+              "registers": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readCommand": "05",
+                  "readLength": 1,
+                  "readByteIndex": 0,
+                  "bits": [
+                    "WIP",
+                    "WEL",
+                    "BP0",
+                    "BP1",
+                    "",
+                    "",
+                    "",
+                    "SRWD"
+                  ],
+                  "readOnlyMask": "FF",
+                  "editableMask": "00",
+                  "oneTimeMask": "00"
+                }
+              ],
+              "writeCommands": [],
+              "protocol": "datasheet-only"
+            },
+            "protocolFacts.readId": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseHex": "C22011",
+              "pages": [
+                11,
+                17,
+                26
+              ]
+            },
+            "protocolFacts.statusRead": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "opcode": "05",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "registerBytes": 1,
+              "continuous": true,
+              "availableWhileBusy": true,
+              "pages": [
+                12,
+                27
+              ]
+            },
+            "protocolFacts.statusAccess": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "sr1WritableMask": "8C",
+              "sr1VolatileMask": "03",
+              "sr1NonvolatileMask": "8C",
+              "otpMask": "00",
+              "hardwareProtection": {
+                "srwd": 1,
+                "wpPin": 0
+              },
+              "pages": [
+                12,
+                13,
+                14
+              ]
+            },
+            "protocolFacts.statusWrite": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "pages": [
+                13,
+                27
+              ]
+            },
+            "protocolFacts.arrayRead": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "opcode": "03",
+              "fastOpcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "fastDummyBytes": 1,
+              "wrapsAtCapacity": true,
+              "normalClockLimitHz": 33000000,
+              "fastClockLimitHz": 85000000,
+              "minClockHz": 1000,
+              "pages": [
+                8,
+                14,
+                22,
+                27,
+                28
+              ]
+            },
+            "protocolFacts.pageProgram": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "opcode": "02",
+              "enableOpcode": "06",
+              "addressBytes": 3,
+              "minimumDataBytes": 1,
+              "pageBytes": 256,
+              "last256DataBytesAccepted": true,
+              "wrapsWithinPage": true,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "protectedPageNotProgrammed": true,
+              "pages": [
+                15,
+                16,
+                28
+              ]
+            },
+            "protocolFacts.erase": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "sectorOpcode": "20",
+              "sectorBytes": 4096,
+              "blockOpcodes": [
+                "52",
+                "D8"
+              ],
+              "blockBytes": 65536,
+              "chipEraseOpcodes": [
+                "60",
+                "C7"
+              ],
+              "addressBytes": 3,
+              "chipEraseAddressBytes": 0,
+              "enableOpcode": "06",
+              "protectedAreaNotErased": true,
+              "pages": [
+                8,
+                14,
+                15,
+                29,
+                30
+              ]
+            },
+            "protocolFacts.protection": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "bpOrder": [
+                "BP1",
+                "BP0"
+              ],
+              "protectedBytesByBpValue": [
+                0,
+                65536,
+                131072,
+                131072
+              ],
+              "protectsTop": true,
+              "pages": [
+                7
+              ]
+            },
+            "protocolFacts.timing": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "statusWriteMaxMs": 150,
+              "pageProgramMaxMs": 5,
+              "block64KiBEraseMaxMs": 2000,
+              "chipEraseMaxMs": 2000,
+              "sector4KiBEraseTypicalMs": 60,
+              "sector4KiBEraseMaximumSpecified": false,
+              "statusWriteCycleDependence": {
+                "unitMs": 15,
+                "cycleUnit": 10000
+              },
+              "maximumCondition": {
+                "temperatureC": 85,
+                "supplyMv": 2700
+              },
+              "typicalCondition": {
+                "temperatureC": 25,
+                "supplyMv": 3300,
+                "dataPattern": "checkerboard"
+              },
+              "pages": [
+                12,
+                22,
+                36
+              ]
+            },
+            "protocolFacts.power": {
+              "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+              "enterDeepPowerDownOpcode": "B9",
+              "releaseOpcode": "AB",
+              "enterMaxUs": 3,
+              "releaseWithoutIdMaxUs": 3,
+              "releaseWithIdMaxUs": 1.8,
+              "pages": [
+                16,
+                17,
+                22
+              ]
+            }
+          },
+          "protocolFacts": {
+            "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+            "selectionOnly": true,
+            "spiModes": [
+              0,
+              3
+            ],
+            "readId": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseHex": "C22011",
+              "pages": [
+                11,
+                17,
+                26
+              ]
+            },
+            "statusRead": {
+              "opcode": "05",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "registerBytes": 1,
+              "continuous": true,
+              "availableWhileBusy": true,
+              "pages": [
+                12,
+                27
+              ]
+            },
+            "statusAccess": {
+              "sr1WritableMask": "8C",
+              "sr1VolatileMask": "03",
+              "sr1NonvolatileMask": "8C",
+              "otpMask": "00",
+              "hardwareProtection": {
+                "srwd": 1,
+                "wpPin": 0
+              },
+              "pages": [
+                12,
+                13,
+                14
+              ]
+            },
+            "statusWrite": {
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "pages": [
+                13,
+                27
+              ]
+            },
+            "arrayRead": {
+              "opcode": "03",
+              "fastOpcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "fastDummyBytes": 1,
+              "wrapsAtCapacity": true,
+              "normalClockLimitHz": 33000000,
+              "fastClockLimitHz": 85000000,
+              "minClockHz": 1000,
+              "pages": [
+                8,
+                14,
+                22,
+                27,
+                28
+              ]
+            },
+            "pageProgram": {
+              "opcode": "02",
+              "enableOpcode": "06",
+              "addressBytes": 3,
+              "minimumDataBytes": 1,
+              "pageBytes": 256,
+              "last256DataBytesAccepted": true,
+              "wrapsWithinPage": true,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "protectedPageNotProgrammed": true,
+              "pages": [
+                15,
+                16,
+                28
+              ]
+            },
+            "erase": {
+              "sectorOpcode": "20",
+              "sectorBytes": 4096,
+              "blockOpcodes": [
+                "52",
+                "D8"
+              ],
+              "blockBytes": 65536,
+              "chipEraseOpcodes": [
+                "60",
+                "C7"
+              ],
+              "addressBytes": 3,
+              "chipEraseAddressBytes": 0,
+              "enableOpcode": "06",
+              "protectedAreaNotErased": true,
+              "pages": [
+                8,
+                14,
+                15,
+                29,
+                30
+              ]
+            },
+            "protection": {
+              "bpOrder": [
+                "BP1",
+                "BP0"
+              ],
+              "protectedBytesByBpValue": [
+                0,
+                65536,
+                131072,
+                131072
+              ],
+              "protectsTop": true,
+              "pages": [
+                7
+              ]
+            },
+            "timing": {
+              "statusWriteMaxMs": 150,
+              "pageProgramMaxMs": 5,
+              "block64KiBEraseMaxMs": 2000,
+              "chipEraseMaxMs": 2000,
+              "sector4KiBEraseTypicalMs": 60,
+              "sector4KiBEraseMaximumSpecified": false,
+              "statusWriteCycleDependence": {
+                "unitMs": 15,
+                "cycleUnit": 10000
+              },
+              "maximumCondition": {
+                "temperatureC": 85,
+                "supplyMv": 2700
+              },
+              "typicalCondition": {
+                "temperatureC": 25,
+                "supplyMv": 3300,
+                "dataPattern": "checkerboard"
+              },
+              "pages": [
+                12,
+                22,
+                36
+              ]
+            },
+            "power": {
+              "enterDeepPowerDownOpcode": "B9",
+              "releaseOpcode": "AB",
+              "enterMaxUs": 3,
+              "releaseWithoutIdMaxUs": 3,
+              "releaseWithIdMaxUs": 1.8,
+              "pages": [
+                16,
+                17,
+                22
+              ]
             }
           }
         }
       },
-      "unconfirmedComponents": [
-        "MX25L1005C"
-      ]
+      "unconfirmedComponents": [],
+      "verifiedValues": {
+        "manufacturer": "Macronix",
+        "bus": "SPI_NOR",
+        "modelComponents": [
+          "MX25L1005",
+          "MX25L1006E",
+          "MX25L1005C"
+        ],
+        "geometry.capacityBytes": 131072,
+        "geometry.pageBytes": 256,
+        "voltageOperatingRangeMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "idMatch": [
+          {
+            "value": "C22011",
+            "mask": "FFFFFF"
+          }
+        ],
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L1005(C)/MX25L1006E",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.variantLayouts": {
+          "MX25L1005": {
+            "value": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ],
+            "pages": [
+              12
+            ],
+            "document": "datasheets/macronix/MX25L1005-653679.pdf"
+          },
+          "MX25L1006E": {
+            "value": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ],
+            "pages": [
+              14
+            ],
+            "document": "datasheets/macronix/MX25L1006E, 3V, 1Mb, v1.4.pdf"
+          },
+          "MX25L1005C": {
+            "value": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWD"
+            ],
+            "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf"
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "unresolvedItems": [
+        {
+          "field": "sector4KiBEraseMaxMs",
+          "document": "datasheets/macronix/MX25L1005C-PM1465-Rev1.3.pdf",
+          "pages": [
+            22,
+            36
+          ],
+          "description": "Both timing tables specify 60 ms as typical and leave the maximum cell empty.",
+          "action": "Obtain an exact-model manufacturer maximum-time specification before configuring sector erase."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact component identities and shared catalog fields",
+        "method": "Separate exact-model manufacturer publications",
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-mx25l12835f-mx25l12873f",
@@ -478237,13 +480120,13 @@
     {
       "key": "spi-nor-mx25l4005-a-c-mx25l4006e",
       "model": "MX25L4005(A/C)/MX25L4006E",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
           "model": "MX25L4005",
           "path": "datasheets/macronix/MX25L4005-631704.pdf",
           "url": "https://datasheet4u.com/pdf/631704/MX25L4005.pdf",
-          "version": "MX25L4005-631704",
+          "version": "1.2",
           "pageCount": 41,
           "pages": {
             "geometry.capacityBytes": [
@@ -478257,15 +480140,32 @@
             ],
             "idMatch": [
               16
+            ],
+            "statusRegisters": [
+              11,
+              12,
+              26
+            ],
+            "clock": [
+              21
+            ],
+            "timing": [
+              34
             ]
           },
-          "identityScope": "Applies to MX25L4005 only; no evidence for MX25L4005C."
+          "identityScope": "Applies to MX25L4005.",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1236",
+          "publicationDate": "2006-06-08",
+          "versionPages": [
+            1
+          ]
         },
         {
           "model": "MX25L4005A",
           "path": "datasheets/macronix/MX25L4005A-672813.pdf",
           "url": "https://datasheet4u.com/pdf/672813/MX25L4005A.pdf",
-          "version": "MX25L4005A-672813",
+          "version": "2.2",
           "pageCount": 45,
           "pages": {
             "geometry.capacityBytes": [
@@ -478279,15 +480179,32 @@
             ],
             "idMatch": [
               17
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              28
+            ],
+            "clock": [
+              22
+            ],
+            "timing": [
+              36
             ]
           },
-          "identityScope": "Applies to MX25L4005A only; no evidence for MX25L4005C."
+          "identityScope": "Applies to MX25L4005A.",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1231",
+          "publicationDate": "2011-01-11",
+          "versionPages": [
+            1
+          ]
         },
         {
           "model": "MX25L4006E",
           "path": "datasheets/macronix/MX25L4006E, 3V, 4Mb, v1.7.pdf",
           "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8703/MX25L4006E%2C%203V%2C%204Mb%2C%20v1.7.pdf",
-          "version": "MX25L4006E, 3V, 4Mb, v1.7",
+          "version": "1.7",
           "pageCount": 53,
           "pages": {
             "voltageOperatingRangeMv": [
@@ -478301,15 +480218,119 @@
             ],
             "idMatch": [
               19
+            ],
+            "statusRegisters": [
+              14,
+              15,
+              35
+            ],
+            "clock": [
+              30
+            ],
+            "timing": [
+              44
             ]
           },
-          "identityScope": "Applies to MX25L4006E only; no evidence for MX25L4005C."
+          "identityScope": "Applies to MX25L4006E.",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1576",
+          "publicationDate": "2019-01-08",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "MX25L4005C",
+          "path": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8573/MX25L4005C%2C%203V%2C%204Mb%2C%20v1.4.pdf",
+          "publisher": "Macronix International Co., Ltd.",
+          "publicationNumber": "PM1475",
+          "publicationDate": "2010-01-26",
+          "version": "1.4",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 43,
+          "pages": {
+            "geometry.capacityBytes": [
+              2,
+              3
+            ],
+            "geometry.pageBytes": [
+              2,
+              3,
+              15,
+              16
+            ],
+            "voltageOperatingRangeMv": [
+              2
+            ],
+            "idMatch": [
+              11,
+              17,
+              26
+            ],
+            "statusRegisters": [
+              12,
+              13,
+              14,
+              27
+            ],
+            "protection": [
+              6,
+              13,
+              14
+            ],
+            "read": [
+              8,
+              14,
+              27,
+              28
+            ],
+            "programErase": [
+              8,
+              14,
+              15,
+              16,
+              28,
+              29,
+              30
+            ],
+            "clock": [
+              22
+            ],
+            "timing": [
+              22,
+              35
+            ],
+            "power": [
+              16,
+              17,
+              18,
+              22
+            ],
+            "ordering": [
+              37
+            ]
+          },
+          "identityScope": "Applies to MX25L4005C."
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "manufacturer",
+        "modelComponents",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "statusRegisters.layout",
+        "selectionSettings",
+        "statusRegisters.variantLayouts"
+      ],
       "remainingFields": [
-        "exact model identification",
-        "device-specific fields"
+        "MX25L4005C manufacturer maximum 4 KiB sector-erase time",
+        "Member-specific program/erase, power and status timing comparison"
       ],
       "modelVariantFacts": {
         "MX25L4005": {
@@ -478319,15 +480340,13 @@
               "value": 524288,
               "pages": [
                 1
-              ],
-              "excerpt": "4,194,304 x 1 bit structure"
+              ]
             },
             "geometry.pageBytes": {
               "value": 256,
               "pages": [
                 1
-              ],
-              "excerpt": " Load) - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/se"
+              ]
             },
             "voltageOperatingRangeMv": {
               "value": {
@@ -478336,8 +480355,7 @@
               },
               "pages": [
                 1
-              ],
-              "excerpt": "2.7 to 3.6 v"
+              ]
             },
             "idMatch": {
               "value": [
@@ -478348,8 +480366,32 @@
               ],
               "pages": [
                 16
+              ]
+            },
+            "statusRegisters.registers[0].bits": {
+              "value": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
               ],
-              "excerpt": "C22013"
+              "pages": [
+                11
+              ],
+              "document": "datasheets/macronix/MX25L4005-631704.pdf"
+            },
+            "statusWrite": {
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "pages": [
+                12,
+                26
+              ]
             }
           }
         },
@@ -478360,15 +480402,13 @@
               "value": 524288,
               "pages": [
                 2
-              ],
-              "excerpt": "4,194,304 x 1 bit structure"
+              ]
             },
             "geometry.pageBytes": {
               "value": 256,
               "pages": [
                 2
-              ],
-              "excerpt": " clock - Fast program time: 1.4ms(typ.) and 5ms(max.)/page (256-byte per page) - Fast erase time: 60ms(typ.) and 120ms(max.)/se"
+              ]
             },
             "voltageOperatingRangeMv": {
               "value": {
@@ -478377,8 +480417,7 @@
               },
               "pages": [
                 2
-              ],
-              "excerpt": "2.7 to 3.6 v"
+              ]
             },
             "idMatch": {
               "value": [
@@ -478389,8 +480428,32 @@
               ],
               "pages": [
                 17
+              ]
+            },
+            "statusRegisters.registers[0].bits": {
+              "value": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
               ],
-              "excerpt": "C22013"
+              "pages": [
+                12
+              ],
+              "document": "datasheets/macronix/MX25L4005A-672813.pdf"
+            },
+            "statusWrite": {
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "pages": [
+                13,
+                28
+              ]
             }
           }
         },
@@ -478428,13 +480491,603 @@
               "pages": [
                 19
               ]
+            },
+            "statusRegisters.registers[0].bits": {
+              "value": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ],
+              "pages": [
+                14
+              ],
+              "document": "datasheets/macronix/MX25L4006E, 3V, 4Mb, v1.7.pdf"
+            },
+            "statusWrite": {
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "pages": [
+                15,
+                35
+              ]
+            }
+          }
+        },
+        "MX25L4005C": {
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "facts": {
+            "manufacturer": "MACRONIX",
+            "model": "MX25L4005C",
+            "bus": "SPI_NOR",
+            "geometry.capacityBytes": {
+              "value": 524288,
+              "pages": [
+                2,
+                3
+              ]
+            },
+            "geometry.pageBytes": {
+              "value": 256,
+              "pages": [
+                2,
+                3,
+                15,
+                16
+              ]
+            },
+            "voltageOperatingRangeMv": {
+              "value": {
+                "min": 2700,
+                "max": 3600
+              },
+              "pages": [
+                2
+              ]
+            },
+            "idMatch": {
+              "value": [
+                {
+                  "value": "C22013",
+                  "mask": "FFFFFF"
+                }
+              ],
+              "pages": [
+                11,
+                17,
+                26
+              ]
+            },
+            "statusRegisters.layout": {
+              "source": "Datasheet",
+              "model": "MX25L4005C",
+              "match": "model",
+              "regtype": 1,
+              "registers": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readCommand": "05",
+                  "readLength": 1,
+                  "readByteIndex": 0,
+                  "bits": [
+                    "WIP",
+                    "WEL",
+                    "BP0",
+                    "BP1",
+                    "BP2",
+                    "",
+                    "",
+                    "SRWD"
+                  ],
+                  "readOnlyMask": "FF",
+                  "editableMask": "00",
+                  "oneTimeMask": "00"
+                }
+              ],
+              "writeCommands": [],
+              "protocol": "datasheet-only"
+            },
+            "protocolFacts.readId": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseHex": "C22013",
+              "pages": [
+                11,
+                17,
+                26
+              ]
+            },
+            "protocolFacts.statusRead": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "opcode": "05",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "registerBytes": 1,
+              "continuous": true,
+              "availableWhileBusy": true,
+              "pages": [
+                12,
+                27
+              ]
+            },
+            "protocolFacts.statusAccess": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "sr1WritableMask": "9C",
+              "sr1VolatileMask": "03",
+              "sr1NonvolatileMask": "9C",
+              "otpMask": "00",
+              "hardwareProtection": {
+                "srwd": 1,
+                "wpPin": 0
+              },
+              "pages": [
+                12,
+                13,
+                14
+              ]
+            },
+            "protocolFacts.statusWrite": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "pages": [
+                13,
+                27
+              ]
+            },
+            "protocolFacts.arrayRead": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "opcode": "03",
+              "fastOpcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "fastDummyBytes": 1,
+              "wrapsAtCapacity": true,
+              "normalClockLimitHz": 33000000,
+              "fastClockLimitHz": 85000000,
+              "minClockHz": 1000,
+              "pages": [
+                8,
+                14,
+                22,
+                27,
+                28
+              ]
+            },
+            "protocolFacts.pageProgram": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "opcode": "02",
+              "enableOpcode": "06",
+              "addressBytes": 3,
+              "minimumDataBytes": 1,
+              "pageBytes": 256,
+              "last256DataBytesAccepted": true,
+              "wrapsWithinPage": true,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "protectedPageNotProgrammed": true,
+              "pages": [
+                15,
+                16,
+                28
+              ]
+            },
+            "protocolFacts.erase": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "sectorOpcode": "20",
+              "sectorBytes": 4096,
+              "blockOpcodes": [
+                "52",
+                "D8"
+              ],
+              "blockBytes": 65536,
+              "chipEraseOpcodes": [
+                "60",
+                "C7"
+              ],
+              "addressBytes": 3,
+              "chipEraseAddressBytes": 0,
+              "enableOpcode": "06",
+              "protectedAreaNotErased": true,
+              "pages": [
+                8,
+                14,
+                15,
+                29,
+                30
+              ]
+            },
+            "protocolFacts.protection": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "bpOrder": [
+                "BP2",
+                "BP1",
+                "BP0"
+              ],
+              "protectedBytesByBpValue": [
+                0,
+                65536,
+                131072,
+                262144,
+                524288,
+                524288,
+                524288,
+                524288
+              ],
+              "protectsTop": true,
+              "pages": [
+                6
+              ]
+            },
+            "protocolFacts.timing": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "statusWriteMaxMs": 150,
+              "pageProgramMaxMs": 5,
+              "block64KiBEraseMaxMs": 2000,
+              "chipEraseMaxMs": 7500,
+              "sector4KiBEraseTypicalMs": 60,
+              "sector4KiBEraseMaximumSpecified": false,
+              "statusWriteCycleDependence": {
+                "unitMs": 15,
+                "cycleUnit": 10000
+              },
+              "maximumCondition": {
+                "temperatureC": 85,
+                "supplyMv": 2700
+              },
+              "typicalCondition": {
+                "temperatureC": 25,
+                "supplyMv": 3300,
+                "dataPattern": "checkerboard"
+              },
+              "pages": [
+                12,
+                22,
+                35
+              ]
+            },
+            "protocolFacts.power": {
+              "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+              "enterDeepPowerDownOpcode": "B9",
+              "releaseOpcode": "AB",
+              "enterMaxUs": 3,
+              "releaseWithoutIdMaxUs": 3,
+              "releaseWithIdMaxUs": 1.8,
+              "pages": [
+                16,
+                17,
+                22
+              ]
+            }
+          },
+          "protocolFacts": {
+            "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+            "selectionOnly": true,
+            "spiModes": [
+              0,
+              3
+            ],
+            "readId": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseHex": "C22013",
+              "pages": [
+                11,
+                17,
+                26
+              ]
+            },
+            "statusRead": {
+              "opcode": "05",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "registerBytes": 1,
+              "continuous": true,
+              "availableWhileBusy": true,
+              "pages": [
+                12,
+                27
+              ]
+            },
+            "statusAccess": {
+              "sr1WritableMask": "9C",
+              "sr1VolatileMask": "03",
+              "sr1NonvolatileMask": "9C",
+              "otpMask": "00",
+              "hardwareProtection": {
+                "srwd": 1,
+                "wpPin": 0
+              },
+              "pages": [
+                12,
+                13,
+                14
+              ]
+            },
+            "statusWrite": {
+              "opcode": "01",
+              "enableOpcode": "06",
+              "dataBytes": 1,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "pages": [
+                13,
+                27
+              ]
+            },
+            "arrayRead": {
+              "opcode": "03",
+              "fastOpcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "fastDummyBytes": 1,
+              "wrapsAtCapacity": true,
+              "normalClockLimitHz": 33000000,
+              "fastClockLimitHz": 85000000,
+              "minClockHz": 1000,
+              "pages": [
+                8,
+                14,
+                22,
+                27,
+                28
+              ]
+            },
+            "pageProgram": {
+              "opcode": "02",
+              "enableOpcode": "06",
+              "addressBytes": 3,
+              "minimumDataBytes": 1,
+              "pageBytes": 256,
+              "last256DataBytesAccepted": true,
+              "wrapsWithinPage": true,
+              "byteBoundaryRequired": true,
+              "welClearedAfterCompletion": true,
+              "protectedPageNotProgrammed": true,
+              "pages": [
+                15,
+                16,
+                28
+              ]
+            },
+            "erase": {
+              "sectorOpcode": "20",
+              "sectorBytes": 4096,
+              "blockOpcodes": [
+                "52",
+                "D8"
+              ],
+              "blockBytes": 65536,
+              "chipEraseOpcodes": [
+                "60",
+                "C7"
+              ],
+              "addressBytes": 3,
+              "chipEraseAddressBytes": 0,
+              "enableOpcode": "06",
+              "protectedAreaNotErased": true,
+              "pages": [
+                8,
+                14,
+                15,
+                29,
+                30
+              ]
+            },
+            "protection": {
+              "bpOrder": [
+                "BP2",
+                "BP1",
+                "BP0"
+              ],
+              "protectedBytesByBpValue": [
+                0,
+                65536,
+                131072,
+                262144,
+                524288,
+                524288,
+                524288,
+                524288
+              ],
+              "protectsTop": true,
+              "pages": [
+                6
+              ]
+            },
+            "timing": {
+              "statusWriteMaxMs": 150,
+              "pageProgramMaxMs": 5,
+              "block64KiBEraseMaxMs": 2000,
+              "chipEraseMaxMs": 7500,
+              "sector4KiBEraseTypicalMs": 60,
+              "sector4KiBEraseMaximumSpecified": false,
+              "statusWriteCycleDependence": {
+                "unitMs": 15,
+                "cycleUnit": 10000
+              },
+              "maximumCondition": {
+                "temperatureC": 85,
+                "supplyMv": 2700
+              },
+              "typicalCondition": {
+                "temperatureC": 25,
+                "supplyMv": 3300,
+                "dataPattern": "checkerboard"
+              },
+              "pages": [
+                12,
+                22,
+                35
+              ]
+            },
+            "power": {
+              "enterDeepPowerDownOpcode": "B9",
+              "releaseOpcode": "AB",
+              "enterMaxUs": 3,
+              "releaseWithoutIdMaxUs": 3,
+              "releaseWithIdMaxUs": 1.8,
+              "pages": [
+                16,
+                17,
+                22
+              ]
             }
           }
         }
       },
-      "unconfirmedComponents": [
-        "MX25L4005C"
-      ]
+      "unconfirmedComponents": [],
+      "verifiedValues": {
+        "manufacturer": "Macronix",
+        "bus": "SPI_NOR",
+        "modelComponents": [
+          "MX25L4005",
+          "MX25L4005A",
+          "MX25L4006E",
+          "MX25L4005C"
+        ],
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256,
+        "voltageOperatingRangeMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "idMatch": [
+          {
+            "value": "C22013",
+            "mask": "FFFFFF"
+          }
+        ],
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L4005(A/C)/MX25L4006E",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.variantLayouts": {
+          "MX25L4005": {
+            "value": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "pages": [
+              11
+            ],
+            "document": "datasheets/macronix/MX25L4005-631704.pdf"
+          },
+          "MX25L4005A": {
+            "value": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "pages": [
+              12
+            ],
+            "document": "datasheets/macronix/MX25L4005A-672813.pdf"
+          },
+          "MX25L4006E": {
+            "value": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "pages": [
+              14
+            ],
+            "document": "datasheets/macronix/MX25L4006E, 3V, 4Mb, v1.7.pdf"
+          },
+          "MX25L4005C": {
+            "value": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "",
+              "",
+              "SRWD"
+            ],
+            "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf"
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "unresolvedItems": [
+        {
+          "field": "sector4KiBEraseMaxMs",
+          "document": "datasheets/macronix/MX25L4005C-PM1475-Rev1.4.pdf",
+          "pages": [
+            22,
+            35
+          ],
+          "description": "Both timing tables specify 60 ms as typical and leave the maximum cell empty.",
+          "action": "Obtain an exact-model manufacturer maximum-time specification before configuring sector erase."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact component identities and shared catalog fields",
+        "method": "Separate exact-model manufacturer publications",
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-mx25l512-e-mx25v512-c",
