@@ -1289,6 +1289,47 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=host_page))
                 self.assertEqual(self.reviews[model]["verifiedValues"]["physicalFlashPageBytes"], physical_page)
 
+    def test_efst_upper_boot_byte_program_and_autoselect(self):
+        chip = self.chips["F49B002UA"]
+        row = self.reviews["F49B002UA"]
+        self.assertEqual(chip["manufacturer"], "EFST")
+        self.assertEqual(chip["geometry"], dict(capacityBytes=262144, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="8C0000", mask="FFFFFF")])
+        self.assertEqual(row["protocolFacts"]["identificationBytes"], ["8C", "00"])
+        self.assertEqual(row["verifiedValues"]["sectorBytesInAddressOrder"],
+                         [131072, 98304, 8192, 8192, 16384])
+        self.assertEqual(row["protocolFacts"]["byteProgramMaxUs"], 200)
+
+    def test_esmt_small_pa_protection_and_immediate_status_write(self):
+        for model, identifier, vmin, vmax, dual_mhz, blocks in (
+            ("F25L01PA", "8C3011", 2700, 3600, 86, [0, 1, 2, 2, 0, 1, 2, 2]),
+            ("F25L02PA", "8C3012", 2700, 3600, 100, [0, 1, 2, 4, None, None, 3, 4]),
+            ("F25L04PA", "8C3013", 2300, 3600, 100, [0, 1, 2, 4, 8, 6, 7, 8]),
+            ("F25S04PA", "8C3013", 2300, 3300, 100, [0, 1, 2, 4, 8, 8, 8, 8]),
+        ):
+            with self.subTest(model=model):
+                chip, row = self.chips[model], self.reviews[model]
+                facts = row["protocolFacts"]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=blocks[7] * 65536, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
+                self.assertEqual(row["verifiedValues"]["voltageMv.operatingRange"], dict(min=vmin, max=vmax))
+                self.assertEqual(facts["dualOutputMaxHz"], dual_mhz * 1000000)
+                self.assertEqual(facts["protection"]["protectedBlockCountByBP"], blocks)
+                self.assertEqual(facts["statusWriteImmediateSequence"], ["06", "01"])
+                status = chip["statusRegisters"]
+                self.assertEqual(status["registers"][0]["bits"], ["BUSY", "WEL", "BP0", "BP1", "BP2", "TB", "", "BPL"])
+                self.assertEqual(status["registers"][0]["editableMask"], "00")
+                self.assertEqual(status["writeCommands"], [])
+
+    def test_efst_pa_reference_does_not_establish_p_identity(self):
+        for model in ("F25S04P", "F25L08P", "F25L32P"):
+            with self.subTest(model=model):
+                row = self.reviews[model]
+                self.assertEqual(row["referenceModels"], [model + "A"])
+                if all(doc.get("model") == model + "A" for doc in row["documents"]):
+                    self.assertEqual(row["status"], "pending")
+                    self.assertNotIn("idMatch.value", row["reviewedFields"])
+
     def test_chinese_nor_ids_and_document_only_transactions(self):
         for model, identifier in (("BY25Q80AL", "681014"), ("BY25Q16AL", "681015"),
                                    ("BY25Q256FS", "684919"), ("ZD25Q128", "BABA18")):
