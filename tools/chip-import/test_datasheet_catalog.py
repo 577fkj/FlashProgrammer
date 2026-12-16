@@ -3327,7 +3327,7 @@ class DatasheetReviewChecks(unittest.TestCase):
             ("M29F002B", 262144, 1), ("M29F002T/NT", 262144, 1),
             ("M29F040B", 524288, 1), ("M29F400BB", 524288, 0),
             ("M29F400BT", 524288, 0), ("M29W010B", 131072, 1),
-            ("M29W040B", 524288, 1), ("M29W512B", 65536, 1),
+            ("M29W040B", 524288, 1),
         ):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
@@ -3342,6 +3342,27 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(units, [1, 2] if "M29F400" in model else [1])
         self.assertEqual(self.reviews["M29F002T/NT"]["verifiedValues"]["modelComponents"]["value"],
                          ["M29F002T", "M29F002NT"])
+
+    def test_st_m29w512b_bulk_erase_and_unlock_bypass(self):
+        chip, record = self.chips["M29W512B"], self.reviews["M29W512B"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=65536, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="200027", mask="FFFFFF")])
+        self.assertEqual(chip["clockHz"], 0)
+        self.assertNotIn("profile", chip)
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["eraseGeometry"], dict(kind="bulk", eraseBytes=65536, pages=[1, 5, 6]))
+        self.assertEqual(facts["commands"]["program"],
+                         [["555", "AA"], ["2AA", "55"], ["555", "A0"], ["PA", "PD"]])
+        self.assertEqual(facts["commands"]["unlockBypassReset"], [["X", "90"], ["X", "00"]])
+        self.assertFalse(facts["programPolicy"]["suspendSupported"])
+        self.assertEqual(facts["operationTiming"]["chipEraseMaxMs"], 6000)
+        self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 200)
+        self.assertEqual(facts["status"]["errorMask"], "20")
+        self.assertTrue(facts["status"]["recheckCompletionAfterErrorBit"])
+        self.assertEqual(record["verifiedValues"]["speedGradeSupplyRangeMv"]["55"],
+                         dict(min=3000, max=3600))
+        self.assertEqual(record["status"], "reviewed")
+        self.assertEqual(record["remainingFields"], [])
 
     def test_st_legacy_spi_eeprom(self):
         for model, capacity, bits in (("ST95P02", 256, 8), ("ST95P04", 512, 9), ("ST95P08", 1024, 10)):
