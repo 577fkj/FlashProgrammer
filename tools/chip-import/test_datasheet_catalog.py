@@ -6077,6 +6077,64 @@ class DatasheetReviewChecks(unittest.TestCase):
                          ["TBPARM", "TBPROT"])
         self.assertEqual(self.reviews["S25FL064P"]["orderingInformation"]["modelNumbers"], ["00", "02", "03"])
 
+    def test_spansion_d_exact_model_protocol_and_unresolved_identification(self):
+        expected = {
+            "S25FL001D": (131072, 32768, "0C", "F3", "8C", 10, 400, 1600, 30),
+            "S25FL004D": (524288, 65536, "1C", "E3", "9C", 2, 800, 7000, 31),
+        }
+        for model, (capacity, sector, editable, preserved, writable, program_ms, sector_ms, chip_ms, ac) in expected.items():
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["geometry"], dict(capacityBytes=capacity, pageBytes=256))
+                sr, = chip["statusRegisters"]["registers"]
+                self.assertEqual((sr["editableMask"], sr["readOnlyMask"]), (editable, preserved))
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [dict(command="01", registers=[0])])
+                self.assertNotIn("profile", chip)
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["spiModes"], [0, 3])
+                self.assertEqual(facts["documentedIdentificationOpcodes"], ["AB"])
+                self.assertEqual((facts["electronicSignature"]["opcode"],
+                                  facts["electronicSignature"]["dummyBytes"],
+                                  facts["electronicSignature"]["responseBytes"]), ("AB", 3, 1))
+                self.assertFalse(facts["catalogIdentification"]["verified"])
+                self.assertEqual(facts["catalogIdentification"]["hostReadOpcode"], "9F")
+                self.assertNotIn("idMatch.value", record["verifiedValues"])
+                self.assertFalse(facts["hostStatusEditor"]["identificationCompatibleVerified"])
+                self.assertEqual(facts["hostStatusEditor"]["writeTimeoutMs"], 1000)
+                self.assertEqual(facts["statusWrite"]["deviceWritableMask"], writable)
+                self.assertEqual(facts["statusWrite"]["editorEditableMask"], editable)
+                self.assertEqual((facts["read"]["opcode"], facts["read"]["addressBytes"],
+                                  facts["read"]["dummyBytes"]), ("03", 3, 0))
+                self.assertEqual((facts["fastRead"]["opcode"], facts["fastRead"]["dummyBytes"]), ("0B", 1))
+                self.assertEqual(facts["pageProgram"]["dataBytesMax"], 256)
+                self.assertEqual([(e["opcode"], e["sizeBytes"]) for e in facts["erase"]], [("D8", sector)])
+                self.assertEqual(facts["chipErase"]["opcodes"], ["C7"])
+                self.assertEqual(facts["timing"]["pageProgramMaxMs"], program_ms)
+                self.assertEqual(facts["timing"]["sectorEraseMaxMs"], sector_ms)
+                self.assertEqual(facts["timing"]["chipEraseMaxMs"], chip_ms)
+                self.assertEqual(facts["timing"]["pages"], [ac])
+                self.assertEqual(facts["powerOn"]["operationWaitMinMs"], 2)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertIn("Catalog three-byte identification and host ID transaction", record["remainingFields"])
+        one = self.reviews["S25FL001D"]
+        self.assertEqual(one["protocolFacts"]["timing"]["writeStatusMaxMs"], 15)
+        self.assertEqual(one["protocolFacts"]["statusLayoutReferences"]["fixedZeroBits"], [4, 5, 6])
+        self.assertNotIn("responseHex", one["protocolFacts"]["electronicSignature"])
+        self.assertFalse(one["protocolFacts"]["electronicSignature"]["responseHexVerified"])
+        self.assertEqual(one["protocolFacts"]["powerMode"]["name"], "Software Protect")
+        self.assertEqual(one["protocolFacts"]["powerMode"]["releaseMaxUs"], 1)
+        self.assertIn("Electronic signature model mapping", one["remainingFields"])
+        self.assertNotIn("Status-register drawing", one["remainingFields"])
+        four = self.reviews["S25FL004D"]
+        self.assertEqual(four["protocolFacts"]["electronicSignature"]["responseHex"], "12")
+        self.assertEqual(four["protocolFacts"]["timing"]["writeStatusAsPrinted"], dict(maximum=20, unit="ns"))
+        self.assertFalse(four["protocolFacts"]["timing"]["writeStatusNormalizedMaxVerified"])
+        self.assertNotIn("writeStatusMaxMs", four["protocolFacts"]["timing"])
+        self.assertFalse(four["protocolFacts"]["powerOn"]["reinitializationLowVoltageAndDurationVerified"])
+        self.assertIn("WRSR cycle-time unit", four["remainingFields"])
+        self.assertIn("Power-down reinitialization limits", four["remainingFields"])
+        self.assertEqual(four["documents"][1]["path"], "datasheets/spansion/S25FL004D-dzsc.pdf")
+
 
 if __name__ == "__main__":
     unittest.main()
