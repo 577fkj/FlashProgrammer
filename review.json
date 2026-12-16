@@ -446619,7 +446619,7 @@
     {
       "key": "fwh-m50fw040",
       "model": "M50FW040",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/M50FW040-online-387002.pdf",
@@ -446645,26 +446645,112 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/st-micron/M50FW040-2006-Rev9.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FW040.pdf",
+          "publisher": "STMicroelectronics",
+          "version": "October 2006 Rev 9",
+          "pageCount": 53,
+          "pageNumbering": "one-based PDF pages",
+          "versionPages": [
+            1,
+            52
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              16
+            ],
+            "interface": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              20,
+              21
+            ],
+            "identification": [
+              22,
+              24,
+              31,
+              32
+            ],
+            "commands": [
+              22,
+              23,
+              24,
+              25
+            ],
+            "status": [
+              26,
+              27,
+              28,
+              29
+            ],
+            "protection": [
+              13,
+              14,
+              18,
+              30,
+              31,
+              32
+            ],
+            "registers": [
+              30,
+              31,
+              32,
+              33
+            ],
+            "supply": [
+              1,
+              15,
+              36,
+              38
+            ],
+            "timing": [
+              34,
+              39,
+              40,
+              41
+            ],
+            "ordering": [
+              1,
+              7,
+              47
+            ]
+          }
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "voltageOperatingRangeMv",
         "electronicSignature",
-        "interfaces"
+        "interfaces",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme"
       ],
-      "remainingFields": [
-        "host transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "protection and status-write execution",
-        "catalog identification encoding",
-        "program unit and page-boundary policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 524288,
+          "document": "datasheets/st-micron/M50FW040-2006-Rev9.pdf",
           "pages": [
-            1
+            1,
+            16
           ]
         },
         "voltageOperatingRangeMv": {
@@ -446693,8 +446779,365 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase blocks are 64 KiB.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "20002C",
+        "readId.method": "Electronic signature commands 90h/98h or mapped FWH identification registers",
+        "documentedPackages": {
+          "value": [
+            "PLCC32",
+            "TSOP32 8x14mm",
+            "TSOP40 10x20mm"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            1,
+            7,
+            47
+          ]
+        },
+        "orderingScheme": {
+          "architecture": "F",
+          "voltage": "W",
+          "packageCodes": {
+            "K": "PLCC32",
+            "NB": "TSOP32",
+            "N": "TSOP40"
+          },
+          "deviceGrade": "5",
+          "ambientTemperatureC": {
+            "min": -20,
+            "max": 85
+          },
+          "packingCodes": {
+            "blank": "Standard",
+            "T": "Tape and Reel"
+          },
+          "ecopackPlatingCodes": [
+            "P",
+            "G"
+          ],
+          "pages": [
+            47
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M50FW040-2006-Rev9.pdf",
+        "identification": {
+          "manufacturer": "20",
+          "device": "2C",
+          "addresses": [
+            0,
+            1
+          ],
+          "commandAlternatives": [
+            "90",
+            "98"
+          ],
+          "pages": [
+            24,
+            25
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "transferBytes": {
+          "read": [
+            1
+          ],
+          "write": [
+            1
+          ]
+        },
+        "eraseGeometry": {
+          "blockBytes": 65536,
+          "blockCount": 8,
+          "pages": [
+            1,
+            16
+          ]
+        },
+        "interface": {
+          "addressBits": 28,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "startFields": {
+            "read": "1101",
+            "write": "1110"
+          },
+          "sizeField": "0000",
+          "idSelectionBits": 4,
+          "idSelectionMatchesStrappingDirectly": true,
+          "readWaitSyncHex": "5",
+          "readWaitCycles": 2,
+          "readySyncHex": "0",
+          "turnaroundHex": "F",
+          "readTransactionClockCycles": 19,
+          "writeTransactionClockCycles": 17,
+          "configurationPin": {
+            "pin": "IC",
+            "lowOrFloating": "FWH",
+            "high": "A/A Mux"
+          },
+          "configurationChangeAllowedDuring": [
+            "power-up",
+            "reset"
+          ],
+          "aaMuxRow": "A0-A10",
+          "aaMuxColumn": "A11-A18",
+          "abortDuringFinalTurnaroundDoesNotGuaranteeCommandCancellation": true,
+          "pages": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            20,
+            21
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "readStatus": "70",
+          "identify": [
+            "90",
+            "98"
+          ],
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "clearStatus": "50",
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        "programPolicy": {
+          "minimumUnitBytes": 1,
+          "requiresEraseForZeroToOne": true,
+          "genericPageBufferDocumented": false,
+          "pages": [
+            23
+          ]
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "reservedMask": "01",
+          "clearErrorMask": "3A",
+          "lowerBitsValidOnlyWhenReady": true,
+          "errorBitsSticky": true,
+          "vppSampledAtOperationStart": true,
+          "protectionErrorAlwaysZeroInAaMux": true,
+          "pages": [
+            26,
+            27,
+            28,
+            29
+          ]
+        },
+        "blockProtection": {
+          "lockRegisterAddressesAscending": [
+            "FB80002",
+            "FB90002",
+            "FBA0002",
+            "FBB0002",
+            "FBC0002",
+            "FBD0002",
+            "FBE0002",
+            "FBF0002"
+          ],
+          "registerCount": 8,
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "reservedMask": "F8",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RP",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL",
+          "remainingMemoryPin": "WP",
+          "activeLevel": "low",
+          "hardwarePinsMustRemainStableDuringProgramErase": true,
+          "pages": [
+            13,
+            14,
+            18,
+            30,
+            31,
+            32
+          ]
+        },
+        "registers": {
+          "manufacturerAddress": "FBC0000",
+          "manufacturerDefaultHex": "20",
+          "deviceAddress": "FBC0001",
+          "deviceDefaultHex": "2C",
+          "gpiAddress": "FBC0100",
+          "gpiMask": "1F",
+          "gpiReadOnly": true,
+          "gpiPinsMustBeStableThroughoutRead": true,
+          "pages": [
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "inputSetupMinNs": 7,
+          "inputHoldMinNs": 0,
+          "slewMinVPerNs": 1,
+          "slewMaxVPerNs": 4,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            39,
+            40
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 10,
+          "byteProgramMaxUs": 200,
+          "blockProgramMaxMs": 5000,
+          "blockEraseVppVccTypicalMs": 1000,
+          "blockEraseVppVccMaxMs": 10000,
+          "blockEraseVpp12TypicalMs": 750,
+          "blockEraseVpp12MaxMs": 8000,
+          "programSuspendMaxUs": 5,
+          "eraseSuspendMaxUs": 30,
+          "typicalConditions": {
+            "ambientC": 25,
+            "supplyMv": 3300
+          },
+          "pages": [
+            34
+          ]
+        },
+        "programmingSupply": {
+          "normalRangeMv": {
+            "min": 3000,
+            "max": 3600
+          },
+          "highRangeMv": {
+            "min": 11400,
+            "max": 12600
+          },
+          "highVoltageCumulativeMaximumHours": 80,
+          "fastProgramSupportedModes": [],
+          "configured": false,
+          "pages": [
+            15,
+            38
+          ]
+        },
+        "suspendPolicy": {
+          "programSuspendAllowsReadOtherBlocks": true,
+          "eraseSuspendAllowsReadAndProgramOtherBlocks": true,
+          "pollReadyThenSuspendBits": true,
+          "pages": [
+            24,
+            26,
+            28
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetDuringWriteMaxUs": 30,
+          "resetInactiveMaxNs": 100,
+          "resetReleaseToFwhStartMinUs": 30,
+          "resetReleaseToAaMuxAccessMinUs": 50,
+          "hardwareResetAbortsProgramErase": true,
+          "lockRegistersReturnToDefaults": true,
+          "pages": [
+            18,
+            41
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "20002C",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned tables",
+        "sourceConflicts": [],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false,
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 0,
+            "verifiedValue": 1,
+            "document": "datasheets/st-micron/M50FW040-2006-Rev9.pdf",
+            "pages": [
+              23,
+              25
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FW040.pdf",
+          "version": "October 2006 Rev 9",
+          "pageCount": 53,
+          "result": "Manufacturer-authored PDF obtained from distributor archive; cover, revision and PDF page count checked."
+        },
+        {
+          "date": "2026-12-16",
+          "model": "M50FW040",
+          "url": "https://www.st.com/resource/en/datasheet/m50fw040.pdf",
+          "result": "HTTP Error 567: Unknown Status"
+        }
+      ]
     },
     {
       "key": "fwh-m50fw080",
@@ -446725,26 +447168,120 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/st-micron/M50FW080-2006-Rev10.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FW080.pdf",
+          "publisher": "STMicroelectronics",
+          "version": "October 2006 Rev 10",
+          "pageCount": 56,
+          "pageNumbering": "one-based PDF pages",
+          "versionPages": [
+            1,
+            55
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              14
+            ],
+            "interface": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              20,
+              21
+            ],
+            "identification": [
+              22,
+              23,
+              33,
+              34
+            ],
+            "commands": [
+              23,
+              24,
+              25,
+              26,
+              27
+            ],
+            "status": [
+              28,
+              29,
+              30,
+              31
+            ],
+            "protection": [
+              13,
+              14,
+              18,
+              32,
+              33,
+              34
+            ],
+            "registers": [
+              32,
+              33,
+              34
+            ],
+            "supply": [
+              1,
+              16,
+              37,
+              39
+            ],
+            "timing": [
+              35,
+              40,
+              41,
+              42
+            ],
+            "ordering": [
+              1,
+              7,
+              48
+            ],
+            "quadrupleByteProgram": [
+              24,
+              27,
+              35,
+              50
+            ]
+          }
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "voltageOperatingRangeMv",
         "electronicSignature",
-        "interfaces"
+        "interfaces",
+        "manufacturer",
+        "bus",
+        "geometry.pageBytes",
+        "geometry.pageBytesMeaning",
+        "voltageMv.operatingRange",
+        "voltageMv.selectedValid",
+        "idMatch.value",
+        "readId.method",
+        "protocolFacts",
+        "selectionSettings",
+        "documentedPackages",
+        "orderingScheme"
       ],
       "remainingFields": [
-        "host transfer, timing and programming algorithm",
-        "physical package and speed grade",
-        "protection and status-write execution",
-        "catalog identification encoding",
-        "program unit and page-boundary policy"
+        "Confirm Quadruple Byte Program address rule: PDF pp. 24/27 specify A0/A10, while p. 50 specifies A0/A1; no manufacturer correction obtained."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
           "value": 1048576,
+          "document": "datasheets/st-micron/M50FW080-2006-Rev10.pdf",
           "pages": [
-            1
+            1,
+            14
           ]
         },
         "voltageOperatingRangeMv": {
@@ -446773,8 +447310,433 @@
           "pages": [
             1
           ]
+        },
+        "manufacturer": "ST",
+        "bus": "FWH",
+        "geometry.pageBytes": 1,
+        "geometry.pageBytesMeaning": "Minimum programming unit; erase blocks are 64 KiB.",
+        "voltageMv.operatingRange": {
+          "min": 3000,
+          "max": 3600
+        },
+        "voltageMv.selectedValid": true,
+        "idMatch.value": "20002D",
+        "readId.method": "Electronic signature commands 90h/98h or mapped FWH identification registers",
+        "documentedPackages": {
+          "value": [
+            "PLCC32",
+            "TSOP32 8x14mm",
+            "TSOP40 10x20mm"
+          ],
+          "catalogPackageNotSelected": true,
+          "pages": [
+            1,
+            7,
+            48
+          ]
+        },
+        "orderingScheme": {
+          "architecture": "F",
+          "voltage": "W",
+          "packageCodes": {
+            "K": "PLCC32",
+            "NB": "TSOP32",
+            "N": "TSOP40"
+          },
+          "deviceGrade": "5",
+          "ambientTemperatureC": {
+            "min": -20,
+            "max": 85
+          },
+          "packingCodes": {
+            "blank": "Standard",
+            "T": "Tape and Reel"
+          },
+          "ecopackPlatingCodes": [
+            "P",
+            "G"
+          ],
+          "pages": [
+            48
+          ]
         }
-      }
+      },
+      "protocolFacts": {
+        "document": "datasheets/st-micron/M50FW080-2006-Rev10.pdf",
+        "identification": {
+          "manufacturer": "20",
+          "device": "2D",
+          "addresses": [
+            0,
+            1
+          ],
+          "commandAlternatives": [
+            "90",
+            "98"
+          ],
+          "pages": [
+            23
+          ]
+        },
+        "catalogIdEncoding": {
+          "formula": "manufacturerId:02X followed by modelId:04X",
+          "paddingHex": "00",
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceBranch": "flashrom-compiled",
+          "meaning": "00 is importer padding, not an additional identification response byte."
+        },
+        "transferBytes": {
+          "read": [
+            1
+          ],
+          "write": [
+            1
+          ]
+        },
+        "eraseGeometry": {
+          "blockBytes": 65536,
+          "blockCount": 16,
+          "pages": [
+            1,
+            14
+          ]
+        },
+        "interface": {
+          "addressBits": 28,
+          "addressNibbleOrder": "Most significant first",
+          "dataNibbleOrder": "Least significant first",
+          "startFields": {
+            "read": "1101",
+            "write": "1110"
+          },
+          "sizeField": "0000",
+          "idSelectionBits": 4,
+          "idSelectionMatchesStrappingDirectly": true,
+          "readWaitSyncHex": "5",
+          "readWaitCycles": 2,
+          "readySyncHex": "0",
+          "turnaroundHex": "F",
+          "readTransactionClockCycles": 19,
+          "writeTransactionClockCycles": 17,
+          "configurationPin": {
+            "pin": "IC",
+            "lowOrFloating": "FWH",
+            "high": "A/A Mux"
+          },
+          "configurationChangeAllowedDuring": [
+            "power-up",
+            "reset"
+          ],
+          "aaMuxRow": "A0-A10",
+          "aaMuxColumn": "A11-A19",
+          "abortDuringFinalTurnaroundDoesNotGuaranteeCommandCancellation": true,
+          "pages": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            20,
+            21
+          ]
+        },
+        "commands": {
+          "readArray": "FF",
+          "readStatus": "70",
+          "identify": [
+            "90",
+            "98"
+          ],
+          "programSetup": [
+            "40",
+            "10"
+          ],
+          "blockErase": [
+            "20",
+            "D0"
+          ],
+          "clearStatus": "50",
+          "suspend": "B0",
+          "resume": "D0",
+          "pages": [
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "quadrupleByteProgramSetup": "30",
+          "chipErase": [
+            "80",
+            "10"
+          ],
+          "quadrupleByteProgramSupportedModes": [
+            "A/A Mux"
+          ],
+          "chipEraseSupportedModes": [
+            "A/A Mux"
+          ],
+          "chipEraseSuspendSupported": false
+        },
+        "programPolicy": {
+          "minimumUnitBytes": 1,
+          "requiresEraseForZeroToOne": true,
+          "genericPageBufferDocumented": false,
+          "pages": [
+            24
+          ],
+          "quadrupleByteProgram": {
+            "bytes": 4,
+            "requiredMode": "A/A Mux",
+            "requiresVppHigh": true,
+            "addressRuleSelected": false,
+            "configured": false,
+            "textAndCommandTableAddressBits": [
+              "A0",
+              "A10"
+            ],
+            "flowchartAddressBits": [
+              "A0",
+              "A1"
+            ],
+            "pages": [
+              24,
+              27,
+              50
+            ]
+          }
+        },
+        "status": {
+          "readyMask": "80",
+          "eraseSuspendMask": "40",
+          "eraseErrorMask": "20",
+          "programErrorMask": "10",
+          "vppErrorMask": "08",
+          "programSuspendMask": "04",
+          "protectionErrorMask": "02",
+          "reservedMask": "01",
+          "clearErrorMask": "3A",
+          "lowerBitsValidOnlyWhenReady": true,
+          "errorBitsSticky": true,
+          "vppSampledAtOperationStart": true,
+          "protectionErrorAlwaysZeroInAaMux": true,
+          "pages": [
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        "blockProtection": {
+          "lockRegisterAddressesAscending": [
+            "FB00002",
+            "FB10002",
+            "FB20002",
+            "FB30002",
+            "FB40002",
+            "FB50002",
+            "FB60002",
+            "FB70002",
+            "FB80002",
+            "FB90002",
+            "FBA0002",
+            "FBB0002",
+            "FBC0002",
+            "FBD0002",
+            "FBE0002",
+            "FBF0002"
+          ],
+          "registerCount": 16,
+          "powerUpHex": "01",
+          "writeLockMask": "01",
+          "lockDownMask": "02",
+          "readLockMask": "04",
+          "reservedMask": "F8",
+          "readLockedDataHex": "00",
+          "lockDownClearedBy": [
+            "RP",
+            "INIT",
+            "power-up"
+          ],
+          "hardwarePinsOverrideSoftwareUnlock": true,
+          "topBootBytes": 65536,
+          "topBootPin": "TBL",
+          "remainingMemoryPin": "WP",
+          "activeLevel": "low",
+          "hardwarePinsMustRemainStableDuringProgramErase": true,
+          "pages": [
+            13,
+            14,
+            18,
+            32,
+            33,
+            34
+          ]
+        },
+        "registers": {
+          "manufacturerAddress": "FBC0000",
+          "manufacturerDefaultHex": "20",
+          "deviceAddress": "FBC0001",
+          "deviceDefaultHex": "2D",
+          "gpiAddress": "FBC0100",
+          "gpiMask": "1F",
+          "gpiReadOnly": true,
+          "gpiPinsMustBeStableThroughoutRead": true,
+          "pages": [
+            32,
+            33,
+            34
+          ]
+        },
+        "clock": {
+          "operatingMaximumHz": 33000000,
+          "periodMinNs": 30,
+          "highMinNs": 11,
+          "lowMinNs": 11,
+          "inputSetupMinNs": 7,
+          "inputHoldMinNs": 0,
+          "slewMinVPerNs": 1,
+          "slewMaxVPerNs": 4,
+          "below16MHzMayBeGuaranteedByDesign": true,
+          "pages": [
+            40,
+            41
+          ]
+        },
+        "operationTiming": {
+          "byteProgramTypicalUs": 10,
+          "byteProgramMaxUs": 200,
+          "blockProgramMaxMs": 5000,
+          "blockEraseVppVccTypicalMs": 1000,
+          "blockEraseVppVccMaxMs": 10000,
+          "blockEraseVpp12TypicalMs": 750,
+          "blockEraseVpp12MaxMs": 8000,
+          "programSuspendMaxUs": 5,
+          "eraseSuspendMaxUs": 30,
+          "typicalConditions": {
+            "ambientC": 25,
+            "supplyMv": 3300
+          },
+          "pages": [
+            35
+          ],
+          "quadrupleByteProgramMaxUs": 200,
+          "quadrupleByteProgramRequiredMode": "A/A Mux",
+          "quadrupleByteProgramRequiresVppHigh": true,
+          "chipEraseTypicalMs": 9000,
+          "chipEraseMaximumSpecified": false,
+          "chipEraseRequiredMode": "A/A Mux",
+          "chipEraseRequiresVppHigh": true,
+          "blockProgramTableMode": "A/A Mux"
+        },
+        "programmingSupply": {
+          "normalRangeMv": {
+            "min": 3000,
+            "max": 3600
+          },
+          "highRangeMv": {
+            "min": 11400,
+            "max": 12600
+          },
+          "highVoltageCumulativeMaximumHours": 80,
+          "fastProgramSupportedModes": [
+            "A/A Mux"
+          ],
+          "configured": false,
+          "pages": [
+            16,
+            39
+          ]
+        },
+        "suspendPolicy": {
+          "programSuspendAllowsReadOtherBlocks": true,
+          "eraseSuspendAllowsReadAndProgramOtherBlocks": true,
+          "pollReadyThenSuspendBits": true,
+          "pages": [
+            26,
+            28,
+            30
+          ]
+        },
+        "reset": {
+          "pulseLowMinNs": 100,
+          "resetDuringWriteMaxUs": 30,
+          "resetInactiveMaxNs": 100,
+          "resetReleaseToFwhStartMinUs": 30,
+          "resetReleaseToAaMuxAccessMinUs": 50,
+          "hardwareResetAbortsProgramErase": true,
+          "lockRegistersReturnToDefaults": true,
+          "pages": [
+            18,
+            42
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 3000,
+        "idMatch": [
+          {
+            "value": "20002D",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-16",
+        "method": "Manufacturer-authored PDF text and coordinate-positioned tables",
+        "sourceConflicts": [
+          {
+            "field": "quadrupleByteProgramAddressBits",
+            "pages": [
+              24,
+              27,
+              50
+            ],
+            "statements": [
+              "PDF pp. 24 and 27 specify four consecutive addresses differing only in A0 and A10.",
+              "PDF p. 50 Figure 19 note 3 specifies consecutive addresses differing only in A0 and A1."
+            ],
+            "resolution": "No address grouping is selected; the A/A Mux quadruple-byte operation remains unconfigured."
+          }
+        ],
+        "executorProfileConfigured": false,
+        "clockMeaning": "0 means unset",
+        "hardwareTestPerformed": false,
+        "fieldDifferences": [
+          {
+            "field": "geometry.pageBytes",
+            "previousValue": 0,
+            "verifiedValue": 1,
+            "document": "datasheets/st-micron/M50FW080-2006-Rev10.pdf",
+            "pages": [
+              24,
+              27
+            ]
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-16",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M50FW080.pdf",
+          "version": "October 2006 Rev 10",
+          "pageCount": 56,
+          "result": "Manufacturer-authored PDF obtained from distributor archive; cover, revision and PDF page count checked."
+        },
+        {
+          "date": "2026-12-16",
+          "model": "M50FW080",
+          "url": "https://www.st.com/resource/en/datasheet/m50fw080.pdf",
+          "result": "HTTP Error 567: Unknown Status"
+        },
+        {
+          "date": "2026-12-16",
+          "method": "Web searches for M50FW080 quadruple-byte A10/A1 clarification, ST errata and Rev 11",
+          "result": "Search tool returned no usable results; no manufacturer correction obtained."
+        }
+      ]
     },
     {
       "key": "lpc-m50lpw080",
