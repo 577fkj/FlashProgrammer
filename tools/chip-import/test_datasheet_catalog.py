@@ -3325,7 +3325,7 @@ class DatasheetReviewChecks(unittest.TestCase):
     def test_st_parallel_program_units_and_electronic_signatures(self):
         for model, capacity, page in (
             ("M29F002B", 262144, 1), ("M29F002T/NT", 262144, 1),
-            ("M29F040B", 524288, 1), ("M29F400BB", 524288, 0),
+            ("M29F400BB", 524288, 0),
             ("M29F400BT", 524288, 0),
         ):
             with self.subTest(model=model):
@@ -3360,6 +3360,24 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertTrue(facts["status"]["recheckCompletionAfterErrorBit"])
         self.assertEqual(record["verifiedValues"]["speedGradeSupplyRangeMv"]["55"],
                          dict(min=3000, max=3600))
+        self.assertEqual(record["status"], "reviewed")
+        self.assertEqual(record["remainingFields"], [])
+
+    def test_st_m29f040b_five_volt_timing_and_protection(self):
+        chip, record = self.chips["M29F040B"], self.reviews["M29F040B"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=1))
+        self.assertEqual(chip["idMatch"], [dict(value="2000E2", mask="FFFFFF")])
+        self.assertNotIn("profile", chip)
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["identification"]["hardwareSignature"]["deviceA0Level"], "high")
+        self.assertEqual(facts["electrical"]["supplyOperatingRangeMv"], dict(min=4500, max=5500))
+        self.assertEqual(facts["protection"]["lowSupplyWriteLockoutMv"], dict(min=3200, max=4200))
+        self.assertEqual(facts["operationTiming"]["byteProgramMaxUs"], 150)
+        self.assertEqual(facts["operationTiming"]["chipEraseMaxMs"], 20000)
+        self.assertEqual(facts["operationTiming"]["blockEraseMaxMs"], 4000)
+        self.assertEqual(facts["readTiming"]["tableColumns"], ["45", "55", "70 / 90"])
+        self.assertEqual(facts["writeTiming"]["enableHighPulseMinNs"], [20, 20, 20])
+        self.assertEqual(record["verifiedValues"]["orderingScheme"]["packageCodes"]["P"], "PDIP32")
         self.assertEqual(record["status"], "reviewed")
         self.assertEqual(record["remainingFields"], [])
 
