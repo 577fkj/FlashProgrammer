@@ -3271,6 +3271,69 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(list(record["candidateModelFacts"]), ["BR24L01A-W"])
         self.assertTrue(record["documents"])
 
+    def test_intel_s33_bottom_boot_erase_protection_and_ordering(self):
+        for code, ident, bulk_ms, protected in (
+            ("016", "898911", 128000, [0, 1, 2, 4, 8, 16, 32, 32]),
+            ("160", "898911", 128000, [0, 1, 2, 4, 8, 16, 32, 32]),
+            ("320", "898912", 256000, [0, 1, 2, 4, 8, 16, 32, 64]),
+            ("640", "898913", 512000, [0, 2, 4, 8, 16, 32, 64, 128]),
+        ):
+            names = [f"QB25F{code}S33B"]
+            if code != "640":
+                names.append(f"QH25F{code}S33B")
+            if code != "016":
+                names.append(f"25F{code}S33B8")
+            for model in names:
+                with self.subTest(model=model):
+                    chip, record = self.chips[model], self.reviews[model]
+                    facts = record["protocolFacts"]
+                    self.assertEqual(chip["idMatch"], [dict(value=ident, mask="FFFFFF")])
+                    self.assertEqual(facts["upperSectorsByBP"], protected)
+                    self.assertEqual(facts["maxChipEraseMs"], bulk_ms)
+                    self.assertEqual((facts["parameterBlockErase"], facts["parameterBlockBytes"],
+                                      facts["parameterBlockCount"]), ("40", 8192, 8))
+                    self.assertEqual((facts["sectorErase"], facts["sectorBytes"]), ("D8", 65536))
+                    self.assertEqual((facts["statusPowerUp"], facts["statusVolatileMask"],
+                                      facts["clearFailFlags"]), ("1C", "FF", "30"))
+                    self.assertFalse(facts["clearRequiresWriteEnable"])
+                    self.assertNotIn("profile", chip)
+                    ambiguous = model == "QH25F160S33B"
+                    self.assertEqual(record["status"], "fields-reviewed" if ambiguous else "reviewed")
+                    self.assertEqual(bool(facts["orderCodes"]), not ambiguous)
+                    if model.startswith("Q"):
+                        sr = chip["statusRegisters"]
+                        self.assertEqual(sr["registers"][0]["editableMask"], "00" if ambiguous else "1C")
+                        self.assertEqual(bool(sr["writeCommands"]), not ambiguous)
+
+    def test_nexflash_identification_and_program_granularity(self):
+        for suffix, legacy, dev, bulk_ms in (("10", "9D7F7C", "10", 6000), ("20", "9D7F7D", "11", 6000),
+                                            ("40", "9D7F7E", "12", 10000), ("80", None, "13", 20000),
+                                            ("16", None, "14", 40000), ("32", None, "15", 80000)):
+            model = "NX25P" + suffix
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["manufacturerDeviceId90"], "EF" + dev)
+                self.assertEqual(facts["deviceIdAB"], dev)
+                self.assertEqual(facts["maxChipEraseMs"], bulk_ms)
+                self.assertEqual(facts["sectorCount"] * 65536, chip["geometry"]["capacityBytes"])
+                self.assertNotIn("profile", chip)
+                self.assertGreaterEqual(facts["host"]["statusWriteTimeoutMs"], facts["maxStatusWriteMs"])
+                if legacy:
+                    self.assertIn("NXSF040I-0405", record["documents"][0]["version"])
+                    self.assertEqual(record["status"], "fields-reviewed")
+                    self.assertEqual(chip["idMatch"], [])
+                    self.assertEqual(record["unverifiedLegacyIdMatch"], [dict(value=legacy, mask="FFFFFF")])
+                    self.assertNotIn("readId", facts)
+                    self.assertEqual(facts["eraseD8LowZeroBits"], 16)
+                    self.assertEqual(facts["programUnitBytes"], 1)
+                else:
+                    self.assertEqual(record["status"], "reviewed")
+                    self.assertEqual((facts["programUnitBytes"], facts["programAlignmentBytes"]), (2, 2))
+                    param = facts["parameterPage"]
+                    self.assertEqual((param["program"], param["erase"], param["sizeBytes"]), ("52", "D5", 256))
+                    self.assertEqual(facts["upperSectorsByBP"].index(facts["sectorCount"]), param["protectedFromBP"])
+
     def test_intel_serial_status_and_parallel_member_facts(self):
         for density, identifier in ((160, "898911"), (320, "898912"), (640, "898913")):
             model = f"25F{density}S33B8"
