@@ -5844,5 +5844,33 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertNotIn("profile", chip)
 
 
+    def test_pct25vf032b_byte_program_is_not_a_256_byte_page_program(self):
+        chip, record = self.chips["PCT25VF032B"], self.reviews["PCT25VF032B"]
+        self.assertEqual(chip["geometry"], dict(capacityBytes=4194304, pageBytes=1))
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["byteProgram"]["opcode"], "02")
+        self.assertEqual(facts["byteProgram"]["dataBytes"], 1)
+        self.assertEqual(facts["aaiProgram"]["opcode"], "AD")
+        self.assertEqual(facts["aaiProgram"]["initialDataBytes"], 2)
+        self.assertEqual(facts["aaiProgram"]["continuationAddressBytes"], 0)
+        self.assertEqual(facts["aaiProgram"]["terminateOpcode"], "04")
+        self.assertFalse(facts["aaiProgram"]["wraps"])
+        self.assertEqual(facts["readId"]["responseHex"], "BF254A")
+        self.assertEqual(facts["manufacturerDeviceId"]["opcodes"], ["90", "AB"])
+        self.assertEqual(facts["manufacturerDeviceId"]["address00ResponseHex"], "BF4A")
+        self.assertEqual(facts["timing"]["byteProgramMaxUs"], 10)
+        self.assertEqual(facts["timing"]["aaiWordProgramMaxUs"], 10)
+        self.assertEqual(facts["timing"]["sectorEraseMaxMs"], 25)
+        self.assertEqual(facts["timing"]["blockEraseMaxMs"], 25)
+        self.assertEqual(facts["timing"]["chipEraseMaxMs"], 50)
+        self.assertEqual(facts["powerOn"]["statusHex"], "1C")
+        register = chip["statusRegisters"]["registers"][0]
+        self.assertEqual((register["editableMask"], register["readOnlyMask"]), ("1C", "E3"))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertIn("BP3 reserved/writeable descriptions", record["remainingFields"])
+        self.assertIn("status-write maximum duration", record["remainingFields"])
+        self.assertNotIn("profile", chip)
+
+
 if __name__ == "__main__":
     unittest.main()
