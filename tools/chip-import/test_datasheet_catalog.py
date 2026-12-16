@@ -6747,6 +6747,56 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
                                  (["*K"], "2022-07-25", 174))
 
+    def test_spansion_fs128s_fs256s_fs512s_volatile_status_and_publications(self):
+        models = ("S25FS128S", "S25FS256S", "S25FS512S",
+                  "S25FS128S Large Sectors", "S25FS128S Small Sectors")
+        for model in models:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                status = chip["statusRegisters"]
+                self.assertEqual([r["name"] for r in status["registers"]], ["SR1V", "CR1V", "SR2V"])
+                self.assertEqual(status["registers"][1]["bits"],
+                                 ["FREEZE", "QUAD", "TBPARM", "BPNV", "", "TBPROT", "", ""])
+                self.assertEqual(status["registers"][2]["bits"],
+                                 ["PS", "ES", "ESTAT", "", "", "", "", ""])
+                self.assertEqual(status["writeCommands"], [])
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+                self.assertEqual(record["protocolFacts"]["statusAccess"]["cr1VolatileShadowMask"], "2C")
+                self.assertEqual(record["protocolFacts"]["statusWrite"]["dataBytes"], [1, 2])
+                self.assertTrue(record["protocolFacts"]["statusWrite"]["textAndFiguresAgree"])
+                document = next(d for d in record["documents"] if d["path"] == record["protocolFacts"]["document"])
+                self.assertEqual(document["version"], ["*O"])
+                self.assertEqual((document["publicationDate"], document["pageCount"]),
+                                 ("2023-10-03", 164) if model == "S25FS512S" else ("2025-02-04", 189))
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+                self.assertEqual(record["status"], "fields-reviewed")
+
+    def test_spansion_fs128s_fs256s_fs512s_configuration_and_timing_scope(self):
+        for model, bulk_ms in (("S25FS128S", 180000), ("S25FS256S", 360000),
+                               ("S25FS512S", 720000), ("S25FS128S Large Sectors", 180000),
+                               ("S25FS128S Small Sectors", 180000)):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["configuration"]["pageBytesByCr3Bit4"], [256, 512])
+                self.assertTrue(facts["configuration"]["cr3Bit3ReadOnlyVolatileCopy"])
+                self.assertEqual(facts["configuration"]["sectorSizeSelectable"],
+                                 model != "S25FS512S")
+                self.assertEqual(facts["timing"]["registerWriteMaxMs"], 750)
+                self.assertEqual(facts["timing"]["pageProgramMaxUsByBufferSize"], {"256": 2000, "512": 2000})
+                self.assertEqual(facts["timing"]["bulkEraseMaxMs"], bulk_ms)
+                self.assertTrue(facts["timing"]["bulkEraseNot100PercentTested"])
+                supplement = facts["ddrSpeedOption"]
+                self.assertEqual((supplement["orderingSpeedCode"], supplement["maxDdrClockHz"]),
+                                 ("FA", 102000000))
+                self.assertFalse(supplement["selectedForCatalogueEntry"])
+                self.assertNotIn("geometry.pageBytes", record["reviewedFields"])
+                self.assertIn("Configured page-buffer and erase architecture", record["remainingFields"])
+        for model, identifier in (("S25FS128S Large Sectors", "0120180081"),
+                                  ("S25FS128S Small Sectors", "0120180181")):
+            self.assertEqual(self.chips[model]["idMatch"], [dict(value=identifier, mask="FFFFFFFFFF")])
+            self.assertIn("Full-width catalogue ID representation", self.reviews[model]["remainingFields"])
+
     def test_spansion_fl128s_fl256s_register_layout_and_ordering_options(self):
         models = [m for m in self.chips if m.startswith(("S25FL128S", "S25FL256S"))]
         self.assertEqual(len(models), 9)
