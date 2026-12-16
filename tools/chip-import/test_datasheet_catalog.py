@@ -6747,6 +6747,76 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
                                  (["*K"], "2022-07-25", 174))
 
+    def test_spansion_fl128s_fl256s_register_layout_and_ordering_options(self):
+        models = [m for m in self.chips if m.startswith(("S25FL128S", "S25FL256S"))]
+        self.assertEqual(len(models), 9)
+        for model in models:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                status = chip["statusRegisters"]
+                self.assertEqual(status["registers"][1]["bits"][4], "DNU(OTP)")
+                self.assertEqual(status["registers"][2]["bits"], ["PS", "ES", "", "", "", "", "", ""])
+                self.assertEqual(status["writeCommands"], [])
+                self.assertEqual(status["protocol"], "datasheet-only")
+                self.assertTrue(all(r["editableMask"] == "00" and r["readOnlyMask"] == "FF"
+                                    for r in status["registers"]))
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+                self.assertEqual(record["protocolFacts"]["ordering"]["pageBytesBySectorType"], [256, 512])
+                self.assertEqual(record["protocolFacts"]["ordering"]["sectorBytesBySectorType"], [65536, 262144])
+        for model, page_bytes, sector_type in (("S25FL128S......0", 256, 0),
+                                                ("S25FL128S......1", 512, 1),
+                                                ("S25FL256S......0", 256, 0)):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["verifiedValues"]["geometry.pageBytes"], page_bytes)
+                self.assertEqual(record["selectionSettings"]["orderingSectorType"], sector_type)
+        self.assertEqual(self.chips["S25FL128S......1"]["statusRegisters"]["registers"][1]["bits"][2], "")
+
+    def test_spansion_fl128s_fl256s_frames_addressing_and_conditional_limits(self):
+        for model in [m for m in self.reviews if m.startswith(("S25FL128S", "S25FL256S"))]:
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual(facts["statusWrite"]["dataBytesByQuad"], [[1, 2], [2]])
+                self.assertEqual(facts["statusWrite"]["registerOrder"], ["SR1", "CR1"])
+                self.assertEqual(facts["statusRead"]["maxClockHz"], 133000000)
+                self.assertEqual(facts["addressing"]["register"], "BAR")
+                self.assertEqual(facts["addressing"]["writeOpcode"], "17")
+                self.assertFalse(facts["addressing"]["writeEnableRequired"])
+                self.assertEqual(facts["bankRegisterAccess"]["opcode"], "B9")
+                self.assertFalse(facts["bankRegisterAccess"]["deepPowerDownSupported"])
+                self.assertEqual(facts["pageProgram"]["fixed4ByteOpcode"], "12")
+                self.assertEqual(facts["sectorErase"]["fixed4ByteOpcode"], "DC")
+                self.assertEqual(facts["reset"]["opcode"], "F0")
+                timing = facts["timing"]
+                self.assertEqual(timing["registerWriteMaxMs"], 500)
+                self.assertEqual(timing["pageProgramMaxUsByBufferSize"], {"256": 750, "512": 750})
+                self.assertEqual(timing["physicalSectorEraseMaxMs"], 650)
+                self.assertEqual(timing["logical64KiBParameterEraseMaxMs"], 10400)
+                self.assertEqual(timing["logical256KiBEraseMaxMs"], 2600)
+                self.assertEqual(timing["bulkEraseMaxMs"], 165000 if model.startswith("S25FL128S") else 330000)
+                self.assertEqual(timing["maximumConditionTemperatureC"], 90)
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                document = next(d for d in record["documents"] if d["path"] == facts["document"])
+                self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                                 (["*T"], "2025-04-21", 165))
+
+    def test_spansion_fl128s_extended_catalog_ids_remain_unverified(self):
+        for model, identifier in (("S25FL128S_UL Uniform 128 kB Sectors", "0120180080"),
+                                  ("S25FL128S_US Uniform 64 kB Sectors", "0120180180")):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFFFFFF")])
+                self.assertNotIn("idMatch.value", record["reviewedFields"])
+                self.assertNotIn("idMatch.value", record["verifiedValues"])
+                self.assertIn("Full-width catalogue ID representation", record["remainingFields"])
+                self.assertEqual(record["protocolFacts"]["readId"]["architectureByteIndex"], 4)
+                self.assertEqual(record["protocolFacts"]["readId"]["familyByteIndex"], 5)
+                self.assertEqual(record["protocolFacts"]["readId"]["lengthByteHexOptions"], ["4D", "00"])
+                self.assertFalse(record["protocolFacts"]["readId"]["catalogFullWidthVerified"])
+                self.assertIn("Page-wrap address bits in 256-byte mode", record["remainingFields"])
+
     def test_spansion_fs064s_reads_volatile_registers_and_otp_shadows(self):
         chip, record = self.chips["S25FS064S"], self.reviews["S25FS064S"]
         status = chip["statusRegisters"]
