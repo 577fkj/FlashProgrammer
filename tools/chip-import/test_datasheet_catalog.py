@@ -7984,6 +7984,24 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertTrue((ROOT / image).is_file())
                 self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
 
+    def test_avr_hvb_regulator_topology_and_external_supply_requirements(self):
+        for model in ("ATmega16HVB", "ATmega32HVB"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                topology = record["verifiedValues"]["digitalSupplyTopology"]["value"]
+                self.assertEqual(topology["supplyInputPin"], "VFET")
+                self.assertEqual(topology["regulatorOutputPin"], "VREG")
+                self.assertEqual(topology["digitalSupplyNormallyConnectedTo"], "VREG")
+                self.assertEqual(topology["regulatorOutputNominalMv"], 3300)
+                self.assertEqual(topology["regulatorDecouplingMinimumUf"], 1)
+                facts = record["protocolFacts"]["powerSupply"]
+                self.assertEqual(facts["vfetOperatingRangeMv"], dict(min=4000, max=18000))
+                self.assertEqual(facts["programmingDiagramVfetRangeMv"], dict(min=4000, max=25000))
+                self.assertFalse(facts["digitalExternalProgrammingSupplyRangeSpecified"])
+                self.assertFalse(facts["programmingDiagramUpperVoltageApplicabilityResolved"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(self.chips[model]["voltageMv"]["selected"], 0)
+
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
         access = record["protocolFacts"]["statusAccess"]
