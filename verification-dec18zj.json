@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "checks": [
+    {
+      "name": "python",
+      "command": "python -m unittest discover -s tools/chip-import -p test_*.py",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": "dotnet run --project tests/FlashProgrammer.SelfTest -- --catalog",
+      "exitCode": 0
+    },
+    {
+      "name": "avr-enable",
+      "command": "dotnet run --project tests/FlashProgrammer.SelfTest -- --avr-enable",
+      "exitCode": 0
+    },
+    {
+      "name": "winbond-status",
+      "command": "dotnet run --project tests/FlashProgrammer.SelfTest -- --winbond-status",
+      "exitCode": 0
+    },
+    {
+      "name": "macronix-status",
+      "command": "dotnet run --project tests/FlashProgrammer.SelfTest -- --macronix-status",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "dotnet build src/FlashProgrammer.App/FlashProgrammer.App.csproj --no-restore",
+      "exitCode": 0
+    },
+    {
+      "name": "validator",
+      "command": "dotnet run --project artifacts/datasheet-audit/validation -- chips.json",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "hardwareTestPerformed": false,
+  "pythonTestCount": 609,
+  "catalogTestCaseCount": 242,
+  "catalogEntryCount": 3185,
+  "protocolProfileCount": 5,
+  "buildErrorCount": 0,
+  "buildWarningCount": 0,
+  "newManufacturerDocumentsSaved": 10,
+  "catalogSourceCitationsAdded": 18,
+  "reviewStatusCounts": {
+    "reviewed": 1813,
+    "fields-reviewed": 840,
+    "pending": 532
+  },
+  "catalogFieldChanges": [
+    {
+      "model": "ATmega32HVE",
+      "field": "features.avr.clockHz",
+      "value": [
+        468750,
+        937500
+      ]
+    },
+    {
+      "model": "ATmega64HVE",
+      "field": "features.avr.clockHz",
+      "value": [
+        468750,
+        937500
+      ]
+    }
+  ],
+  "winbondStatusChecks": {
+    "selectionCount": 6,
+    "preservedSnapshotCount": 322
+  },
+  "macronixStatusChecks": {
+    "modelCount": 10,
+    "configurationRegisterValuesPerModel": 256
+  }
+}
