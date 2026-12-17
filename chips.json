@@ -18068,7 +18068,14 @@
           }
         ],
         "protocol": "catalog-status-v1"
-      }
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.macronix.com/Lists/ApplicationNote/Attachments/1868/AN109V1-MGRT_MX25L1005A_MX25L1026E.pdf",
+          "details": "Macronix AN-109 revision 1.0, 2011-05-19. PDF pp. 5-8 (printed pp. 3-6) explicitly compare MX25L1005A features, timing, commands and C22011 ID. Exact page size and status layout require its complete datasheet."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx25l1005c",
@@ -18972,10 +18979,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "MX25L12805",
-        "match": "id",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "MX25L12865F",
+        "match": "model",
+        "regtype": 4,
         "registers": [
           {
             "index": 0,
@@ -18984,30 +18991,70 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
               "BP2",
               "BP3",
-              "CP",
+              "QE",
               "SRWD"
             ],
-            "readOnlyMask": "C3",
-            "editableMask": "3C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "ODS0",
+              "ODS1",
+              "ODS2",
+              "TB",
+              "",
+              "",
+              "DC0",
+              "DC1"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "PSB",
+              "ESB",
+              "",
+              "P_FAIL",
+              "E_FAIL",
+              "WPSEL"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8635/MX25L12865F%2C%203V%2C%20128Mb%2C%20v1.0.pdf",
+          "details": "Macronix MX25L12865F, PM2216 revision 1.0, 2015-03-30, 100 pages. Pages 27/32-35/62-63 identify the device and three status registers; pages 90/95 specify operation limits."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx25l12873f",

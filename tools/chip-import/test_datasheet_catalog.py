@@ -7749,6 +7749,90 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(len(chip["statusRegisters"]["registers"]), 1)
                 self.assertTrue(any("404" in attempt["result"] for attempt in record["sourceAttempts"]))
 
+    def test_macronix_12865f_exact_publication_and_register_layouts(self):
+        chip, record = self.chips["MX25L12865F"], self.reviews["MX25L12865F"]
+        document, = record["documents"]
+        self.assertEqual((document["publicationNumber"], document["version"],
+                          document["publicationDate"], document["pageCount"]),
+                         ("PM2216", "1.0", "2015-03-30", 100))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(chip["geometry"], dict(capacityBytes=16777216, pageBytes=256))
+        self.assertEqual(chip["idMatch"], [dict(value="C22018", mask="FFFFFF")])
+        status = chip["statusRegisters"]
+        self.assertEqual((status["source"], status["model"], status["protocol"]),
+                         ("Datasheet", "MX25L12865F", "datasheet-only"))
+        self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "15", "2B"])
+        self.assertEqual(status["registers"][0]["bits"],
+                         ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "QE", "SRWD"])
+        self.assertEqual(status["registers"][1]["bits"],
+                         ["ODS0", "ODS1", "ODS2", "TB", "", "", "DC0", "DC1"])
+        self.assertEqual(status["registers"][2]["bits"],
+                         ["Secured OTP", "LDSO", "PSB", "ESB", "", "P_FAIL", "E_FAIL", "WPSEL"])
+        self.assertEqual(status["writeCommands"], [])
+        self.assertTrue(all((r["readOnlyMask"], r["editableMask"]) == ("FF", "00")
+                            for r in status["registers"]))
+        self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+        access = record["protocolFacts"]["statusAccess"]
+        self.assertEqual((access["crVolatileMask"], access["crOtpMask"],
+                          access["crReservedMask"]), ("C7", "08", "30"))
+        self.assertEqual((access["odsFactoryDefault"], access["odsFactoryDefaultOhms"]), ("111", 30))
+        self.assertEqual(access["qeFactoryDefault"], 0)
+        self.assertTrue(record["protocolFacts"]["statusWrite"]["singleByteAcceptanceResolved"])
+        self.assertEqual(record["protocolFacts"]["statusWrite"]["acceptedDataBytes"], [1, 2])
+
+    def test_macronix_12865f_operation_timing_and_ordering_grade(self):
+        record = self.reviews["MX25L12865F"]
+        times = record["verifiedValues"]["maxTimeUs"]["value"]
+        self.assertEqual(times, dict(statusWrite=40000, byteProgram=30, pageProgram=1500,
+                                    sector4KiBErase=120000, block32KiBErase=650000,
+                                    block64KiBErase=650000, chipErase=80000000))
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["erase"]["opcodesByBytes"],
+                         {"4096": "20", "32768": "52", "65536": "D8"})
+        self.assertEqual(facts["fastRead"]["dummyCyclesByDc"],
+                         {"00": 8, "01": 6, "10": 8, "11": 10})
+        self.assertEqual((facts["fastRead"]["defaultMaxClockHz"],
+                          facts["fastRead"]["maximumClockHz"]), (104000000, 133000000))
+        self.assertEqual(record["verifiedValues"]["maxClockByInstructionHz"]["value"]
+                         ["documentedOrderingGrade"], 104000000)
+        self.assertEqual(facts["securedOtp"]["bytes"], 512)
+        self.assertEqual(facts["securedOtp"]["lockDataBytes"], 0)
+        self.assertTrue(facts["securedOtp"]["lockRequiresWriteEnable"])
+        self.assertEqual(facts["suspend"]["opcode"], "B0")
+        self.assertEqual(facts["suspend"]["resumeOpcode"], "30")
+        self.assertEqual(facts["reset"]["recoveryMaxUsByOperation"]["chipErase"], 100000)
+        self.assertEqual(self.chips["MX25L12865F"]["voltageMv"]["selected"], 0)
+        self.assertTrue(any("104 MHz" in field for field in record["remainingFields"]))
+        for page in (33, 95):
+            image = ROOT / f"datasheets/macronix/MX25L12865F-page{page}.jpg"
+            self.assertTrue(image.is_file())
+            self.assertLess(image.stat().st_size, 1024 * 1024)
+
+    def test_macronix_1005a_application_note_keeps_unspecified_fields_unverified(self):
+        chip, record = self.chips["MX25L1005A"], self.reviews["MX25L1005A"]
+        document, = record["documents"]
+        self.assertEqual((document["publicationNumber"], document["version"],
+                          document["publicationDate"], document["pageCount"]),
+                         ("AN-109", "1.0", "2011-05-19", 9))
+        self.assertEqual(document["pdfToPrintedPages"]["5"], 3)
+        self.assertEqual(document["pdfToPrintedPages"]["8"], 6)
+        self.assertEqual(record["status"], "fields-reviewed")
+        values = record["verifiedValues"]
+        self.assertEqual(values["geometry.capacityBytes"]["value"], 131072)
+        self.assertEqual(values["idMatch.value"]["value"], "C22011")
+        self.assertEqual(values["voltageOperatingRangeMv"]["value"], dict(min=2700, max=3600))
+        self.assertEqual(values["maxClockByInstructionHz"]["value"]["read03"],
+                         dict(min=1000, max=33000000))
+        self.assertEqual(values["specifiedOperationMaximumTimes"]["value"],
+                         dict(pageProgramUs=5000, blockEraseUs=2000000, chipEraseUs=2000000))
+        self.assertEqual(values["documentedCommands"]["value"]["BE"], ["52", "D8"])
+        self.assertNotIn("geometry.pageBytes", values)
+        self.assertNotIn("statusRegisters.layout", values)
+        self.assertNotIn("readId.transaction", values)
+        self.assertFalse(record["identityResearch"]["standaloneDatasheetObtained"])
+        self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+        self.assertTrue(any("sector-erase" in field for field in record["remainingFields"]))
+
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
         access = record["protocolFacts"]["statusAccess"]
