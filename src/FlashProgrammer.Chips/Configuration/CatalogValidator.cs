@@ -97,13 +97,24 @@ internal static partial class CatalogValidator
         {
             string rp = At(path, "i2cRead");
             Need(chip.GetProperty("bus").GetString() == "I2C_EEPROM", rp, "I2C read parameters require I2C EEPROM");
-            Object(read, rp, "baseAddress7Bit wordAddressBytes wordAddressBits bankAddressBits pinAddressBits writeCompletion writeCycleTimeoutMs bankBitsLow");
-            N(read, "baseAddress7Bit", rp, 0x50, 0x50);
-            long width = N(read, "wordAddressBytes", rp, 1, 2), bits = N(read, "wordAddressBits", rp, 4, 16);
-            long banks = N(read, "bankAddressBits", rp, 0, 3), pins = N(read, "pinAddressBits", rp, 0, 3);
-            bool ignoresAddressPins = capacity == 16 && banks == 0 && pins == 0;
-            Need(bits <= width * 8 && (banks + pins == 3 || ignoresAddressPins) && capacity <= 65536 &&
-                capacity == 1L << (int)(bits + banks), rp, "I2C address capacity mismatch");
+            Object(read, rp, "baseAddress7Bit wordAddressBytes wordAddressBits bankAddressBits pinAddressBits writeCompletion writeCycleTimeoutMs bankBitsLow",
+                "controlByteAddressBits");
+            if (read.TryGetProperty("controlByteAddressBits", out _))
+            {
+                N(read, "controlByteAddressBits", rp, 7, 7);
+                foreach (string field in Words("baseAddress7Bit wordAddressBytes wordAddressBits bankAddressBits pinAddressBits"))
+                    N(read, field, rp, 0, 0);
+                Need(capacity == 128, rp, "control-byte addressing requires a 128-byte array");
+            }
+            else
+            {
+                N(read, "baseAddress7Bit", rp, 0x50, 0x50);
+                long width = N(read, "wordAddressBytes", rp, 1, 2), bits = N(read, "wordAddressBits", rp, 4, 16);
+                long banks = N(read, "bankAddressBits", rp, 0, 3), pins = N(read, "pinAddressBits", rp, 0, 3);
+                bool ignoresAddressPins = capacity == 16 && banks == 0 && pins == 0;
+                Need(bits <= width * 8 && (banks + pins == 3 || ignoresAddressPins) && capacity <= 65536 &&
+                    capacity == 1L << (int)(bits + banks), rp, "I2C address capacity mismatch");
+            }
             Is(read.GetProperty("writeCompletion"), At(rp, "writeCompletion"), "ack-poll");
             N(read, "writeCycleTimeoutMs", rp, 1, 1000);
             Need(read.GetProperty("bankBitsLow").ValueKind == JsonValueKind.True, At(rp, "bankBitsLow"), "bank bits must occupy low address bits");

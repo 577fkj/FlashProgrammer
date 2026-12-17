@@ -2431,17 +2431,19 @@
           "properties": {
             "baseAddress7Bit": {
               "type": "integer",
-              "minimum": 80,
-              "maximum": 80
+              "enum": [
+                0,
+                80
+              ]
             },
             "wordAddressBytes": {
               "type": "integer",
-              "minimum": 1,
+              "minimum": 0,
               "maximum": 2
             },
             "wordAddressBits": {
               "type": "integer",
-              "minimum": 4,
+              "minimum": 0,
               "maximum": 16
             },
             "bankAddressBits": {
@@ -2464,8 +2466,52 @@
             },
             "bankBitsLow": {
               "const": true
+            },
+            "controlByteAddressBits": {
+              "const": 7
             }
-          }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "controlByteAddressBits"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "baseAddress7Bit": {
+                    "const": 0
+                  },
+                  "wordAddressBytes": {
+                    "const": 0
+                  },
+                  "wordAddressBits": {
+                    "const": 0
+                  },
+                  "bankAddressBits": {
+                    "const": 0
+                  },
+                  "pinAddressBits": {
+                    "const": 0
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "baseAddress7Bit": {
+                    "const": 80
+                  },
+                  "wordAddressBytes": {
+                    "minimum": 1
+                  },
+                  "wordAddressBits": {
+                    "minimum": 4
+                  }
+                }
+              }
+            }
+          ]
         },
         "statusRegisters": {
           "$ref": "#/$defs/statusRegisters"
@@ -2674,6 +2720,42 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "required": [
+              "i2cRead"
+            ],
+            "properties": {
+              "i2cRead": {
+                "required": [
+                  "controlByteAddressBits"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry": {
+                "properties": {
+                  "capacityBytes": {
+                    "const": 128
+                  }
+                }
+              },
+              "features": {
+                "properties": {
+                  "i2c": {
+                    "properties": {
+                      "address": {
+                        "const": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -2850,22 +2932,40 @@
       "allOf": [
         {
           "if": {
-            "required": ["protocol"],
+            "required": [
+              "protocol"
+            ],
             "properties": {
-              "protocol": { "const": "datasheet-only" }
+              "protocol": {
+                "const": "datasheet-only"
+              }
             }
           },
           "then": {
             "properties": {
-              "source": { "const": "Datasheet" },
-              "writeCommands": { "maxItems": 0 },
+              "source": {
+                "const": "Datasheet"
+              },
+              "writeCommands": {
+                "maxItems": 0
+              },
               "registers": {
                 "items": {
-                  "required": ["readOnlyMask", "editableMask", "oneTimeMask"],
+                  "required": [
+                    "readOnlyMask",
+                    "editableMask",
+                    "oneTimeMask"
+                  ],
                   "properties": {
-                    "readOnlyMask": { "const": "FF" },
-                    "editableMask": { "const": "00" },
-                    "oneTimeMask": { "const": "00" }
+                    "readOnlyMask": {
+                      "const": "FF"
+                    },
+                    "editableMask": {
+                      "const": "00"
+                    },
+                    "oneTimeMask": {
+                      "const": "00"
+                    }
                   }
                 }
               }

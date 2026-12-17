@@ -11,6 +11,13 @@ public partial class MainWindow
     private async Task<byte> ResolveEepromAddressPinsAsync(I2cEepromReadProfile profile, Guid session, CancellationToken token)
     {
         var probe = RequireActiveDebugger<IProgrammerI2cAddressProbe>(session);
+        if (profile.ControlByteAddressBits != 0)
+        {
+            byte address = profile.GetDeviceAddress(0, 0);
+            if (!await probe.ProbeI2cAddressAsync(address, profile.Speed, token))
+                throw new IOException($"I2C 地址 0x{address << 1:X2} 未响应。");
+            return 0;
+        }
         if (SelectedI2cAddress() is byte address7Bit)
         {
             byte pins = profile.GetAddressPins(address7Bit);

@@ -24,7 +24,8 @@ public sealed record NorChipProtocol(string AddressStrategy, byte ReadOpcode, by
     IReadOnlyList<NorEraseType> EraseTypes);
 
 public sealed record I2cEepromChipProtocol(byte BaseAddress7Bit, int WordAddressBytes, int WordAddressBits,
-    int BankAddressBits, int PinAddressBits, string WriteCompletion, int WriteCycleTimeoutMs, bool BankBitsLow = false);
+    int BankAddressBits, int PinAddressBits, string WriteCompletion, int WriteCycleTimeoutMs, bool BankBitsLow = false,
+    int ControlByteAddressBits = 0);
 
 public sealed record SpiEepromChipProtocol(int AddressBytes, byte ReadOpcode, byte WriteOpcode, byte ReadStatusOpcode,
     byte WriteEnableOpcode, byte WriteDisableOpcode, byte BusyMask, byte WelMask, byte ProtectionMask,

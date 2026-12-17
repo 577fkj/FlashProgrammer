@@ -43,6 +43,15 @@ class NeoFeatureTests(unittest.TestCase):
         apply([chip])
         self.assertNotIn("features", chip)
 
+    def test_control_byte_memory_addresses_have_no_device_address_option(self):
+        for model in ("AT24C01_no_addr", "X24C01_no_addr", "X24C01",
+                      "_24C01_no_addr", "24C01_no_addr"):
+            with self.subTest(model=model):
+                chip = copy.deepcopy(next(c for c in self.chips if c["model"] == model))
+                chip.pop("features")
+                apply([chip])
+                self.assertEqual(chip["features"]["i2c"], dict(byteReadWrite=True, address=False))
+
     def test_datasheet_avr_options_are_retained(self):
         chip = copy.deepcopy(next(c for c in self.chips if c["model"] == "ATmega328P"))
         chip["source"] = [dict(kind="datasheet", location="https://example.com/ATmega328P.pdf")]

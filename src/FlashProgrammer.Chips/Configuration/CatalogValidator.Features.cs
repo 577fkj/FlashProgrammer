@@ -13,6 +13,8 @@ internal static partial class CatalogValidator
             Need(bus is "I2C_EEPROM" or "I2C_SPD", path, "I2C options require an I2C chip");
             Object(i, path, "byteReadWrite address", "protection");
             foreach (string n in Words("byteReadWrite address")) Need(i.GetProperty(n).ValueKind is JsonValueKind.True or JsonValueKind.False, path, "expected a boolean");
+            if (chip.TryGetProperty("i2cRead", out JsonElement read) && read.TryGetProperty("controlByteAddressBits", out _))
+                Need(!i.GetProperty("address").GetBoolean(), path, "control-byte addressed EEPROMs have no configurable device address");
             if (i.GetProperty("byteReadWrite").GetBoolean() || i.GetProperty("address").GetBoolean())
             {
                 Need(bus == "I2C_EEPROM" && (chip.TryGetProperty("profile", out _) || chip.TryGetProperty("i2cRead", out _)), path, "I2C transfers require a validated address profile");

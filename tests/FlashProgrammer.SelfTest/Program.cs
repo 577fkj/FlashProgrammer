@@ -33,6 +33,12 @@ try
         Console.WriteLine("EEPROM READ CHECKS PASSED");
         return 0;
     }
+    if (args is ["--i2c-direct-address"])
+    {
+        await I2cDirectAddressChecks.RunAsync();
+        Console.WriteLine("I2C DIRECT-ADDRESS CHECKS PASSED");
+        return 0;
+    }
     if (args is ["--i2c-eeprom"])
     {
         await I2cEepromReadChecks.RunAsync();

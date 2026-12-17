@@ -11,6 +11,7 @@ public sealed class I2cEepromReadProfile
         ByteReadWrite = byteReadWrite;
         CatalogSha256 = catalog.Sha256;
         CapacityBytes = chip.CapacityBytes;
+        ControlByteAddressBits = protocol.ControlByteAddressBits;
         BaseAddress7Bit = deviceAddress7Bit.HasValue
             ? (byte)(deviceAddress7Bit.Value & ~((1 << (protocol.BankAddressBits + protocol.PinAddressBits)) - 1))
             : protocol.BaseAddress7Bit;
@@ -41,8 +42,9 @@ public sealed class I2cEepromReadProfile
     public int PinAddressBits { get; }
     public int BankAddressShift { get; }
     public int PinAddressShift { get; }
+    public int ControlByteAddressBits { get; }
     public I2cSpeed Speed { get; }
-    public long BankWindowBytes => 1L << WordAddressBits;
+    public long BankWindowBytes => 1L << (ControlByteAddressBits == 0 ? WordAddressBits : ControlByteAddressBits);
 
     public static I2cEepromReadProfile FromCatalog(ChipCatalog catalog, ChipEntry chip, int maximumClockHz = int.MaxValue, bool byteReadWrite = false, byte? deviceAddress7Bit = null)
     {
@@ -56,6 +58,8 @@ public sealed class I2cEepromReadProfile
             throw new NotSupportedException("Byte R/W is not configured for this chip.");
         if (deviceAddress7Bit.HasValue && chip.I2cOptions?.Address != true)
             throw new NotSupportedException("Device address configuration is not enabled for this chip.");
+        if (deviceAddress7Bit.HasValue && chip.I2cEepromProtocol?.ControlByteAddressBits != 0)
+            throw new NotSupportedException("Control-byte addressed EEPROMs have no configurable device address.");
         return new I2cEepromReadProfile(catalog, chip, chip.I2cEepromProtocol
             ?? throw new NotSupportedException("The selected EEPROM has no validated address profile."), maximumClockHz, byteReadWrite, deviceAddress7Bit);
     }
@@ -66,6 +70,7 @@ public sealed class I2cEepromReadProfile
             throw new ArgumentOutOfRangeException(nameof(memoryAddress));
         if (addressPins >= 1 << PinAddressBits)
             throw new ArgumentOutOfRangeException(nameof(addressPins), "Address-pin value exceeds the selected EEPROM profile.");
+        if (ControlByteAddressBits != 0) return checked((byte)memoryAddress);
         long bank = memoryAddress / BankWindowBytes;
         return checked((byte)(BaseAddress7Bit | (bank << BankAddressShift) | ((long)addressPins << PinAddressShift)));
     }
@@ -100,6 +105,13 @@ public sealed class I2cEepromReadProfile
 
     private void Validate()
     {
+        if (ControlByteAddressBits != 0)
+        {
+            if (ControlByteAddressBits != 7 || CapacityBytes != 128 || BaseAddress7Bit != 0 ||
+                WordAddressBytes != 0 || WordAddressBits != 0 || BankAddressBits != 0 || PinAddressBits != 0)
+                throw new NotSupportedException("The control-byte address profile requires seven memory-address bits and no separate address bytes or pins.");
+            return;
+        }
         if (WordAddressBytes is < 1 or > 2 || WordAddressBits < 1 || WordAddressBits > WordAddressBytes * 8 ||
             BankAddressBits < 0 || PinAddressBits < 0 || BankAddressBits + PinAddressBits > 3)
             throw new NotSupportedException("The EEPROM address widths exceed the supported bounded strategy.");
@@ -177,7 +189,7 @@ public static class I2cEepromReader
                     try
                     {
                         token.ThrowIfCancellationRequested();
-                        // Resend the word address so a partial transfer cannot advance the next attempt.
+                        // Resend the requested memory address for every transfer attempt.
                         data = await bus.ReadI2cAsync(profile.GetDeviceAddress(operationAddress, addressPins),
                             profile.BuildWordAddress(operationAddress), count, profile.Speed, token).ConfigureAwait(false);
                         token.ThrowIfCancellationRequested();

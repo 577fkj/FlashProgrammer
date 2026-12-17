@@ -218,7 +218,8 @@ class DatasheetReviewChecks(unittest.TestCase):
                                  supplyMv=chip["voltageMv"]["selected"], idMatch=chip["idMatch"]))
                 facts = record["protocolFacts"]
                 if chip["bus"] == "I2C_EEPROM":
-                    self.assertEqual(1 << (facts["wordAddressBits"] + facts["bankAddressBits"]),
+                    self.assertEqual(1 << (facts["wordAddressBits"] + facts["bankAddressBits"] +
+                                          facts.get("controlByteAddressBits", 0)),
                                      chip["geometry"]["capacityBytes"])
                     self.assertLessEqual(facts["wordAddressBits"], 8 * facts["wordAddressBytes"])
                     self.assertGreaterEqual(facts["maxClockHz"], chip["clockHz"])
@@ -400,7 +401,8 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["_24C00"]["i2cRead"]["pinAddressBits"], 0)
         self.assertEqual(self.chips["_24C01"]["i2cRead"]["pinAddressBits"], 3)
         for model in ("24C01_no_addr", "_24C01_no_addr", "AT24C01_no_addr"):
-            self.assertNotIn("i2cRead", self.chips[model])
+            self.assertEqual(self.chips[model]["i2cRead"]["controlByteAddressBits"], 7)
+            self.assertEqual(self.chips[model]["i2cRead"]["wordAddressBytes"], 0)
             self.assertEqual(self.chips[model]["geometry"], dict(capacityBytes=128, pageBytes=4))
             self.assertEqual(self.reviews[model]["verifiedValues"]["wordAddressBytes"], 0)
         for density, alternatives in (("01", {8, 16}), ("1024", {128, 256}), ("2048", {256})):

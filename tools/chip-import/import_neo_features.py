@@ -14,7 +14,8 @@ def apply(chips):
         bus, model = chip["bus"], chip["model"]
         features = {}
         if bus == "I2C_EEPROM" and ("i2cRead" in chip or "profile" in chip):
-            features["i2c"] = dict(byteReadWrite=True, address=True)
+            features["i2c"] = dict(byteReadWrite=True,
+                                   address=chip.get("i2cRead", {}).get("controlByteAddressBits", 0) == 0)
         if bus == "I2C_SPD" and model in ("AT34C04", "M34E02", "M34E04"):
             features["i2c"] = dict(byteReadWrite=False, address=False, protection="spd-reversible")
         if bus == "AVR" and model in avr and model != "AVR_Locked":
