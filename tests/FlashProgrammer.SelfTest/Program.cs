@@ -34,6 +34,12 @@ try
         Console.WriteLine("WINBOND STATUS CHECKS PASSED");
         return 0;
     }
+    if (args is ["--gigadevice-vq-status"])
+    {
+        await GigaDeviceVqStatusChecks.RunAsync();
+        Console.WriteLine("GIGADEVICE VQ STATUS CHECKS PASSED");
+        return 0;
+    }
     if (args is ["--lease-child", var key]) return await LeaseProcessChecks.RunChildAsync(key);
     if (args is ["--hardware-session", var directory, var seconds])
         return await HardwareSessionChecks.RunAsync(directory, int.Parse(seconds, System.Globalization.CultureInfo.InvariantCulture));
