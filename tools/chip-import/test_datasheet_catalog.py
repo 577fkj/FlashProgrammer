@@ -8439,7 +8439,7 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(facts["safeGuard"]["programPrefixOpcodes"], ["55", "AA", "A0", "55"])
         self.assertEqual(facts["safeGuard"]["erasePrefixOpcodes"], ["55", "AA", "80", "AA"])
         self.assertEqual(facts["safeGuard"]["readOpcode"], "2F")
-        self.assertEqual(len(record["remainingFields"]), 7)
+        self.assertEqual(len(record["remainingFields"]), 8)
         for image in facts["visualReviewImages"]:
             self.assertTrue((ROOT / image).is_file())
             self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
@@ -8447,7 +8447,8 @@ class DatasheetReviewChecks(unittest.TestCase):
     def test_pmc_lq016_c_identification_does_not_transfer_unsuffixed_fields(self):
         chip, record = self.chips["Pm25LQ016C"], self.reviews["Pm25LQ016C"]
         self.assertEqual(record["status"], "fields-reviewed")
-        self.assertEqual(record["verifiedValues"]["idMatch.value"], "7F9D45")
+        self.assertNotIn("idMatch.value", record["verifiedValues"])
+        self.assertEqual(record["verifiedValues"]["readId.byRevision"]["value"]["0.5"], "7F9D45")
         identification = record["protocolFacts"]["readId"]
         self.assertEqual((identification["responseBytes"], identification["responseHex"]),
                          (3, "7F9D45"))
@@ -8459,6 +8460,26 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertNotIn("geometry.pageBytes", record["reviewedFields"])
         self.assertEqual(chip["voltageMv"]["selected"], 0)
         self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+
+    def test_pmc_lq016_revision_07_does_not_replace_05_id_or_timing(self):
+        record = self.reviews["Pm25LQ016"]
+        revision = record["additionalRevisionFacts"]["0.7"]
+        self.assertEqual(revision["identification"]["explicitModel"], "Pm25LQ016C")
+        self.assertEqual(revision["identification"]["response9FHex"], "9D1445")
+        self.assertEqual(revision["maxTimeUs"], dict(statusWrite=10000, pageProgram=2000,
+                         sectorErase=450000, blockErase=1500000, chipErase=10000000))
+        self.assertEqual((revision["security"]["controlAddressHexByNote"],
+                          revision["security"]["commandTableBytes"]), ("0000FF", 256))
+        self.assertFalse(revision["security"]["controlLocationAgreementResolved"])
+        self.assertEqual(revision["otpProgramTimingPrinted"], dict(typical=0.5, maximum=1, unit="ns"))
+        self.assertFalse(revision["dateAgreementResolved"])
+        self.assertFalse(revision["sectorUnlock"]["lowAddressBitsAgreementResolved"])
+        self.assertEqual(record["protocolFacts"]["pageProgram"]["maxTimeUs"], 700)
+        c_record = self.reviews["Pm25LQ016C"]
+        self.assertEqual([r["responseHex"] for r in c_record["identificationRevisions"]],
+                         ["7F9D45", "9D1445"])
+        self.assertFalse(c_record["scope"]["catalogMatchIdentifiesPhysicalRevision"])
+        self.assertTrue(any("9D1445" in f for f in c_record["remainingFields"]))
 
     def test_exact_exel_siemens_ucun_searches_do_not_promote_pending_entries(self):
         models = ["XL93C76", "XL93LC76", "XL93C86", "XL93LC86"]
