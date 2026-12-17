@@ -97736,7 +97736,14 @@
           }
         ],
         "protocol": "catalog-status-v1"
-      }
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q40_RevA_20180112.pdf",
+          "details": "Zetta ZD25Q40 A0 ordering diagram p. 2 explicitly lists ZD25Q density codes 20/80 and the A part-version code. Only identity and capacity fields are applied."
+        }
+      ]
     },
     {
       "key": "spi-nor-zd25q40a",
@@ -97758,10 +97765,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "ZD25D40",
-        "match": "id",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "ZD25Q40A",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -97775,25 +97782,45 @@
               "BP0",
               "BP1",
               "BP2",
-              "",
-              "",
-              "SRP"
+              "BP3",
+              "BP4",
+              "SRP0"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "",
+              "",
+              "",
+              "",
+              "CMP",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q40_RevA_20180112.pdf",
+          "details": "Zetta ZD25Q40, revision A0, 2016-09-13, 43 pages. Ordering, selected ID, geometry, supply, status and operation timing checked in the exact density publication."
+        }
+      ]
     },
     {
       "key": "spi-nor-zd25q80a",
@@ -97850,7 +97877,14 @@
           }
         ],
         "protocol": "catalog-status-v1"
-      }
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q40_RevA_20180112.pdf",
+          "details": "Zetta ZD25Q40 A0 ordering diagram p. 2 explicitly lists ZD25Q density codes 20/80 and the A part-version code. Only identity and capacity fields are applied."
+        }
+      ]
     },
     {
       "key": "spi-nor-zd25q16a",
@@ -97872,10 +97906,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "ZD25D16",
-        "match": "id",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "ZD25Q16A",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -97889,25 +97923,45 @@
               "BP0",
               "BP1",
               "BP2",
-              "",
-              "",
-              "SRP"
+              "BP3",
+              "BP4",
+              "SRP0"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "",
+              "",
+              "",
+              "",
+              "CMP",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q16_RevA_20171120.pdf",
+          "details": "Zetta ZD25Q16, revision A0, 2017-06-05, 43 pages. Ordering, selected ID, geometry, supply, status and operation timing checked in the exact density publication."
+        }
+      ]
     },
     {
       "key": "spi-nor-zd25q32a",
@@ -97929,9 +97983,9 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
+        "source": "Datasheet",
+        "model": "ZD25Q32A",
+        "match": "model",
         "regtype": 2,
         "registers": [
           {
@@ -97950,8 +98004,8 @@
               "BP4",
               "SRP0"
             ],
-            "readOnlyMask": "83",
-            "editableMask": "7C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           },
           {
@@ -97967,7 +98021,7 @@
               "",
               "",
               "",
-              "",
+              "CMP",
               ""
             ],
             "readOnlyMask": "FF",
@@ -97975,17 +98029,16 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q32_RevA_20171120.pdf",
+          "details": "Zetta ZD25Q32, revision A, 2017-09-14, 42 pages. Ordering, selected ID, geometry, supply, status and operation timing checked in the exact density publication."
+        }
+      ]
     },
     {
       "key": "spi-nor-zd25q64a",
@@ -98373,10 +98426,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
-        "regtype": 2,
+        "source": "Datasheet",
+        "model": "ZD25LQ64A",
+        "match": "model",
+        "regtype": 4,
         "registers": [
           {
             "index": 0,
@@ -98390,12 +98443,12 @@
               "BP0",
               "BP1",
               "BP2",
-              "BP3",
-              "BP4",
+              "TB",
+              "SEC",
               "SRP0"
             ],
-            "readOnlyMask": "83",
-            "editableMask": "7C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           },
           {
@@ -98411,6 +98464,26 @@
               "",
               "",
               "",
+              "CMP",
+              "SUS"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "",
+              "",
+              "",
+              "",
               "",
               ""
             ],
@@ -98419,17 +98492,16 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://en.zettadevice.com/uploads/files/163410735990ec5924c959ad75.pdf",
+          "details": "Zetta ZD25LQ64, revision A, 2018-07-14, 57 pages. Ordering, selected ID, geometry, supply, status and operation timing checked in the exact density publication."
+        }
+      ]
     },
     {
       "key": "spi-nor-zd25lq128a",
