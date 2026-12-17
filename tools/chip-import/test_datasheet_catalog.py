@@ -7833,6 +7833,72 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
         self.assertTrue(any("sector-erase" in field for field in record["remainingFields"]))
 
+    def test_etron_c044_identity_geometry_and_addressed_identification(self):
+        chip, record = self.chips["EM73C044VCF"], self.reviews["EM73C044VCF"]
+        document, = record["documents"]
+        self.assertEqual((document["model"], document["version"],
+                          document["publicationDate"], document["pageCount"]),
+                         ("EM73C044VCF-H", "1.03", "2024-08-22", 45))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(chip["geometry"], dict(capacityBytes=134217728, pageBytes=2048))
+        self.assertEqual(chip["idMatch"], [dict(value="D525", mask="FFFF")])
+        values = record["verifiedValues"]
+        self.assertEqual(values["model.identity"]["value"]["environmentalSuffix"], "H")
+        self.assertEqual(values["geometry.pagesPerBlock"]["value"], 64)
+        self.assertEqual(values["geometry.blockCount"]["value"], 1024)
+        self.assertEqual(values["voltageOperatingRangeMv"]["value"], dict(min=3000, max=3600))
+        transaction = values["readId.transaction"]["value"]
+        self.assertEqual((transaction["opcode"], transaction["addressBytes"],
+                          transaction["startAddressHex"], transaction["dummyBytes"]),
+                         ("9F", 1, "00", 0))
+        self.assertTrue(transaction["repeatsManufacturerAndDevice"])
+        self.assertEqual(record["selectionSettings"], dict(clockHz=0, supplyMv=0,
+                         idMatch=[dict(value="D525", mask="FFFF")]))
+
+    def test_etron_c044_read_only_registers_ecc_and_bad_block_sources(self):
+        chip, record = self.chips["EM73C044VCF"], self.reviews["EM73C044VCF"]
+        status = chip["statusRegisters"]
+        self.assertEqual(status["source"], "Datasheet")
+        self.assertEqual(status["regtype"], 10)
+        self.assertEqual([r["readCommand"] for r in status["registers"]], ["0FA0", "0FB0", "0FC0"])
+        self.assertEqual(status["registers"][2]["bits"],
+                         ["OIP", "WEL", "E_FAIL", "P_FAIL", "ECCS0", "ECCS1", "", ""])
+        self.assertEqual(status["writeCommands"], [])
+        self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["featureDefaultsHex"], {"A0": "38", "B0": "10", "C0": "00"})
+        ecc = facts["ecc"]
+        self.assertEqual((ecc["strengthBits"], ecc["stepDataBytes"], ecc["statusMask"]), (4, 512, "30"))
+        self.assertEqual(ecc["correctedValues"], ["10", "30"])
+        self.assertEqual(ecc["uncorrectableValues"], ["20"])
+        self.assertEqual(facts["spareArea"]["eccParity"], dict(offset=32, length=32,
+                         readValueWithEccEnabled="FF", writableWithEccEnabled=False))
+        self.assertEqual(facts["badBlocks"]["minimumValidBlocks"], 1004)
+        self.assertEqual(facts["badBlocks"]["scanPageWithinBlock"], 0)
+        self.assertFalse(facts["badBlocks"]["markerWidthResolved"])
+
+    def test_etron_c044_time_limits_and_unresolved_otp_protection(self):
+        record = self.reviews["EM73C044VCF"]
+        facts = record["protocolFacts"]
+        self.assertEqual(record["verifiedValues"]["specifiedOperationMaximumTimes"]["value"],
+                         dict(pageProgramUs=600, pageReadUs=160, powerOnUs=4000))
+        self.assertEqual(facts["cacheRead"]["dummyBytes"], 1)
+        self.assertEqual(facts["pageRead"]["rowAddressBytes"], 3)
+        self.assertEqual(facts["blockErase"]["bytes"], 131072)
+        self.assertEqual(facts["blockErase"]["typicalTimeUs"], 2000)
+        self.assertFalse(facts["blockErase"]["maximumTimeSpecified"])
+        self.assertNotIn("maxTimeUs", facts["blockErase"])
+        self.assertFalse(facts["reset"]["maximumTimeSpecified"])
+        self.assertFalse(facts["otp"]["readAfterLockResolved"])
+        self.assertFalse(facts["otp"]["writePermissionResolved"])
+        self.assertFalse(facts["protection"]["partialProtectionTableResolved"])
+        self.assertTrue(any("extended ECC" in f for f in record["remainingFields"]))
+        self.assertTrue(any("OTP_PRT" in f for f in record["remainingFields"]))
+        for relative in facts["visualReviewImages"]:
+            image = ROOT / relative
+            self.assertTrue(image.is_file())
+            self.assertLess(image.stat().st_size, 1024 * 1024)
+
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
         access = record["protocolFacts"]["statusAccess"]

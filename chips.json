@@ -54739,14 +54739,14 @@
       },
       "clockHz": 0,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
+        "source": "Datasheet",
         "model": "EM73C044VCF",
-        "match": "id",
+        "match": "model",
         "regtype": 10,
         "registers": [
           {
             "index": 0,
-            "name": "SR1",
+            "name": "Block Lock",
             "readCommand": "0FA0",
             "readLength": 1,
             "readByteIndex": 0,
@@ -54758,12 +54758,12 @@
               "BP1",
               "BP2",
               "",
-              "BPRWD"
+              "BRWD"
             ]
           },
           {
             "index": 1,
-            "name": "SR2",
+            "name": "OTP",
             "readCommand": "0FB0",
             "readLength": 1,
             "readByteIndex": 0,
@@ -54772,51 +54772,39 @@
               "",
               "",
               "",
-              "ECC-EN",
+              "ECC_EN",
               "",
-              "OTP-EN",
-              "OTP-PRT"
+              "OTP_EN",
+              "OTP_PRT"
             ]
           },
           {
             "index": 2,
-            "name": "SR3",
+            "name": "Status",
             "readCommand": "0FC0",
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "OIP",
               "WEL",
-              "E-FAIL",
-              "P-FAIL",
-              "ECC-S0",
-              "ECC-S1",
+              "E_FAIL",
+              "P_FAIL",
+              "ECCS0",
+              "ECCS1",
               "",
               ""
             ]
           }
         ],
-        "writeCommands": [
-          {
-            "command": "1FA0",
-            "registers": [
-              0
-            ]
-          },
-          {
-            "command": "1FB0",
-            "registers": [
-              1
-            ]
-          },
-          {
-            "command": "1FC0",
-            "registers": [
-              2
-            ]
-          }
-        ]
-      }
+        "writeCommands": []
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet4u.com/pdf/1551982/EM73C044VCF-H.pdf",
+          "details": "Etron EM73C044VCF-H Advance revision 1.03, 2024-08-22. PDF p. 2 identifies the environmental suffix; pp. 7/9/18 define geometry and D525 ID; pp. 17/38 define feature registers. Catalog status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nand-em73d044vcl",
