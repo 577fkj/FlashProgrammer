@@ -74,11 +74,16 @@ class SstProtectionRevisionChecks(unittest.TestCase):
         self.assertEqual(self.facts["SST26WF064C"]["protectionFacts"]
                          ["nonvolatileLockDescriptionDataCycles"], 18)
 
-    def test_all_eight_reviews_remain_partial(self):
+    def test_current_review_states_and_historical_executor_scope(self):
         self.assertEqual(len(self.record["models"]), 8)
         for model in self.record["models"]:
-            self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
-            self.assertTrue(self.reviews[model]["remainingFields"])
+            if model in ("SST26VF032B", "SST26VF032B(A)"):
+                self.assertEqual(self.reviews[model]["status"], "reviewed")
+                self.assertEqual(self.reviews[model]["activeRevision"], "DS20005218L")
+                self.assertEqual(self.reviews[model]["remainingFields"], [])
+            else:
+                self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
+                self.assertTrue(self.reviews[model]["remainingFields"])
             self.assertFalse(self.facts[model]["programEraseExecutorConfigured"])
             self.assertNotIn("profile", self.chips[model])
         self.assertFalse(self.record["hardwareTestPerformed"])
