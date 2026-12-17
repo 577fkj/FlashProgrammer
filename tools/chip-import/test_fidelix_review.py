@@ -101,6 +101,38 @@ class FidelixPublicationChecks(unittest.TestCase):
                 self.assertTrue((ROOT / path).is_file())
                 self.assertLess((ROOT / path).stat().st_size, 1024 * 1024)
 
+    def test_a_generation_numbering_does_not_assign_family_transactions(self):
+        for density, capacity in [("08", 1048576), ("16", 2097152), ("32", 4194304)]:
+            with self.subTest(density=density):
+                chip = self.chips[f"spi-nor-fm25q{density.lower()}a"]
+                record = self.reviews[chip["key"]]
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"], capacity)
+                numbering = record["verifiedValues"]["orderingInformation"]["value"]
+                self.assertEqual((numbering["generationCode"], numbering["generationOrdinal"]),
+                                 ("A", 1))
+                self.assertEqual(numbering["densityBits"], capacity * 8)
+                self.assertFalse(record["scope"]["exactModelInBody"])
+                self.assertFalse(record["scope"]["familyParametersAppliedToCatalog"])
+                self.assertFalse(record["scope"]["catalogCommandParametersEstablished"])
+                self.assertEqual(chip["voltageMv"]["selected"], 0)
+                self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+                self.assertNotIn("idMatch.value", record["verifiedValues"])
+                self.assertNotIn("geometry.pageBytes", record["verifiedValues"])
+                self.assertEqual(len(record["remainingFields"]), 4)
+                for path in record["visualReviewImages"]:
+                    self.assertLess((ROOT / path).stat().st_size, 1024 * 1024)
+
+    def test_q32a_family_publications_preserve_revision_scope(self):
+        record = self.reviews["spi-nor-fm25q32a"]
+        self.assertEqual([d["publicationDate"] for d in record["documents"]],
+                         ["2010-08-18", "2011-05-20"])
+        self.assertEqual([d["pageCount"] for d in record["documents"]], [61, 64])
+        self.assertTrue(all(d["model"] == "FM25Q32" for d in record["documents"]))
+        later = [x for x in record["sourceAttempts"] if "Rev.07" in x["result"]]
+        self.assertTrue(later)
+        self.assertFalse(any(x["appliedToCatalog"] for x in later))
+
 
 if __name__ == "__main__":
     unittest.main()
