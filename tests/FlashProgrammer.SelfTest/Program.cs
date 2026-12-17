@@ -22,6 +22,12 @@ try
         Console.WriteLine("AVR ENABLE CHECKS PASSED");
         return 0;
     }
+    if (args is ["--macronix-status"])
+    {
+        await MacronixStatusChecks.RunAsync();
+        Console.WriteLine("MACRONIX STATUS CHECKS PASSED");
+        return 0;
+    }
     if (args is ["--lease-child", var key]) return await LeaseProcessChecks.RunChildAsync(key);
     if (args is ["--hardware-session", var directory, var seconds])
         return await HardwareSessionChecks.RunAsync(directory, int.Parse(seconds, System.Globalization.CultureInfo.InvariantCulture));

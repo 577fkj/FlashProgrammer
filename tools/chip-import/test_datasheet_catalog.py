@@ -1482,9 +1482,10 @@ class DatasheetReviewChecks(unittest.TestCase):
                       "MX25L6435E", "MX25L6473E", "MX25L6473F"):
             with self.subTest(model=model):
                 status = self.chips[model]["statusRegisters"]
-                self.assertEqual(status["protocol"], "datasheet-only")
-                self.assertEqual(status["writeCommands"], [])
-                self.assertEqual(status["registers"][0]["editableMask"], "00")
+                configured = model != "MX25L3273F"
+                self.assertEqual(status["protocol"], "catalog-status-v1" if configured else "datasheet-only")
+                self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])] if configured else [])
+                self.assertEqual(status["registers"][0]["editableMask"], "3C" if configured else "00")
                 self.assertEqual(self.reviews[model]["protocolFacts"]["wrsrDataOrder"], ["SR1", "CR"])
         for model, lengths in (("MX25L6406E", [1]), ("MX25L12835F", [1, 2]), ("MX25R4035F", [1, 2, 3])):
             self.assertEqual(self.reviews[model]["protocolFacts"]["verifiedWrsrDataByteCounts"], lengths)
@@ -2493,8 +2494,9 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model in ("MX25L3273E", "MX25L6439E", "MX25L3255E", "MX25L6475E"):
             with self.subTest(model=model):
                 status = self.chips[model]["statusRegisters"]
-                self.assertEqual(status["protocol"], "datasheet-only")
-                self.assertEqual(status["writeCommands"], [])
+                configured = model != "MX25L3255E"
+                self.assertEqual(status["protocol"], "catalog-status-v1" if configured else "datasheet-only")
+                self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])] if configured else [])
                 self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "15", "2B"])
                 self.assertEqual(status["registers"][1]["bits"], ["", "", "", "TB", "", "", "", "DC"])
                 self.assertEqual(status["registers"][1]["oneTimeMask"], "00")
@@ -7195,8 +7197,8 @@ class DatasheetReviewChecks(unittest.TestCase):
                             if model == "MX25L6435E"
                             else ["ODS", "", "", "TB(OTP)", "", "", "DC", ""])
                 self.assertEqual(registers[1]["bits"], expected)
-                self.assertTrue(all(r["editableMask"] == "00" and r["readOnlyMask"] == "FF"
-                                    for r in registers))
+                self.assertEqual((registers[0]["editableMask"], registers[0]["readOnlyMask"]), ("3C", "C3"))
+                self.assertEqual((registers[1]["editableMask"], registers[1]["readOnlyMask"]), ("00", "FF"))
                 self.assertEqual(record["verifiedValues"]["statusRegisters.layout"],
                                  chip["statusRegisters"])
                 self.assertEqual(record["protocolFacts"]["statusAccess"]["crOtpMask"], "08")
@@ -7206,7 +7208,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertFalse(record["protocolFacts"]["statusWrite"]["singleByteAcceptanceResolved"])
                 self.assertEqual(record["protocolFacts"]["statusWrite"]["maxClockHz"],
                                  104000000 if model == "MX25L6435E" else 133000000)
-                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+                self.assertEqual(chip["statusRegisters"]["writeCommands"], [dict(command="01", registers=[0, 1])])
                 self.assertEqual(record["status"], "fields-reviewed")
         self.assertTrue(self.reviews["MX25L6473F"]["protocolFacts"]["statusAccess"]["qePermanentlyOne"])
         self.assertEqual(self.reviews["MX25L6473F"]["protocolFacts"]["statusAccess"]["sr1WritableMask"], "3C")
@@ -7386,9 +7388,14 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual([r["readCommand"] for r in registers], ["05", "15", "2B"])
                 self.assertTrue(all((r["readLength"], r["readByteIndex"]) == (1, 0)
                                     for r in registers))
+                configured = model != "MX25L3273F"
+                self.assertEqual((registers[0]["readOnlyMask"], registers[0]["editableMask"],
+                                  registers[0]["oneTimeMask"]),
+                                 ("C3", "3C", "00") if configured else ("FF", "00", "00"))
                 self.assertTrue(all((r["readOnlyMask"], r["editableMask"], r["oneTimeMask"]) ==
-                                    ("FF", "00", "00") for r in registers))
-                self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+                                    ("FF", "00", "00") for r in registers[1:]))
+                self.assertEqual(chip["statusRegisters"]["writeCommands"],
+                                 [dict(command="01", registers=[0, 1])] if configured else [])
                 self.assertEqual(record["verifiedValues"]["statusRegisters.layout"],
                                  chip["statusRegisters"])
                 read = record["protocolFacts"]["statusRead"]
@@ -7461,16 +7468,19 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(record["status"], "fields-reviewed")
                 status = chip["statusRegisters"]
                 self.assertEqual(status["model"], model)
-                self.assertEqual(status["protocol"], "datasheet-only")
+                configured = model == "MX25L3275E"
+                self.assertEqual(status["protocol"], "catalog-status-v1" if configured else "datasheet-only")
                 self.assertEqual([r["readCommand"] for r in status["registers"]], reads)
                 self.assertEqual(status["registers"][0]["bits"],
                                  ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "QE", "SRWD"])
-                self.assertEqual(status["writeCommands"], [])
+                self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])] if configured else [])
+                self.assertEqual((status["registers"][0]["readOnlyMask"], status["registers"][0]["editableMask"]),
+                                 ("C3", "3C") if configured else ("FF", "00"))
                 self.assertTrue(all((r["readOnlyMask"], r["editableMask"]) == ("FF", "00")
-                                    for r in status["registers"]))
+                                    for r in status["registers"][1:]))
                 self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
                 self.assertEqual(record["protocolFacts"]["statusAccess"]["qeFactoryDefault"], 1)
-                self.assertFalse(record["verification"]["statusEditorConfigured"])
+                self.assertEqual(record["verification"]["statusEditorConfigured"], configured)
         first = self.reviews["MX25L1675E"]["protocolFacts"]
         self.assertEqual(first["statusWrite"]["dataBytesByCommandTable"], [1])
         self.assertEqual(first["statusWrite"]["dataBytesByFigure"], [2])

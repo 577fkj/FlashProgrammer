@@ -64,7 +64,12 @@ public sealed class NorStatusProfile
         for (int i = 0; i < registers.Length; i++)
             if (!definition.WriteCommands.Any(write => write.Registers.Contains(i)))
                 registers[i] = registers[i] with { ReadOnlyMask = 0xFF, EditableMask = 0 };
-        return new("catalog-status-v1", 0x01, 0x06, 0x50, registers.Length, false, false, 1000, registers, [], 3, 0, 0);
+        byte SuspendedMask(int index) => index < registers.Length
+            ? (byte)registers[index].Fields.Where(field => field.Key is "PSB" or "ESB")
+                .Aggregate(0, (mask, field) => mask | field.Mask)
+            : (byte)0;
+        return new("catalog-status-v1", 0x01, 0x06, 0x50, registers.Length, false, false, 1000,
+            registers, [], (byte)(3 | SuspendedMask(0)), SuspendedMask(1), SuspendedMask(2));
     }
 }
 

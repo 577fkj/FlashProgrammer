@@ -20768,8 +20768,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -20793,14 +20793,22 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [],
-        "protocol": "datasheet-only"
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8933/MX25L3233F%2C%203V%2C%2032Mb%2C%20v1.7.pdf",
-          "details": "Macronix MX25L3233F. geometry.capacityBytes: PDF pages 5; voltageOperatingRangeMv: PDF pages 5; geometry.pageBytes: PDF pages 42; idMatch: PDF pages 50; statusRegisters.registers[0].bits: PDF pages 24. Operating supply 2650-3600 mV. PDF pp. 26-27 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h returns CR; TB is OTP, and DC and ODS are volatile. Program/erase transaction and maximum-time fields are individually cited in datasheets/review.json. Status editing and program/erase execution are not configured."
+          "details": "Macronix MX25L3233F, PM2113 Rev. 1.7, February 19, 2021. WRSR 01h supplies SR1 followed by CR on PDF pages [26, 27]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -20909,8 +20917,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -20954,14 +20962,22 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [],
-        "protocol": "datasheet-only"
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8627/MX25L3235E%2C%203V%2C%2032Mb%2C%20v1.6.pdf",
-          "details": "Macronix MX25L3235E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 50; statusRegisters.registers[0].bits: PDF pages 22. Operating supply 2700-3600 mV. PDF pp. 24-25 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
+          "details": "Macronix MX25L3235E, PM1773 Rev. 1.6, JUN. 27, 2014. WRSR 01h supplies SR1 followed by CR on PDF pages [24, 25]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -21134,8 +21150,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -21179,14 +21195,22 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [],
-        "protocol": "datasheet-only"
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8613/MX25L3239E%2C%203V%2C%2032Mb%2C%20v1.3.pdf",
-          "details": "Macronix MX25L3239E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 52; statusRegisters.registers[0].bits: PDF pages 25. Operating supply 2700-3600 mV. PDF pp. 27-28 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh does not require WREN. Program/erase frames and maximum times are cited in datasheets/review.json."
+          "details": "Macronix MX25L3239E, PM1840 Rev. 1.3, NOV. 11, 2013. WRSR 01h supplies SR1 followed by CR on PDF pages [27, 28]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -21214,7 +21238,7 @@
         "model": "MX25L3273E",
         "match": "model",
         "regtype": 4,
-        "protocol": "datasheet-only",
+        "protocol": "catalog-status-v1",
         "registers": [
           {
             "index": 0,
@@ -21232,8 +21256,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -21277,13 +21301,21 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": []
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ]
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/843201/MX25L3273E.pdf",
-          "details": "PDF pages by field: {\"geometry.capacityBytes\": [2], \"geometry.pageBytes\": [2], \"voltageOperatingRangeMv\": [2], \"idMatch\": [47], \"statusRegisters.registers[0].bits\": [19], \"statusRegisters.registers[0].readCommand\": [13], \"statusRegisters.writeCommands[0].command\": [13], \"statusRegisters.writeCommandFraming\": [21], \"statusRegisters.registers[0].fixedBits\": [19], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [19, 21], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [21]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommands[0].command, statusRegisters.writeCommandFraming, statusRegisters.registers[0].fixedBits, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [13, 20], \"statusRegisters.configuration.writeFraming\": [21], \"statusRegisters.configuration.bitDefinitions\": [20], \"statusRegisters.security\": [13, 48, 49], \"statusRegisters.security.lockCommand\": [13, 50]}. Security 2F is an opcode-only OTP lock command. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
+          "details": "Macronix MX25L3273E, PM1906 Rev. 1.1, NOV. 07, 2013. WRSR 01h supplies SR1 followed by CR on PDF pages [21, 22]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -21425,8 +21457,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -21470,14 +21502,22 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [],
-        "protocol": "datasheet-only"
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS78/DSAH00369340.pdf",
-          "details": "Macronix PM1830 Rev. 1.1, 2012-09-24. SR1, Security, geometry, identification and algorithm-time fields are cited in datasheets/review.json. Status registers are read-only in the catalog."
+          "details": "Macronix MX25L3275E, 1.1. WRSR 01h supplies SR1 followed by CR on PDF pages [16, 24, 25]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -22404,8 +22444,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -22429,14 +22469,22 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [],
-        "protocol": "datasheet-only"
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8719/MX25L6435E%2C%203V%2C%2064Mb%2C%20v1.8.pdf",
-          "details": "Macronix MX25L6435E. geometry.capacityBytes: PDF pages 5; voltageOperatingRangeMv: PDF pages 5; geometry.pageBytes: PDF pages 5; idMatch: PDF pages 51; statusRegisters.registers[0].bits: PDF pages 23. Operating supply 2700-3600 mV. PDF pp. 25-26 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h returns CR; TB is OTP, and DC are volatile. Program/erase transaction and maximum-time fields are individually cited in datasheets/review.json. Status editing and program/erase execution are not configured."
+          "details": "Macronix MX25L6435E, PM1784 Rev. 1.8, October 24, 2019. WRSR 01h supplies SR1 followed by CR on PDF pages [25, 26]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -22528,7 +22576,7 @@
         "model": "MX25L6439E",
         "match": "model",
         "regtype": 4,
-        "protocol": "datasheet-only",
+        "protocol": "catalog-status-v1",
         "registers": [
           {
             "index": 0,
@@ -22546,8 +22594,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -22591,13 +22639,21 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": []
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ]
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1601991/MX25L6439E.pdf",
-          "details": "PDF pages by field: {\"geometry.capacityBytes\": [2], \"geometry.pageBytes\": [2], \"voltageOperatingRangeMv\": [2], \"idMatch\": [49], \"statusRegisters.registers[0].bits\": [22], \"statusRegisters.registers[0].readCommand\": [16], \"statusRegisters.writeCommands[0].command\": [16], \"statusRegisters.writeCommandFraming\": [24], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [22, 24], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommands[0].command, statusRegisters.writeCommandFraming, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [16, 23], \"statusRegisters.configuration.writeFraming\": [24], \"statusRegisters.configuration.bitDefinitions\": [23], \"statusRegisters.security\": [16, 50, 51], \"statusRegisters.security.lockCommand\": [16, 52]}. Security 2F is an opcode-only OTP lock command. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh does not require WREN. Program/erase frames and maximum times are cited in datasheets/review.json."
+          "details": "Macronix MX25L6439E, PM1842 Rev. 1.2, NOV. 06, 2013. WRSR 01h supplies SR1 followed by CR on PDF pages [24, 25]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -22770,8 +22826,8 @@
               "QE",
               ""
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -22815,14 +22871,22 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [],
-        "protocol": "datasheet-only"
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8640/MX25L6473E%2C%203V%2C%2064Mb%2C%20v1.4.pdf",
-          "details": "Macronix MX25L6473E. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 4; idMatch: PDF pages 49; statusRegisters.registers[0].bits: PDF pages 21. Operating supply 2700-3600 mV. PDF pp. 23-24 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
+          "details": "Macronix MX25L6473E, PM1907 Rev. 1.4, JUN. 16, 2015. WRSR 01h supplies SR1 followed by CR on PDF pages [23, 24]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -22867,8 +22931,8 @@
               "QE",
               ""
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -22892,14 +22956,22 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [],
-        "protocol": "datasheet-only"
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8667/MX25L6473F%2C%203V%2C%2064Mb%2C%20v1.3.pdf",
-          "details": "Macronix MX25L6473F. geometry.capacityBytes: PDF pages 4; voltageOperatingRangeMv: PDF pages 4; geometry.pageBytes: PDF pages 39; idMatch: PDF pages 47; statusRegisters.registers[0].bits: PDF pages 21. Operating supply 2650-3600 mV. PDF pp. 23-24 show 01h with SR and CR. A separate SR-only write is not confirmed. RDCR 15h returns CR; TB is OTP, and DC and ODS are volatile. Program/erase transaction and maximum-time fields are individually cited in datasheets/review.json. Status editing and program/erase execution are not configured."
+          "details": "Macronix MX25L6473F, PM2212 Rev. 1.3, October 21, 2016. WRSR 01h supplies SR1 followed by CR on PDF pages [23, 24]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
@@ -22927,7 +22999,7 @@
         "model": "MX25L6475E",
         "match": "model",
         "regtype": 4,
-        "protocol": "datasheet-only",
+        "protocol": "catalog-status-v1",
         "registers": [
           {
             "index": 0,
@@ -22945,8 +23017,8 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
             "oneTimeMask": "00"
           },
           {
@@ -22990,13 +23062,21 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": []
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ]
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-2/36368.pdf?h=50b10098bab1eab7d9c0811f8fa3b34a%3A9fd1debd501a69a2fe3177c2425f62f35060f8b64c74d0aa27d4936951d6e579cac7aaeec137f5335c1b10f50ad4ee%3Ad55f64c2d7f2f2fb7efb689701129153",
-          "details": "PDF pages by field: {\"geometry.capacityBytes\": [6], \"geometry.pageBytes\": [4], \"voltageOperatingRangeMv\": [4], \"idMatch\": [50], \"statusRegisters.registers[0].bits\": [22], \"statusRegisters.registers[0].readCommand\": [16], \"statusRegisters.writeCommandFraming\": [24], \"statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr\": [22, 24], \"statusRegisters.registers[0].hardwareWritableMaskViaWrsr\": [24]}. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv, idMatch, statusRegisters.registers[0].bits, statusRegisters.registers[0].readCommand, statusRegisters.writeCommandFraming, statusRegisters.registers[0].hardwareReadOnlyMaskViaWrsr, statusRegisters.registers[0].hardwareWritableMaskViaWrsr. Additional register PDF pages: {\"statusRegisters.configuration\": [16, 23], \"statusRegisters.configuration.writeFraming\": [24], \"statusRegisters.configuration.bitDefinitions\": [23], \"statusRegisters.security\": [16, 51, 52], \"statusRegisters.security.lockCommand\": [16, 53]}. Security 2F is an opcode-only OTP lock command. RDCR 15h reads CR and RDSCUR 2Bh reads Security. TB is OTP. WRSCUR 2Fh requires WREN 06h. Program/erase frames and maximum times are cited in datasheets/review.json."
+          "details": "Macronix MX25L6475E, PM1831 Rev. 1.1, NOV. 11, 2013. WRSR 01h supplies SR1 followed by CR on PDF pages [24, 25]. Only BP0-BP3 are editable; CR, QE, SRWD and additional registers retain their read values. WREN 06h and WIP polling use a 1000 ms host timeout; the documented maximum tW is 40 ms. The selected SPI rate is 468750 Hz. Program/erase execution is not configured."
         }
       ]
     },
