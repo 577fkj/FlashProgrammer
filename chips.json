@@ -57831,14 +57831,14 @@
       },
       "clockHz": 0,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
+        "source": "Datasheet",
         "model": "IS37SML01G1",
-        "match": "id",
+        "match": "model",
         "regtype": 10,
         "registers": [
           {
             "index": 0,
-            "name": "SR1",
+            "name": "Block Lock",
             "readCommand": "0FA0",
             "readLength": 1,
             "readByteIndex": 0,
@@ -57855,7 +57855,7 @@
           },
           {
             "index": 1,
-            "name": "SR2",
+            "name": "OTP",
             "readCommand": "0FB0",
             "readLength": 1,
             "readByteIndex": 0,
@@ -57864,25 +57864,25 @@
               "",
               "",
               "",
-              "ECC-E",
+              "ECC Enable",
               "",
-              "OTP-E",
-              "OTP-L"
+              "OTP Enable",
+              "OTP Protect"
             ]
           },
           {
             "index": 2,
-            "name": "SR3",
+            "name": "Status",
             "readCommand": "0FC0",
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "OIP",
               "WEL",
-              "E-FAIL",
-              "P-FAIL",
-              "ECC-S0",
-              "ECC-S1",
+              "E_Fail",
+              "P_Fail",
+              "ECC_S0",
+              "ECC_S1",
               "",
               ""
             ]
@@ -57900,12 +57900,6 @@
             "registers": [
               1
             ]
-          },
-          {
-            "command": "1FC0",
-            "registers": [
-              2
-            ]
           }
         ]
       },
@@ -57913,7 +57907,7 @@
         {
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1387768/IS37SML01G1.pdf",
-          "details": "PDF pages by field: {\"geometry\": 2, \"voltage\": 2, \"jedec\": 30, \"commands\": 9}. Operating supply 2700-3600 mV. Reviewed geometry.capacityBytes, geometry.pageBytes, voltageOperatingRangeMv."
+          "details": "ISSI IS37/38SML01G1 Rev. A3, 2026-03-30. PDF pp. 2-3,9-14,20,24,28,30,33-39,42-43,46-47: 128 MiB main area, 2048+64-byte pages, 64 pages/block, 1024 blocks, 2.7-3.6 V; 9Fh plus one dummy returns C8217F7F7F. 0Fh/1Fh use one feature-address byte; A0/B0/D0 hold configuration and C0 reports operation status. The catalog retains disabled host selection."
         }
       ]
     },
