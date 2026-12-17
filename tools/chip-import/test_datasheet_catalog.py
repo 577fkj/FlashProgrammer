@@ -8123,5 +8123,43 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["GT25F512"]["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
 
 
+    def test_spansion_cypress_h_erase_time_boundary_remains_unspecified(self):
+        for model, number, date, count, chip_ms in (
+                ("S25FL204K", "002-00722", "2017-11-09", 35, (7000, 8400)),
+                ("S25FL208K", "002-00721", "2017-05-30", 33, (15000, 18000))):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                document = next(d for d in record["documents"] if d.get("version") == "*H")
+                self.assertEqual((document["publicationNumber"], document["publicationDate"],
+                                  document["pageCount"]), (number, date, count))
+                self.assertEqual(document["sourceType"], "manufacturer")
+                self.assertTrue(document["url"].startswith("https://www.infineon.cn/"))
+                facts = record["protocolFacts"]["manufacturerRevisionReview"]
+                self.assertEqual(facts["identification9FHex"], "014013" if model.endswith("204K") else "014014")
+                timing = record["verifiedValues"]["manufacturerRevisionTiming"]["value"]
+                self.assertEqual(timing["blockEraseMaximumMsByCycleCondition"],
+                                 {"lessThan10000": 2000, "greaterThan10000": 5300})
+                self.assertEqual(timing["chipEraseMaximumMsByCycleCondition"],
+                                 dict(zip(("lessThan10000", "greaterThan10000"), chip_ms)))
+                self.assertFalse(timing["exact10000CycleMaximumSpecified"])
+                self.assertFalse(facts["remainingEnduranceBoundaryResolved"])
+                self.assertEqual(record["status"], "fields-reviewed")
+
+    def test_spansion_208k_cypress_h_organization_text_disagreements(self):
+        record = self.reviews["S25FL208K"]
+        facts = record["protocolFacts"]["manufacturerRevisionReview"]
+        self.assertEqual(facts["pageCountByCover"], 4096)
+        self.assertEqual(facts["pageCountByOrganizationText"], 4098)
+        self.assertFalse(facts["pageCountTextAgreementResolved"])
+        self.assertEqual(facts["physicalBlockCount"], 16)
+        self.assertEqual(facts["wholeArrayBlockCountByProtectionTable"], 32)
+        self.assertFalse(facts["wholeArrayProtectionBlockCountAgreementResolved"])
+        self.assertTrue(facts["catalogGeometryConfirmedIndependently"])
+        self.assertTrue(facts["catalogWholeArrayProtectionConfirmedIndependently"])
+        self.assertEqual(record["remainingFields"], ["Erase-time endurance boundary"])
+        self.assertEqual(self.chips["S25FL208K"]["geometry"],
+                         dict(capacityBytes=1048576, pageBytes=256))
+
+
 if __name__ == "__main__":
     unittest.main()
