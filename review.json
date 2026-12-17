@@ -251744,11 +251744,1110 @@
     {
       "key": "spi-nor-uc25hq40",
       "model": "UC25HQ40",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/ucun/UC25HQ40-20-10-05-v2.0.pdf",
+          "url": "https://www.ucuntech.com/uploads/20220324/3f2b6d316359978e2fd7954a127893e8.pdf",
+          "title": "UC25HQ40/20/10/05 Ultra Low Power Serial Flash Memory",
+          "model": "UC25HQ40",
+          "publisher": "Nanjing UCUN Technology, Inc.",
+          "sourceType": "manufacturer",
+          "version": "2.0",
+          "publicationDate": "2020-12-18",
+          "pageCount": 66,
+          "versionPages": [
+            1,
+            65
+          ],
+          "pages": {
+            "identity": [
+              1,
+              4,
+              61
+            ],
+            "organization": [
+              6,
+              7
+            ],
+            "spi": [
+              8,
+              16
+            ],
+            "status": [
+              9,
+              10,
+              11,
+              20,
+              21,
+              22
+            ],
+            "protection": [
+              10,
+              11,
+              12,
+              13,
+              33
+            ],
+            "commands": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54
+            ],
+            "electrical": [
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "revision": [
+              65
+            ]
+          },
+          "identityScope": "The publication explicitly names UC25HQ40. Other capacities and WQ models are outside this catalog-entry review.",
+          "publicationMarking": "UCUN CONFIDENTIAL; PDF publicly retrieved from the manufacturer's website."
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "idMatch.value",
+        "readId.transaction",
+        "voltageMv.operatingRange",
+        "voltageMv.selected",
+        "clockHz",
+        "statusRegisters.layout",
+        "statusRegisters.deviceAccess",
+        "protocolFacts",
+        "selectionSettings",
+        "orderingInformation"
+      ],
       "remainingFields": [
-        "datasheet field review"
+        "Chip-erase eligibility with CMP=1 and a table-defined unprotected array",
+        "Read Security Register suspend latency",
+        "Numerical QREAD, 4READ and QPP maximum clock frequencies"
+      ],
+      "verifiedValues": {
+        "manufacturer": {
+          "value": "UCUN",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "pages": [
+            1,
+            4,
+            8
+          ]
+        },
+        "geometry.capacityBytes": {
+          "value": 524288,
+          "pages": [
+            6
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "pages": [
+            4,
+            6,
+            33
+          ]
+        },
+        "idMatch.value": {
+          "value": "B36013",
+          "pages": [
+            19
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "B36013"
+          },
+          "pages": [
+            18,
+            19,
+            44,
+            45
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "value": {
+            "min": 2300,
+            "max": 3600
+          },
+          "pages": [
+            1,
+            4,
+            56,
+            57
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 3300,
+          "insideDocumentedRange": true,
+          "pages": [
+            1,
+            4
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "read03MaximumHz": 40000000,
+          "selectionWithinLimit": true,
+          "pages": [
+            57
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "UC25HQ40",
+          "match": "model",
+          "regtype": 2,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP0"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "SRP1",
+                "QE",
+                "SUS2",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS1"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.deviceAccess": {
+          "value": {
+            "sr1ReadOnlyMask": "03",
+            "sr1NonvolatileWritableMask": "FC",
+            "sr2ReadOnlyMask": "84",
+            "sr2NonvolatileWritableMask": "43",
+            "sr2OtpMask": "38",
+            "lockBits": [
+              "LB1",
+              "LB2",
+              "LB3"
+            ],
+            "otpSrProtection": "SRP1/SRP0=1/1 is available on special order only"
+          },
+          "pages": [
+            9,
+            10,
+            11,
+            22
+          ]
+        },
+        "orderingInformation": {
+          "value": {
+            "company": "UC",
+            "productFamily": "25",
+            "operatingVoltageCode": "H",
+            "series": "Q",
+            "densityCode": "40",
+            "densityBits": 4194304,
+            "temperatureCodes": [
+              "I",
+              "J",
+              "E"
+            ],
+            "partVersionCodes": [
+              "A",
+              "B"
+            ]
+          },
+          "pages": [
+            61
+          ],
+          "scope": "Ordering-code definitions only; higher-temperature electrical ratings are not established."
+        }
+      },
+      "fieldChanges": [
+        {
+          "field": "idMatch",
+          "previous": [
+            {
+              "value": "B34013",
+              "mask": "FFFFFF"
+            }
+          ],
+          "value": [
+            {
+              "value": "B36013",
+              "mask": "FFFFFF"
+            }
+          ],
+          "pages": [
+            19
+          ],
+          "reason": "Exact-model manufacturer identification table specifies B3 60 13 for 9F."
+        },
+        {
+          "field": "voltageMv.selected",
+          "previous": 0,
+          "value": 3300,
+          "pages": [
+            1,
+            4
+          ],
+          "reason": "3300 mV is within the documented 2300-3600 mV operating range."
+        },
+        {
+          "field": "statusRegisters",
+          "previous": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "default",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "S4",
+                  "S5",
+                  "S6",
+                  "S7"
+                ],
+                "readOnlyMask": "F3",
+                "editableMask": "0C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "value": {
+            "source": "Datasheet",
+            "model": "UC25HQ40",
+            "match": "model",
+            "regtype": 2,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "BP4",
+                  "SRP0"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "SR2",
+                "readCommand": "35",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "SRP1",
+                  "QE",
+                  "SUS2",
+                  "LB1 (OTP)",
+                  "LB2 (OTP)",
+                  "LB3 (OTP)",
+                  "CMP",
+                  "SUS1"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            9,
+            10,
+            11,
+            20,
+            21,
+            22
+          ],
+          "reason": "Two model-specific status registers replace the imported single-register definition. Catalog metadata preserves all bits and declares no write commands."
+        }
+      ],
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "csActiveLevel": 0,
+        "pages": [
+          8,
+          16
+        ],
+        "organization": {
+          "capacityBytes": 524288,
+          "pageBytes": 256,
+          "pageCount": 2048,
+          "sectorBytes": 4096,
+          "sectorCount": 128,
+          "blockBytes": 65536,
+          "blockCount": 8,
+          "halfBlockBytes": 32768,
+          "halfBlockCount": 16,
+          "addressBits": 19,
+          "pages": [
+            6,
+            7
+          ]
+        },
+        "readId": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "B36013"
+          },
+          "pages": [
+            18,
+            19,
+            44,
+            45
+          ]
+        },
+        "electronicSignature": {
+          "opcode": "AB",
+          "dummyBytes": 3,
+          "responseBytes": 1,
+          "responseHex": "12",
+          "continuous": true,
+          "pages": [
+            17,
+            19,
+            40,
+            41
+          ]
+        },
+        "manufacturerDeviceId": {
+          "opcode": "90",
+          "dummyBytes": 2,
+          "addressBytes": 1,
+          "address00ResponseHex": "B312",
+          "address01ResponseHex": "12B3",
+          "alternatingContinuous": true,
+          "pages": [
+            17,
+            19,
+            41,
+            42
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            17,
+            20
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "clearsWel": true,
+          "pages": [
+            17,
+            20
+          ]
+        },
+        "readStatus": {
+          "opcodes": [
+            "05",
+            "35"
+          ],
+          "responseBytesPerOpcode": 1,
+          "continuous": true,
+          "busyMask": "01",
+          "welMask": "02",
+          "pages": [
+            9,
+            17,
+            21
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "dataBytes": 2,
+          "dataOrder": [
+            "S7:S0",
+            "S15:S8"
+          ],
+          "writeEnableOpcode": "06",
+          "volatileWriteEnableOpcode": "50",
+          "volatileEnableSetsWel": false,
+          "ignoredSr1Mask": "03",
+          "ignoredSr2Mask": "84",
+          "maxTimeUs": 12000,
+          "byteBoundaryRequired": true,
+          "welClearedAfterCompletion": true,
+          "pages": [
+            17,
+            20,
+            22,
+            58
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000,
+          "rolloverAddress": 0,
+          "pages": [
+            17,
+            23,
+            57
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 83000000,
+          "rolloverAddress": 0,
+          "pages": [
+            17,
+            23,
+            24,
+            57
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "Wrap within the same page; only the last 256 bytes are retained for oversize input.",
+          "writeEnableRequired": true,
+          "maxTimeUs": 2500,
+          "pages": [
+            17,
+            33,
+            34,
+            58
+          ]
+        },
+        "dualInputProgram": {
+          "opcode": "A2",
+          "addressBytes": 3,
+          "addressLines": 1,
+          "dataLines": 2,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pages": [
+            17,
+            34,
+            35
+          ]
+        },
+        "quadInputProgram": {
+          "opcode": "32",
+          "addressBytes": 3,
+          "addressLines": 1,
+          "dataLines": 4,
+          "qeRequired": true,
+          "numericalMaxClockSpecified": false,
+          "pages": [
+            17,
+            35,
+            36,
+            57
+          ]
+        },
+        "erase": {
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "types": [
+            {
+              "opcode": "81",
+              "sizeBytes": 256,
+              "maxTimeUs": 12000
+            },
+            {
+              "opcode": "20",
+              "sizeBytes": 4096,
+              "maxTimeUs": 12000
+            },
+            {
+              "opcode": "52",
+              "sizeBytes": 32768,
+              "maxTimeUs": 12000
+            },
+            {
+              "opcode": "D8",
+              "sizeBytes": 65536,
+              "maxTimeUs": 12000
+            }
+          ],
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "chipEraseMaxTimeUs": 12000,
+          "pages": [
+            17,
+            30,
+            31,
+            32,
+            33,
+            58
+          ]
+        },
+        "protection": {
+          "bpMask": "7C",
+          "bpBits": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "cmpRegister": 1,
+          "cmpMask": "40",
+          "cmp0RangesByCode": [
+            {
+              "code": 0,
+              "start": null,
+              "end": null
+            },
+            {
+              "code": 1,
+              "start": 458752,
+              "end": 524287
+            },
+            {
+              "code": 2,
+              "start": 393216,
+              "end": 524287
+            },
+            {
+              "code": 3,
+              "start": 262144,
+              "end": 524287
+            },
+            {
+              "code": 4,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 5,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 6,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 7,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 8,
+              "start": null,
+              "end": null
+            },
+            {
+              "code": 9,
+              "start": 0,
+              "end": 65535
+            },
+            {
+              "code": 10,
+              "start": 0,
+              "end": 131071
+            },
+            {
+              "code": 11,
+              "start": 0,
+              "end": 262143
+            },
+            {
+              "code": 12,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 13,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 14,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 15,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 16,
+              "start": null,
+              "end": null
+            },
+            {
+              "code": 17,
+              "start": 520192,
+              "end": 524287
+            },
+            {
+              "code": 18,
+              "start": 516096,
+              "end": 524287
+            },
+            {
+              "code": 19,
+              "start": 507904,
+              "end": 524287
+            },
+            {
+              "code": 20,
+              "start": 491520,
+              "end": 524287
+            },
+            {
+              "code": 21,
+              "start": 491520,
+              "end": 524287
+            },
+            {
+              "code": 22,
+              "start": 491520,
+              "end": 524287
+            },
+            {
+              "code": 23,
+              "start": 0,
+              "end": 524287
+            },
+            {
+              "code": 24,
+              "start": null,
+              "end": null
+            },
+            {
+              "code": 25,
+              "start": 0,
+              "end": 4095
+            },
+            {
+              "code": 26,
+              "start": 0,
+              "end": 8191
+            },
+            {
+              "code": 27,
+              "start": 0,
+              "end": 16383
+            },
+            {
+              "code": 28,
+              "start": 0,
+              "end": 32767
+            },
+            {
+              "code": 29,
+              "start": 0,
+              "end": 32767
+            },
+            {
+              "code": 30,
+              "start": 0,
+              "end": 32767
+            },
+            {
+              "code": 31,
+              "start": 0,
+              "end": 524287
+            }
+          ],
+          "cmp1Meaning": "Complement of the CMP=0 protected address range.",
+          "srp0Mask": "80",
+          "srp1Mask": "01",
+          "hardwareInhibitCondition": "SRP1=0, SRP0=1 and WP#=0",
+          "powerSupplyLockCondition": "SRP1=1 and SRP0=0",
+          "specialOrderPermanentLockCondition": "SRP1=1 and SRP0=1",
+          "chipEraseConditionAgreementResolved": false,
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            33
+          ]
+        },
+        "security": {
+          "registerCount": 3,
+          "bytesPerRegister": 256,
+          "baseAddressesHex": [
+            "001000",
+            "002000",
+            "003000"
+          ],
+          "eraseOpcode": "44",
+          "programOpcode": "42",
+          "readOpcode": "48",
+          "addressBytes": 3,
+          "readDummyBytes": 1,
+          "readRolloverWithinRegister": true,
+          "lockRegister": 1,
+          "otpLockMask": "38",
+          "lockPermanent": true,
+          "programMaxTimeUs": 2500,
+          "eraseMaxTimeUs": 12000,
+          "suspendReadLatencyAgreementResolved": false,
+          "pages": [
+            11,
+            19,
+            36,
+            37,
+            38,
+            39,
+            45,
+            46,
+            58
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "entryMaxUs": 3,
+          "releaseWithoutIdMaxUs": 8,
+          "releaseWithIdMaxUs": 8,
+          "releaseOpcodeConfirmedIndependently": true,
+          "pages": [
+            17,
+            39,
+            40,
+            41,
+            58
+          ]
+        },
+        "suspendResume": {
+          "suspendOpcodes": [
+            "75",
+            "B0"
+          ],
+          "resumeOpcodes": [
+            "7A",
+            "30"
+          ],
+          "programSuspendRegister": 1,
+          "programSuspendMask": "04",
+          "eraseSuspendRegister": 1,
+          "eraseSuspendMask": "80",
+          "maxSuspendLatencyUs": 30,
+          "minResumeToSuspendUs": 0.3,
+          "progressProgramResumeUs": 100,
+          "progressEraseResumeUs": 200,
+          "suspendBitIndicesConfirmedIndependently": true,
+          "pages": [
+            9,
+            11,
+            18,
+            45,
+            46,
+            47,
+            58,
+            59
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "noOperationOpcode": "00",
+          "requiresImmediatelyFollowingEnable": true,
+          "continuousReadExitOpcode": "FF",
+          "recoveryAfterProgramEraseMinUs": 30,
+          "recoveryAfterStatusWriteMaxUs": 12000,
+          "pages": [
+            18,
+            47,
+            48,
+            54,
+            55,
+            58
+          ]
+        },
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 4,
+          "responseBytes": 16,
+          "factoryReadOnly": true,
+          "pages": [
+            4,
+            18,
+            48,
+            49
+          ]
+        },
+        "sfdp": {
+          "opcode": "5A",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 83000000,
+          "uc25hq40DensityDwordHex": "003FFFFF",
+          "eraseTypes": [
+            {
+              "opcode": "20",
+              "exponent": 12
+            },
+            {
+              "opcode": "52",
+              "exponent": 15
+            },
+            {
+              "opcode": "D8",
+              "exponent": 16
+            },
+            {
+              "opcode": "81",
+              "exponent": 8
+            }
+          ],
+          "supplyMv": {
+            "min": 2300,
+            "max": 3600
+          },
+          "pages": [
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            57
+          ]
+        },
+        "clockLimits": {
+          "read03MaxHz": 40000000,
+          "fastReadMaxHz": 83000000,
+          "dualOutputMaxHz": 66000000,
+          "dualIoMaxHz": 50000000,
+          "clockHighMinNs": 6,
+          "clockLowMinNs": 6,
+          "quadMaximaPrintedValue": "X",
+          "pages": [
+            57,
+            58
+          ]
+        },
+        "powerOn": {
+          "vccMinToOperationMinUs": 300,
+          "initializationBelowMv": 500,
+          "initializationLowDurationMinUs": 300,
+          "writeInhibitMv": {
+            "min": 1000,
+            "max": 1550
+          },
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "0000",
+          "pages": [
+            55
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "B36013",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model identification, geometry, supply, SPI commands, status, protection and timing",
+        "method": "Complete 66-page manufacturer publication, PDF text extraction and table/section cross-checks.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": false,
+        "hardwareTestPerformed": false,
+        "sourceConflicts": [
+          {
+            "field": "Chip erase with CMP",
+            "pages": [
+              10,
+              12,
+              13,
+              33
+            ],
+            "description": "The protection table permits an unprotected array with CMP=1 and nonzero BP codes. The chip-erase section requires all BP bits zero and also rejects protected blocks. Eligibility for the table-defined CMP=1 unprotected cases is not specified consistently."
+          },
+          {
+            "field": "Security read during suspend",
+            "pages": [
+              45,
+              46
+            ],
+            "description": "The suspend prose allows Read Security Register at any time after suspend; Table 11.1 places RDSCUR among commands requiring tPSL/tESL."
+          },
+          {
+            "field": "Quad clock maxima",
+            "pages": [
+              57
+            ],
+            "description": "The QREAD, 4READ and QPP maximum-frequency entries contain X without numerical values."
+          }
+        ],
+        "independentlyConfirmedFacts": [
+          {
+            "field": "Deep-power-down release opcode",
+            "pages": [
+              11,
+              17,
+              39,
+              40,
+              41
+            ],
+            "value": "AB",
+            "description": "The command table, dedicated description and sequence diagrams specify AB."
+          },
+          {
+            "field": "Suspend bit indices",
+            "pages": [
+              9,
+              11,
+              45
+            ],
+            "value": {
+              "SUS1": 15,
+              "SUS2": 10
+            },
+            "description": "The register table and individual bit definitions establish SUS1 at S15 and SUS2 at S10."
+          }
+        ]
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/uploads/20220324/3f2b6d316359978e2fd7954a127893e8.pdf",
+          "httpStatus": 200,
+          "contentType": "application/pdf",
+          "savedFile": "datasheets/ucun/UC25HQ40-20-10-05-v2.0.pdf",
+          "result": "Complete manufacturer Version 2.0 publication retrieved and reviewed for UC25HQ40 only."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "result": "Manufacturer website reports maintenance; no newer publication or clarification retrieved."
+        }
       ]
     },
     {
@@ -251759,6 +252858,22 @@
       "reviewedFields": [],
       "remainingFields": [
         "datasheet field review"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "model": "UC25HQ80",
+          "result": "Manufacturer product website reports maintenance. The available UC25HQ40/20/10/05 publication does not cover this exact model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=UC25HQ",
+          "httpStatus": 200,
+          "model": "UC25HQ80",
+          "result": "Series search returned unrelated parts; no UCUN manufacturer publication was found."
+        }
       ]
     },
     {
@@ -251769,6 +252884,22 @@
       "reviewedFields": [],
       "remainingFields": [
         "datasheet field review"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "model": "UC25HQ16",
+          "result": "Manufacturer product website reports maintenance. The available UC25HQ40/20/10/05 publication does not cover this exact model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=UC25HQ",
+          "httpStatus": 200,
+          "model": "UC25HQ16",
+          "result": "Series search returned unrelated parts; no UCUN manufacturer publication was found."
+        }
       ]
     },
     {
@@ -251779,6 +252910,22 @@
       "reviewedFields": [],
       "remainingFields": [
         "datasheet field review"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "model": "UC25HQ32",
+          "result": "Manufacturer product website reports maintenance. The available UC25HQ40/20/10/05 publication does not cover this exact model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=UC25HQ",
+          "httpStatus": 200,
+          "model": "UC25HQ32",
+          "result": "Series search returned unrelated parts; no UCUN manufacturer publication was found."
+        }
       ]
     },
     {
@@ -251789,6 +252936,22 @@
       "reviewedFields": [],
       "remainingFields": [
         "datasheet field review"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "model": "UC25WQ40",
+          "result": "Manufacturer product website reports maintenance. The available UC25HQ40/20/10/05 publication does not cover this exact model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=UC25WQ",
+          "httpStatus": 200,
+          "model": "UC25WQ40",
+          "result": "Series search returned unrelated parts; no UCUN manufacturer publication was found."
+        }
       ]
     },
     {
@@ -251799,6 +252962,22 @@
       "reviewedFields": [],
       "remainingFields": [
         "datasheet field review"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "model": "UC25WQ80",
+          "result": "Manufacturer product website reports maintenance. The available UC25HQ40/20/10/05 publication does not cover this exact model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=UC25WQ",
+          "httpStatus": 200,
+          "model": "UC25WQ80",
+          "result": "Series search returned unrelated parts; no UCUN manufacturer publication was found."
+        }
       ]
     },
     {
@@ -251809,6 +252988,22 @@
       "reviewedFields": [],
       "remainingFields": [
         "datasheet field review"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "model": "UC25WQ16",
+          "result": "Manufacturer product website reports maintenance. The available UC25HQ40/20/10/05 publication does not cover this exact model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=UC25WQ",
+          "httpStatus": 200,
+          "model": "UC25WQ16",
+          "result": "Series search returned unrelated parts; no UCUN manufacturer publication was found."
+        }
       ]
     },
     {
@@ -251819,6 +253014,22 @@
       "reviewedFields": [],
       "remainingFields": [
         "datasheet field review"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ucuntech.com/",
+          "httpStatus": 503,
+          "model": "UC25WQ32",
+          "result": "Manufacturer product website reports maintenance. The available UC25HQ40/20/10/05 publication does not cover this exact model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=UC25WQ",
+          "httpStatus": 200,
+          "model": "UC25WQ32",
+          "result": "Series search returned unrelated parts; no UCUN manufacturer publication was found."
+        }
       ]
     },
     {
