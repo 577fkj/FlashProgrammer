@@ -63,7 +63,8 @@ class SstProtectionRevisionChecks(unittest.TestCase):
         self.assertFalse(security["executableTransferLengthConfigured"])
 
     def test_model_and_revision_scopes(self):
-        document = self.reviews["SST26VF016B(A)"]["documents"][-1]
+        document = next(d for d in self.reviews["SST26VF016B(A)"]["documents"]
+                        if d["version"] == "DS20005262F")
         self.assertEqual(document["physicalModels"], ["SST26VF016B"])
         self.assertIn("B component only", document["identityScope"])
         history = self.facts["SST26VF016B"]["historyFacts"]
