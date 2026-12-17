@@ -136828,7 +136828,7 @@
     {
       "key": "spi-nor-sst25vf010a",
       "model": "SST25VF010A",
-      "status": "reviewed",
+      "status": "fields-reviewed",
       "documents": [
         {
           "model": "SST25VF010A",
@@ -136867,6 +136867,89 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "model": "SST25VF010A",
+          "path": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST25VF010A_1-Mbit_SPI_High-Speed_60_MHz_Serial_Flash_20006410A.pdf",
+          "publisher": "Microchip Technology Inc.",
+          "version": "DS20006410A",
+          "publicationDate": "2020-08",
+          "pageCount": 30,
+          "versionPages": [
+            1,
+            26
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "sourceType": "manufacturer",
+          "pages": {
+            "geometry": [
+              1,
+              5
+            ],
+            "status": [
+              6,
+              7
+            ],
+            "commands": [
+              8,
+              9,
+              13,
+              14,
+              15,
+              16
+            ],
+            "electrical": [
+              17,
+              18
+            ],
+            "ordering": [
+              22,
+              28
+            ],
+            "revision": [
+              26
+            ]
+          }
+        },
+        {
+          "model": "SST25VF010A",
+          "path": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25081A.pdf",
+          "publisher": "Silicon Storage Technology Inc.",
+          "version": "S725081A / DS25081A",
+          "publicationDate": "2011-10",
+          "pageCount": 28,
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "sourceType": "manufacturer",
+          "pages": {
+            "geometry": [
+              1,
+              3
+            ],
+            "status": [
+              6,
+              7
+            ],
+            "commands": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17
+            ],
+            "electrical": [
+              19,
+              20
+            ],
+            "ordering": [
+              25
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -136881,7 +136964,10 @@
         "protocolFacts",
         "selectionSettings"
       ],
-      "remainingFields": [],
+      "remainingFields": [
+        "Exact legacy 33 MHz or U60 ordering selection for the unsuffixed catalog model; supply limits differ and U60 Read-ID requires at least 3.2 V.",
+        "Manufacturer clarification of the U60 ordering names: DS20006410A p. 22 marking table omits U60, while p. 28 valid combinations include it."
+      ],
       "verifiedValues": {
         "capacityBytes": 131072,
         "statusBitAccess": {
@@ -136921,8 +137007,17 @@
           }
         ],
         "voltageMv": {
-          "min": 2700,
-          "max": 3600
+          "document": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+          "pages": [
+            1,
+            19,
+            25
+          ],
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "scope": "Legacy 33 MHz ordering combinations listed in DS25081A."
         },
         "idMatch.value": "BF49",
         "pageBytes": 1,
@@ -136934,13 +137029,32 @@
           "C7": 131072
         },
         "voltageOperatingRangeMv": {
-          "min": 2700,
-          "max": 3600
+          "document": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+          "pages": [
+            1,
+            19,
+            25
+          ],
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "scope": "Legacy 33 MHz ordering combinations listed in DS25081A."
         },
         "manufacturer": "SST",
         "bus": "SPI_NOR",
         "geometry.capacityBytes": 131072,
-        "geometry.pageBytes": 1
+        "geometry.pageBytes": 1,
+        "voltageOperatingRangeByOrderingOptionMv": {
+          "2011-33MHz": {
+            "min": 2700,
+            "max": 3600
+          },
+          "2020-U60": {
+            "min": 3100,
+            "max": 3600
+          }
+        }
       },
       "protocolFacts": {
         "addressBytes": 3,
@@ -136974,7 +137088,8 @@
           "sectorErase": 25000,
           "blockErase": 25000,
           "chipErase": 100000
-        }
+        },
+        "publicationScope": "Legacy 33 MHz devices; the 2020 U60 ordering requirements are separate."
       },
       "selectionSettings": {
         "clockHz": 468750,
@@ -136985,7 +137100,492 @@
             "mask": "FFFF"
           }
         ]
-      }
+      },
+      "modelVariantFields": {
+        "ByPublication": {
+          "2011-33MHz": {
+            "document": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+            "pages": [
+              1,
+              8,
+              9,
+              17,
+              19,
+              20,
+              25
+            ],
+            "value": {
+              "orderCodes": [
+                "SST25VF010A-33-4C-SAE",
+                "SST25VF010A-33-4C-QAE",
+                "SST25VF010A-33-4I-SAE",
+                "SST25VF010A-33-4I-QAE",
+                "SST25VF010A-33-4E-SAE",
+                "SST25VF010A-33-4E-QAE"
+              ],
+              "supplyOperatingRangeMv": {
+                "min": 2700,
+                "max": 3600
+              },
+              "highSpeedReadMaxHz": 33000000,
+              "read03MaxHz": 20000000,
+              "readIdCommands": [
+                "90",
+                "AB"
+              ],
+              "readIdAddressHex": "000000",
+              "readIdResponseHex": "BF49",
+              "readIdResponseBytes": 2,
+              "temperaturesByCodeC": {
+                "C": {
+                  "min": 0,
+                  "max": 70
+                },
+                "I": {
+                  "min": -40,
+                  "max": 85
+                },
+                "E": {
+                  "min": -20,
+                  "max": 85
+                }
+              }
+            }
+          },
+          "2020-U60": {
+            "document": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+            "pages": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              22,
+              28
+            ],
+            "value": {
+              "orderCodes": [
+                "SST25VF010A-33-4C-SAE-U60",
+                "SST25VF010A-33-4C-SAE-U60-T"
+              ],
+              "supplyOperatingRangeMv": {
+                "min": 3100,
+                "max": 3600
+              },
+              "readIdMinimumSupplyMv": 3200,
+              "highSpeedReadMaxHz": 60000000,
+              "read03MaxHz": 20000000,
+              "temperatureRangeC": {
+                "min": 0,
+                "max": 70
+              },
+              "package": "SOIC8 150 mil",
+              "capacityBytes": 131072,
+              "programUnitBytes": 1,
+              "physicalSectorBytes": 4096,
+              "physicalBlockBytes": 32768,
+              "readIdCommands": [
+                "90",
+                "AB"
+              ],
+              "readIdAddressHex": "000000",
+              "readIdResponseHex": "BF49",
+              "readIdResponseBytes": 2,
+              "statusBitsLowFirst": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "AAI",
+                "BPL"
+              ],
+              "statusWritableMask": "8C",
+              "statusWriteEnableOpcode": "50",
+              "statusWriteOpcode": "01",
+              "immediateStatusWriteAfter50Required": true,
+              "aaiOpcode": "AF",
+              "aaiDataBytes": 1,
+              "aaiExitOpcode": "04",
+              "aaiWrapSupported": false,
+              "eraseSizesByOpcodeHex": {
+                "20": 4096,
+                "52": 32768,
+                "D8": 32768
+              },
+              "chipEraseOpcodes": [
+                "60",
+                "C7"
+              ],
+              "operationMaxUs": {
+                "byteProgram": 20,
+                "sectorErase": 25000,
+                "blockErase": 25000,
+                "chipErase": 100000
+              },
+              "orderCodesOnPackageMarkingPage": [
+                "SST25VF010A-33-4C-SAE",
+                "SST25VF010A-33-4C-SAE-T"
+              ],
+              "packageMarkingPages": [
+                22
+              ],
+              "fullOrderingPages": [
+                28
+              ],
+              "catalogOrderingVariantSelected": false,
+              "visualReviewImages": [
+                "datasheets/review-images/sst-dec18za/SST25VF010A-U60-ordering.png",
+                "datasheets/review-images/sst-dec18za/SST25VF010A-U60-read-ID.png"
+              ]
+            }
+          }
+        }
+      },
+      "sourceDifferences": [
+        {
+          "field": "orderingVariantSupplyAndClock",
+          "observations": [
+            {
+              "document": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+              "pages": [
+                1,
+                8,
+                9,
+                17,
+                19,
+                20,
+                25
+              ],
+              "value": {
+                "orderCodes": [
+                  "SST25VF010A-33-4C-SAE",
+                  "SST25VF010A-33-4C-QAE",
+                  "SST25VF010A-33-4I-SAE",
+                  "SST25VF010A-33-4I-QAE",
+                  "SST25VF010A-33-4E-SAE",
+                  "SST25VF010A-33-4E-QAE"
+                ],
+                "supplyOperatingRangeMv": {
+                  "min": 2700,
+                  "max": 3600
+                },
+                "highSpeedReadMaxHz": 33000000,
+                "read03MaxHz": 20000000,
+                "readIdCommands": [
+                  "90",
+                  "AB"
+                ],
+                "readIdAddressHex": "000000",
+                "readIdResponseHex": "BF49",
+                "readIdResponseBytes": 2,
+                "temperaturesByCodeC": {
+                  "C": {
+                    "min": 0,
+                    "max": 70
+                  },
+                  "I": {
+                    "min": -40,
+                    "max": 85
+                  },
+                  "E": {
+                    "min": -20,
+                    "max": 85
+                  }
+                }
+              }
+            },
+            {
+              "document": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+              "pages": [
+                1,
+                5,
+                6,
+                7,
+                8,
+                9,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                22,
+                28
+              ],
+              "value": {
+                "orderCodes": [
+                  "SST25VF010A-33-4C-SAE-U60",
+                  "SST25VF010A-33-4C-SAE-U60-T"
+                ],
+                "supplyOperatingRangeMv": {
+                  "min": 3100,
+                  "max": 3600
+                },
+                "readIdMinimumSupplyMv": 3200,
+                "highSpeedReadMaxHz": 60000000,
+                "read03MaxHz": 20000000,
+                "temperatureRangeC": {
+                  "min": 0,
+                  "max": 70
+                },
+                "package": "SOIC8 150 mil",
+                "capacityBytes": 131072,
+                "programUnitBytes": 1,
+                "physicalSectorBytes": 4096,
+                "physicalBlockBytes": 32768,
+                "readIdCommands": [
+                  "90",
+                  "AB"
+                ],
+                "readIdAddressHex": "000000",
+                "readIdResponseHex": "BF49",
+                "readIdResponseBytes": 2,
+                "statusBitsLowFirst": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "",
+                  "",
+                  "AAI",
+                  "BPL"
+                ],
+                "statusWritableMask": "8C",
+                "statusWriteEnableOpcode": "50",
+                "statusWriteOpcode": "01",
+                "immediateStatusWriteAfter50Required": true,
+                "aaiOpcode": "AF",
+                "aaiDataBytes": 1,
+                "aaiExitOpcode": "04",
+                "aaiWrapSupported": false,
+                "eraseSizesByOpcodeHex": {
+                  "20": 4096,
+                  "52": 32768,
+                  "D8": 32768
+                },
+                "chipEraseOpcodes": [
+                  "60",
+                  "C7"
+                ],
+                "operationMaxUs": {
+                  "byteProgram": 20,
+                  "sectorErase": 25000,
+                  "blockErase": 25000,
+                  "chipErase": 100000
+                },
+                "orderCodesOnPackageMarkingPage": [
+                  "SST25VF010A-33-4C-SAE",
+                  "SST25VF010A-33-4C-SAE-T"
+                ],
+                "packageMarkingPages": [
+                  22
+                ],
+                "fullOrderingPages": [
+                  28
+                ],
+                "catalogOrderingVariantSelected": false,
+                "visualReviewImages": [
+                  "datasheets/review-images/sst-dec18za/SST25VF010A-U60-ordering.png",
+                  "datasheets/review-images/sst-dec18za/SST25VF010A-U60-read-ID.png"
+                ]
+              }
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "field": "U60.packageMarkingAndOrderingNames",
+          "document": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+          "pages": [
+            22,
+            28
+          ],
+          "packageMarkingOrderCodes": [
+            "SST25VF010A-33-4C-SAE",
+            "SST25VF010A-33-4C-SAE-T"
+          ],
+          "fullOrderingCodes": [
+            "SST25VF010A-33-4C-SAE-U60",
+            "SST25VF010A-33-4C-SAE-U60-T"
+          ],
+          "resolved": false
+        }
+      ],
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent read two manufacturer publications and inspected individual U60 ordering and Read-ID crops.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "fieldDifferences": [
+          {
+            "field": "statusRegisters.protocol",
+            "before": "catalog-status-v1",
+            "after": "datasheet-only",
+            "document": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+            "pages": [
+              14
+            ]
+          }
+        ],
+        "orderingVariantSelected": false
+      },
+      "sourceAttempts": [
+        {
+          "model": "SST25VF010A",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20006410A.pdf",
+          "date": "2026-12-18",
+          "pdfRetrieved": false,
+          "exactPdfObtained": false,
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "bytes": 400,
+          "contentType": "text/html",
+          "finalUrl": "https://www.microchip.com/filehandler/redirect?https://ww1.microchip.com/downloads/en/DeviceDoc/20006410A.pdf",
+          "result": "The requested address did not return a manufacturer PDF."
+        },
+        {
+          "model": "SST25VF512A",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20006426A.pdf",
+          "date": "2026-12-18",
+          "pdfRetrieved": false,
+          "exactPdfObtained": false,
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "bytes": 400,
+          "contentType": "text/html",
+          "finalUrl": "https://www.microchip.com/filehandler/redirect?https://ww1.microchip.com/downloads/en/DeviceDoc/20006426A.pdf",
+          "result": "The requested address did not return a manufacturer PDF."
+        },
+        {
+          "model": "SST25VF010A",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST25VF010A_1-Mbit_SPI_High-Speed_60_MHz_Serial_Flash_20006410A.pdf",
+          "date": "2026-12-18",
+          "pdfRetrieved": true,
+          "exactPdfObtained": true,
+          "appliedToCatalog": true,
+          "httpStatus": 200,
+          "bytes": 1146582,
+          "contentType": "application/pdf",
+          "finalUrl": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST25VF010A_1-Mbit_SPI_High-Speed_60_MHz_Serial_Flash_20006410A.pdf",
+          "path": "tmp\\SST25VF010A-20006410A-dec18za.pdf",
+          "pageCount": 30,
+          "inspectedPublication": {
+            "model": "SST25VF010A",
+            "path": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+            "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST25VF010A_1-Mbit_SPI_High-Speed_60_MHz_Serial_Flash_20006410A.pdf",
+            "publisher": "Microchip Technology Inc.",
+            "version": "DS20006410A",
+            "publicationDate": "2020-08",
+            "pageCount": 30,
+            "versionPages": [
+              1,
+              26
+            ],
+            "pageNumbering": "one-based PDF pages",
+            "sourceType": "manufacturer",
+            "pages": {
+              "geometry": [
+                1,
+                5
+              ],
+              "status": [
+                6,
+                7
+              ],
+              "commands": [
+                8,
+                9,
+                13,
+                14,
+                15,
+                16
+              ],
+              "electrical": [
+                17,
+                18
+              ],
+              "ordering": [
+                22,
+                28
+              ],
+              "revision": [
+                26
+              ]
+            }
+          },
+          "savedPublication": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+          "result": "Manufacturer model, revision, supply, identification and ordering information were read directly from the PDF.",
+          "appliedToReviewRecords": true,
+          "catalogOrderingVariantSelected": false
+        },
+        {
+          "model": "SST25VF010A",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25081A.pdf",
+          "date": "2026-12-18",
+          "pdfRetrieved": true,
+          "exactPdfObtained": true,
+          "appliedToCatalog": true,
+          "httpStatus": 200,
+          "bytes": 277521,
+          "contentType": "application/pdf",
+          "finalUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/25081A.pdf",
+          "path": "tmp\\SST25VF010A-25081A-dec18za.pdf",
+          "pageCount": 28,
+          "inspectedPublication": {
+            "model": "SST25VF010A",
+            "path": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+            "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25081A.pdf",
+            "publisher": "Silicon Storage Technology Inc.",
+            "version": "S725081A / DS25081A",
+            "publicationDate": "2011-10",
+            "pageCount": 28,
+            "versionPages": [
+              1
+            ],
+            "pageNumbering": "one-based PDF pages",
+            "sourceType": "manufacturer",
+            "pages": {
+              "geometry": [
+                1,
+                3
+              ],
+              "status": [
+                6,
+                7
+              ],
+              "commands": [
+                8,
+                9,
+                14,
+                15,
+                16,
+                17
+              ],
+              "electrical": [
+                19,
+                20
+              ],
+              "ordering": [
+                25
+              ]
+            }
+          },
+          "savedPublication": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+          "result": "Manufacturer model, revision, supply, identification and ordering information were read directly from the PDF.",
+          "appliedToReviewRecords": true,
+          "catalogOrderingVariantSelected": false
+        }
+      ]
     },
     {
       "key": "spi-nor-sst25vf016b",
@@ -567261,10 +567861,11 @@
         "bus",
         "geometry.pageBytes",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "idMatch"
       ],
       "remainingFields": [
-        "The 90h/ABh response at address 000000h is BF49. The catalog value BF0049 contains an extra zero byte, not present on the wire; its import convention and matching path remain unconfirmed."
+        "Original import-source convention for this catalog label remains unconfirmed; the documented two-byte 90h/ABh transaction has no automatic matching profile."
       ],
       "verifiedValues": {
         "capacityBytes": 131072,
@@ -567321,7 +567922,17 @@
         "manufacturer": "SST",
         "bus": "SPI_NOR",
         "geometry.capacityBytes": 131072,
-        "geometry.pageBytes": 1
+        "geometry.pageBytes": 1,
+        "idMatch": [],
+        "readId.transaction": {
+          "opcodes": [
+            "90",
+            "AB"
+          ],
+          "addressHex": "000000",
+          "responseHex": "BF49",
+          "responseBytes": 2
+        }
       },
       "protocolFacts": {
         "addressBytes": 3,
@@ -567366,10 +567977,62 @@
       "selectionSettings": {
         "clockHz": 468750,
         "supplyMv": 2700,
-        "idMatch": [
+        "idMatch": []
+      },
+      "identificationReview": {
+        "field": "idMatch",
+        "catalogIdentifier": "BF0049",
+        "manufacturerResponseHex": "BF49",
+        "manufacturerResponseBytes": 2,
+        "supportedOpcodes": [
+          "90",
+          "AB"
+        ],
+        "addressHex": "000000",
+        "automaticMatchingConfigured": false,
+        "legacySourceRecordObtained": false,
+        "sourceConventionEstablished": false,
+        "importerFormatRule": {
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceLines": [
+            85,
+            86
+          ],
+          "format": "flashrom-compiled",
+          "rule": "manufacturerId:02X followed by modelId:04X",
+          "originOfThisCatalogLabelEstablished": false
+        }
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent checked manufacturer 90h/ABh identification text and the current catalog matching implementation.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "fieldDifferences": [
           {
-            "value": "BF0049",
-            "mask": "FFFFFF"
+            "field": "idMatch",
+            "before": [
+              {
+                "value": "BF0049",
+                "mask": "FFFFFF"
+              }
+            ],
+            "after": [],
+            "document": "datasheets/sst/SST25VF010-510793.pdf",
+            "pages": [
+              4,
+              14
+            ]
+          },
+          {
+            "field": "statusRegisters.protocol",
+            "before": "catalog-status-v1",
+            "after": "datasheet-only",
+            "document": "datasheets/sst/SST25VF010-510793.pdf",
+            "pages": [
+              6
+            ]
           }
         ]
       }
@@ -567444,10 +568107,12 @@
         "bus",
         "geometry.pageBytes",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "idMatch",
+        "statusRegisters.hostAccess"
       ],
       "remainingFields": [
-        "The 90h/ABh response at address 000000h is BF8D. The catalog value BF008D contains an extra zero byte, not present on the wire; its import convention and matching path remain unconfirmed."
+        "Original import-source convention for this catalog label remains unconfirmed; the documented two-byte 90h/ABh transaction has no automatic matching profile."
       ],
       "verifiedValues": {
         "capacityBytes": 524288,
@@ -567512,7 +568177,47 @@
         "manufacturer": "SST",
         "bus": "SPI_NOR",
         "geometry.capacityBytes": 524288,
-        "geometry.pageBytes": 1
+        "geometry.pageBytes": 1,
+        "idMatch": [],
+        "readId.transaction": {
+          "opcodes": [
+            "90",
+            "AB"
+          ],
+          "addressHex": "000000",
+          "responseHex": "BF8D",
+          "responseBytes": 2
+        },
+        "statusRegisters.hostAccess": {
+          "source": "Datasheet",
+          "model": "SST25VF040B.REMS",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "AAI",
+                "BPL"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        }
       },
       "protocolFacts": {
         "addressBytes": 3,
@@ -567558,10 +568263,97 @@
       "selectionSettings": {
         "clockHz": 468750,
         "supplyMv": 2700,
-        "idMatch": [
+        "idMatch": []
+      },
+      "identificationReview": {
+        "field": "idMatch",
+        "catalogIdentifier": "BF008D",
+        "manufacturerResponseHex": "BF8D",
+        "manufacturerResponseBytes": 2,
+        "supportedOpcodes": [
+          "90",
+          "AB"
+        ],
+        "addressHex": "000000",
+        "automaticMatchingConfigured": false,
+        "legacySourceRecordObtained": false,
+        "sourceConventionEstablished": false,
+        "importerFormatRule": {
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceLines": [
+            85,
+            86
+          ],
+          "format": "flashrom-compiled",
+          "rule": "manufacturerId:02X followed by modelId:04X",
+          "originOfThisCatalogLabelEstablished": false
+        }
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent checked manufacturer 90h/ABh identification text and the current catalog matching implementation.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "fieldDifferences": [
           {
-            "value": "BF008D",
-            "mask": "FFFFFF"
+            "field": "idMatch",
+            "before": [
+              {
+                "value": "BF008D",
+                "mask": "FFFFFF"
+              }
+            ],
+            "after": [],
+            "document": "datasheets/sst/SST25VF040B-1089612.pdf",
+            "pages": [
+              18
+            ]
+          },
+          {
+            "field": "statusRegisters.protocol",
+            "before": "catalog-status-v1",
+            "after": "datasheet-only",
+            "document": "datasheets/sst/SST25VF040B-1089612.pdf",
+            "pages": [
+              6
+            ]
+          },
+          {
+            "field": "statusRegisters.writeCommands",
+            "before": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "after": [],
+            "document": "datasheets/sst/SST25VF040B-1089612.pdf",
+            "pages": [
+              15,
+              16
+            ]
+          },
+          {
+            "field": "statusRegisters.registers[0].hostPermissionMasks",
+            "before": {
+              "readOnlyMask": "E3",
+              "editableMask": "1C",
+              "oneTimeMask": "00"
+            },
+            "after": {
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            "document": "datasheets/sst/SST25VF040B-1089612.pdf",
+            "pages": [
+              6,
+              15,
+              16
+            ]
           }
         ]
       }
@@ -567657,10 +568449,11 @@
         "bus",
         "geometry.pageBytes",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "idMatch"
       ],
       "remainingFields": [
-        "The 90h/ABh response at address 000000h is BF48. The catalog value BF0048 contains an extra zero byte, not present on the wire; its import convention and matching path remain unconfirmed."
+        "Original import-source convention for this catalog label remains unconfirmed; the documented two-byte 90h/ABh transaction has no automatic matching profile."
       ],
       "verifiedValues": {
         "capacityBytes": 65536,
@@ -567717,7 +568510,17 @@
         "manufacturer": "SST",
         "bus": "SPI_NOR",
         "geometry.capacityBytes": 65536,
-        "geometry.pageBytes": 1
+        "geometry.pageBytes": 1,
+        "idMatch": [],
+        "readId.transaction": {
+          "opcodes": [
+            "90",
+            "AB"
+          ],
+          "addressHex": "000000",
+          "responseHex": "BF48",
+          "responseBytes": 2
+        }
       },
       "protocolFacts": {
         "addressBytes": 3,
@@ -567762,10 +568565,61 @@
       "selectionSettings": {
         "clockHz": 468750,
         "supplyMv": 2700,
-        "idMatch": [
+        "idMatch": []
+      },
+      "identificationReview": {
+        "field": "idMatch",
+        "catalogIdentifier": "BF0048",
+        "manufacturerResponseHex": "BF48",
+        "manufacturerResponseBytes": 2,
+        "supportedOpcodes": [
+          "90",
+          "AB"
+        ],
+        "addressHex": "000000",
+        "automaticMatchingConfigured": false,
+        "legacySourceRecordObtained": false,
+        "sourceConventionEstablished": false,
+        "importerFormatRule": {
+          "sourceFile": "tools/chip-import/normalize_catalogs.py",
+          "sourceLines": [
+            85,
+            86
+          ],
+          "format": "flashrom-compiled",
+          "rule": "manufacturerId:02X followed by modelId:04X",
+          "originOfThisCatalogLabelEstablished": false
+        }
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent checked manufacturer 90h/ABh identification text and the current catalog matching implementation.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "fieldDifferences": [
           {
-            "value": "BF0048",
-            "mask": "FFFFFF"
+            "field": "idMatch",
+            "before": [
+              {
+                "value": "BF0048",
+                "mask": "FFFFFF"
+              }
+            ],
+            "after": [],
+            "document": "datasheets/sst/SST25VF512-510794.pdf",
+            "pages": [
+              18
+            ]
+          },
+          {
+            "field": "statusRegisters.protocol",
+            "before": "catalog-status-v1",
+            "after": "datasheet-only",
+            "document": "datasheets/sst/SST25VF512-510794.pdf",
+            "pages": [
+              8
+            ]
           }
         ]
       }
