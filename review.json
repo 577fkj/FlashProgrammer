@@ -59113,7 +59113,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -59188,8 +59189,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -59213,8 +59214,16 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [],
-          "protocol": "datasheet-only"
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
@@ -59356,6 +59365,38 @@
           "pages": [
             75
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "pages": [
+            26,
+            27
+          ]
         }
       },
       "protocolFacts": {
@@ -59380,7 +59421,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -59516,6 +59557,38 @@
           "pages": [
             75
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3233F, 3V, 32Mb, v1.7.pdf",
+          "pages": [
+            26,
+            27
+          ]
         }
       },
       "selectionSettings": {
@@ -59525,7 +59598,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -59582,9 +59655,13 @@
         "date": "2026-12-17",
         "scope": "Configuration register, storage types, program/erase frames, algorithm maximum times and reset",
         "method": "Exact-model manufacturer PDF text and cropped programming-performance tables",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -59999,7 +60076,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -60074,8 +60152,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -60119,8 +60197,16 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [],
-          "protocol": "datasheet-only"
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L3235E, 3V, 32Mb, v1.6.pdf",
@@ -60316,6 +60402,41 @@
           "pages": [
             80
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3235E, 3V, 32Mb, v1.6.pdf",
+          "pages": [
+            24,
+            25
+          ]
         }
       },
       "protocolFacts": {
@@ -60341,7 +60462,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L3235E, 3V, 32Mb, v1.6.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -60530,6 +60651,41 @@
           "pages": [
             80
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3235E, 3V, 32Mb, v1.6.pdf",
+          "pages": [
+            24,
+            25
+          ]
         }
       },
       "catalogCorrections": [
@@ -60600,7 +60756,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -60627,9 +60783,13 @@
         "date": "2026-12-17",
         "scope": "Configuration/security registers, program/erase frames, reset and maximum algorithm times",
         "method": "Exact-model manufacturer PDF text extraction",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -61354,7 +61514,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -61429,8 +61590,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -61474,8 +61635,16 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [],
-          "protocol": "datasheet-only"
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L3239E, 3V, 32Mb, v1.3.pdf",
@@ -61673,6 +61842,41 @@
           "pages": [
             85
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            12
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3239E, 3V, 32Mb, v1.3.pdf",
+          "pages": [
+            27,
+            28
+          ]
         }
       },
       "protocolFacts": {
@@ -61698,7 +61902,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L3239E, 3V, 32Mb, v1.3.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -61889,6 +62093,41 @@
           "pages": [
             85
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            12
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3239E, 3V, 32Mb, v1.3.pdf",
+          "pages": [
+            27,
+            28
+          ]
         }
       },
       "catalogCorrections": [
@@ -61959,7 +62198,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -61986,9 +62225,13 @@
         "date": "2026-12-17",
         "scope": "Configuration/security registers, program/erase frames, reset and maximum algorithm times",
         "method": "Exact-model manufacturer PDF text extraction",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -62133,7 +62376,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -62395,7 +62639,7 @@
           "model": "MX25L3273E",
           "match": "model",
           "regtype": 4,
-          "protocol": "datasheet-only",
+          "protocol": "catalog-status-v1",
           "registers": [
             {
               "index": 0,
@@ -62413,8 +62657,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -62458,7 +62702,15 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": []
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ]
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L3273E-843201.pdf",
@@ -62654,6 +62906,41 @@
           "pages": [
             76
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3273E-843201.pdf",
+          "pages": [
+            21,
+            22
+          ]
         }
       },
       "modelObservations": [],
@@ -62777,7 +63064,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L3273E-843201.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -62966,6 +63253,41 @@
           "pages": [
             76
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3273E-843201.pdf",
+          "pages": [
+            21,
+            22
+          ]
         }
       },
       "catalogCorrections": [],
@@ -62976,7 +63298,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -63003,9 +63325,13 @@
         "date": "2026-12-17",
         "scope": "Configuration/security registers, program/erase frames, reset and maximum algorithm times",
         "method": "Exact-model manufacturer PDF text extraction",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -63876,7 +64202,8 @@
         "protocolFacts.securedOtp",
         "algorithmMaximumTimes",
         "selectionSettings",
-        "protocolFacts.reset"
+        "protocolFacts.reset",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance"
@@ -63973,8 +64300,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -64018,8 +64345,16 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [],
-          "protocol": "datasheet-only"
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L3275E-PM1830-Rev1.1.pdf",
@@ -64202,6 +64537,42 @@
           "pages": [
             17,
             62
+          ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3275E-PM1830-Rev1.1.pdf",
+          "pages": [
+            16,
+            24,
+            25
           ]
         }
       },
@@ -64414,7 +64785,44 @@
             17,
             62
           ]
-        }
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L3275E-PM1830-Rev1.1.pdf",
+          "pages": [
+            16,
+            24,
+            25
+          ]
+        },
+        "catalogWrsrBytes": 2
       },
       "selectionSettings": {
         "selectedSupplyMv": 0,
@@ -64423,7 +64831,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "catalogCorrections": [
@@ -64451,8 +64859,8 @@
                   "QE",
                   "SRWD"
                 ],
-                "readOnlyMask": "FF",
-                "editableMask": "00",
+                "readOnlyMask": "C3",
+                "editableMask": "3C",
                 "oneTimeMask": "00"
               },
               {
@@ -64496,8 +64904,16 @@
                 "oneTimeMask": "00"
               }
             ],
-            "writeCommands": [],
-            "protocol": "datasheet-only"
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
           },
           "document": "datasheets/macronix/MX25L3275E-PM1830-Rev1.1.pdf",
           "pages": [
@@ -64513,9 +64929,13 @@
         "date": "2026-12-17",
         "method": "Exact-model manufacturer PDF text extraction",
         "scope": "Identity, geometry, operating range, register layouts, transactions and maximum times",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -68033,7 +68453,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -68108,8 +68529,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -68133,8 +68554,16 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [],
-          "protocol": "datasheet-only"
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
@@ -68281,6 +68710,38 @@
           "pages": [
             81
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "pages": [
+            25,
+            26
+          ]
         }
       },
       "protocolFacts": {
@@ -68305,7 +68766,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -68446,6 +68907,38 @@
           "pages": [
             81
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6435E, 3V, 64Mb, v1.8.pdf",
+          "pages": [
+            25,
+            26
+          ]
         }
       },
       "selectionSettings": {
@@ -68455,7 +68948,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -68512,9 +69005,13 @@
         "date": "2026-12-17",
         "scope": "Configuration register, storage types, program/erase frames, algorithm maximum times and reset",
         "method": "Exact-model manufacturer PDF text and cropped programming-performance tables",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -68793,7 +69290,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -69038,7 +69536,7 @@
           "model": "MX25L6439E",
           "match": "model",
           "regtype": 4,
-          "protocol": "datasheet-only",
+          "protocol": "catalog-status-v1",
           "registers": [
             {
               "index": 0,
@@ -69056,8 +69554,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -69101,7 +69599,15 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": []
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ]
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L6439E-1601991.pdf",
@@ -69297,6 +69803,41 @@
           "pages": [
             82
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            12
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6439E-1601991.pdf",
+          "pages": [
+            24,
+            25
+          ]
         }
       },
       "modelObservations": [],
@@ -69401,7 +69942,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L6439E-1601991.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -69590,6 +70131,41 @@
           "pages": [
             82
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            12
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6439E-1601991.pdf",
+          "pages": [
+            24,
+            25
+          ]
         }
       },
       "catalogCorrections": [],
@@ -69600,7 +70176,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -69627,9 +70203,13 @@
         "date": "2026-12-17",
         "scope": "Configuration/security registers, program/erase frames, reset and maximum algorithm times",
         "method": "Exact-model manufacturer PDF text extraction",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -70179,7 +70759,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -70254,8 +70835,8 @@
                 "QE",
                 ""
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -70299,8 +70880,16 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [],
-          "protocol": "datasheet-only"
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L6473E, 3V, 64Mb, v1.4.pdf",
@@ -70496,6 +71085,41 @@
           "pages": [
             78
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6473E, 3V, 64Mb, v1.4.pdf",
+          "pages": [
+            23,
+            24
+          ]
         }
       },
       "protocolFacts": {
@@ -70521,7 +71145,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L6473E, 3V, 64Mb, v1.4.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -70710,6 +71334,41 @@
           "pages": [
             78
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6473E, 3V, 64Mb, v1.4.pdf",
+          "pages": [
+            23,
+            24
+          ]
         }
       },
       "catalogCorrections": [
@@ -70780,7 +71439,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -70807,9 +71466,13 @@
         "date": "2026-12-17",
         "scope": "Configuration/security registers, program/erase frames, reset and maximum algorithm times",
         "method": "Exact-model manufacturer PDF text extraction",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -70910,7 +71573,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -70985,8 +71649,8 @@
                 "QE",
                 ""
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -71010,8 +71674,16 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [],
-          "protocol": "datasheet-only"
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
@@ -71152,6 +71824,38 @@
           "pages": [
             71
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "pages": [
+            23,
+            24
+          ]
         }
       },
       "protocolFacts": {
@@ -71176,7 +71880,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -71311,6 +72015,38 @@
           "pages": [
             71
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6473F, 3V, 64Mb, v1.3.pdf",
+          "pages": [
+            23,
+            24
+          ]
         }
       },
       "selectionSettings": {
@@ -71320,7 +72056,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -71377,9 +72113,13 @@
         "date": "2026-12-17",
         "scope": "Configuration register, storage types, program/erase frames, algorithm maximum times and reset",
         "method": "Exact-model manufacturer PDF text and cropped programming-performance tables",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
@@ -71516,7 +72256,8 @@
         "protocolFacts.reset",
         "algorithmMaximumTimes",
         "statusRegisters.layout",
-        "selectionSettings"
+        "selectionSettings",
+        "hostStatusWrite"
       ],
       "remainingFields": [
         "Single-data-byte WRSR acceptance is not confirmed. The diagram shows SR1 followed by CR."
@@ -71748,7 +72489,7 @@
           "model": "MX25L6475E",
           "match": "model",
           "regtype": 4,
-          "protocol": "datasheet-only",
+          "protocol": "catalog-status-v1",
           "registers": [
             {
               "index": 0,
@@ -71766,8 +72507,8 @@
                 "QE",
                 "SRWD"
               ],
-              "readOnlyMask": "FF",
-              "editableMask": "00",
+              "readOnlyMask": "C3",
+              "editableMask": "3C",
               "oneTimeMask": "00"
             },
             {
@@ -71811,7 +72552,15 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": []
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ]
         },
         "statusRegisters.readTransaction": {
           "document": "datasheets/macronix/MX25L6475EM2I-10G-archive87.pdf",
@@ -72008,6 +72757,41 @@
           "pages": [
             80
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6475EM2I-10G-archive87.pdf",
+          "pages": [
+            24,
+            25
+          ]
         }
       },
       "modelObservations": [],
@@ -72112,7 +72896,7 @@
           "CR"
         ],
         "singleByteWrsr": "not established by the register waveform",
-        "catalogWrsrBytes": 0,
+        "catalogWrsrBytes": 2,
         "document": "datasheets/macronix/MX25L6475EM2I-10G-archive87.pdf",
         "selectionOnly": true,
         "statusRead": {
@@ -72302,6 +73086,41 @@
           "pages": [
             80
           ]
+        },
+        "hostStatusWrite": {
+          "command": "01",
+          "enableCommand": "06",
+          "registerOrder": [
+            "SR1",
+            "CR"
+          ],
+          "dataBytes": 2,
+          "editableMaskByRegister": [
+            "3C",
+            "00",
+            "00"
+          ],
+          "preservedRegisters": [
+            "CR",
+            "Security"
+          ],
+          "busyReadCommand": "05",
+          "busyMask": "01",
+          "writeEnableMask": "02",
+          "writeTimeoutMs": 1000,
+          "clockHz": 468750,
+          "suspendedMaskByRegister": [
+            0,
+            0,
+            0
+          ],
+          "shortWriteConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "document": "datasheets/macronix/MX25L6475EM2I-10G-archive87.pdf",
+          "pages": [
+            24,
+            25
+          ]
         }
       },
       "catalogCorrections": [],
@@ -72312,7 +73131,7 @@
         "clockIsDeviceMaximum": false,
         "transferPageBytes": 256,
         "hardwarePageBufferVerified": true,
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false
       },
       "unresolvedItems": [
@@ -72339,9 +73158,13 @@
         "date": "2026-12-17",
         "scope": "Configuration/security registers, program/erase frames, reset and maximum algorithm times",
         "method": "Exact-model manufacturer PDF text extraction",
-        "statusEditorConfigured": false,
+        "statusEditorConfigured": true,
         "programEraseExecutorConfigured": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "hostStatusWriteTests": [
+          "tools/chip-import/test_macronix_wrsr_review.py",
+          "tests/FlashProgrammer.SelfTest/MacronixStatusChecks.cs"
+        ]
       }
     },
     {
