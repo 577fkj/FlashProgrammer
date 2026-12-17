@@ -1922,9 +1922,10 @@ class DatasheetReviewChecks(unittest.TestCase):
             ["BUSY", "WEL", "BP0", "BP1", "BP2", "TB", "SEC", "SRP0"],
             ["SRP1", "QE", "", "", "", "", "CMP", "SUS"],
         ])
-        self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
+        self.assertEqual(status["writeCommands"], [])
+        self.assertEqual(status["protocol"], "datasheet-only")
         self.assertEqual([(r["readOnlyMask"], r["editableMask"]) for r in status["registers"]],
-                         [("E3", "1C"), ("BF", "40")])
+                         [("FF", "00"), ("FF", "00")])
         self.assertEqual(review["status"], "fields-reviewed")
         self.assertEqual(review["verifiedValues"]["statusRegisters.additionalWriteCommand"],
                          dict(command="31", registers=[1]))
