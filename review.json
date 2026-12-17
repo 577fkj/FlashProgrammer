@@ -30396,7 +30396,15 @@
             }
           ]
         }
-      }
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.giantec-semi.com/chuantong/150",
+          "httpStatus": 200,
+          "result": "Current manufacturer EEPROM table starts at GT25C02A; no GT25C01 corrected publication linked."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-gt25c02",
@@ -204451,7 +204459,39 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Complete exact-model manufacturer publication and stated revision",
+        "Exact-model geometry, supply, identification, status registers, commands and timing"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.eeworld.com.cn/new_part/GT25F512%2Cgiantec%2C51723525.html",
+          "result": "Web-readable mirror shows a GT25F512 manufacturer-publication excerpt with Giantec copyright 2013. Local retrieval returned a proxy connection error; no complete PDF or publication revision obtained.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://en.eeworld.com.cn/datasheet/new_part/GT25F512,giantec,51723525.html",
+          "result": "No complete manufacturer PDF obtained; the request returned a proxy connection error or HTTP 502."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://datasheet.eeworld.com.cn/new_part/GT25F512,giantec,51723525.html",
+          "httpStatus": 502,
+          "result": "No complete manufacturer PDF obtained; the request returned a proxy connection error or HTTP 502."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.giantec-semi.com/norxp/556",
+          "httpStatus": 200,
+          "result": "Current manufacturer NOR table does not list GT25F512 or link its manual."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/?q=gt25f512",
+          "httpStatus": 404,
+          "result": "Archive exact-name search returned no manufacturer PDF."
+        }
       ]
     },
     {
@@ -380775,10 +380815,54 @@
       "key": "microwire-ace93c56-8",
       "model": "ACE93C56@8",
       "status": "pending",
-      "documents": [],
+      "documents": [
+        {
+          "path": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "model": "ACE93C46A/56A/66A",
+          "publisher": "ACE Technology Co., LTD.",
+          "sourceType": "mirror",
+          "version": "1.3",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 16,
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "geometryAndSupply": [
+              1
+            ],
+            "ordering": [
+              3
+            ],
+            "organizationAndAddress": [
+              1,
+              4,
+              5
+            ],
+            "instructionTable": [
+              4,
+              5
+            ],
+            "operations": [
+              5,
+              6
+            ],
+            "timingDiagrams": [
+              7,
+              8,
+              9
+            ],
+            "acLimits": [
+              10
+            ]
+          }
+        }
+      ],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Exact unsuffixed manufacturer model and its relation to the A-suffixed candidate",
+        "Exact-model geometry, supply, address framing, programming operations and timing"
       ],
       "sourceAttempts": [
         {
@@ -380790,17 +380874,176 @@
           "date": "2026-12-17",
           "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C56",
           "result": "The search returned ACE93C56A. The A process suffix does not establish the unsuffixed catalog model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ace-ele.com/product",
+          "httpStatus": 403,
+          "result": "Manufacturer product page denied the request; no exact-model PDF obtained."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C56",
+          "httpStatus": 200,
+          "result": "Exact-name search returned an A-suffixed manufacturer publication.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "httpStatus": 200,
+          "savedFile": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "result": "Complete ACE93C46A/56A/66A Rev. 1.3, 16 pages; unsuffixed device relation is not established.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/?q=ace93c56",
+          "httpStatus": 404,
+          "result": "Archive exact-name search returned no standalone manufacturer publication."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/datasheet-pdf/view/479910/ACE/ACE93C56.html",
+          "httpStatus": 403,
+          "result": "Archive denied the unsuffixed manufacturer-publication viewer request."
         }
-      ]
+      ],
+      "candidateModelFacts": {
+        "ACE93C56A": {
+          "document": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "facts": {
+            "model": "ACE93C56A",
+            "capacityBytes": 256,
+            "wordBits": 8,
+            "wordCount": 256,
+            "wordWriteBytes": 1,
+            "organizationPin": "GND",
+            "unconnectedOrgSelectsWordBits": 16,
+            "supplyVoltageMv": {
+              "min": 1800,
+              "max": 5500
+            },
+            "bulkWriteSupplyVoltageMv": {
+              "min": 4500,
+              "max": 5500
+            },
+            "significantAddressBitsByDescription": 8,
+            "addressClocksByTable": 9,
+            "addressFramingResolved": false,
+            "readOpcodeBits": "10",
+            "readDummyBits": 1,
+            "powerOnWritesDisabled": true,
+            "csActiveLevel": 1,
+            "readyBusyPin": "DO",
+            "busyLevel": 0,
+            "readyLevel": 1,
+            "clockMaximumHzBySupply": [
+              {
+                "minMv": 1800,
+                "maxMv": 5500,
+                "clockHz": 250000
+              },
+              {
+                "minMv": 2700,
+                "maxMv": 5500,
+                "clockHz": 1000000
+              },
+              {
+                "minMv": 4500,
+                "maxMv": 5500,
+                "clockHz": 2000000
+              }
+            ],
+            "writeCycleMaximumMsByFeatureList": 5,
+            "writeCycleMaximumMsByAcTableAt4500To5500Mv": 10,
+            "writeCycleMaximumResolved": false,
+            "writeOpcodeBitsByTable": "00",
+            "writeOpcodeBitsByDiagram": "01",
+            "eraseOpcodeBitsByTable": "01",
+            "eraseOpcodeBitsByDiagram": "11",
+            "ewdsOpcodeBitsByTable": "11",
+            "ewdsOpcodeBitsByDiagram": "00",
+            "writeAndEraseOpcodeAgreementResolved": false,
+            "exactCatalogModelRelationEstablished": false,
+            "appliedToCatalog": false,
+            "visualReviewImages": [
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p7.jpg",
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p8.jpg"
+            ]
+          },
+          "unresolvedFields": [
+            "Manufacturer relation between the A-suffixed device and the unsuffixed catalog model",
+            "Write, erase and EWDS opcodes: pp. 4-5 instruction table differs from pp. 7-8 diagrams",
+            "Write-cycle maximum: p. 1 specifies 5 ms; p. 10 specifies 10 ms at 4.5-5.5 V",
+            "Address framing: pp. 4-5 table uses 9/8 clocks for x8/x16; p. 5 description uses 8/7 significant bits"
+          ]
+        }
+      }
     },
     {
       "key": "microwire-ace93c56-16",
       "model": "ACE93C56@16",
       "status": "pending",
-      "documents": [],
+      "documents": [
+        {
+          "path": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "model": "ACE93C46A/56A/66A",
+          "publisher": "ACE Technology Co., LTD.",
+          "sourceType": "mirror",
+          "version": "1.3",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 16,
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "geometryAndSupply": [
+              1
+            ],
+            "ordering": [
+              3
+            ],
+            "organizationAndAddress": [
+              1,
+              4,
+              5
+            ],
+            "instructionTable": [
+              4,
+              5
+            ],
+            "operations": [
+              5,
+              6
+            ],
+            "timingDiagrams": [
+              7,
+              8,
+              9
+            ],
+            "acLimits": [
+              10
+            ]
+          }
+        }
+      ],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Exact unsuffixed manufacturer model and its relation to the A-suffixed candidate",
+        "Exact-model geometry, supply, address framing, programming operations and timing"
       ],
       "sourceAttempts": [
         {
@@ -380812,17 +381055,176 @@
           "date": "2026-12-17",
           "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C56",
           "result": "The search returned ACE93C56A. The A process suffix does not establish the unsuffixed catalog model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ace-ele.com/product",
+          "httpStatus": 403,
+          "result": "Manufacturer product page denied the request; no exact-model PDF obtained."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C56",
+          "httpStatus": 200,
+          "result": "Exact-name search returned an A-suffixed manufacturer publication.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "httpStatus": 200,
+          "savedFile": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "result": "Complete ACE93C46A/56A/66A Rev. 1.3, 16 pages; unsuffixed device relation is not established.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/?q=ace93c56",
+          "httpStatus": 404,
+          "result": "Archive exact-name search returned no standalone manufacturer publication."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/datasheet-pdf/view/479910/ACE/ACE93C56.html",
+          "httpStatus": 403,
+          "result": "Archive denied the unsuffixed manufacturer-publication viewer request."
         }
-      ]
+      ],
+      "candidateModelFacts": {
+        "ACE93C56A": {
+          "document": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "facts": {
+            "model": "ACE93C56A",
+            "capacityBytes": 256,
+            "wordBits": 16,
+            "wordCount": 128,
+            "wordWriteBytes": 2,
+            "organizationPin": "VCC",
+            "unconnectedOrgSelectsWordBits": 16,
+            "supplyVoltageMv": {
+              "min": 1800,
+              "max": 5500
+            },
+            "bulkWriteSupplyVoltageMv": {
+              "min": 4500,
+              "max": 5500
+            },
+            "significantAddressBitsByDescription": 7,
+            "addressClocksByTable": 8,
+            "addressFramingResolved": false,
+            "readOpcodeBits": "10",
+            "readDummyBits": 1,
+            "powerOnWritesDisabled": true,
+            "csActiveLevel": 1,
+            "readyBusyPin": "DO",
+            "busyLevel": 0,
+            "readyLevel": 1,
+            "clockMaximumHzBySupply": [
+              {
+                "minMv": 1800,
+                "maxMv": 5500,
+                "clockHz": 250000
+              },
+              {
+                "minMv": 2700,
+                "maxMv": 5500,
+                "clockHz": 1000000
+              },
+              {
+                "minMv": 4500,
+                "maxMv": 5500,
+                "clockHz": 2000000
+              }
+            ],
+            "writeCycleMaximumMsByFeatureList": 5,
+            "writeCycleMaximumMsByAcTableAt4500To5500Mv": 10,
+            "writeCycleMaximumResolved": false,
+            "writeOpcodeBitsByTable": "00",
+            "writeOpcodeBitsByDiagram": "01",
+            "eraseOpcodeBitsByTable": "01",
+            "eraseOpcodeBitsByDiagram": "11",
+            "ewdsOpcodeBitsByTable": "11",
+            "ewdsOpcodeBitsByDiagram": "00",
+            "writeAndEraseOpcodeAgreementResolved": false,
+            "exactCatalogModelRelationEstablished": false,
+            "appliedToCatalog": false,
+            "visualReviewImages": [
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p7.jpg",
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p8.jpg"
+            ]
+          },
+          "unresolvedFields": [
+            "Manufacturer relation between the A-suffixed device and the unsuffixed catalog model",
+            "Write, erase and EWDS opcodes: pp. 4-5 instruction table differs from pp. 7-8 diagrams",
+            "Write-cycle maximum: p. 1 specifies 5 ms; p. 10 specifies 10 ms at 4.5-5.5 V",
+            "Address framing: pp. 4-5 table uses 9/8 clocks for x8/x16; p. 5 description uses 8/7 significant bits"
+          ]
+        }
+      }
     },
     {
       "key": "microwire-ace93c66-8",
       "model": "ACE93C66@8",
       "status": "pending",
-      "documents": [],
+      "documents": [
+        {
+          "path": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "model": "ACE93C46A/56A/66A",
+          "publisher": "ACE Technology Co., LTD.",
+          "sourceType": "mirror",
+          "version": "1.3",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 16,
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "geometryAndSupply": [
+              1
+            ],
+            "ordering": [
+              3
+            ],
+            "organizationAndAddress": [
+              1,
+              4,
+              5
+            ],
+            "instructionTable": [
+              4,
+              5
+            ],
+            "operations": [
+              5,
+              6
+            ],
+            "timingDiagrams": [
+              7,
+              8,
+              9
+            ],
+            "acLimits": [
+              10
+            ]
+          }
+        }
+      ],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Exact unsuffixed manufacturer model and its relation to the A-suffixed candidate",
+        "Exact-model geometry, supply, address framing, programming operations and timing"
       ],
       "sourceAttempts": [
         {
@@ -380834,17 +381236,169 @@
           "date": "2026-12-17",
           "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C66",
           "result": "The search returned ACE93C66A. The A process suffix does not establish the unsuffixed catalog model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ace-ele.com/product",
+          "httpStatus": 403,
+          "result": "Manufacturer product page denied the request; no exact-model PDF obtained."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C66",
+          "httpStatus": 200,
+          "result": "Exact-name search returned an A-suffixed manufacturer publication.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "httpStatus": 200,
+          "savedFile": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "result": "Complete ACE93C46A/56A/66A Rev. 1.3, 16 pages; unsuffixed device relation is not established.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/?q=ace93c66",
+          "httpStatus": 404,
+          "result": "Archive exact-name search returned no standalone manufacturer publication."
         }
-      ]
+      ],
+      "candidateModelFacts": {
+        "ACE93C66A": {
+          "document": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "facts": {
+            "model": "ACE93C66A",
+            "capacityBytes": 512,
+            "wordBits": 8,
+            "wordCount": 512,
+            "wordWriteBytes": 1,
+            "organizationPin": "GND",
+            "unconnectedOrgSelectsWordBits": 16,
+            "supplyVoltageMv": {
+              "min": 1800,
+              "max": 5500
+            },
+            "bulkWriteSupplyVoltageMv": {
+              "min": 4500,
+              "max": 5500
+            },
+            "significantAddressBitsByDescription": 9,
+            "addressClocksByTable": 9,
+            "addressFramingResolved": true,
+            "readOpcodeBits": "10",
+            "readDummyBits": 1,
+            "powerOnWritesDisabled": true,
+            "csActiveLevel": 1,
+            "readyBusyPin": "DO",
+            "busyLevel": 0,
+            "readyLevel": 1,
+            "clockMaximumHzBySupply": [
+              {
+                "minMv": 1800,
+                "maxMv": 5500,
+                "clockHz": 250000
+              },
+              {
+                "minMv": 2700,
+                "maxMv": 5500,
+                "clockHz": 1000000
+              },
+              {
+                "minMv": 4500,
+                "maxMv": 5500,
+                "clockHz": 2000000
+              }
+            ],
+            "writeCycleMaximumMsByFeatureList": 5,
+            "writeCycleMaximumMsByAcTableAt4500To5500Mv": 10,
+            "writeCycleMaximumResolved": false,
+            "writeOpcodeBitsByTable": "00",
+            "writeOpcodeBitsByDiagram": "01",
+            "eraseOpcodeBitsByTable": "01",
+            "eraseOpcodeBitsByDiagram": "11",
+            "ewdsOpcodeBitsByTable": "11",
+            "ewdsOpcodeBitsByDiagram": "00",
+            "writeAndEraseOpcodeAgreementResolved": false,
+            "exactCatalogModelRelationEstablished": false,
+            "appliedToCatalog": false,
+            "visualReviewImages": [
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p7.jpg",
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p8.jpg"
+            ]
+          },
+          "unresolvedFields": [
+            "Manufacturer relation between the A-suffixed device and the unsuffixed catalog model",
+            "Write, erase and EWDS opcodes: pp. 4-5 instruction table differs from pp. 7-8 diagrams",
+            "Write-cycle maximum: p. 1 specifies 5 ms; p. 10 specifies 10 ms at 4.5-5.5 V"
+          ]
+        }
+      }
     },
     {
       "key": "microwire-ace93c66-16",
       "model": "ACE93C66@16",
       "status": "pending",
-      "documents": [],
+      "documents": [
+        {
+          "path": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "model": "ACE93C46A/56A/66A",
+          "publisher": "ACE Technology Co., LTD.",
+          "sourceType": "mirror",
+          "version": "1.3",
+          "versionPages": [
+            1
+          ],
+          "pageCount": 16,
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "geometryAndSupply": [
+              1
+            ],
+            "ordering": [
+              3
+            ],
+            "organizationAndAddress": [
+              1,
+              4,
+              5
+            ],
+            "instructionTable": [
+              4,
+              5
+            ],
+            "operations": [
+              5,
+              6
+            ],
+            "timingDiagrams": [
+              7,
+              8,
+              9
+            ],
+            "acLimits": [
+              10
+            ]
+          }
+        }
+      ],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Exact unsuffixed manufacturer model and its relation to the A-suffixed candidate",
+        "Exact-model geometry, supply, address framing, programming operations and timing"
       ],
       "sourceAttempts": [
         {
@@ -380856,8 +381410,116 @@
           "date": "2026-12-17",
           "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C66",
           "result": "The search returned ACE93C66A. The A process suffix does not establish the unsuffixed catalog model."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ace-ele.com/product",
+          "httpStatus": 403,
+          "result": "Manufacturer product page denied the request; no exact-model PDF obtained."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=ACE93C66",
+          "httpStatus": 200,
+          "result": "Exact-name search returned an A-suffixed manufacturer publication.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/pdf/1077669/ACE93C56A.pdf",
+          "httpStatus": 200,
+          "savedFile": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "result": "Complete ACE93C46A/56A/66A Rev. 1.3, 16 pages; unsuffixed device relation is not established.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/?q=ace93c66",
+          "httpStatus": 404,
+          "result": "Archive exact-name search returned no standalone manufacturer publication."
         }
-      ]
+      ],
+      "candidateModelFacts": {
+        "ACE93C66A": {
+          "document": "datasheets/ace/ACE93C46A-56A-66A-Rev1.3.pdf",
+          "pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "facts": {
+            "model": "ACE93C66A",
+            "capacityBytes": 512,
+            "wordBits": 16,
+            "wordCount": 256,
+            "wordWriteBytes": 2,
+            "organizationPin": "VCC",
+            "unconnectedOrgSelectsWordBits": 16,
+            "supplyVoltageMv": {
+              "min": 1800,
+              "max": 5500
+            },
+            "bulkWriteSupplyVoltageMv": {
+              "min": 4500,
+              "max": 5500
+            },
+            "significantAddressBitsByDescription": 8,
+            "addressClocksByTable": 8,
+            "addressFramingResolved": true,
+            "readOpcodeBits": "10",
+            "readDummyBits": 1,
+            "powerOnWritesDisabled": true,
+            "csActiveLevel": 1,
+            "readyBusyPin": "DO",
+            "busyLevel": 0,
+            "readyLevel": 1,
+            "clockMaximumHzBySupply": [
+              {
+                "minMv": 1800,
+                "maxMv": 5500,
+                "clockHz": 250000
+              },
+              {
+                "minMv": 2700,
+                "maxMv": 5500,
+                "clockHz": 1000000
+              },
+              {
+                "minMv": 4500,
+                "maxMv": 5500,
+                "clockHz": 2000000
+              }
+            ],
+            "writeCycleMaximumMsByFeatureList": 5,
+            "writeCycleMaximumMsByAcTableAt4500To5500Mv": 10,
+            "writeCycleMaximumResolved": false,
+            "writeOpcodeBitsByTable": "00",
+            "writeOpcodeBitsByDiagram": "01",
+            "eraseOpcodeBitsByTable": "01",
+            "eraseOpcodeBitsByDiagram": "11",
+            "ewdsOpcodeBitsByTable": "11",
+            "ewdsOpcodeBitsByDiagram": "00",
+            "writeAndEraseOpcodeAgreementResolved": false,
+            "exactCatalogModelRelationEstablished": false,
+            "appliedToCatalog": false,
+            "visualReviewImages": [
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p7.jpg",
+              "datasheets/ace/ACE93C46A-56A-66A-Rev1.3-p8.jpg"
+            ]
+          },
+          "unresolvedFields": [
+            "Manufacturer relation between the A-suffixed device and the unsuffixed catalog model",
+            "Write, erase and EWDS opcodes: pp. 4-5 instruction table differs from pp. 7-8 diagrams",
+            "Write-cycle maximum: p. 1 specifies 5 ms; p. 10 specifies 10 ms at 4.5-5.5 V"
+          ]
+        }
+      }
     },
     {
       "key": "microwire-ak93c45-8",
