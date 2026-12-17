@@ -5719,7 +5719,7 @@ class DatasheetReviewChecks(unittest.TestCase):
 
     def test_sanyo_variant_documents_do_not_resolve_unsuffixed_models(self):
         expected = {
-            "LE25U20A": {"LE25U20AQG", "LE25U20AFD"},
+            "LE25U20A": {"LE25U20AQG", "LE25U20AFD", "LE25U20AMB"},
             "LE25U40C": {"LE25U40CQE", "LE25U40CQH"},
             "LE25S20": {"LE25S20MB", "LE25S20FD", "LE25S20XA"},
             "LE25S40Q": {"LE25S40QE"},
@@ -5770,8 +5770,9 @@ class DatasheetReviewChecks(unittest.TestCase):
                          {"read03Hz": 25000000, "otherCommandsHz": 40000000})
 
         findings = json.loads((ROOT / "artifacts/datasheet-audit/sanyo/findings.json").read_text(encoding="utf-8"))
-        for model in expected:
-            self.assertEqual(set(findings[model]["candidateModelFacts"]), set(expected[model]))
+        audit_variants = {**expected, "LE25U20A": {"LE25U20AQG", "LE25U20AFD"}}
+        for model, variants in audit_variants.items():
+            self.assertEqual(set(findings[model]["candidateModelFacts"]), variants)
         self.assertNotIn("LE25F40", self.chips)
         self.assertNotIn("LE25F40", self.reviews)
 
@@ -8016,6 +8017,61 @@ class DatasheetReviewChecks(unittest.TestCase):
         image = ROOT / access["visualReviewImages"][0]
         self.assertTrue(image.is_file())
         self.assertLess(image.stat().st_size, 1024 * 1024)
+
+    def test_sanyo_fw406_revision_23_addresses_and_program_timing(self):
+        record = self.reviews["LE25FW406M"]
+        document = next(d for d in record["documents"] if d.get("publicationDate") == "2004-09-28")
+        self.assertEqual((document["pageCount"], document["printedPageCount"]), (21, 18))
+        facts = record["modelVariantFacts"]["2.3"]["facts"]
+        self.assertEqual(facts["packageModels"],
+                         {"LE25FW406M": "SOP8", "LE25FW406T": "MSOP8", "LE25FW406H": "VSON8"})
+        self.assertEqual(facts["sectorAddressSignificantBits"], "A18:A16")
+        self.assertEqual(facts["programTimingBreakpointBytes"], 32)
+        self.assertEqual(facts["typProgramUsPerByte1To32ByAcTable"], 40)
+        self.assertEqual(facts["typProgramUsPerByte1To32ByDescription"], 30)
+        self.assertFalse(facts["programTypicalTimeResolved"])
+        self.assertFalse(facts["statusWriteFlowchartReadyConditionResolved"])
+        self.assertFalse(facts["pageProgramFlowchartReadyConditionResolved"])
+        self.assertEqual((facts["maxProgramUsPerByte1To32"], facts["maxProgramMs33To256"]), (50, 2.5))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(self.chips["LE25FW406M"]["idMatch"], [])
+        self.assertEqual(self.chips["LE25FW406M"]["statusRegisters"]["writeCommands"], [])
+
+    def test_sanyo_u20amb_official_candidate_preserves_unsuffixed_identity(self):
+        record = self.reviews["LE25U20A"]
+        candidate = record["candidateModelFacts"]["LE25U20AMB"]
+        document = candidate["document"]
+        self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                         ("February 2017 - Rev. 1", "2017-02", 22))
+        self.assertEqual(document["sourceType"], "manufacturer")
+        self.assertTrue(document["url"].startswith("https://www.onsemi.com/"))
+        self.assertEqual(candidate["facts"]["orderingCode"], "LE25U20AMB-AH")
+        self.assertEqual(candidate["facts"]["jedecId9F"], "62061200")
+        facts = candidate["protocolFacts"]
+        self.assertEqual(facts["statusNonvolatileMaskHex"], "8C")
+        self.assertEqual(facts["maxTimeMs"], dict(pageProgram=5, smallSectorErase=150,
+                         sectorErase=250, chipErase=1600, writeStatus=15))
+        self.assertEqual(facts["typPageProgramMsBySummaryAndAcTable"], 4)
+        self.assertEqual(facts["typPageProgramMsByDescription"], 2)
+        self.assertFalse(facts["typicalProgramTimeResolved"])
+        self.assertFalse(facts["exactCatalogModelRelationEstablished"])
+        self.assertFalse(facts["appliedToCatalog"])
+        self.assertEqual(record["status"], "pending")
+        self.assertFalse(record.get("verifiedValues"))
+        self.assertEqual(self.chips["LE25U20A"]["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+
+    def test_sanyo_exact_a_variants_keep_non_pdf_attempts_unverified(self):
+        for model in ("LE25FW406AM", "LE25FU206A", "LE25FW406A"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "pending")
+                self.assertFalse(record.get("verifiedValues"))
+                self.assertFalse(record["documents"])
+                self.assertTrue(record["sourceAttempts"])
+                self.assertTrue(any(a.get("httpStatus") == 200 and
+                                ("not a PDF" in a.get("result", "") or
+                                 "No manufacturer PDF" in a.get("result", ""))
+                                for a in record["sourceAttempts"]))
 
 
 if __name__ == "__main__":
