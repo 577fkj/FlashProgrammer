@@ -45415,11 +45415,74 @@
     {
       "key": "spi-nor-mx25l1005a",
       "model": "MX25L1005A",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "url": "https://www.macronix.com/Lists/ApplicationNote/Attachments/1868/AN109V1-MGRT_MX25L1005A_MX25L1026E.pdf",
+          "publisher": "Macronix International",
+          "publicationNumber": "AN-109",
+          "version": "1.0",
+          "publicationDate": "2011-05-19",
+          "pageCount": 9,
+          "pages": {
+            "title": [
+              1,
+              2
+            ],
+            "features": [
+              4,
+              5
+            ],
+            "timing": [
+              6
+            ],
+            "commands": [
+              7
+            ],
+            "id": [
+              8
+            ],
+            "publication": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "model": "MX25L1005A",
+          "sourceType": "application-note",
+          "pdfToPrintedPages": {
+            "2": 2,
+            "3": 1,
+            "4": 2,
+            "5": 3,
+            "6": 4,
+            "7": 5,
+            "8": 6,
+            "9": 7
+          },
+          "identityScope": "The comparison tables explicitly name MX25L1005A and provide its own feature, timing, command and identification column."
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "idMatch",
+        "voltageOperatingRangeMv",
+        "maxClockByInstructionHz",
+        "specifiedOperationMaximumTimes",
+        "documentedCommands",
+        "clockHz"
+      ],
       "remainingFields": [
-        "datasheet field review"
+        "Obtain the complete MX25L1005A manufacturer datasheet to verify page size, command/address transactions, status layout and write permissions.",
+        "Obtain the specified maximum sector-erase time: AN-109 gives only 60 ms typical.",
+        "Verify the erase size associated with 52h and D8h in the complete datasheet.",
+        "Select and verify the host supply voltage, timeout policy and execution profile."
       ],
       "sourceAttempts": [
         {
@@ -45431,8 +45494,145 @@
           "date": "2026-12-17",
           "url": "https://datasheet4u.com/share_search.php?sWord=MX25L1005A",
           "result": "HTTP 200 search page has no matching exact-model datasheet link."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/ApplicationNote/Attachments/1868/AN109V1-MGRT_MX25L1005A_MX25L1026E.pdf",
+          "result": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Subject Key Identifier (_ssl.c:1081)>"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/ApplicationNote/Attachments/1868/AN109V1-MGRT_MX25L1005A_MX25L1026E.pdf",
+          "result": "Retrieved 9-page manufacturer publication using default Requests certificate verification"
         }
-      ]
+      ],
+      "verifiedValues": {
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": {
+          "value": 131072,
+          "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "pages": [
+            5
+          ]
+        },
+        "idMatch.value": {
+          "value": "C22011",
+          "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "pages": [
+            8
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "pages": [
+            5
+          ]
+        },
+        "maxClockByInstructionHz": {
+          "value": {
+            "read03": {
+              "min": 1000,
+              "max": 33000000
+            },
+            "fastRead0B": {
+              "min": 1000,
+              "max": 85000000
+            }
+          },
+          "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "pages": [
+            5
+          ]
+        },
+        "specifiedOperationMaximumTimes": {
+          "value": {
+            "pageProgramUs": 5000,
+            "blockEraseUs": 2000000,
+            "chipEraseUs": 2000000
+          },
+          "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "pages": [
+            6
+          ]
+        },
+        "documentedCommands": {
+          "value": {
+            "WREN": [
+              "06"
+            ],
+            "WRDI": [
+              "04"
+            ],
+            "WRSR": [
+              "01"
+            ],
+            "RDID": [
+              "9F"
+            ],
+            "RDSR": [
+              "05"
+            ],
+            "READ": [
+              "03"
+            ],
+            "FAST_READ": [
+              "0B"
+            ],
+            "RES": [
+              "AB"
+            ],
+            "SE": [
+              "20"
+            ],
+            "BE": [
+              "52",
+              "D8"
+            ],
+            "CE": [
+              "60",
+              "C7"
+            ],
+            "PP": [
+              "02"
+            ],
+            "DP": [
+              "B9"
+            ],
+            "RDP": [
+              "AB"
+            ]
+          },
+          "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "pages": [
+            7
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "valid": true,
+          "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+          "pages": [
+            5
+          ]
+        }
+      },
+      "identityResearch": {
+        "document": "datasheets/macronix/AN-109-Rev1.0-MX25L1005A.pdf",
+        "pages": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "explicitModelColumn": "MX25L1005A",
+        "catalogIdMatchesApplicationNote": true,
+        "standaloneDatasheetObtained": false
+      }
     },
     {
       "key": "spi-nor-mx25l1005c",
@@ -48970,11 +49170,113 @@
     {
       "key": "spi-nor-mx25l12865f",
       "model": "MX25L12865F",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8635/MX25L12865F%2C%203V%2C%20128Mb%2C%20v1.0.pdf",
+          "publisher": "Macronix International",
+          "publicationNumber": "PM2216",
+          "version": "1.0",
+          "publicationDate": "2015-03-30",
+          "pageCount": 100,
+          "pages": {
+            "title": [
+              1,
+              4
+            ],
+            "geometry": [
+              4,
+              6,
+              12
+            ],
+            "voltage": [
+              4,
+              90
+            ],
+            "id": [
+              19,
+              23,
+              27
+            ],
+            "registers": [
+              18,
+              28,
+              29,
+              32,
+              33,
+              34,
+              35,
+              62,
+              63
+            ],
+            "commands": [
+              17,
+              18,
+              19,
+              20,
+              23,
+              28,
+              29,
+              35,
+              39,
+              40,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              62,
+              63,
+              75,
+              77
+            ],
+            "operationTiming": [
+              85,
+              90,
+              91,
+              95
+            ],
+            "otp": [
+              11,
+              62,
+              63
+            ],
+            "ordering": [
+              96,
+              97
+            ],
+            "revision": [
+              99
+            ]
+          },
+          "model": "MX25L12865F",
+          "versionPages": [
+            99
+          ]
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "maxClockByInstructionHz",
+        "maxTimeUs",
+        "clockHz",
+        "securedOtpBytes",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "datasheet field review"
+        "Select and verify the host supply voltage, transfer profile, timeout policy and program/erase execution configuration.",
+        "Select the package and speed grade: pp. 90/34 define up to 133 MHz by read configuration, while pp. 96/97 list only the 104 MHz MX25L12865FMI-10G.",
+        "Configure and verify status-register and OTP access execution."
       ],
       "sourceAttempts": [
         {
@@ -48989,8 +49291,465 @@
           "url": "https://www.macronix.com/_layouts/15/zMacronixPortal2016/getProductDetailJsonByPNNo.aspx?p=MX25L12865F&m=Serial%20NOR%20Flash&n=",
           "httpStatus": 200,
           "result": "Manufacturer public product-detail response is empty"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8635/MX25L12865F%2C%203V%2C%20128Mb%2C%20v1.0.pdf",
+          "result": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Subject Key Identifier (_ssl.c:1081)>"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8635/MX25L12865F%2C%203V%2C%20128Mb%2C%20v1.0.pdf",
+          "result": "Retrieved 100-page manufacturer publication using default Requests certificate verification"
         }
-      ]
+      ],
+      "verifiedValues": {
+        "manufacturer": "MACRONIX",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": {
+          "value": 16777216,
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            4,
+            6,
+            12
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            4,
+            6,
+            58
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            4,
+            90
+          ]
+        },
+        "idMatch.value": {
+          "value": "C22018",
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            27
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseHex": "C22018"
+          },
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            19,
+            23,
+            27
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "MX25L12865F",
+          "match": "model",
+          "regtype": 4,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "QE",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "CR",
+              "readCommand": "15",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "ODS0",
+                "ODS1",
+                "ODS2",
+                "TB",
+                "",
+                "",
+                "DC0",
+                "DC1"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 2,
+              "name": "Security",
+              "readCommand": "2B",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "Secured OTP",
+                "LDSO",
+                "PSB",
+                "ESB",
+                "",
+                "P_FAIL",
+                "E_FAIL",
+                "WPSEL"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "maxClockByInstructionHz": {
+          "value": {
+            "read03": 50000000,
+            "otherCommands": 133000000,
+            "documentedOrderingGrade": 104000000
+          },
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            90,
+            96,
+            97
+          ]
+        },
+        "maxTimeUs": {
+          "value": {
+            "statusWrite": 40000,
+            "byteProgram": 30,
+            "pageProgram": 1500,
+            "sector4KiBErase": 120000,
+            "block32KiBErase": 650000,
+            "block64KiBErase": 650000,
+            "chipErase": 80000000
+          },
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            90,
+            95
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "valid": true,
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            90,
+            96
+          ]
+        },
+        "securedOtpBytes": {
+          "value": 512,
+          "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+          "pages": [
+            11,
+            62
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/macronix/MX25L12865F-PM2216-Rev1.0.pdf",
+        "pages": [
+          4,
+          6,
+          11,
+          17,
+          18,
+          19,
+          20,
+          23,
+          27,
+          28,
+          29,
+          32,
+          33,
+          34,
+          35,
+          39,
+          40,
+          54,
+          55,
+          56,
+          57,
+          58,
+          62,
+          63,
+          75,
+          77,
+          85,
+          90,
+          91,
+          95,
+          96,
+          97
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 50000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "defaultDummyCycles": 8,
+          "defaultMaxClockHz": 104000000,
+          "maximumClockHz": 133000000,
+          "dummyCyclesByDc": {
+            "00": 8,
+            "01": 6,
+            "10": 8,
+            "11": 10
+          }
+        },
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseHex": "C22018"
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "15",
+            "2B"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true
+        },
+        "statusAccess": {
+          "busyMask": "01",
+          "welMask": "02",
+          "srBpMask": "3C",
+          "srQeMask": "40",
+          "srwdMask": "80",
+          "qeFactoryDefault": 0,
+          "srNonvolatileMask": "FC",
+          "crVolatileMask": "C7",
+          "crOtpMask": "08",
+          "crReservedMask": "30",
+          "odsMask": "07",
+          "odsFactoryDefault": "111",
+          "odsFactoryDefaultOhms": 30,
+          "tbFactoryDefault": 0,
+          "dcFactoryDefault": "00",
+          "securityProgramSuspendMask": "04",
+          "securityEraseSuspendMask": "08",
+          "securityProgramFailMask": "20",
+          "securityEraseFailMask": "40",
+          "securityWpSelMask": "80",
+          "visualReviewImages": [
+            "datasheets/macronix/MX25L12865F-page33.jpg"
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1,
+            2
+          ],
+          "twoByteRegisterOrder": [
+            "SR1",
+            "CR"
+          ],
+          "requiresWriteEnable": true,
+          "singleByteAcceptanceResolved": true,
+          "maxTimeUs": 40000
+        },
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "maximumDataBytes": 256,
+          "wrapsWithinPage": true,
+          "requiresWriteEnable": true,
+          "maxTimeUs": 1500
+        },
+        "erase": {
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "requiresWriteEnable": true,
+          "maxTimeUsByBytes": {
+            "4096": 120000,
+            "32768": 650000,
+            "65536": 650000
+          },
+          "chipEraseMaxTimeUs": 80000000
+        },
+        "securedOtp": {
+          "bytes": 512,
+          "enterOpcode": "B1",
+          "exitOpcode": "C1",
+          "readSecurityOpcode": "2B",
+          "factoryLockMask": "01",
+          "customerLockMask": "02",
+          "lockOpcode": "2F",
+          "lockDataBytes": 0,
+          "lockRequiresWriteEnable": true
+        },
+        "suspend": {
+          "opcode": "B0",
+          "resumeOpcode": "30",
+          "programStatusMask": "04",
+          "eraseStatusMask": "08",
+          "programLatencyMaxUs": 25,
+          "eraseLatencyMaxUs": 25
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "recoveryMaxUsByOperation": {
+            "instructionDecode": 40,
+            "read": 35,
+            "program": 310,
+            "sector4KiBErase": 12000,
+            "block32KiBOr64KiBErase": 25000,
+            "chipErase": 100000,
+            "statusWrite": 40000
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "C22018",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "catalogFieldDifferences": {
+        "registersBefore": [
+          {
+            "index": 0,
+            "name": "SR1",
+            "readCommand": "05",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "BUSY",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "CP",
+              "SRWD"
+            ],
+            "readOnlyMask": "C3",
+            "editableMask": "3C",
+            "oneTimeMask": "00"
+          }
+        ],
+        "registersAfter": [
+          {
+            "index": 0,
+            "name": "SR1",
+            "readCommand": "05",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "WIP",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "CR",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "ODS0",
+              "ODS1",
+              "ODS2",
+              "TB",
+              "",
+              "",
+              "DC0",
+              "DC1"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "Security",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "Secured OTP",
+              "LDSO",
+              "PSB",
+              "ESB",
+              "",
+              "P_FAIL",
+              "E_FAIL",
+              "WPSEL"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-mx25l12873f",
@@ -266831,6 +267590,16 @@
           "date": "2026-12-17",
           "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q20_RevA_20180112.pdf",
           "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q20_RevA.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q20_RevA_20171120.pdf",
+          "result": "HTTP Error 404: Not Found"
         }
       ],
       "verifiedValues": {
@@ -267359,6 +268128,16 @@
         {
           "date": "2026-12-17",
           "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q80_RevA_20171120.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q80_RevA.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q80_RevA_20180112.pdf",
           "result": "HTTP Error 404: Not Found"
         }
       ],
@@ -412239,6 +413018,13 @@
         "geometry",
         "voltage",
         "status registers and commands"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "query": "\"GD25LB64D\" datasheet",
+          "result": "No exact D-revision manufacturer publication was returned. The available search results concerned E-revision devices; their device-specific fields were not assigned to this selection."
+        }
       ]
     },
     {
@@ -412391,6 +413177,13 @@
         "geometry",
         "voltage",
         "status registers and commands"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "query": "\"GD25LE64D\" datasheet",
+          "result": "No exact D-revision manufacturer publication was returned. The available search results concerned E-revision devices; their device-specific fields were not assigned to this selection."
+        }
       ]
     },
     {
@@ -412543,6 +413336,13 @@
         "geometry",
         "voltage",
         "status registers and commands"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "query": "\"GD25LF64D\" datasheet",
+          "result": "No exact D-revision manufacturer publication was returned. The available search results concerned E-revision devices; their device-specific fields were not assigned to this selection."
+        }
       ]
     },
     {
@@ -412557,6 +413357,13 @@
         "geometry",
         "voltage",
         "status registers and commands"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "query": "\"GD25LQ64D\" datasheet",
+          "result": "No exact D-revision manufacturer publication was returned. The available search results concerned E-revision devices; their device-specific fields were not assigned to this selection."
+        }
       ]
     },
     {
