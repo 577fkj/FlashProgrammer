@@ -8097,7 +8097,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                 with self.subTest(model=base, bits=bits):
                     model = f"{base}@{bits}"
                     chip, record = self.chips[model], self.reviews[model]
-                    document, = record["documents"]
+                    document, = [d for d in record["documents"] if d["version"] == "1.3"]
                     self.assertEqual((document["version"], document["pageCount"]), ("1.3", 16))
                     candidate = record["candidateModelFacts"][base + "A"]
                     facts = candidate["facts"]
@@ -8106,9 +8106,10 @@ class DatasheetReviewChecks(unittest.TestCase):
                     self.assertEqual(facts["organizationPin"], "GND" if bits == 8 else "VCC")
                     self.assertFalse(facts["exactCatalogModelRelationEstablished"])
                     self.assertFalse(facts["appliedToCatalog"])
-                    self.assertEqual(record["status"], "pending")
-                    self.assertFalse(record.get("verifiedValues"))
-                    self.assertEqual(chip["geometry"]["pageBytes"], 16)
+                    self.assertEqual(record["status"], "reviewed" if bits == 16 else "fields-reviewed")
+                    self.assertEqual(record["documents"][0]["version"], "VER 1.5")
+                    self.assertFalse(record["verifiedScope"]["candidateASuffixEquivalenceAsserted"])
+                    self.assertEqual(chip["geometry"]["pageBytes"], bits // 8)
 
     def test_ace_a_series_instruction_and_time_disagreements(self):
         for base in ("ACE93C56", "ACE93C66"):
