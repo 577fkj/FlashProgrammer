@@ -44,7 +44,7 @@ class NeoFeatureTests(unittest.TestCase):
         self.assertNotIn("features", chip)
 
     def test_control_byte_memory_addresses_have_no_device_address_option(self):
-        for model in ("AT24C01_no_addr", "X24C01_no_addr", "X24C01",
+        for model in ("AT24C01", "AT24C01_no_addr", "X24C01_no_addr", "X24C01",
                       "_24C01_no_addr", "24C01_no_addr"):
             with self.subTest(model=model):
                 chip = copy.deepcopy(next(c for c in self.chips if c["model"] == model))

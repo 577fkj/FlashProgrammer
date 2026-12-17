@@ -10,7 +10,7 @@ namespace FlashProgrammer.SelfTest;
 internal static class I2cDirectAddressChecks
 {
     private static readonly string[] Models =
-        ["AT24C01_no_addr", "X24C01_no_addr", "X24C01", "_24C01_no_addr", "24C01_no_addr"];
+        ["AT24C01", "AT24C01_no_addr", "X24C01_no_addr", "X24C01", "_24C01_no_addr", "24C01_no_addr"];
 
     public static async Task RunAsync()
     {

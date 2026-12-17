@@ -20,7 +20,7 @@ class I2cDirectAddressReviewChecks(unittest.TestCase):
         expected = dict(baseAddress7Bit=0, wordAddressBytes=0, wordAddressBits=0,
                         bankAddressBits=0, pinAddressBits=0, writeCompletion="ack-poll",
                         writeCycleTimeoutMs=20, bankBitsLow=True, controlByteAddressBits=7)
-        for model in ("AT24C01_no_addr", "X24C01_no_addr", "X24C01",
+        for model in ("AT24C01", "AT24C01_no_addr", "X24C01_no_addr", "X24C01",
                       "_24C01_no_addr", "24C01_no_addr"):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.records[model]
@@ -38,7 +38,7 @@ class I2cDirectAddressReviewChecks(unittest.TestCase):
                 self.assertTrue(record["verifiedValues"]["voltageMv.selectedValid"])
 
     def test_exact_model_sources_and_supply_selection(self):
-        for model in ("AT24C01_no_addr", "X24C01_no_addr", "X24C01"):
+        for model in ("AT24C01", "AT24C01_no_addr", "X24C01_no_addr", "X24C01"):
             with self.subTest(model=model):
                 record = self.records[model]
                 self.assertEqual(record["status"], "reviewed")
@@ -68,7 +68,7 @@ class I2cDirectAddressReviewChecks(unittest.TestCase):
         images = list((ROOT / "datasheets/review-images/i2c-direct-address").glob("*.png"))
         self.assertEqual(len(images), 8)
         self.assertTrue(all(0 < x.stat().st_size < 1048576 for x in images))
-        self.assertEqual(len(self.report["items"]), 5)
+        self.assertEqual(len(self.report["items"]), 6)
         self.assertEqual(len(self.report["sourceSearches"]), 8)
         for model in ("EM93C46@8", "EM93C46@16", "ATC93C46@8", "ATC93C46@16",
                       "ATC93LC46@8", "ATC93LC46@16"):
@@ -77,6 +77,18 @@ class I2cDirectAddressReviewChecks(unittest.TestCase):
                 self.assertEqual(record["status"], "pending")
                 self.assertEqual(record["documents"], [])
                 self.assertTrue(record["sourceAttempts"])
+
+    def test_at24c01_exact_model_and_manufacturer(self):
+        chip, record = self.chips["AT24C01"], self.records["AT24C01"]
+        self.assertEqual(chip["manufacturer"], "ATMEL")
+        self.assertEqual(chip["voltageMv"]["selected"], 3300)
+        self.assertEqual(record["documents"][0]["model"], "AT24C01")
+        self.assertEqual(record["documents"][0]["version"], "Atmel 0134G-SEEPR, July 2003")
+        self.assertEqual(record["documents"][0]["pageCount"], 14)
+        self.assertEqual(record["protocolFacts"]["pinFunctions"]["NC"], [1, 2, 3])
+        self.assertEqual(record["protocolFacts"]["pinFunctions"]["TEST"], 7)
+        self.assertEqual(record["protocolFacts"]["pageWriteBytes"], 4)
+        self.assertEqual(record["protocolFacts"]["writeCycleMaxMs"], 10)
 
 
 if __name__ == "__main__":
