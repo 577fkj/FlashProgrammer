@@ -88781,7 +88781,7 @@
       "bus": "SPI_NOR",
       "idMatch": [
         {
-          "value": "B34013",
+          "value": "B36013",
           "mask": "FFFFFF"
         }
       ],
@@ -88790,14 +88790,14 @@
         "pageBytes": 256
       },
       "voltageMv": {
-        "selected": 0
+        "selected": 3300
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "UC25HQ40",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -88806,30 +88806,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "BP3",
+              "BP4",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "SUS2",
+              "LB1 (OTP)",
+              "LB2 (OTP)",
+              "LB3 (OTP)",
+              "CMP",
+              "SUS1"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.ucuntech.com/uploads/20220324/3f2b6d316359978e2fd7954a127893e8.pdf",
+          "details": "UCUN UC25HQ40/20/10/05 Version 2.0, revision history dated 2020-12-18. UC25HQ40 geometry p. 6; 9F identification B36013 p. 19; status layout/access pp. 9-11, 20-22; protection pp. 12-13; AC limits pp. 57-59. Catalog status metadata is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-uc25hq80",

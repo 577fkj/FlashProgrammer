@@ -8160,6 +8160,82 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(self.chips["S25FL208K"]["geometry"],
                          dict(capacityBytes=1048576, pageBytes=256))
 
+    def test_ucun_hq40_exact_manufacturer_identification_and_scope(self):
+        chip, record = self.chips["UC25HQ40"], self.reviews["UC25HQ40"]
+        document, = record["documents"]
+        self.assertEqual((document["model"], document["version"],
+                          document["publicationDate"], document["pageCount"]),
+                         ("UC25HQ40", "2.0", "2020-12-18", 66))
+        self.assertEqual(document["sourceType"], "manufacturer")
+        self.assertTrue(document["url"].startswith("https://www.ucuntech.com/"))
+        self.assertEqual(chip["geometry"], dict(capacityBytes=524288, pageBytes=256))
+        self.assertEqual(chip["idMatch"], [dict(value="B36013", mask="FFFFFF")])
+        self.assertEqual(chip["voltageMv"]["selected"], 3300)
+        self.assertEqual(record["verifiedValues"]["readId.transaction"]["value"],
+                         dict(opcode="9F", addressBytes=0, dummyBytes=0,
+                              responseBytes=3, responseHex="B36013"))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+        self.assertNotIn("profile", chip)
+
+    def test_ucun_hq40_status_layout_and_device_permissions(self):
+        chip, record = self.chips["UC25HQ40"], self.reviews["UC25HQ40"]
+        status = chip["statusRegisters"]
+        self.assertEqual((status["source"], status["model"], status["protocol"]),
+                         ("Datasheet", "UC25HQ40", "datasheet-only"))
+        self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35"])
+        self.assertEqual(status["registers"][0]["bits"],
+                         ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "BP4", "SRP0"])
+        self.assertEqual(status["registers"][1]["bits"],
+                         ["SRP1", "QE", "SUS2", "LB1 (OTP)", "LB2 (OTP)",
+                          "LB3 (OTP)", "CMP", "SUS1"])
+        self.assertEqual(status["writeCommands"], [])
+        self.assertTrue(all((r["readOnlyMask"], r["editableMask"], r["oneTimeMask"]) ==
+                            ("FF", "00", "00") for r in status["registers"]))
+        self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+        access = record["verifiedValues"]["statusRegisters.deviceAccess"]["value"]
+        self.assertEqual((access["sr1ReadOnlyMask"], access["sr1NonvolatileWritableMask"],
+                          access["sr2ReadOnlyMask"], access["sr2NonvolatileWritableMask"],
+                          access["sr2OtpMask"]), ("03", "FC", "84", "43", "38"))
+        write = record["protocolFacts"]["statusWrite"]
+        self.assertEqual((write["dataBytes"], write["dataOrder"], write["maxTimeUs"]),
+                         (2, ["S7:S0", "S15:S8"], 12000))
+
+    def test_ucun_hq40_protection_timing_and_remaining_source_questions(self):
+        record = self.reviews["UC25HQ40"]
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["clockLimits"]["read03MaxHz"], 40000000)
+        self.assertEqual(facts["clockLimits"]["quadMaximaPrintedValue"], "X")
+        self.assertEqual(facts["pageProgram"]["maxTimeUs"], 2500)
+        self.assertEqual([(t["opcode"], t["sizeBytes"], t["maxTimeUs"])
+                          for t in facts["erase"]["types"]],
+                         [("81", 256, 12000), ("20", 4096, 12000),
+                          ("52", 32768, 12000), ("D8", 65536, 12000)])
+        ranges = facts["protection"]["cmp0RangesByCode"]
+        self.assertEqual([r["code"] for r in ranges], list(range(32)))
+        self.assertEqual(ranges[0], dict(code=0, start=None, end=None))
+        self.assertEqual(ranges[17], dict(code=17, start=0x7F000, end=0x7FFFF))
+        self.assertEqual(ranges[25], dict(code=25, start=0, end=0xFFF))
+        self.assertFalse(facts["protection"]["chipEraseConditionAgreementResolved"])
+        self.assertFalse(facts["security"]["suspendReadLatencyAgreementResolved"])
+        self.assertTrue(facts["deepPowerDown"]["releaseOpcodeConfirmedIndependently"])
+        self.assertEqual(facts["deepPowerDown"]["releaseOpcode"], "AB")
+        self.assertEqual((facts["suspendResume"]["programSuspendMask"],
+                          facts["suspendResume"]["eraseSuspendMask"]), ("04", "80"))
+        self.assertEqual(len(record["remainingFields"]), 3)
+
+    def test_ucun_other_models_require_their_own_publications(self):
+        for model in ("UC25HQ80", "UC25HQ16", "UC25HQ32",
+                      "UC25WQ40", "UC25WQ80", "UC25WQ16", "UC25WQ32"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "pending")
+                self.assertEqual(record["documents"], [])
+                self.assertFalse(record.get("verifiedValues"))
+                self.assertEqual(self.chips[model]["statusRegisters"]["source"],
+                                 "NeoProgrammer 2.2.0.10")
+                self.assertTrue(record["sourceAttempts"])
+
 
 if __name__ == "__main__":
     unittest.main()
