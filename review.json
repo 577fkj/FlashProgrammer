@@ -102459,6 +102459,64 @@
             ]
           },
           "printedPageCount": 18
+        },
+        {
+          "path": "datasheets/sanyo/LE25FW406M-T-H-Rev2.3.pdf",
+          "url": "https://rom.by/files/LE25FW406_v2_3_e.pdf",
+          "model": "LE25FW406M",
+          "version": "SANYO Electric, Preliminary Specifications, Revision 2.3, September 28, 2004",
+          "publicationDate": "2004-09-28",
+          "versionPages": [
+            1
+          ],
+          "sourceType": "mirror",
+          "publisher": "SANYO Electric Co., Ltd. Semiconductor Company",
+          "pageCount": 21,
+          "printedPageCount": 18,
+          "pages": {
+            "geometryAndPackages": [
+              1,
+              19,
+              20,
+              21
+            ],
+            "supply": [
+              1,
+              7
+            ],
+            "commandsAndAddress": [
+              3,
+              4,
+              5,
+              6,
+              14
+            ],
+            "statusAndProtection": [
+              3,
+              4,
+              5,
+              16,
+              17,
+              18
+            ],
+            "eraseAndProgram": [
+              5,
+              6
+            ],
+            "identification": [
+              3,
+              6,
+              15
+            ],
+            "timing": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -102476,8 +102534,9 @@
         "selectionSettings"
       ],
       "remainingFields": [
-        "Identify the revision: Rev. 1.1 uses 2 and 32 KiB erases; Rev. 1.9.2 and 2.2 only list 64 KiB sectors. Bit 5 changes from ERSER to ERROR in Rev. 2.2.",
-        "Resolve A15 and the program timing breakpoint in Rev. 1.9.2, and the 30 versus 40 us/byte typical time in Rev. 2.2."
+        "Identify the physical revision: Rev. 1.1 lists 2 and 32 KiB erases; Rev. 1.9.2, 2.2 and 2.3 list 64 KiB sectors. Status bit 5 changes from ERSER to ERROR in Rev. 2.2 and 2.3.",
+        "Resolve the Rev. 1.9.2 A15 and program timing breakpoint differences. Rev. 2.3 pp. 3/5 specify A18:A16 for D8h and pp. 6/8 agree on the 32/33-byte breakpoint; these revision-specific facts do not select the silicon revision.",
+        "Obtain clarification of the 30 versus 40 us/byte typical program time in Rev. 2.2 and 2.3, and the Rev. 2.3 pp. 16/18 flowchart ready condition."
       ],
       "verifiedValues": {
         "voltageMv.operatingRange": {
@@ -102587,6 +102646,69 @@
             "plannedClockHz": 50000000,
             "conflictingText": "p. 6 gives 30 us/byte typical, pp. 1, 8–9 give 40 us/byte typical."
           }
+        },
+        "2.3": {
+          "document": "datasheets/sanyo/LE25FW406M-T-H-Rev2.3.pdf",
+          "pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            14
+          ],
+          "facts": {
+            "packageModels": {
+              "LE25FW406M": "SOP8",
+              "LE25FW406T": "MSOP8",
+              "LE25FW406H": "VSON8"
+            },
+            "statusBit5": "ERROR",
+            "reservedBit6AtPowerUp": "0",
+            "statusNonvolatileMaskHex": "9C",
+            "sectorBytes": 65536,
+            "sectorErase": "D8",
+            "sectorAddressSignificantBits": "A18:A16",
+            "programAddressSignificantBits": "A18:A0",
+            "maxProgramUsPerByte1To32": 50,
+            "typProgramUsPerByte1To32ByAcTable": 40,
+            "typProgramUsPerByte1To32ByDescription": 30,
+            "programTypicalTimeResolved": false,
+            "programTimingBreakpointBytes": 32,
+            "typProgramMs33To256": 1.5,
+            "maxProgramMs33To256": 2.5,
+            "maxSectorEraseMs": 500,
+            "maxChipEraseMs": 5000,
+            "maxWriteStatusMs": 15,
+            "powerOnReadDelayMinimumMs": 10,
+            "powerOnWriteDelayMinimumMs": 10,
+            "operatingClockHz": 30000000,
+            "plannedClockHz": 50000000,
+            "temperatureC": [
+              0,
+              70
+            ],
+            "plannedTemperatureC": [
+              -40,
+              85
+            ],
+            "resetRecoveryMinimumNs": 100,
+            "powerDownRecoveryMinimumNs": 25,
+            "typicalErrorThresholdMs": {
+              "sectorErase": 2000,
+              "chipErase": 10000,
+              "pageProgram": 10
+            },
+            "statusWriteEnduranceMinimumCycles": 10000,
+            "statusWriteRequiresWriteEnable": true,
+            "statusWriteProtection": "SRWP=1 with WP low inhibits 01h.",
+            "statusWriteFlowchartReadyConditionResolved": false,
+            "pageProgramFlowchartReadyConditionResolved": false,
+            "conflictingText": "Page 6 states 30 us/byte typical; the feature list on p. 1 and AC tables on pp. 8-9 state 40 us/byte typical. The ready tests in the status-write flowchart on p. 16 and page-program flowchart on p. 18 end on bit 0 = 1; pp. 3-4 define ready as bit 0 = 0."
+          }
         }
       },
       "identificationChange": {
@@ -102652,7 +102774,38 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Exact A/AM model identity and manufacturer ordering relation",
+        "Exact-model geometry, supply, identification, status layout and timing"
+      ],
+      "sourceAttempts": [
+        {
+          "model": "LE25FW406AM",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fw406am-d.pdf",
+          "httpStatus": 200,
+          "result": "No manufacturer PDF was returned",
+          "date": "2026-12-17"
+        },
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fw406am-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.datasheetarchive.com/?q=le25fw406am",
+          "httpStatus": 404,
+          "result": "Archive exact-name search returned no standalone original manufacturer manual for this catalog model.",
+          "date": "2026-12-17"
+        },
+        {
+          "url": "https://rom.by/files/LE25FW406_v2_3_e.pdf",
+          "httpStatus": 200,
+          "savedFile": "datasheets/sanyo/LE25FW406M-T-H-Rev2.3.pdf",
+          "result": "Preliminary Rev. 2.3 lists LE25FW406M/T/H on p. 1. It does not establish the catalog A/AM variant identity.",
+          "appliedToCatalog": false,
+          "date": "2026-12-17"
+        }
       ]
     },
     {
@@ -235763,6 +235916,66 @@
           },
           "pageNumbering": "one-based PDF pages",
           "sourceType": "manufacturer"
+        },
+        {
+          "id": "LE25U20AMB",
+          "path": "datasheets/sanyo/LE25U20AMB-onsemi-Rev1-2017.pdf",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25u20amb-d.pdf",
+          "model": "LE25U20AMB",
+          "publisher": "onsemi",
+          "sourceType": "manufacturer",
+          "version": "February 2017 - Rev. 1",
+          "publicationDate": "2017-02",
+          "pageCount": 22,
+          "versionPages": [
+            2
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "geometry": [
+              2,
+              7,
+              13
+            ],
+            "supplyVoltageMv": [
+              2,
+              17
+            ],
+            "clockHz": [
+              2,
+              18
+            ],
+            "maxPageProgramMs": [
+              2,
+              18
+            ],
+            "jedecId9F": [
+              14
+            ],
+            "statusRegister1Bits": [
+              8
+            ],
+            "writeStatusRegisterCommand": [
+              5,
+              9
+            ],
+            "ordering": [
+              22
+            ],
+            "protocol": [
+              5,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              17,
+              18
+            ]
+          }
         }
       ],
       "reviewedFields": [],
@@ -236041,6 +236254,219 @@
             },
             "pageNumbering": "one-based PDF pages",
             "sourceType": "manufacturer"
+          }
+        },
+        "LE25U20AMB": {
+          "facts": {
+            "geometry": {
+              "capacityBytes": 262144,
+              "pageBytes": 256
+            },
+            "supplyVoltageMv": [
+              2300,
+              3600
+            ],
+            "clockHz": 30000000,
+            "maxPageProgramMs": 5.0,
+            "jedecId9F": "62061200",
+            "statusRegister1Bits": [
+              "RDY",
+              "WEN",
+              "BP0",
+              "BP1",
+              "",
+              "",
+              "",
+              "SRWP"
+            ],
+            "writeStatusRegisterCommand": "01",
+            "orderingCode": "LE25U20AMB-AH",
+            "appliedToCatalog": false
+          },
+          "sourcePages": {
+            "geometry": [
+              2,
+              7,
+              13
+            ],
+            "supplyVoltageMv": [
+              2,
+              17
+            ],
+            "clockHz": [
+              2,
+              18
+            ],
+            "maxPageProgramMs": [
+              2,
+              18
+            ],
+            "jedecId9F": [
+              14
+            ],
+            "statusRegister1Bits": [
+              8
+            ],
+            "writeStatusRegisterCommand": [
+              5,
+              9
+            ],
+            "orderingCode": [
+              22
+            ]
+          },
+          "protocolFacts": {
+            "document": "datasheets/sanyo/LE25U20AMB-onsemi-Rev1-2017.pdf",
+            "pages": [
+              5,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              17,
+              18,
+              22
+            ],
+            "spiModes": [
+              0,
+              3
+            ],
+            "addressBytes": 3,
+            "significantAddressBits": 18,
+            "read": "03",
+            "fastRead": "0B",
+            "fastReadDummyBytes": 1,
+            "lastByteAddress": "03FFFF",
+            "readWrapAddress": "000000",
+            "writeEnable": "06",
+            "writeDisable": "04",
+            "readStatus": "05",
+            "writeStatus": "01",
+            "statusNonvolatileMaskHex": "8C",
+            "statusReservedMaskHex": "70",
+            "statusWriteEnduranceMinimumCycles": 1000,
+            "statusWriteRequiresWriteEnable": true,
+            "statusWriteRequiresWpHigh": true,
+            "protectedUpperBytesByBp": [
+              0,
+              65536,
+              131072,
+              262144
+            ],
+            "chipEraseRequiresBpZero": true,
+            "pageProgram": "02",
+            "pageProgramBytes": [
+              1,
+              256
+            ],
+            "overlengthProgram": "Only the last 256 bytes are programmed.",
+            "smallSectorBytes": 4096,
+            "smallSectorErase": [
+              "D7",
+              "20"
+            ],
+            "sectorBytes": 65536,
+            "sectorErase": "D8",
+            "chipErase": "C7",
+            "maxTimeMs": {
+              "pageProgram": 5,
+              "smallSectorErase": 150,
+              "sectorErase": 250,
+              "chipErase": 1600,
+              "writeStatus": 15
+            },
+            "powerDown": "B9",
+            "exitPowerDown": "AB",
+            "powerDownEntryMaximumUs": 3,
+            "powerDownExitMaximumUs": 3,
+            "powerOnReadDelayMinimumUs": 100,
+            "powerOnWriteDelayMinimumMs": 10,
+            "readId": {
+              "9F": {
+                "dummyBytes": 0,
+                "repeatingSequence": "62061200"
+              },
+              "AB": {
+                "dummyBytes": 3,
+                "repeatingSequence": "44"
+              }
+            },
+            "temperatureC": [
+              -40,
+              85
+            ],
+            "rewriteCycles": 100000,
+            "dataRetentionYears": 20,
+            "typPageProgramMsBySummaryAndAcTable": 4,
+            "typPageProgramMsByDescription": 2,
+            "typicalProgramTimeResolved": false,
+            "exactCatalogModelRelationEstablished": false,
+            "appliedToCatalog": false
+          },
+          "document": {
+            "id": "LE25U20AMB",
+            "path": "datasheets/sanyo/LE25U20AMB-onsemi-Rev1-2017.pdf",
+            "url": "https://www.onsemi.com/download/data-sheet/pdf/le25u20amb-d.pdf",
+            "model": "LE25U20AMB",
+            "publisher": "onsemi",
+            "sourceType": "manufacturer",
+            "version": "February 2017 - Rev. 1",
+            "publicationDate": "2017-02",
+            "pageCount": 22,
+            "versionPages": [
+              2
+            ],
+            "pageNumbering": "one-based PDF pages",
+            "pages": {
+              "geometry": [
+                2,
+                7,
+                13
+              ],
+              "supplyVoltageMv": [
+                2,
+                17
+              ],
+              "clockHz": [
+                2,
+                18
+              ],
+              "maxPageProgramMs": [
+                2,
+                18
+              ],
+              "jedecId9F": [
+                14
+              ],
+              "statusRegister1Bits": [
+                8
+              ],
+              "writeStatusRegisterCommand": [
+                5,
+                9
+              ],
+              "ordering": [
+                22
+              ],
+              "protocol": [
+                5,
+                7,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                17,
+                18
+              ]
+            }
           }
         }
       }
@@ -544601,7 +545027,45 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Exact LE25FU206A model identity and full manufacturer publication",
+        "Exact-model geometry, supply, identification, status layout and timing"
+      ],
+      "sourceAttempts": [
+        {
+          "model": "LE25FU206A",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fu206a-d.pdf",
+          "httpStatus": 200,
+          "result": "No manufacturer PDF was returned",
+          "date": "2026-12-17"
+        },
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fu206amb-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fu206am-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fu206a-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.datasheetarchive.com/?q=le25fu206a",
+          "httpStatus": 200,
+          "result": "Archive exact-name search returned no standalone original manufacturer manual for this catalog model.",
+          "returnedOrderingCode": "LE25FU206AMB-TLM-H",
+          "date": "2026-12-17"
+        }
       ]
     },
     {
@@ -545879,7 +546343,39 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "datasheet field review"
+        "Exact A/AM model identity and manufacturer ordering relation",
+        "Exact-model geometry, supply, identification, status layout and timing"
+      ],
+      "sourceAttempts": [
+        {
+          "model": "LE25FW406A",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fw406a-d.pdf",
+          "httpStatus": 200,
+          "result": "No manufacturer PDF was returned",
+          "date": "2026-12-17"
+        },
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fw406am-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.datasheetarchive.com/?q=le25fw406a",
+          "httpStatus": 200,
+          "result": "Archive exact-name search returned no standalone original manufacturer manual for this catalog model.",
+          "returnedOrderingCode": "LE25FW406ATT-TLM-H-D",
+          "date": "2026-12-17"
+        },
+        {
+          "url": "https://rom.by/files/LE25FW406_v2_3_e.pdf",
+          "httpStatus": 200,
+          "savedFile": "datasheets/sanyo/LE25FW406M-T-H-Rev2.3.pdf",
+          "result": "Preliminary Rev. 2.3 lists LE25FW406M/T/H on p. 1. It does not establish the catalog A/AM variant identity.",
+          "appliedToCatalog": false,
+          "date": "2026-12-17"
+        }
       ]
     },
     {
@@ -546390,7 +546886,29 @@
             "mask": "FFFFFF"
           }
         ]
-      }
+      },
+      "sourceAttempts": [
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fw806-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fw806tt-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.datasheetarchive.com/?q=le25fw806",
+          "httpStatus": 200,
+          "result": "Archive returned the previously reviewed manufacturer revisions; no corrected revision obtained.",
+          "date": "2026-12-17"
+        }
+      ]
     },
     {
       "key": "spi-nor-le25fw808",
@@ -546653,7 +547171,22 @@
             "mask": "FFFFFF"
           }
         ]
-      }
+      },
+      "sourceAttempts": [
+        {
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/le25fw808-d.pdf",
+          "contentType": "text/html;charset=UTF-8",
+          "result": "Response is not a PDF; no manufacturer manual retrieved.",
+          "date": "2026-12-17",
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.datasheetarchive.com/?q=le25fw808",
+          "httpStatus": 200,
+          "result": "Archive returned the previously reviewed manufacturer revisions; no corrected revision obtained.",
+          "date": "2026-12-17"
+        }
+      ]
     },
     {
       "key": "parallel-lh28f008bjt-btlz1",
