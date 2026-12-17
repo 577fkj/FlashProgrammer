@@ -1,0 +1,2167 @@
+
+--- PDF PAGE 1 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 1
+Features
+• Single Voltage Read and Write Operations:
+- 1.65V-1.95V
+• Serial Interface Architecture:
+- SPI Compatible: Mode 0 and Mode 3
+• High-Speed Clock Frequency:
+-4 0 M H z
+• Dual Input/Output Support:
+- Fast Read Dual Output Instruction (3BH)
+- Fast Read Dual I/O Instruction (BBH)
+• Superior Reliability:
+- Endurance: 100,000 cycles
+- Greater than 20 years data retention
+• Ultra-Low Power Consumption:
+- Active Read current: 4 mA (typical)
+- Standby current: 7 µA (typical)
+- Power-Down mode Standby current: 2 µA (typical)
+• Flexible Erase Capability:
+- Uniform 4-Kbyte sectors
+- Uniform 64-Kbyte overlay blocks
+• Page Program Mode:
+- 256 bytes/page
+• Fast Erase and Page Program:
+- Chip Erase time: 400 ms (typical)
+- Sector Erase time: 40 ms (typical)
+- Block Erase time: 80 ms (typical)
+- Page Program time: 0.8 ms/256 bytes (typical)
+• End-of-Write Detection:
+- Software polling the BUSY bit in STATUS
+register
+• Hold Pin (HOLD#):
+- Suspend a serial sequence without deselecting the
+device
+• Write Protection (WP#):
+- Enables/Disables the Lock-Down function of the
+STATUS register
+• Software Write Protection:
+- Write protection through Block Protection bits in
+STATUS register
+• Temperature Range:
+- Industrial: -40°C to +85°C
+- Extended: -40°C to +125°C
+• All devices are RoHS compliant
+Packages
+• 8-Lead SOIC (150 mils) and 8-Contact USON
+(2 mm x 3 mm)
+Product Description
+SST25WF040B is a member of the Serial Flash 25
+Series family and features a four-wire, SPI-compatible
+interface that allows for a low pin count package which
+occupies less board space and ultimately lowers total
+system costs. SPI Serial Flash memory is
+manufactured with propri etary, high-performance
+CMOS SuperFlash
+® technology. The split-gate cell
+design and thick-oxide tunnel ing injector attain better
+reliability and manufacturability compared with
+alternate approaches.
+This Serial Flash significantly improves performance
+and reliability, while lowering power consumption. The
+device writes (Program or Erase) with a single power
+supply of 1.65V-1.95V. The total energy consumed is a
+function of the applied voltage, current and time of
+application. For any given voltage range, the
+SuperFlash technology uses less current to program
+and has a shorter erase time. As a result, the total
+energy consumed during  any Erase or Program
+operation is less than alternative Flash memory
+technologies.
+See Figure 2-1 for the pin assignments.
+SST25WF040B
+4-Mbit 1.8V SPI Serial Flash
+
+--- PDF PAGE 2 ---
+SST25WF040B
+DS20005193G-page 2  2013-2023 Microchip Technology Inc. and its subsidiaries
+1.0 FUNCTIONAL BLOCK DIAGRAM
+FIGURE 1-1: FUNCTIONAL BLOCK DIAGRAM
+I/O Buffers
+and
+Data Latches
+SuperFlash
+MemoryX - Decoder
+Control Logic
+Address
+Buffers
+and
+Latches
+CE#
+Y - Decoder
+SCK SI/
+SIO0
+SO/
+SIO1
+WP# HOLD#
+Serial Interface
+
+--- PDF PAGE 3 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 3
+SST25WF040B
+2.0 PIN DESCRIPTION
+FIGURE 2-1: PIN ASSIGNMENTS
+
+TABLE 2-1: PIN DESCRIPTION
+Symbol Pin Name Functions
+SCK Serial Clock
+To provide the input/output timing of the serial interface.
+Commands, addresses or input data are latched on the rising edge of the
+clock input, while output data are shifted out on the falling edge of the clock
+input.
+SI Serial Data Input To transfer commands, addresses or data serially into the device.
+Inputs are latched on the rising edge of the serial clock.
+SO Serial Data Output To transfer data serially out of the device.
+Data are shifted out on the falling edge of the serial clock.
+SIO[0:1] Serial Data Input/Output
+for Dual I/O Mode
+To transfer commands, addresses or data serially into or out of the device.
+Inputs are latched on the rising edge of the serial clock. Data are shifted out
+on the falling edge of the serial clock. These pins are used in Dual I/O mode.
+CE# Chip Enable
+The device is enabled by a high-to-low transition on CE#. CE# must remain
+low for the duration of any command sequence. The device is deselected and
+placed in Standby mode when CE# is high.
+WP# Write-Protect To enable/disable BPL bit in the STATUS register.
+HOLD# Hold To temporarily stop serial communication with SPI Flash memory while device
+is selected.
+V
+DD Power Supply To provide power supply voltage: 1.65V-1.95V for SST25WF040B
+VSS Ground
+8-Lead SOIC 8-Contact USON
+1
+2
+3
+4
+8
+7
+6
+5
+CE#
+SO/SIO1
+WP#
+V
+SS
+VDD
+HOLD#
+SCK
+SI/SIO0
+1
+2
+3
+4
+8
+7
+6
+5
+CE#
+SO/SIO1
+WP#
+VSS
+VDD
+HOLD#
+SCK
+SI/SIO0
+  (Top View)      (Top View)
+
+--- PDF PAGE 4 ---
+SST25WF040B
+DS20005193G-page 4  2013-2023 Microchip Technology Inc. and its subsidiaries
+3.0 MEMORY ORGANIZATION
+The SST25WF040B SuperFlash memory arrays are
+organized in 128 uniform 4-Kbyte sectors, with eight
+64-Kbyte overlay erasable blocks.
+FIGURE 3-1: MEMORY MAP
+4.0 DEVICE OPERATION
+SST25WF040B is accessed through the SPI (Serial
+Peripheral Interface) bus compatible protocol. The SPI
+bus consists of four control lines; Chip Enable (CE#) is
+used to select the device and data are accessed
+through the Serial Data Input (SI), Serial Data Output
+(SO) and Serial Clock (SCK).
+The SST25WF040B supports both Mode 0 (0,0) and
+Mode 3 (1,1) of SPI bus operations. The difference
+between the two modes, as shown in Figure 4-1, is the
+state of the SCK signal when the bus host is in Standby
+mode and no data are being transferred. The SCK
+signal is low for Mode 0 and high for Mode 3. For both
+modes, the Serial Data In (S I) is sampled at the rising
+edge of the SCK clock signal and the Serial Data
+Output (SO) is driven after the falling edge of the SCK
+clock signal.
+FIGURE 4-1: SPI PROTOCOL
+Top of Memory Block
+00FFFFH
+00F000H
+000FFFH
+000000H
+001FFFH
+001000H
+Bottom of Memory Block
+. . .
+01FFFFH
+01F000H
+01FFFFH
+010000H
+. . . . . .
+07FFFFH
+07F000H
+070FFFH
+070000H
+. . .
+Number of Sectors
+15
+0
+1 . . .
+31
+16 . . . . . .
+127
+112
+. . .
+1
+0 . . .
+7
+Number of 64-KByte
+Blocks
+MODE 3
+SCK
+SI
+SO
+CE#
+MODE 3
+DON'T CARE
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+MODE 0MODE 0
+HIGH-IMPEDANCE
+MSB
+MSB
+
+--- PDF PAGE 5 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 5
+SST25WF040B
+4.0.1 HOLD
+In Hold mode, serial sequences underway with the SPI
+Flash memory are paused without resetting the
+clocking sequence. To activate HOLD# mode, CE#
+must be in active-low state. HOLD# mode begins when
+the SCK active-low state coincides with the falling edge
+of the HOLD# signal. Hold mode ends when the rising
+edge of the HOLD# signal coincides with the SCK
+active-low state. HOLD# must not rise or fall when SCK
+logic level is high. See Figure 4-2 for Hold Condition
+waveform.
+Once the device enters Hold mode, SO will be in
+high-impedance state while SI and SCK can be VIL or VIH.
+If CE# is driven active-high during a Hold condition, the
+device returns to Standby mode. The device can then
+be re-initiated with the command sequences listed in
+Table 5-1. As long as the HOLD# signal is low, the
+memory remains in the Ho ld condition. To resume
+communication with the device, HOLD# must be driven
+active-high and CE# must be driven active-low. See
+Figure 4-2 for Hold timing.
+FIGURE 4-2: HOLD CONDITION WAVEFORM
+4.1 Write Protection
+SST25WF040B provides software Write protection. The
+Write-Protect pin (WP#) enables or disables the
+lock-down function of the STATUS register. The Block
+Protection bits (BP0, BP1, BP2, TB and BPL) in the
+STATUS register provide Write protection to the
+memory array and the STATUS register. See Table 4-3
+for the Block Protection description.
+4.1.1 WRITE-PROTE CT PIN (WP#)
+The Write-Protect (WP#) pin enables the lock-down
+function of the BPL bit (bit 7) in the STATUS register.
+When WP# is driven low, the execution of the Write
+Status Register (WRSR) instruction is determined by the
+value of the BPL bit (see Table 4-1). When WP# is high,
+the lock-down function of the BPL bit is disabled.
+Active Hold Active
+SCK
+HOLD#
+TABLE 4-1: CONDITIONS TO EXECUT E WRITE STATUS REGISTER (WRSR) INSTRUCTION
+WP# BPL Execute WRSR Instruction
+L 1 Not Allowed
+L 0 Allowed
+H X Allowed
+
+--- PDF PAGE 6 ---
+SST25WF040B
+DS20005193G-page 6  2013-2023 Microchip Technology Inc. and its subsidiaries
+4.2 STATUS Register
+The software STATUS register provides information on
+the availability of the Flash memory array for any Read
+or Write operation, whether the device is write enabled,
+and the state of the memory write protected. During an
+internal Erase or Program operation, the STATUS
+register may be read only to determine the completion
+of an operation in progress. Table 4-2 describes the
+function of each bit in the software STATUS register.
+4.2.1 BUSY (BIT 0)
+The Busy bit determines whether there is an internal
+Erase or Program operation in progress. A ‘ 1’ for the
+Busy bit indicates the device is busy with an operation
+in progress. A ‘0’ indicates the device is ready for the
+next valid operation.
+4.2.2 WRITE ENABLE LATCH (WEL BIT 1)
+The Write Enable Latch bit indicates the status of the
+internal Write Enable Latch memory. If the WEL bit is
+set to ‘1’, it indicates the device is write enabled. If the
+bit is set to ‘0’ (Reset), it indicates the device is not write
+enabled and does not accept any write
+(Program/Erase) commands. The Write Enable Latch
+bit is automatically reset under the following conditions:
+• Power-up
+• Write Disable ( WRDI) instruction completion
+• Page Program instruction completion
+• Sector Erase instruction completion
+• 64-Kbyte Block Erase instruction completion
+• Chip Erase instruction completion
+• Write Status Register instruction completion
+4.2.3 BLOCK PROTECTION (BP0, BP1,
+BP2 AND TB BITS 2, 3, 4 AND 5)
+The Block Protection (BP0, BP1, BP2 and TB) bits
+define the size of the memory area to be software
+protected against any memo ry write (Program or
+Erase) operation (see Table 4-3). The Write Status
+Register (WRSR) instruction is used to program the BP0,
+BP1, BP2 and TB bits as long as WP# is high or the
+Block Protect Lock (BPL) bit is ‘0’. Chip Erase can only
+be executed if Block Protection bits are all ‘ 0’. BP0,
+BP1 and BP2 select the protected area and TB
+allocates the protected area to the higher-order
+address area (Top Blocks) or lower-order address area
+(Bottom Blocks).
+TABLE 4-2: SOFTWARE STATUS REGISTER
+Bit Name Function
+Default at
+Power-up Read/Write
+0B U S Y 1 = Internal Write operation is in progress
+0 = No internal Write operation is in progress 0R
+1W E L 1 = Device is memory write enabled
+0 = Device is not memory write enabled 0R
+2 BP0 (1) Indicate current level of block write protection (see Table 4-3) 0 or 1 R/W
+3 BP1 (1) Indicate current level of block write protection (see Table 4-3) 0 or 1 R/W
+4 BP2 (1) Indicate current level of block write protection (see Table 4-3) 0 or 1 R/W
+5T B (1) 1 = 1/8, 1/4, or 1/2 Bottom Memory Blocks are protected (see Table 4-3)
+0 = 1/8, 1/4, or 1/2 Top Memory Blocks are protected 0 or 1 R/W
+6 RES Reserved for future use 0 N/A
+7 BPL
+(1) 1 = BP0, BP1, BP2, TB, and BPL are read-only bits
+0 = BP0, BP1, BP2, TB, and BPL are read/writable 0 or 1 R/W
+Note 1: BP0, BP1, BP2, TB and BPL bits are nonvolatile memory bits.
+
+--- PDF PAGE 7 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 7
+SST25WF040B
+4.2.4 BLOCK PROTECTION LOCK-DOWN
+(BPL–BIT 7)
+When the WP# pin is driven low (V IL), it enables the
+Block Protection Lock-Down (BPL) bit. When BPL is
+set to ‘1’, it prevents any further alteration of the BP0,
+BP1, BP2, TB and BPL bits. When the WP# pin is
+driven high (VIH), the BPL bit has no effect and its value
+is “don’t care”.
+TABLE 4-3: SOFTWARE STATUS  REGISTER BLOCK PROTECTION
+Protection Level
+STATUS Register Bit
+Protected Memory AddressTB BP2 BP1 BP0
+0 (Full Memory Array unprotected) X 0 0 0 None
+T1 (1/8 Top Memory Block protected) 0 0 0 1 070000H-07FFFFH
+T2 (1/4 Top Memory Block protected) 0 0 1 0 060000H-07FFFFH
+T3 (1/2 Top Memory Block protected) 0 0 1 1 040000H-07FFFFH
+B1 (1/8 Bottom Memory Block protected) 1 0 0 1 000000H-00FFFFH
+B2 (1/4 Bottom Memory Block protected) 1 0 1 0 000000H-01FFFFH
+B3 (1/2 Bottom Memory Block protected) 1 0 1 1 000000H-03FFFFH
+4 (Full Memory Block protected) X 1 X X 000000H-0FFFFFH
+
+--- PDF PAGE 8 ---
+SST25WF040B
+DS20005193G-page 8  2013-2023 Microchip Technology Inc. and its subsidiaries
+5.0 INSTRUCTIONS
+Instructions are used to read, write (Erase and
+Program) and configure the SST25WF040B devices.
+The instruction bus cycles are 8 bits each for
+commands (Op Code), data and addresses. The Write
+Enable ( WREN) instruction must be executed prior to
+Sector Erase, Block Erase, Page Program, Write
+Status Register or Chip Erase instructions. The
+complete instructions are provided in Table 5-1 . All
+instructions are synchronized off a high-to-low
+transition of CE#. Inputs will be accepted on the rising
+edge of SCK starting with the Most Significant bit (MSb).
+CE# must be driven low before an instruction is entered
+and must be driven high after the last bit of the
+instruction has been shifted in (with the exception of
+Read, Read-ID and Read Status Register instructions).
+Any low-to-high transition on CE#, before receiving the
+last bit of an instruction bus cycle, will terminate the
+instruction in progress and return the device to Standby
+mode. Instruction commands (Op Code), addresses
+and data are all input from the Most Significant bit first.
+TABLE 5-1: DEVICE OPERATION INSTRUCTIONS
+Instruction Description Op Code Cycle (1)
+Address
+Cycle(s)(2)
+Dummy
+Cycle(s)
+Data
+Cycle(s)
+Maximum
+Frequency
+Read Read Memory 0000 0011b (03H) 3 0 1 to  30 MHz
+High-Speed Read Read Memory at Higher
+Speed 0000 1011b (0BH) 3 1 1 to 
+40 MHz
+Fast-Read Dual
+Output
+Read Memory with Dual
+Output 0011 1011b (3BH) 3 1 (3) 1 to (3)
+Fast-Read Dual I/O Read Memory with Dual
+Address Input and Data Output 1011 1011b (BBH) 3 (3) 1(3) 1 to (3)
+4-Kbyte Sector
+Erase(4)
+Erase 4 Kbytes of Memory
+Array
+0010 0000b (20H)
+1101 0111b (D7H) 30 0
+64-Kbyte Block
+Erase(5)
+Erase 64-Kbyte Block
+of Memory Array 1101 1000b (D8H) 3 0 0
+Chip Erase Erase Full Memory Array
+0110 0000b (60H)
+or
+1100 0111b (C7H)
+00 0
+Page Program To program up to 256 bytes 0000 0010b (02H) 3 0 1 to 256
+RDSR(6) Read Status Register 0000 0101b (05H) 0 0 1 to 
+WRSR Write Status Register 0000 0001b (01H) 0 0 1
+WREN Write Enable 0000 0110b (06H) 0 0 0
+WRDI Write Disable 0000 0100b (04H) 0 0 0
+RDID(7,8) Read ID 1010 1011b (ABH) 3 0 1 to 
+JEDEC-ID JEDEC ID Read 1001 1111b (9FH) 0 0 4 to 
+DPD Deep Power-Down Mode 1011 1001b (B9H) 0 0 0
+RDPD(8) Release from Deep
+Power-Down or Read ID 1010 1011b (ABH) 0 0 0
+Note 1: One bus cycle is eight-clock periods.
+2: Address bits above the Most Significant bit of each density can be VIL or VIH.
+3: One bus cycle is four-clock periods in Dual Operation.
+4: 4-Kbyte Sector Erase addresses: use AMS-A12, remaining addresses are “don’t care” but must be set either at VIL or VIH.
+5: 64-Kbyte Block Erase addresses: use AMS-A16, remaining addresses are “don’t care” but must be set either at VIL or VIH.
+6: The Read Status Register is continuous with ongoing clock cycles until terminated by a low-to-high transition on CE#.
+7: Device ID is read after three dummy address bytes. The Device ID output stream is continuous until terminated by a
+low-to-high transition on CE#.
+8: The instructions Release from Deep Power-Down and Read ID are similar instructions (ABH). Executing Read-ID
+requires the ABH instruction, followed by 24 dummy address bits to retrieve the Device ID. Release from Deep
+Power-Down only requires the instruction ABH.
+
+--- PDF PAGE 9 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 9
+SST25WF040B
+5.1 Read (30 MHz)
+The Read instruction, 03H, supports up to 30 MHz
+Read. The device outputs a dat a stream starting from
+the specified address locati on. The data stream is
+continuous through all addresses until terminated by a
+low-to-high transition on CE#. The internal Address
+Pointer automatically increments until the highest
+memory address is reached. Once the highest memory
+address is reached, the Address Pointer automatically
+increments to the beginning (wrap-around) of the
+address space. For example, for 4-Mbit density, once
+the data from the address location 7FFFFH are read,
+the next output is from address location 000000H. The
+Read instruction is initia ted by executing an 8-bit
+command, 03H, followed by address bits A 23-A0. CE#
+must remain active-low for the duration of the Read
+cycle. See Figure 5-1 for the Read sequence.
+FIGURE 5-1: READ SEQUENCE
+5.2 High-Speed Read (40 MHz)
+The High-Speed Read instruction supporting up to
+40 MHz Read is initiated by executing an 8-bit
+command, 0BH, followed by address bits [A23-A0] and
+a dummy byte. CE# must re main active-low for the
+duration of the High-Speed Read cycle. See Figure 5-2
+for the High-Speed Read sequence.
+Following a dummy cycle, the High-Speed Read
+instruction outputs the data starting from the specified
+address location. The data output stream is continuous
+through all addresses until terminated by a low-to-high
+transition on CE#.
+The internal Address Pointer will automatically
+increment until the highest memory address is
+reached. Once the highest memory address is
+reached, the Address Pointer will automatically
+increment to the beginning (wrap-around) of the
+address space. For example, for 4-Mbit density, once
+the data from address location 7FFFFH are read, the
+next output will be from address location 000000H.
+FIGURE 5-2: HIGH- SPEED READ SEQUENCE
+CE#
+SO
+SI
+SCK
+ADD.
+012345678
+ADD. ADD.03
+HIGH IMPEDANCE
+15 16 23 24 31 32 39 40 7047 48 55 56 63 64
+N+2 N+3 N+4N N+1
+DOUT
+MSB MSB
+MSB
+MODE 0
+MODE 3
+DOUT DOUT DOUT DOUT
+CE#
+SO
+SI
+SCK
+ADD.
+012345678
+ADD. ADD.0B
+HIGH-IMPEDANCE
+15 16 23 24 31 32 39 40 47 48 55 56 63 64
+N+2 N+3 N+4N N+1
+X
+MSB
+MODE 0
+MODE 3
+DOUT DOUT DOUT DOUT
+8071 72
+DOUT
+MSB
+
+--- PDF PAGE 10 ---
+SST25WF040B
+DS20005193G-page 10  2013-2023 Microchip Technology Inc. and its subsidiaries
+5.3 Fast-Read Dual Output (40 MHz)
+The Fast-Read Dual Output (3BH) instruction outputs
+data up to 40 MHz from the SIO 0 and SIO 1 pins. To
+initiate the instruction, execute an 8-bit command
+(3BH) followed by address bits A23-A0 and a dummy
+byte on SI/SIO
+0. Following a dummy cycle, the
+Fast-Read Dual Output instruction outputs the data
+starting from the specified address location on the SIO1
+and SIO0 lines. SIO1 outputs, per clock sequence, odd
+data bits D7, D5, D3, and D1; and SIO 0 outputs even
+data bits D6, D4, D2, and D0. CE# must remain
+active-low for the duration of the Fast-Read Dual
+Output instruct ion cycle. See Figure 5-3 for the
+Fast-Read Dual Output sequence.
+The data output stream is  continuous through all
+addresses until terminated by a low-to-high transition
+on CE#. The internal Address Pointer will automatically
+increment until the highest memory address is
+reached. Once the highest memory address is
+reached, the Address Pointer automatically increments
+to the beginning (wrap-around) of the address space.
+For 4-Mbit density, once the data from address location
+7FFFFH have been read, t he next output will be from
+address location 000000H.
+FIGURE 5-3: FAST-READ DUAL OUTPUT SEQUENCE
+CE#
+SIO1
+SIO0
+SCK
+012345678 28 29 30 31
+MSB
+MODE 3
+MODE 0
+32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55
+6420642064206420
+75317531 7531 7531
+24-Bit Address Dummy Cycle
+DOUT
+MSB
+DOUT
+MSB
+DOUT
+MSB
+DOUT
+3B
+N N+1 N+2 N+3
+IO, Switches from Input to Output
+XADD. ADD. ADD.
+15 16
+HIGH-IMPEDANCE
+
+--- PDF PAGE 11 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 11
+SST25WF040B
+5.4 Fast-Read Dual I/O (40 MHz)
+The Fast-Read Dual I/O (BBH) instruction reduces the
+total number of input clock cycles, which results in
+faster data access. The device is first selected by
+driving Chip Enable CE# low. Fast-Read Dual I/O is
+initiated by executing an 8-bit command (BBH) on
+SI/SIO
+0, thereafter, the device accepts address bits
+A23-A0 and a dummy byte on SI/SIO0 and SO/SIO1. It
+offers the capability to input address bits A23-A0 at a
+rate of two bits per clock. Odd address bits A23 through
+A1 are input on SIO
+1 and even address bits A22
+through A0 are input on SIO0, alternately. For example,
+the Most Significant bit is input first followed by A23/22,
+A21/A20, and so on. Each bit is latched at the same
+rising edge of the Serial Clock (SCK). The input data
+during the dummy clocks is “don’t care”. However, the
+SIO
+0 and SIO1 pin must be in high-impedance prior to
+the falling edge of the first data output clock.
+Following a dummy cycle, the Fast-Read Dual I/O
+instruction outputs the data st arting from the specified
+address location on the SIO 1 and SIO 0 lines. SIO 1
+outputs, per clock sequence, odd data bits D7, D5, D3,
+and D1; and SIO
+0 outputs even data bits D6, D4, D2,
+and D0 per clock edge. CE# must remain active-low for
+the duration of the Fast-Read Dual I/O instruction
+cycle. The data output stream is continuous through all
+addresses until terminated by a low-to-high transition
+on CE#.
+The internal Address Pointer will automatically
+increment until the highest memory address is
+reached. Once the highest memory address is
+reached, the Address Pointer automatically increments
+to the beginning (wrap-around) of the address space.
+For example, once the data from address location
+7FFFFH is read, the next output is from address
+location 000000H. See Figure 5-4 for the Fast-Read
+Dual I/O sequence.
+FIGURE 5-4: FAST-READ DUAL I/O SEQUENCE
+CE#
+SIO1
+SIO0
+SCK
+012345678 91 0 1 1 1 2 1 3 1 4MODE 3
+MODE 0
+15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38
+642064206420
+75317531 7531
+MSB
+6420642064206420
+75317531 7531 7531
+MSB MSB MSB
+A23-16 A15-8 A7-0
+6
+7
+39
+BB
+DOUT DOUT DOUT DOUT
+N N+1 N+2 N+3
+IO, Switches from Input to Output
+X
+X
+Dummy
+Cycle
+
+--- PDF PAGE 12 ---
+SST25WF040B
+DS20005193G-page 12  2013-2023 Microchip Technology Inc. and its subsidiaries
+5.5 Page Program
+The Page Program instruction programs up to
+256 bytes of data in the memory. The data for the
+selected page address must be in the erased state
+(FFH) before initiating the Page Program operation. A
+Page Program applied to a protected memory area will
+be ignored. Prior to the program operation, execute the
+WREN instruction.
+To execute a Page Program operation, the host drives
+CE# low, then sends the Page Program command
+cycle (02H), three address cycles, followed by the data
+to be programmed, and then drives CE# high. The
+programmed data must be between 1 and 256 bytes
+and in whole byte increments. Sending less than a full
+byte will cause the partial byte to be ignored. Poll the
+BUSY bit in the STATUS register, or wait T
+PP, for the
+completion of the internal, self-timed, Page Program
+operation. See Figure 5-5 for the Page Program
+sequence and Figure 6-8 for the flow chart.
+When executing Page Program, the memory range for
+the SST25WF040B is divided into 256-byte page
+boundaries. The device handles the shifting of more
+than 256 bytes of data by  maintaining the last
+256 bytes as the correct data to be programmed. If the
+target address for the Page Program instruction is not
+the beginning of the page bound ary (A[7:0] are not all
+zero) and the number of bytes of data input exceeds or
+overlaps the end of the address of the page boundary,
+the excess data inputs wrap around and will be
+programmed at the start of that target page.
+FIGURE 5-5: PAGE PROGRAM SEQUENCE
+CE#
+SO
+SI
+SCK
+ADD.
+012345678
+ADD. ADD. Data Byte 002
+HIGH-IMPEDANCE
+15 16 23 24 31 32 39
+MODE 0
+MODE 3
+MSBMSBMSB LSB
+CE#(cont’)
+SO(cont’)
+SI(cont’)
+SCK(cont’)
+40 41 42 43 44 45 46 47 48
+Data Byte 1
+HIGH-IMPEDANCE
+MSBMSBMSB LSB
+50 51 52 53 54 55
+207249
+Data Byte 2
+2073
+2074
+2075
+2076
+2077
+2078
+2079
+Data Byte 255
+LSBLSB
+LSB LSB
+
+--- PDF PAGE 13 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 13
+SST25WF040B
+5.6 Sector Erase
+The Sector Erase instruction clears all bits in the
+selected 4-Kbyte sector to FFH. A Sector Erase
+instruction applied to a prot ected memory area will be
+ignored. Prior to any Write operation, the Write Enable
+(WREN) instruction must be executed. CE# must remain
+active-low for the duration of any command sequence.
+The Sector Erase instruction is initiated by executing
+an 8-bit command, 20H or D7H, followed by address
+bits [A 23-A0]. Address bits [A MS-A12] (A MS =M o s t
+Significant address) are us ed to determine the sector
+address (SA X). Remaining address bits can be V IL or
+VIH. CE# must be driven high before the instruction is
+executed. Poll the BUSY bit in the Software Status
+register, or wait TSE, for the completion of the internal
+self-timed Sector Erase cycle. See Figure 5-6 for the
+Sector Erase sequence and Figure 6-9 for the flow chart.
+FIGURE 5-6: SECTOR ERASE SEQUENCE
+5.7 64-Kbyte Block Erase
+The 64-Kbyte Block Erase instruction clears all bits in
+the selected 64-Kbyte block to FFH. Applying this
+instruction to a protected me mory area results in the
+instruction being ignored. Prior to any Write operation, the
+Write Enable (WREN) instruction must be executed. CE#
+must remain active-low for the duration of any
+command sequence.
+Initiate the 64-Byte Bl ock Erase instruction by
+executing an 8-bit command, D8H, followed by address
+bits [A
+23-A0]. Address bits [A MS-A16] (A MS =M o s t
+Significant Address) determine the block address
+(BAX). Remaining address bits can be V IL or VIH. CE#
+must be driven high before executing the instruction. Poll the
+Busy bit in the software status register, or wait T
+BE, for
+the completion of the internal self-timed Block Erase
+cycle. See Figure 5-7 for the 64-Kbyte Block Erase
+sequences and Figure 6-9 for the flow chart.
+FIGURE 5-7: 64-KBYTE BLOCK ERASE SEQUENCE
+CE#
+SO
+SI
+SCK
+ADD.
+012345678
+ADD. ADD.20 or D7
+HIGH-IMPEDANCE
+15 16 23 24 31
+MODE 0
+MODE 3
+MSBMSB
+CE#
+SO
+SI
+SCK
+ADDR
+012345678
+ADDR ADDRD8
+HIGH-IMPEDANCE
+15 16 23 24 31
+MODE 0
+MODE 3
+MSB MSB
+
+--- PDF PAGE 14 ---
+SST25WF040B
+DS20005193G-page 14  2013-2023 Microchip Technology Inc. and its subsidiaries
+5.8 Chip Erase
+The Chip Erase instruction clears all bits in the device
+to FFH. A Chip Erase instruction is ignored if any of the
+memory area is protected. Prior to any Write operation,
+the Write Enable (WREN) instruction must be executed. CE#
+must remain active-low for the duration of the Chip
+Erase instruction sequence. Initiate the Chip Erase
+instruction by executing an 8-bit command, 60H or C7H.
+CE# must be driven high before the instruction is executed.
+Poll the BUSY bit in the Software Status register, or wait
+TSCE, for the completion of the internal self-timed Chip
+Erase cycle. See Figure 5-8 for the Chip Erase
+sequence and Figure 6-10 for the flow chart.
+FIGURE 5-8: CHIP ERASE SEQUENCE
+5.9 Read Status Register ( RDSR)
+The Read Status Register ( RDSR) instruction, 05H,
+allows reading of the STATUS register. The STATUS
+register may be read at any time, even during a write
+(Program/Erase) operation. When a write operation is
+in progress, the BUSY bit may be checked before
+sending any new commands to assure that the new
+commands are properly received by the device.
+CE# must be driven low before the RDSR instruction is
+entered and remain low until the status data is read.
+Read Status Register is continuous with ongoing clock
+cycles until it is terminated by a low-to-high transition of
+the CE#. See Figure 5-9 for the RDSR instruction
+sequence.
+FIGURE 5-9: READ STATUS REGISTER ( RDSR) SEQUENCE
+CE#
+SO
+SI
+SCK
+01234567
+60 or C7
+HIGH-IMPEDANCE
+MODE 0
+MODE 3
+MSB
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14MODE 3
+SCK
+SI
+SO
+CE#
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+05
+MODE 0
+HIGH-IMPEDANCE
+Status
+Register Out
+MSB
+MSB
+
+--- PDF PAGE 15 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 15
+SST25WF040B
+5.10 Write Enable ( WREN)
+The Write Enable ( WREN) instruction, 06H, sets the
+Write Enable Latch bit in the STATUS Register to ‘ 1’,
+allowing Write operations to occur. The WREN
+instruction must be executed prior to any write
+(Program/Erase) operation. The WREN instruction may
+also be used to allow exec ution of the Write Status
+Register (WRSR) instruction; however, the Write Enable
+Latch bit in the STATUS Register will be cleared upon
+the rising edge CE# of the WRSR instruction.
+CE# must be driven low before entering the WREN
+instruction, and CE# must be driven high before
+executing the WREN instruction. See Figure 5-10 for the
+WREN instruction sequence.
+FIGURE 5-10: WRITE ENABLE ( WREN) SEQUENCE
+5.11 Write Disable ( WRDI)
+The Write Disable ( WRDI) instruction, 04H, resets the
+Write Enable Latch bit to ‘0’, thus preventing any new
+write operations.
+CE# must be driven low before entering the WRDI
+instruction, and CE# must be driven high before
+executing the WRDI instruction. See Figure 5-11 for the
+WRDI instruction sequence.
+FIGURE 5-11: WRITE DISABLE ( WRDI) SEQUENCE
+CE#
+SO
+SI
+SCK
+01234567
+06
+HIGH-IMPEDANCE
+MODE 0
+MODE 3
+MSB
+CE#
+SO
+SI
+SCK
+01234567
+04
+HIGH-IMPEDANCE
+MODE 0
+MODE 3
+MSB
+
+--- PDF PAGE 16 ---
+SST25WF040B
+DS20005193G-page 16  2013-2023 Microchip Technology Inc. and its subsidiaries
+5.12 Write Status Register ( WRSR)
+The Write Status Register instruction writes new values
+to the BP0, BP1, BP2, TB and BPL bits of the STATUS
+register. CE# must be driven low before the command
+sequence of the WRSR instruction is entered and driven
+high before the WRSR instruction is executed. Poll the
+BUSY bit in the Software Status register, or wait
+TWRSR, for the completion of the internal self-timed
+Write Status Register cycle. See Figure 5-12 for WREN
+and WRSR instruction sequences and Figure 6-11 for
+the WRSR flow chart.
+Executing the Write Status Register instruction will be
+ignored when WP# is low and BPL bit is set to ‘ 1’.
+When the WP# is low, the BPL bit can only be set
+from ‘0’ to ‘1’ to lock down the STATUS register, but
+cannot be reset from ‘1’ to ‘0’. When WP# is high, the
+lock-down function of the BPL bit is disabled and the
+BPL, BP0, BP1, BP2 and TB bits in the STATUS
+register can all be changed. As long as the BPL bit is
+set to ‘0’ or the WP# pin is driven high (V
+IH) prior to the
+low-to-high transition of the CE# pin at the end of the
+WRSR instruction, the bits in the STATUS register can all
+be altered by the WRSR instruction. In this case, a single
+WRSR instruction can set the BPL bit to ‘1’ to lock down
+the STATUS register as well as alter the BP0, BP1, BP2
+and TB bits at the same time. See Table 4-1 for a
+summary description of WP# and BPL functions.
+FIGURE 5-12: WRITE ENABLE ( WREN) AND WRITE STATUS REGISTER (WRSR) SEQUENCE
+MODE 3
+HIGH-IMPEDANCE
+MODE 0
+STATUS
+REGISTER IN
+76543210
+MSBMSBMSB
+01
+MODE 3
+SCK
+SI
+SO
+CE#
+MODE 0
+06
+01234567 0123456789 1 0 1 1 1 2 1 3 1 4 1 5
+
+--- PDF PAGE 17 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 17
+SST25WF040B
+5.13 Power-Down
+The Deep Power-Down ( DPD) instruction puts the
+device in the lowest power consumption mode – Deep
+Power-Down mode. This instruction is ignored if the
+device is busy with an internal write operation. While
+the device is in DPD mode, all instructions are ignored
+except for the Release Deep Power-Down instruction
+or Read ID.
+To initiate deep power-down, input the Deep
+Power-Down instruction (B9H) while driving CE# low.
+CE# must be driven high  before executing the DPD
+instruction. After driving CE# high, it requires a delay of
+T
+DPD before the standby current I SB is reduced to the
+deep power-down current IDPD. See Figure 5-13 for the
+DPD instruction sequence.
+Exit the power-down state using the Release from
+Deep Power-Down or Read ID instruction. CE# must
+be driven low before sending the Release from Deep
+Power-Down command cycle (ABH) and then driving
+CE# high. The device will return to Standby mode and
+be ready for the next instruction after T
+SBR. See
+Figure 5-14. for the Release from Deep Power-Down
+sequence.
+FIGURE 5-13: DEEP POWER-DOWN SEQUENCE
+FIGURE 5-14: RELEASE FROM DEEP POWER-DOWN SEQUENCE
+CE#
+SO
+SI
+SCK
+01234567
+B9
+HIGH-IMPEDANCE
+MODE 0
+MODE 3
+MSB
+TDPD
+CE#
+SO
+SI
+SCK
+01234567
+AB
+HIGH-IMPEDANCE
+MODE 0
+MODE 3
+MSB
+TSBR
+
+--- PDF PAGE 18 ---
+SST25WF040B
+DS20005193G-page 18  2013-2023 Microchip Technology Inc. and its subsidiaries
+5.14 Read ID
+The Read ID instruction identifies the device as
+SST25WF040B. Use the Read ID instruction to identify
+SST25WF040B when using multiple manufacturers in
+the same socket. See Table 5-2.
+The device ID information is read by executing an 8-bit
+command, ABH, followed by 24 dummy address bits.
+Following the Read ID instruction and 24 address
+dummy bits, the device ID continues to output with
+continuous clock input until terminated by a low-to-high
+transition on CE#.
+FIGURE 5-15: READ ID SEQUENCE
+5.15 JEDEC Read ID
+The JEDEC Read ID instruction identifies the device ID
+information of SST25WF040B. The device information
+can be read by executing the 8-bit command, 9FH.
+Following the JEDEC Read-ID instruction, 32-bit
+device ID information is output from the device. The
+Device ID information is assigned by the manufacturer
+and contains the Device ID 1 in the first byte, the type
+of memory in the second byte, the memory capacity of
+the device in the third byte and a reserved code in the
+fourth byte. The 4-byte code outputs repeatedly with
+continuous clock input until a low-to-high transition on
+CE#. See Figure 5-16 for the instruction sequence. The
+JEDEC Read ID instruction is terminated by a
+low-to-high transition on CE# at any time during data
+output.
+FIGURE 5-16: JEDEC READ ID SEQUENCE
+TABLE 5-2: PRODUCT IDENTIFICATION
+Address Data
+SST25WF040B ID XXXXXXH 3EH
+Note: The Device ID output stream is continuous until terminated by a low-to-high transition on CE#.
+CE#
+SO
+SI
+SCK
+XX
+012345678
+XX XXAB
+HIGH-IMPEDANCE
+15 16 23 24 31 32 39 40 47 48 55 56 63
+Device ID Device ID
+HIGH
+IMPEDANCE
+MODE 3
+MODE 0
+MSB MSB
+MSB
+Device ID Device ID
+TABLE 5-3: JEDEC READ ID DATA-OUT
+Product
+Device ID
+Device ID 1
+(Byte 1) Memory Type (Byte 2) Memory Capacity (Byte 3)
+Reserved Code
+(Byte 4)
+SST25WF040B 62H 16H 13H 00H
+16 13 00
+CE#
+SO
+SI
+SCK
+012345678
+HIGH-IMPEDANCE
+15 1614 28 29 30 31
+62
+MODE 3
+MODE 0
+MSBMSB
+9 1 01 11 21 3 1 71 8 3 2 3 4
+9F
+19 20 21 22 23 3324 25 26 27 37 38 3935 36
+
+--- PDF PAGE 19 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 19
+SST25WF040B
+6.0 ELECTRICAL SPECIFICATIONS
+Absolute Maximum Ratings (†)
+Temperature under bias ..........................................................................................................................-55°C to +125°C
+Storage temperature ...............................................................................................................................-55°C to +150°C
+DC voltage on any pin to ground potential...........................................................................................-0.5V to VDD+0.5V
+Transient voltage (<20 ns) on any pin to ground potential...................................................................-2.0V to VDD+2.0V
+Package power dissipation capability (TA = +25°C)..................................................................................................1.0W
+Surface mount solder reflow temperature.....................................................................................+260°C for 10 seconds
+Output short circuit current(1) ..................................................................................................................................50 mA
+6.1 Power-Up Specifications
+All functionalities and DC specifications are specified
+for a V DD ramp rate of greater than 1V per 100 ms
+(0V to 1.8V in less than 180 ms). See Table 6-3 and
+Figure 6-2 for more information.
+FIGURE 6-1: POWER-UP TIMING DIAGRAM
+† NOTICE: Stresses above those listed under “Absolute Maxi mum Ratings” may cause permanent damage to the
+device. This is a stress rating only and functional operation of the device at those or any other conditions above those
+indicated in the operational listings of th is specification is not im plied. Exposure to maximum rating conditions for
+extended periods may affect device reliability.
+Note 1: Output shorted for no more than one second. No more than one output shorted at a time.
+TABLE 6-1: OPERATING RANGE
+Range Ambient Temp. V DD
+Industrial -40°C to +85°C 1.65V-1.95V
+Extended -40°C to +125°C 1.65V-1.95V
+TABLE 6-2: AC CONDITIONS OF TEST
+Input Rise/Fall Time Output Load
+5n s C L =3 0p F
+TABLE 6-3: RECOMMENDED SYSTEM POWER-UP TIMINGS
+Symbol Parameter Minimum Units
+TPU-READ
+(1) VDD Min to Read Operation 500 µs
+TPU-WRITE
+(1) VDD Min to Write Operation 500 µs
+Note 1: This parameter is measured only for initial qualification and after a design or process change that could affect this parameter.
+Time
+VDD Min
+VDD Max
+VDD
+Device fully accessible
+TPU-READ
+TPU-WRITE
+Chip selection is not allowed.
+Commands may not be accepted or properly
+interpreted by the device.
+
+--- PDF PAGE 20 ---
+SST25WF040B
+DS20005193G-page 20  2013-2023 Microchip Technology Inc. and its subsidiaries
+6.2 Hardware Data Protection
+SST25WF040B provides a power-up reset function. To
+ensure that the power reset circuit will operate
+correctly, the device must meet the conditions shown in
+Figure 6-2 and Table 6-4.
+Microchip does not guarantee the data in the event of
+an instantaneous power failure that occurs during a
+write operation.
+FIGURE 6-2: POWER-DOWN TIMING DIAGRAM
+6.3 Software Data Protection
+SST25WF040B prevents unintentional operations by
+not recognizing commands under the following
+conditions:
+• After inputting a write co mmand, if the rising CE#
+edge timing is not in a bus cycle (8 CLK units of
+SCK)
+• When the Page Program data is not in one byte
+increments
+• If the Write Status Register instruction is input for
+two bus cycles or more
+6.4 Decoupling Capacitor
+A 0.1 µF ceramic capacitor must be provided to each
+device and connected between V
+DD and VSS to ensure
+that the device will operate correctly.
+TABLE 6-4: RECOMMENDED SYSTEM POWER-DOWN TIMINGS
+Symbol Parameter Minimum Maximum Units
+TPD Power-down time 10 ms
+VBOT Power-down voltage 0.2 V
+TPD
+VDD Min
+VDD Max
+VDD
+0V
+VBOT
+
+--- PDF PAGE 21 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 21
+SST25WF040B
+6.5 DC Characteristics
+TABLE 6-5: DC OPERATING CHARACTERISTICS
+Symbol Parameter
+Limits
+Test ConditionsMin Typ 1 Max Units
+IDDR Read Current 6 mA CE#=0.1 V DD/0.9 VDD@30 MHz,
+SO=open; Single I/O
+IDDR2 Read Current 8 mA CE#=0.1 V DD/0.9VDD@40 MHz,
+SO=open
+IDDR3 Read Current 10 mA CE#=0.1 V DD/0.9VDD@40 MHz,
+SO=open; Dual I/O
+IDDW Program and Erase Current 15 mA CE#=V DD
+ISB Standby Current Industrial 75 0µ A C E # = V DD, VIN=VDD or VSS
+Extended 77 0µ A C E # = V DD, VIN=VDD or VSS
+IDPD Deep Power-Down Industrial 21 0µ A C E # = V DD, VIN=VDD or VSS
+Extended 25 0µ A C E # = V DD, VIN=VDD or VSS
+ILI Input Leakage Current 2 µA V IN=GND to VDD, VDD=VDD Max
+ILO Output Leakage Current 2 µA V OUT=GND to VDD, VDD=VDD Max
+VIL Input Low Voltage -0.3 0.3 V V DD=VDD Min
+VIH Input High Voltage 0.7 V DD VDD+0.3 V V DD=VDD Max
+VOL Output Low Voltage 0.2 V I OL=100 µA, VDD=VDD Min
+VOH Output High Voltage V DD-0.2 V I OH=-100 µA, VDD=VDD Min
+Note 1: Value characterized, not fully tested in production.
+TABLE 6-6: CAPACITANCE (TA = +25°C, F=1 MHZ, OTHER PINS OPEN)
+Parameter Description Test Condition Maximum
+COUT
+(1) Output Pin Capacitance V OUT = 0V 12 pF
+CIN
+(1) Input Capacitance V IN = 0V 6 pF
+Note 1: This parameter is measured only for initial qualification and after a design or process change that could affect this
+parameter.
+TABLE 6-7: RELIABILITY CHARACTERISTICS
+Symbol Parameter Minimum Sp ecification Units Test Method
+NEND
+(1) Endurance 100,000 Cycles JEDEC Standard A117
+Status Register Write Cycle 100,000 Cycles JEDEC Standard A117
+TDR
+(1) Data Retention 20 Years JEDEC Standard A103
+ILTH
+(1) Latch Up 100 + I DD mA JEDEC Standard 78
+Note 1: This parameter is measured only for initial qualification and after a design or process change that could affect this
+parameter.
+
+--- PDF PAGE 22 ---
+SST25WF040B
+DS20005193G-page 22  2013-2023 Microchip Technology Inc. and its subsidiaries
+6.6 AC Characteristics
+TABLE 6-8: AC OPERATING CHARACTERISTICS
+Symbol
+Parameter
+Limits - 30 MHz Limits - 40 MHz
+Units
+Min Max Min Max
+FCLK
+(1) Serial Clock Frequency 30 40 MHz
+TSCKH Serial Clock High Time 14 11.5 ns
+TSCKL Serial Clock Low Time 14 11.5 ns
+TSCKR Serial Clock Rise Time 5 5 ns
+TSCKF Serial Clock Fall Time 5 5 ns
+TCES
+(2) CE# Active Setup Time 10 10 ns
+TCEH
+(2) CE# Active Hold Time 10 10 ns
+TCHS
+(2) CE# Not Active Setup Time 10 10 ns
+TCHH
+(2) CE# Not Active Hold Time 10 10 ns
+TCPH CE# High Time 25 25 ns
+TCHZ CE# High to High-Z Output 15 15 ns
+TCLZ SCK Low to Low-Z Output 0 0 ns
+TDS Data In Setup Time 5 5 ns
+TDH Data In Hold Time 5 5 ns
+THLS HOLD# Low Setup Time 5 5 ns
+THHS HOLD# High Setup Time 5 5 ns
+THLH HOLD# Low Hold Time 5 5 ns
+THHH HOLD# High Hold Time 5 5 ns
+THZ
+HOLD# Low to High-Z
+Output 99 n s
+TLZ
+HOLD# High to Low-Z
+Output 12 12 ns
+TOH
+Output Hold from SCK
+Change 11 n s
+TV Output Valid from SCK 11 11 ns
+TWPS WP# Setup Time 20 20 ns
+TWPH WP# Hold Time 20 20 ns
+TWRSR Status Register Write Time 10 10 ms
+TDPD
+CE# High to Deep
+Power-Down 55 µ s
+TSBR
+Deep Power-Down (CE#
+High) to Standby Mode  500  500 µs
+TSE Sector Erase 40 150 40 150 ms
+TBE Block Erase 80 250 80 250 ms
+TSCE Chip Erase 0.4 4 0.4 4 s
+TPP
+Page Program
+(256 Byte)
+Industrial 0.8 1 0.8 1 ms
+Extended 0.8 1.3 0.8 1.3 ms
+n Byte
+Industrial 0.15 +
+n*0.65/256
+0.20 +
+n*0.8/256
+0.15 +
+n*0.65/256
+0.20 +
+n*0.8/256 ms
+Extended 0.15 +
+n*0.65/256
+0.50 +
+n*0.8/256
+0.15 +
+n*0.65/256
+0.20 +
+n*0.8/256 ms
+Note 1: Maximum clock frequency for Read instruction, 03H, is 30 MHz.
+2: Relative to SCK.
+
+--- PDF PAGE 23 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 23
+SST25WF040B
+FIGURE 6-3: SERIAL OUTPUT TIMING DIAGRAM
+FIGURE 6-4: SERIAL INPUT TIMING DIAGRAM
+FIGURE 6-5: HOLD TIMING DIAGRAM
+HIGH-Z HIGH-Z
+CE#
+SO
+SI
+SCK
+MSB LSB
+TDS TDH
+TCHH
+TCES
+TCEH
+TCHS
+TSCKR
+TSCKF
+TCPH
+CE#
+SI
+SO
+SCK
+MSB
+TCLZ
+TV
+TSCKH
+TCHZ
+TOH
+TSCKL
+LSB
+THZ TLZ
+THHH THLS
+THLH
+THHS
+HOLD#
+CE#
+SCK
+SO
+SI
+THLH
+
+--- PDF PAGE 24 ---
+SST25WF040B
+DS20005193G-page 24  2013-2023 Microchip Technology Inc. and its subsidiaries
+FIGURE 6-6: STATUS REGISTER WRITE TIMING
+FIGURE 6-7: AC INPUT/OUTPUT REFERENCE WAVEFORMS
+TWPS TWPH
+CE#
+WP#
+AC test inputs are driven at VIHT (0.8VDD) for a logic ‘1’ and VILT (0.2VDD) for a logic ‘0’. Measurement reference
+points for inputs and outputs are VHT (0.5VDD) and VLT (0.5VDD). Input rise and fall times (10%  90%) are <5
+ns.
+Note: VHT - VHIGH Test
+VLT - VLOW Test
+VIHT - VINPUT HIGH Test
+VILT - VINPUT LOW Test
+REFERENCE POINTS OUTPUTINPUT
+VHT
+VLT
+VHT
+VLT
+VIHT
+VILT
+
+--- PDF PAGE 25 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 25
+SST25WF040B
+FIGURE 6-8: PAGE PROGRAM FLOW CHART
+06H
+Ye s
+No
+Start
+02H
+Address 1
+Address 2
+Address 3
+Data 0
+Data 255
+05H
+Start program on rising
+edge of CE#
+Busy (Bit 0) = ‘0’?
+End of
+programming
+Write Enable
+Page Program
+sequence
+Status Register
+Read command
+Check Program
+Completion
+••
+•
+
+--- PDF PAGE 26 ---
+SST25WF040B
+DS20005193G-page 26  2013-2023 Microchip Technology Inc. and its subsidiaries
+FIGURE 6-9: SECTOR ERASE OR 64-KBYTE BLOCK ERASE FLOW CHART
+06H
+Ye s
+No
+Start
+20H/D7
+or D8H
+Address 1
+Address 2
+Address 3
+05H
+Start Erase on rising
+edge of CE#
+Busy (Bit 0) = ‘0’?
+End of
+Erase
+Write Enable
+Sector Erase (20H/D7H) or
+64-KByte Block Erase (D8H)
+sequence
+Status Register
+Read command
+Check Erase
+Completion
+
+--- PDF PAGE 27 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 27
+SST25WF040B
+FIGURE 6-10: CHIP ERASE FLOW CHART
+06H
+Ye s
+No
+Start
+60H/C7H
+05H
+Start Erase on rising
+edge of CE#
+Busy (Bit 0) = ‘0’?
+End of
+Erase
+Write Enable
+Chip Erase
+Status Register
+Read command
+Check Erase
+Completion
+
+--- PDF PAGE 28 ---
+SST25WF040B
+DS20005193G-page 28  2013-2023 Microchip Technology Inc. and its subsidiaries
+FIGURE 6-11: WRITE STATUS REGISTER ( WRSR) FLOW CHART
+06H
+Ye s
+No
+Start
+01H
+Data
+05H
+Start Write on rising
+edge of CE#
+Busy (Bit 0) = ‘0’?
+End Write
+Status Register
+Write Enable
+Write Status
+Register Sequence
+Status Register
+Read command
+Check Write
+Completion
+
+--- PDF PAGE 29 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 29
+SST25WF040B
+7.0 PACKAGING DIAGRAMS
+0.25 C A–B D
+C
+SEATING
+PLANE
+TOP VIEW
+SIDE VIEW
+VIEW A–A
+0.10 C
+0.10 C
+Microchip Technology Drawing No. C04-057-SN Rev K Sheet 1 of 2
+8X
+For the most current package drawings, please see the Microchip Packaging Specification located at
+http://www.microchip.com/packaging
+Note:
+8-Lead Plastic Small Outline (SN) - Narrow, 3.90 mm (.150 In.) Body [SOIC]
+1 2
+N
+h
+h
+A1
+A2A
+A
+B
+e
+D
+E
+E
+2E1
+2
+E1
+NOTE 5
+NOTE 5
+NX b
+0.10 C A–B
+2X
+H
+ ș
+c
+ ș2
+4X ș1
+4X ș1
+(L1)
+L
+R1
+R
+VIEW C
+SEE VIEW C
+NOTE 1
+D
+0.10 C A–B
+2X
+0.10 C A–B
+2X
+
+--- PDF PAGE 30 ---
+SST25WF040B
+DS20005193G-page 30  2013-2023 Microchip Technology Inc. and its subsidiaries
+Microchip Technology Drawing No. C04-057-SN Rev K Sheet 2 of 2
+8-Lead Plastic Small Outline (SN) - Narrow, 3.90 mm (.150 In.) Body [SOIC]
+For the most current package drawings, please see the Microchip Packaging Specification located at
+http://www.microchip.com/packaging
+Note:
+protrusions shall not exceed 0.15mm per side.
+3. Dimensions D and E1 do not include mold flash or protrusions.  Mold flash or
+REF: Reference Dimension, usually without tolerance, for information purposes only.
+BSC: Basic Dimension. Theoretically exact value shown without tolerances.
+1. Pin 1 visual index feature may vary, but must be located within the hatched area.
+2. § Significant Characteristic
+4. Dimensioning and tolerancing per ASME Y14.5M
+Notes:
+5. Datums A & B to be determined at Datum H.
+Foot Angle 0° – 8°
+––0°Lead Angle
+0.51–0.31bLead Width
+0.25–0.17cLead Thickness
+1.27–0.40LFoot Length
+0.50–0.25hChamfer (Optional)
+4.90 BSCDOverall Length
+3.90 BSCE1Molded Package Width
+6.00 BSCEOverall Width
+0.25–0.10A1Standoff
+-–1.25A2Molded Package Thickness
+1.75––AOverall Height
+1.27 BSCePitch
+8NNumber of Pins
+MAXNOMMINDimension Limits
+MILLIMETERSUnits
+§
+Footprint L1 1.04 REF
+Mold Draft Angle 5° – 15°
+ș
+ș1
+ș2
+––0.07R1Lead Bend Radius
+––0.07RLead Bend Radius
+
+--- PDF PAGE 31 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 31
+SST25WF040B
+RECOMMENDED LAND PATTERN
+Microchip Technology Drawing C04-2057-SN Rev K
+BSC: Basic Dimension. Theoretically exact value shown without tolerances.
+Notes:
+Dimensioning and tolerancing per ASME Y14.5M1.
+For the most current package drawings, please see the Microchip Packaging Specification located at
+http://www.microchip.com/packaging
+Note:
+Dimension Limits
+Units
+CContact Pad Spacing
+Contact Pitch
+MILLIMETERS
+1.27 BSC
+MIN
+E
+MAX
+5.40
+Contact Pad Length (X8)
+Contact Pad Width (X8)
+Y1
+X1
+1.55
+0.60
+NOM
+E
+X1
+C
+Y1
+SILK SCREEN
+8-Lead Plastic Small Outline (SN) - Narrow, 3.90 mm (.150 In.) Body [SOIC]
+
+--- PDF PAGE 32 ---
+SST25WF040B
+DS20005193G-page 32  2013-2023 Microchip Technology Inc. and its subsidiaries
+BA
+0.20 C
+0.20 C
+D
+D2
+E2
+E
+8 X b
+0.10 C A B
+0.05 C
+(DATUM B)
+(DATUM A)
+C
+SEATING
+PLANE
+NOTE 1
+2X
+TOP VIEW
+SIDE VIEW
+BOTTOM VIEW
+Microchip Technology Drawing  C04-203C [PRX] Sheet 1 of 2
+For the most current package drawings, please see the Microchip Packaging Specification located at
+http://www.microchip.com/packaging
+Note:
+NOTE 1
+0.10 C A B
+0.10 C A B
+0.10 C
+0.08 C
+A1
+A
+e
+SEE DETAIL A
+12
+N
+12
+N
+2X
+8-Lead Plastic Ultra Thin Small Outline No Lead Package (PRX) - 2x3 mm Body [USON]
+[Also called UDFN]
+
+--- PDF PAGE 33 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 33
+SST25WF040B
+Microchip Technology Drawing  C04-203C [PRX] Sheet 2 of 2
+For the most current package drawings, please see the Microchip Packaging Specification located at
+http://www.microchip.com/packaging
+Note:
+L
+(DATUM A)
+e
+e/2
+L3
+DETAIL A
+L1
+REF: Reference Dimension, usually without tolerance, for information purposes only.
+BSC: Basic Dimension. Theoretically exact value shown without tolerances.
+1.
+2.
+3.
+Notes:
+Pin 1 visual index feature may vary, but must be located within the hatched area.
+Package is saw singulated
+Dimensioning and tolerancing per ASME Y14.5M
+Number of Terminals
+Overall Height
+Terminal Width
+Overall Width
+Overall Length
+Package Edge to Terminal Edge
+Exposed Pad Width
+Exposed Pad Length
+Terminal Length
+Pitch
+Standoff
+Units
+Dimension Limits
+A1
+A
+b
+E
+D2
+E2
+L3
+e
+L
+D
+N
+0.50 BSC
+0.35
+1.50
+0.10
+0.40
+0.20
+0.45
+0.00
+0.25
+3.00 BSC
+0.45
+0.20
+1.60
+0.55
+0.02
+2.00 BSC
+MILLIMETERS
+MIN NOM
+8
+1.70
+0.30
+0.50
+0.30
+0.60
+0.05
+MAX
+0.30 0.40
+Package Edge to Terminal Edge L1 — 0.10 —
+8-Lead Plastic Ultra Thin Small Outline No Lead Package (PRX) - 2x3 mm Body [USON]
+[Also called UDFN]
+
+--- PDF PAGE 34 ---
+SST25WF040B
+DS20005193G-page 34  2013-2023 Microchip Technology Inc. and its subsidiaries
+RECOMMENDED LAND PATTERN
+For the most current package drawings, please see the Microchip Packaging Specification located at
+http://www.microchip.com/packaging
+Note:
+Y2
+SILK SCREEN
+Y1
+C
+X2
+X1
+Dimension Limits
+Units
+C
+Optional Center Pad Width
+Terminal Pad Spacing
+Optional Center Pad Length
+Terminal Pitch
+Y2
+X2
+1.70
+0.30
+MILLIMETERS
+0.50 BSC
+MIN
+E
+MAX
+2.80
+Terminal Pad Length (X8)
+Terminal Pad Width (X8)
+Y1
+X1
+0.90
+0.30
+BSC: Basic Dimension. Theoretically exact value shown without tolerances.
+Notes:
+1. Dimensioning and tolerancing per ASME Y14.5M
+Microchip Technology Drawing C04-2203B [PRX]
+NOM
+E
+G
+Mininum Between Terminal Pads G 0.20
+8-Lead Plastic Ultra Thin Small Outline No Lead Package (PRX) - 2x3 mm Body [USON]
+[Also called UDFN]
+
+--- PDF PAGE 35 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 35
+SST25WF040B
+8.0 REVISION HISTORY
+Revision G (August 2023)
+Corrected Figure 3-1 and Power-up ramp time
+requirement.
+Revision F (March 2023)
+Updated Product Identificatio n System section; Minor
+edits to improve document readability.
+Revision E (December 2018)
+Added Extended temperature content.
+Revision D (November 2017)
+Updated package drawings.
+Revision C (January 2014)
+Removed “Preliminary” status from the footer.
+Revision B (August 2013)
+Updated Product Identification System section;
+Changed all occurrences of TCE and TSCE; Updated
+Figure 6-7 and Table 6-8.
+Revision A (April 2013)
+Initial release of the document.
+
+--- PDF PAGE 36 ---
+SST25WF040B
+DS20005193G-page 36  2013-2023 Microchip Technology Inc. and its subsidiaries
+NOTES:
+
+--- PDF PAGE 37 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 37
+SST25WF040B
+THE MICROCHIP WEBSITE
+Microchip provides online support via our website at
+https://www.microchip.com. This website is used to
+make files and information easily available to
+customers. Some of the available content includes:
+• Product Support – Data sheets and errata, appli-
+cation notes and sample programs, design
+resources, user’s guides and hardware support
+documents, the latest software releases and
+archived software
+• General Technical Support – Frequently Asked
+Questions (FAQs), technical support requests,
+online discussion groups and a Microchip design
+partner program member listing
+• Business of Microchip – Product selector and
+ordering guides, the latest Microchip press
+releases, a listing of seminars and events, listings
+of Microchip sales offices, distributors and factory
+representatives
+PRODUCT CHANGE NOTIFICATION
+SERVICE
+Microchip’s product change notification service helps
+keep customers current on Microchip products. Sub-
+scribers will receive email notifications whenever there
+are changes, updates, revisions or errata related to a
+specified product family or development tool of interest.
+To register, go to https://www.microchip.com/pcn  and
+follow the registration instructions.
+CUSTOMER SUPPORT
+Users of Microchip products can receive assistance
+through several channels:
+• Distributor or Representative
+• Local Sales Office
+• Embedded Solutions Engineer (ESE)
+• Technical Support
+Customers should contact their distributor, representa-
+tive or ESE for support. Lo cal sales offices are also
+available to help customers. A listing of sales offices
+and locations is included in this document.
+Technical support is available through the website
+at: https://www.microchip.com/support
+
+--- PDF PAGE 38 ---
+SST25WF040B
+DS20005193G-page 38  2013-2023 Microchip Technology Inc. and its subsidiaries
+PRODUCT IDENTIFICATION SYSTEM
+To order or obtain information, e.g., on pricing or delivery, refer to the factory or the listed sales office.
+PART NO. XXX -XX
+TemperatureOperating Device
+
+Device: SST25WF040B = 4-Mbit,1.65V-1.95V, Serial Flash Memory
+Tape and Reel
+Indicator:
+T = Tape and Reel (1)
+Operating
+Frequency:
+40 = 40 MHz
+Temperature: I = -40°C to +85°C
+E = -40°C to +125°C
+Package: NP = USON (2mm x 3mm Body), 8-contact
+SN = SOIC (150 mil Body), 8-lead
+Valid Combinations:
+SST25WF040BT-40I/NP
+SST25WF040B-40I/SN
+SST25WF040BT-40I/SN
+SST25WF040B-40E/SN
+SST25WF040BT-40E/SN
+SST25WF040BT-40E/NP
+X
+Tape/Reel
+Indicator Frequency
+XX
+Package
+Note 1: Tape and Reel identifier only appears
+in the catalog part number description.
+This identifier is used for ordering
+purposes and is not printed on the
+device package. Check with your
+Microchip Sales Office for package
+availability with the Tape and Reel
+(1)
+
+--- PDF PAGE 39 ---
+ 2013-2023 Microchip Technology Inc. and its subsidiaries DS20005193G-page 39
+This publication and the information herein may be used only
+with Microchip products, including to design, test, and integrate
+Microchip products with your application. Use of this informa-
+tion in any other manner violates these terms. Information
+regarding device applications is provided only for your conve-
+nience and may be superseded by updates. It is your responsi-
+bility to ensure t hat your applicatio n meets with your
+specifications. Contact your lo cal Microchip sales office for
+additional support or, obtai n additional support at https://
+www.microchip.com/en-us/support/design-help/client-support-
+services.
+THIS INFORMATION IS PROVIDED BY MICROCHIP "AS IS".
+MICROCHIP MAKES NO REPRESENTATIONS OR WAR-
+RANTIES OF ANY KIND WHETHER EXPRESS OR IMPLIED,
+WRITTEN OR ORAL, STATUTORY OR OTHERWISE,
+RELATED TO THE INFORMATION INCLUDING BUT NOT
+LIMITED TO ANY IMPLIED WARRANTIES OF NON-
+INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A
+PARTICULAR PURPOSE, OR WARRANTIES RELATED TO
+ITS CONDITION, QUALITY, OR PERFORMANCE.
+IN NO EVENT WILL MICROCHIP BE LIABLE FOR ANY INDI-
+RECT, SPECIAL, PUNITIVE , INCIDENTAL, OR CONSE-
+QUENTIAL LOSS, DAMAGE, COST, OR EXPENSE OF ANY
+KIND WHATSOEVER RELATED TO THE INFORMATION OR
+ITS USE, HOWEVER CAUSED, EVEN IF MICROCHIP HAS
+BEEN ADVISED OF THE POSSIBILITY OR THE DAMAGES
+ARE FORESEEABLE. TO THE FULLEST EXTENT
+ALLOWED BY LAW, MICROCHIP'S TOTAL LIABILITY ON
+ALL CLAIMS IN ANY WAY RELATED TO THE INFORMATION
+OR ITS USE WILL NOT EXCEED THE AMOUNT OF FEES, IF
+ANY, THAT YOU HAVE PAID DIRECTLY TO MICROCHIP
+FOR THE INFORMATION.
+Use of Microchip devices in life support and/or safety applica-
+tions is entirely at the buyer's risk, and the buyer agrees to
+defend, indemnify and hold harmless Microchip from any and
+all damages, claims, suits, or  expenses resulting from such
+use. No licenses ar e conveyed, implicitly or otherwise, under
+any Microchip intellectual pr operty rights unless otherwise
+stated.
+Trademarks
+The Microchip name and logo, the Microchip logo, Adaptec, AVR,
+AVR logo, AVR Freaks, BesTime, BitCloud, CryptoMemory,
+CryptoRF, dsPIC, flexPWR, HELDO, IGLOO, JukeBlox, KeeLoq,
+Kleer, LANCheck, LinkMD, maXStylus, maXTouch, MediaLB,
+megaAVR, Microsemi, Microsemi logo, MOST, MOST logo,
+MPLAB, OptoLyzer, PIC, picoPower, PICSTART, PIC32 logo,
+PolarFire, Prochip Designer, QTouch, SAM-BA, SenGenuity,
+SpyNIC, SST, SST Logo, SuperFlash, Symmetricom, SyncServer,
+Tachyon, TimeSource, tinyAVR, UNI/O, Vectron, and XMEGA are
+registered trademarks of Microchip Technology Incorporated in the
+U.S.A. and other countries.
+AgileSwitch, APT, ClockWorks, The Embedded Control Solutions
+Company, EtherSynch, Flashtec, Hyper Speed Control, HyperLight
+Load, Libero, motorBench, mTouch, Powermite 3, Precision Edge,
+ProASIC, ProASIC Plus, ProASIC Plus logo, Quiet-Wire,
+SmartFusion, SyncWorld, Temux, TimeCesium, TimeHub,
+TimePictra, TimeProvider, TrueTime, and ZL are registered
+trademarks of Microchip Technology Incorporated in the U.S.A.
+Adjacent Key Suppression, AKS, Analog-for-the-Digital Age, Any
+Capacitor, AnyIn, AnyOut, Augmented Switching, BlueSky,
+BodyCom, Clockstudio, CodeGuard, CryptoAuthentication,
+CryptoAutomotive, CryptoCompanion, CryptoController,
+dsPICDEM, dsPICDEM.net, Dynamic Average Matching, DAM,
+ECAN, Espresso T1S, EtherGREEN, GridTime, IdealBridge, In-
+Circuit Serial Programming, ICSP, INICnet, Intelligent Paralleling,
+IntelliMOS, Inter-Chip Connectivity, JitterBlocker, Knob-on-Display,
+KoD, maxCrypto, maxView, memBrain, Mindi, MiWi, MPASM, MPF,
+MPLAB Certified logo, MPLIB, MPLINK, MultiTRAK, NetDetach,
+Omniscient Code Generation, PICDEM, PICDEM.net, PICkit,
+PICtail, PowerSmart, PureSilicon, QMatrix, REAL ICE, Ripple
+Blocker, RTAX, RTG4, SAM-ICE, Serial Quad I/O, simpleMAP,
+SimpliPHY, SmartBuffer, SmartHLS, SMART-I.S., storClad, SQI,
+SuperSwitcher, SuperSwitcher II, Switchtec, SynchroPHY, Total
+Endurance, Trusted Time, TSHARC, USBCheck, VariSense,
+VectorBlox, VeriPHY, ViewSpan, WiperLock, XpressConnect, and
+ZENA are trademarks of Microchip Technology Incorporated in the
+U.S.A. and other countries.
+SQTP is a service mark of Microchip Technology Incorporated in
+the U.S.A.
+The Adaptec logo, Frequency on Demand, Silicon Storage
+Technology, and Symmcom are registered trademarks of Microchip
+Technology Inc. in other countries.
+GestIC is a registered trademark of Microchip Technology Germany
+II GmbH & Co. KG, a subsidiary of Microchip Technology Inc., in
+other countries.
+All other trademarks mentioned herein are property of their
+respective companies.
+© 2013-2023, Microchip Technology Incorporated and its
+subsidiaries.
+All Rights Reserved.
+ISBN: 978-1-6683-2705-0
+Note the following details of the code protection feature on Microchip products:
+• Microchip products meet the specifications c ontained in their particular Microchip Data Sheet.
+• Microchip believes that its family of products is secure w hen used in the intended manner, within operating specifications, and
+under normal conditions.
+• Microchip values and aggressively protects  its intellectual property rights. Attempts to breach the code protection features of
+Microchip product is strictly prohibited and may violate the Digital Millennium Copyright Act.
+• Neither Microchip nor any other semic onductor manufacturer can guarantee the security of its code. Code protection does not
+mean that we are guaranteeing the product is "unbreakable" Code protection is constantly evolving. Microchip is committed to
+continuously improving the code protection features of our products.
+For information regarding Microchip’s Quality Management Systems,
+please visit www.microchip.com/quality.
+
+--- PDF PAGE 40 ---
+DS20005193G-page 40  2013-2023 Microchip Technology Inc. and its subsidiaries
+AMERICAS
+Corporate Office
+2355 West Chandler Blvd.
+Chandler, AZ 85224-6199
+Tel: 480-792-7200
+Fax: 480-792-7277
+Technical Support:
+http://www.microchip.com/
+support
+Web Address:
+www.microchip.com
+Atlanta
+Duluth, GA
+Tel: 678-957-9614
+Fax: 678-957-1455
+Austin, TX
+Tel: 512-257-3370
+Boston
+Westborough, MA
+Tel: 774-760-0087
+Fax: 774-760-0088
+Chicago
+Itasca, IL
+Tel: 630-285-0071
+Fax: 630-285-0075
+Dallas
+Addison, TX
+Tel: 972-818-7423
+Fax: 972-818-2924
+Detroit
+Novi, MI
+Tel: 248-848-4000
+Houston, TX
+Tel: 281-894-5983
+Indianapolis
+Noblesville, IN
+Tel: 317-773-8323
+Fax: 317-773-5453
+Tel: 317-536-2380
+Los Angeles
+Mission Viejo, CA
+Tel: 949-462-9523
+Fax: 949-462-9608
+Tel: 951-273-7800
+Raleigh, NC
+Tel: 919-844-7510
+New York, NY
+Tel: 631-435-6000
+San Jose, CA
+Tel: 408-735-9110
+Tel: 408-436-4270
+Canada - Toronto
+Tel: 905-695-1980
+Fax: 905-695-2078
+ASIA/PACIFIC
+Australia - Sydney
+Tel: 61-2-9868-6733
+China - Beijing
+Tel: 86-10-8569-7000
+China - Chengdu
+Tel: 86-28-8665-5511
+China - Chongqing
+Tel: 86-23-8980-9588
+China - Dongguan
+Tel: 86-769-8702-9880
+China - Guangzhou
+Tel: 86-20-8755-8029
+China - Hangzhou
+Tel: 86-571-8792-8115
+China - Hong Kong SAR
+Tel: 852-2943-5100
+China - Nanjing
+Tel: 86-25-8473-2460
+China - Qingdao
+Tel: 86-532-8502-7355
+China - Shanghai
+Tel: 86-21-3326-8000
+China - Shenyang
+Tel: 86-24-2334-2829
+China - Shenzhen
+Tel: 86-755-8864-2200
+China - Suzhou
+Tel: 86-186-6233-1526
+China - Wuhan
+Tel: 86-27-5980-5300
+China - Xian
+Tel: 86-29-8833-7252
+China - Xiamen
+Tel: 86-592-2388138
+China - Zhuhai
+Tel: 86-756-3210040
+ASIA/PACIFIC
+India - Bangalore
+Tel: 91-80-3090-4444
+India - New Delhi
+Tel: 91-11-4160-8631
+India - Pune
+Tel: 91-20-4121-0141
+Japan - Osaka
+Tel: 81-6-6152-7160
+Japan - Tokyo
+Tel: 81-3-6880- 3770
+Korea - Daegu
+Tel: 82-53-744-4301
+Korea - Seoul
+Tel: 82-2-554-7200
+Malaysia - Kuala Lumpur
+Tel: 60-3-7651-7906
+Malaysia - Penang
+Tel: 60-4-227-8870
+Philippines - Manila
+Tel: 63-2-634-9065
+Singapore
+Tel: 65-6334-8870
+Taiwan - Hsin Chu
+Tel: 886-3-577-8366
+Taiwan - Kaohsiung
+Tel: 886-7-213-7830
+Taiwan - Taipei
+Tel: 886-2-2508-8600
+Thailand - Bangkok
+Tel: 66-2-694-1351
+Vietnam - Ho Chi Minh
+Tel: 84-28-5448-2100
+EUROPE
+Austria - Wels
+Tel: 43-7242-2244-39
+Fax: 43-7242-2244-393
+Denmark - Copenhagen
+Tel: 45-4485-5910
+Fax: 45-4485-2829
+Finland - Espoo
+Tel: 358-9-4520-820
+France - Paris
+Tel: 33-1-69-53-63-20
+Fax: 33-1-69-30-90-79
+Germany - Garching
+Tel: 49-8931-9700
+Germany - Haan
+Tel: 49-2129-3766400
+Germany - Heilbronn
+Tel: 49-7131-72400
+Germany - Karlsruhe
+Tel: 49-721-625370
+Germany - Munich
+Tel: 49-89-627-144-0
+Fax: 49-89-627-144-44
+Germany - Rosenheim
+Tel: 49-8031-354-560
+Israel - Ra’anana
+Tel: 972-9-744-7705
+Italy - Milan
+Tel: 39-0331-742611
+Fax: 39-0331-466781
+Italy - Padova
+Tel: 39-049-7625286
+Netherlands - Drunen
+Tel: 31-416-690399
+Fax: 31-416-690340
+Norway - Trondheim
+Tel: 47-7288-4388
+Poland - Warsaw
+Tel: 48-22-3325737
+Romania - Bucharest
+Tel: 40-21-407-87-50
+Spain - Madrid
+Tel: 34-91-708-08-90
+Fax: 34-91-708-08-91
+Sweden - Gothenberg
+Tel: 46-31-704-60-40
+Sweden - Stockholm
+Tel: 46-8-5090-4654
+UK - Wokingham
+Tel: 44-118-921-5800
+Fax: 44-118-921-5820
+Worldwide Sales and Service
+09/14/21

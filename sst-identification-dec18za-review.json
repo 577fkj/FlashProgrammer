@@ -541,6 +541,89 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "model": "SST25VF010A",
+          "path": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST25VF010A_1-Mbit_SPI_High-Speed_60_MHz_Serial_Flash_20006410A.pdf",
+          "publisher": "Microchip Technology Inc.",
+          "version": "DS20006410A",
+          "publicationDate": "2020-08",
+          "pageCount": 30,
+          "versionPages": [
+            1,
+            26
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "sourceType": "manufacturer",
+          "pages": {
+            "geometry": [
+              1,
+              5
+            ],
+            "status": [
+              6,
+              7
+            ],
+            "commands": [
+              8,
+              9,
+              13,
+              14,
+              15,
+              16
+            ],
+            "electrical": [
+              17,
+              18
+            ],
+            "ordering": [
+              22,
+              28
+            ],
+            "revision": [
+              26
+            ]
+          }
+        },
+        {
+          "model": "SST25VF010A",
+          "path": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25081A.pdf",
+          "publisher": "Silicon Storage Technology Inc.",
+          "version": "S725081A / DS25081A",
+          "publicationDate": "2011-10",
+          "pageCount": 28,
+          "versionPages": [
+            1
+          ],
+          "pageNumbering": "one-based PDF pages",
+          "sourceType": "manufacturer",
+          "pages": {
+            "geometry": [
+              1,
+              3
+            ],
+            "status": [
+              6,
+              7
+            ],
+            "commands": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17
+            ],
+            "electrical": [
+              19,
+              20
+            ],
+            "ordering": [
+              25
+            ]
+          }
         }
       ],
       "identificationReview": {
@@ -554,8 +637,8 @@
         ],
         "addressHex": "000000",
         "automaticMatchingConfigured": false,
-        "legacySourceRecordObtained": false,
-        "sourceConventionEstablished": false,
+        "legacySourceRecordObtained": true,
+        "sourceConventionEstablished": true,
         "importerFormatRule": {
           "sourceFile": "tools/chip-import/normalize_catalogs.py",
           "sourceLines": [
@@ -564,8 +647,27 @@
           ],
           "format": "flashrom-compiled",
           "rule": "manufacturerId:02X followed by modelId:04X",
-          "originOfThisCatalogLabelEstablished": false
-        }
+          "originOfThisCatalogLabelEstablished": true
+        },
+        "legacySourceRecordFile": "datasheets/sst-flashrom-origin-dec18zb.json",
+        "legacySourceValues": [
+          {
+            "architecture": "x64",
+            "sourceFile": "E:\\CH341A编程器\\flashrom_build_windows_x64\\flashrom.exe",
+            "recordFileOffset": 4193040,
+            "manufacturerId": 191,
+            "modelId": 73,
+            "probeFunctionValue": 14
+          },
+          {
+            "architecture": "x32",
+            "sourceFile": "E:\\CH341A编程器\\flashrom_build_windows_x64\\x32_flashrom\\flashrom.exe",
+            "recordFileOffset": 3380696,
+            "manufacturerId": 191,
+            "modelId": 73,
+            "probeFunctionValue": 14
+          }
+        ]
       },
       "fieldDifferences": [
         {
@@ -591,15 +693,186 @@
           "pages": [
             6
           ]
+        },
+        {
+          "field": "voltageMv.selected",
+          "before": 2700,
+          "after": 0,
+          "document": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+          "pages": [
+            1,
+            15,
+            28
+          ]
         }
       ],
       "remainingFields": [
-        "Original import-source convention for this catalog label remains unconfirmed; the documented two-byte 90h/ABh transaction has no automatic matching profile."
-      ]
+        "Exact legacy or U60 ordering selection for the SST25VF010A member; the 2020 U60 publication specifies 3.1-3.6 V and Read-ID requires at least 3.2 V.",
+        "Manufacturer clarification of DS20006410A package-marking names on page 22 and U60 ordering combinations on page 28."
+      ],
+      "modelVariantFields": {
+        "ByPublication": {
+          "2011-33MHz": {
+            "document": "datasheets/sst/SST25VF010A-25081A-Microchip.pdf",
+            "pages": [
+              1,
+              8,
+              9,
+              17,
+              19,
+              20,
+              25
+            ],
+            "value": {
+              "orderCodes": [
+                "SST25VF010A-33-4C-SAE",
+                "SST25VF010A-33-4C-QAE",
+                "SST25VF010A-33-4I-SAE",
+                "SST25VF010A-33-4I-QAE",
+                "SST25VF010A-33-4E-SAE",
+                "SST25VF010A-33-4E-QAE"
+              ],
+              "supplyOperatingRangeMv": {
+                "min": 2700,
+                "max": 3600
+              },
+              "highSpeedReadMaxHz": 33000000,
+              "read03MaxHz": 20000000,
+              "readIdCommands": [
+                "90",
+                "AB"
+              ],
+              "readIdAddressHex": "000000",
+              "readIdResponseHex": "BF49",
+              "readIdResponseBytes": 2,
+              "temperaturesByCodeC": {
+                "C": {
+                  "min": 0,
+                  "max": 70
+                },
+                "I": {
+                  "min": -40,
+                  "max": 85
+                },
+                "E": {
+                  "min": -20,
+                  "max": 85
+                }
+              }
+            }
+          },
+          "2020-U60": {
+            "document": "datasheets/sst/SST25VF010A-20006410A-Microchip.pdf",
+            "pages": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              9,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              22,
+              28
+            ],
+            "value": {
+              "orderCodes": [
+                "SST25VF010A-33-4C-SAE-U60",
+                "SST25VF010A-33-4C-SAE-U60-T"
+              ],
+              "supplyOperatingRangeMv": {
+                "min": 3100,
+                "max": 3600
+              },
+              "readIdMinimumSupplyMv": 3200,
+              "highSpeedReadMaxHz": 60000000,
+              "read03MaxHz": 20000000,
+              "temperatureRangeC": {
+                "min": 0,
+                "max": 70
+              },
+              "package": "SOIC8 150 mil",
+              "capacityBytes": 131072,
+              "programUnitBytes": 1,
+              "physicalSectorBytes": 4096,
+              "physicalBlockBytes": 32768,
+              "readIdCommands": [
+                "90",
+                "AB"
+              ],
+              "readIdAddressHex": "000000",
+              "readIdResponseHex": "BF49",
+              "readIdResponseBytes": 2,
+              "statusBitsLowFirst": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "",
+                "",
+                "AAI",
+                "BPL"
+              ],
+              "statusWritableMask": "8C",
+              "statusWriteEnableOpcode": "50",
+              "statusWriteOpcode": "01",
+              "immediateStatusWriteAfter50Required": true,
+              "aaiOpcode": "AF",
+              "aaiDataBytes": 1,
+              "aaiExitOpcode": "04",
+              "aaiWrapSupported": false,
+              "eraseSizesByOpcodeHex": {
+                "20": 4096,
+                "52": 32768,
+                "D8": 32768
+              },
+              "chipEraseOpcodes": [
+                "60",
+                "C7"
+              ],
+              "operationMaxUs": {
+                "byteProgram": 20,
+                "sectorErase": 25000,
+                "blockErase": 25000,
+                "chipErase": 100000
+              },
+              "orderCodesOnPackageMarkingPage": [
+                "SST25VF010A-33-4C-SAE",
+                "SST25VF010A-33-4C-SAE-T"
+              ],
+              "packageMarkingPages": [
+                22
+              ],
+              "fullOrderingPages": [
+                28
+              ],
+              "catalogOrderingVariantSelected": false,
+              "visualReviewImages": [
+                "datasheets/review-images/sst-dec18za/SST25VF010A-U60-ordering.png",
+                "datasheets/review-images/sst-dec18za/SST25VF010A-U60-read-ID.png"
+              ]
+            }
+          }
+        },
+        "baseModelOperatingVoltageMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "document": "datasheets/sst/SST25VF010-510793.pdf",
+          "pages": [
+            1
+          ]
+        }
+      }
     },
     {
       "model": "SST25VF512(A)",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST25VF512",
@@ -689,8 +962,8 @@
         ],
         "addressHex": "000000",
         "automaticMatchingConfigured": false,
-        "legacySourceRecordObtained": false,
-        "sourceConventionEstablished": false,
+        "legacySourceRecordObtained": true,
+        "sourceConventionEstablished": true,
         "importerFormatRule": {
           "sourceFile": "tools/chip-import/normalize_catalogs.py",
           "sourceLines": [
@@ -699,8 +972,27 @@
           ],
           "format": "flashrom-compiled",
           "rule": "manufacturerId:02X followed by modelId:04X",
-          "originOfThisCatalogLabelEstablished": false
-        }
+          "originOfThisCatalogLabelEstablished": true
+        },
+        "legacySourceRecordFile": "datasheets/sst-flashrom-origin-dec18zb.json",
+        "legacySourceValues": [
+          {
+            "architecture": "x64",
+            "sourceFile": "E:\\CH341A编程器\\flashrom_build_windows_x64\\flashrom.exe",
+            "recordFileOffset": 4199200,
+            "manufacturerId": 191,
+            "modelId": 72,
+            "probeFunctionValue": 14
+          },
+          {
+            "architecture": "x32",
+            "sourceFile": "E:\\CH341A编程器\\flashrom_build_windows_x64\\x32_flashrom\\flashrom.exe",
+            "recordFileOffset": 3386736,
+            "manufacturerId": 191,
+            "modelId": 72,
+            "probeFunctionValue": 14
+          }
+        ]
       },
       "fieldDifferences": [
         {
@@ -727,13 +1019,11 @@
           ]
         }
       ],
-      "remainingFields": [
-        "Original import-source convention for this catalog label remains unconfirmed; the documented two-byte 90h/ABh transaction has no automatic matching profile."
-      ]
+      "remainingFields": []
     },
     {
       "model": "SST25VF040B.REMS",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST25VF040B",
@@ -800,8 +1090,8 @@
         ],
         "addressHex": "000000",
         "automaticMatchingConfigured": false,
-        "legacySourceRecordObtained": false,
-        "sourceConventionEstablished": false,
+        "legacySourceRecordObtained": true,
+        "sourceConventionEstablished": true,
         "importerFormatRule": {
           "sourceFile": "tools/chip-import/normalize_catalogs.py",
           "sourceLines": [
@@ -810,8 +1100,27 @@
           ],
           "format": "flashrom-compiled",
           "rule": "manufacturerId:02X followed by modelId:04X",
-          "originOfThisCatalogLabelEstablished": false
-        }
+          "originOfThisCatalogLabelEstablished": true
+        },
+        "legacySourceRecordFile": "datasheets/sst-flashrom-origin-dec18zb.json",
+        "legacySourceValues": [
+          {
+            "architecture": "x64",
+            "sourceFile": "E:\\CH341A编程器\\flashrom_build_windows_x64\\flashrom.exe",
+            "recordFileOffset": 4197352,
+            "manufacturerId": 191,
+            "modelId": 141,
+            "probeFunctionValue": 14
+          },
+          {
+            "architecture": "x32",
+            "sourceFile": "E:\\CH341A编程器\\flashrom_build_windows_x64\\x32_flashrom\\flashrom.exe",
+            "recordFileOffset": 3384924,
+            "manufacturerId": 191,
+            "modelId": 141,
+            "probeFunctionValue": 14
+          }
+        ]
       },
       "fieldDifferences": [
         {
@@ -874,9 +1183,7 @@
           ]
         }
       ],
-      "remainingFields": [
-        "Original import-source convention for this catalog label remains unconfirmed; the documented two-byte 90h/ABh transaction has no automatic matching profile."
-      ],
+      "remainingFields": [],
       "statusRegistersHostAccess": {
         "source": "Datasheet",
         "model": "SST25VF040B.REMS",
