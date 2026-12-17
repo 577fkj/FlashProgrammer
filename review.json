@@ -275831,7 +275831,8 @@
               21,
               32,
               35,
-              36
+              36,
+              44
             ]
           },
           "model": "M45PE16",
@@ -275852,7 +275853,8 @@
               21,
               35,
               37,
-              38
+              38,
+              46
             ]
           },
           "pageCount": 47,
@@ -275875,7 +275877,9 @@
         "selectionSettings"
       ],
       "remainingFields": [
-        "Confirm the tPE unit for the 75 MHz operating table in Micron Rev C p. 36. Numonyx Rev 8 and the Micron 50 MHz table use ms."
+        "Confirm the tPE unit for the 75 MHz operating table in Micron Rev C p. 36. Numonyx Rev 8 and the Micron 50 MHz table use ms.",
+        "Confirm reset pulse-width and reset-recovery units: Micron Rev C p. 35 prints ns; Numonyx Rev 8 p. 37 prints us.",
+        "Clarify the WRSR timing row, absent from both instruction tables: Micron Rev C p. 36 prints us; Numonyx Rev 8 p. 38 prints ms."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -275887,6 +275891,10 @@
         "idMatch.value": "204015",
         "readId.method": "9Fh manufacturer and device identification",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "M45PE16",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -275895,7 +275903,7 @@
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
-                "BUSY",
+                "WIP",
                 "WEL",
                 "",
                 "",
@@ -275909,7 +275917,8 @@
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": []
+          "writeCommands": [],
+          "protocol": "datasheet-only"
         },
         "manufacturer": "ST",
         "bus": "SPI_NOR"
@@ -275947,6 +275956,31 @@
           "pageEraseMicronRevC75MHzAsPrinted": "20 s",
           "pageEraseMaxMsNumonyx50And75MHz": 20,
           "pageEraseMaxMsMicronRevC50MHz": 20
+        },
+        "statusRegister": {
+          "readCommand": "05",
+          "bitsLowFirst": [
+            "WIP",
+            "WEL",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "readOnlyMask": "FF",
+          "deviceWriteCommandDocumented": false,
+          "hostWriteCommands": [],
+          "documents": [
+            "datasheets/st-micron/M45PE16.pdf",
+            "datasheets/st-micron/M45PE16-N8.pdf"
+          ],
+          "pages": [
+            16,
+            17,
+            21
+          ]
         }
       },
       "selectionSettings": {
@@ -275958,6 +275992,270 @@
             "mask": "FFFFFF"
           }
         ]
+      },
+      "sourceDifferences": [
+        {
+          "field": "75MHz.pageEraseTimeUnit",
+          "observations": [
+            {
+              "document": "datasheets/st-micron/M45PE16.pdf",
+              "pages": [
+                36
+              ],
+              "symbol": "tPE",
+              "typicalAsPrinted": 10,
+              "maximumAsPrinted": 20,
+              "unitAsPrinted": "s"
+            },
+            {
+              "document": "datasheets/st-micron/M45PE16.pdf",
+              "pages": [
+                35
+              ],
+              "symbol": "tPE",
+              "typicalAsPrinted": 10,
+              "maximumAsPrinted": 20,
+              "unitAsPrinted": "ms",
+              "clockTableMHz": 50
+            },
+            {
+              "document": "datasheets/st-micron/M45PE16-N8.pdf",
+              "pages": [
+                37,
+                38
+              ],
+              "symbol": "tPE",
+              "typicalAsPrinted": 10,
+              "maximumAsPrinted": 20,
+              "unitAsPrinted": "ms"
+            }
+          ],
+          "resolved": false,
+          "catalogDisposition": "No program/erase executor or 75 MHz page-erase limit is configured."
+        },
+        {
+          "field": "resetTimingUnits",
+          "observations": [
+            {
+              "document": "datasheets/st-micron/M45PE16.pdf",
+              "pages": [
+                35
+              ],
+              "resetPulseWidth": {
+                "symbol": "tRLRH",
+                "valueAsPrinted": 10,
+                "unitAsPrinted": "ns"
+              },
+              "resetRecovery": {
+                "symbol": "tRHSL",
+                "valueAsPrinted": 3,
+                "unitAsPrinted": "ns"
+              }
+            },
+            {
+              "document": "datasheets/st-micron/M45PE16-N8.pdf",
+              "pages": [
+                37
+              ],
+              "resetPulseWidth": {
+                "symbol": "tRLRH",
+                "valueAsPrinted": 10,
+                "unitAsPrinted": "us"
+              },
+              "resetRecovery": {
+                "symbol": "tRHSL",
+                "valueAsPrinted": 3,
+                "unitAsPrinted": "us"
+              }
+            }
+          ],
+          "resolved": false,
+          "visualReviewImages": [
+            "datasheets/review-images/st-micron-dec18y/M45PE16-C-reset.png",
+            "datasheets/review-images/st-micron-dec18y/M45PE16-N8-reset.png"
+          ],
+          "catalogDisposition": "No reset timing is assigned to catalog execution settings."
+        },
+        {
+          "field": "unsupportedWriteStatusTimingRow",
+          "observations": [
+            {
+              "document": "datasheets/st-micron/M45PE16.pdf",
+              "pages": [
+                16,
+                21,
+                36
+              ],
+              "instructionTableContainsWriteStatus": false,
+              "statusRegisterWritable": false,
+              "symbol": "tW",
+              "typicalAsPrinted": 3,
+              "maximumAsPrinted": 15,
+              "unitAsPrinted": "us"
+            },
+            {
+              "document": "datasheets/st-micron/M45PE16-N8.pdf",
+              "pages": [
+                17,
+                21,
+                38
+              ],
+              "instructionTableContainsWriteStatus": false,
+              "statusRegisterWritable": false,
+              "symbol": "tW",
+              "typicalAsPrinted": 3,
+              "maximumAsPrinted": 15,
+              "unitAsPrinted": "ms"
+            }
+          ],
+          "resolved": false,
+          "catalogDisposition": "The status definition has no write commands; no tW limit is used."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M45PE16",
+          "url": "https://www.st.com/resource/en/datasheet/m45pe16.pdf",
+          "httpStatus": 567,
+          "bytes": 7352,
+          "contentType": "text/html; charset=UTF-8",
+          "finalUrl": "https://www.st.com/resource/en/datasheet/m45pe16.pdf",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M45PE16",
+          "url": "https://www.ftdichip.com/Support/Documents/DataSheets/M45PE16.pdf",
+          "httpStatus": 403,
+          "bytes": 5119,
+          "contentType": "text/html; charset=UTF-8",
+          "finalUrl": "https://www.ftdichip.com/Support/Documents/DataSheets/M45PE16.pdf",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M45PE16",
+          "url": "https://static6.arrow.com/aropdfconversion/2f2828cc9c508b9bcfeea511c28bf34f85c60bc4/m45pe16.pdf",
+          "error": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M45PE16",
+          "url": "https://www.digikey.co.za/htmldatasheets/production/1922/0/0/1/m45pe16.html",
+          "httpStatus": 403,
+          "bytes": 5253,
+          "contentType": "text/html; charset=UTF-8",
+          "finalUrl": "https://www.digikey.co.za/htmldatasheets/production/1922/0/0/1/m45pe16.html",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M45PE16",
+          "sourceLabel": "Micron-distributor",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/M45PE16.pdf",
+          "exactPdfObtained": true,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/M45PE16.pdf",
+          "contentType": "application/pdf",
+          "bytes": 999782,
+          "pdfRetrieved": true,
+          "savedPath": "tmp/M45PE16-Micron-distributor-dec18y.pdf",
+          "pageCount": 47,
+          "inspectedPublication": {
+            "path": "datasheets/st-micron/M45PE16-N8.pdf",
+            "version": "Numonyx Rev 8, May 2008",
+            "pageCount": 47,
+            "inspectedPages": [
+              1,
+              17,
+              21,
+              37,
+              38,
+              46
+            ]
+          },
+          "modelAndVersionReadFromPublication": true,
+          "newerEditionObtained": false,
+          "resolvesRemainingFields": false,
+          "result": "The retrieved manufacturer-authored publication is an already reviewed edition; its relevant unresolved table remains unchanged."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M45PE16",
+          "sourceLabel": "Micron-mirror",
+          "url": "https://www.mouser.com/datasheet/2/268/m45pe16-780014.pdf",
+          "exactPdfObtained": false,
+          "appliedToCatalog": false,
+          "error": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))",
+          "pdfRetrieved": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M45PE16",
+          "sourceLabel": "Micron-current",
+          "url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:34bd2d45-29b1-40f5-abde-0037a031425d/as/m45pe16.pdf",
+          "exactPdfObtained": false,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://assets.micron.com/adobe/assets/urn:aaid:aem:34bd2d45-29b1-40f5-abde-0037a031425d/as/m45pe16.pdf",
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 269,
+          "pdfRetrieved": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent read original-publication text and inspected three individual cropped timing tables.",
+        "exactDatasheetObtained": true,
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "fieldDifferences": [
+          {
+            "field": "statusRegisters.registers[0].bits[0]",
+            "before": "BUSY",
+            "after": "WIP",
+            "document": "datasheets/st-micron/M45PE16.pdf",
+            "pages": [
+              21
+            ]
+          },
+          {
+            "field": "statusRegisters.protocol",
+            "before": "catalog-status-v1",
+            "after": "datasheet-only",
+            "document": "datasheets/st-micron/M45PE16.pdf",
+            "pages": [
+              16,
+              21
+            ]
+          }
+        ],
+        "correctedPublicationObtained": false
       }
     },
     {
@@ -276110,6 +276408,34 @@
             2,
             29
           ]
+        },
+        {
+          "model": "M25P128",
+          "path": "datasheets/st-micron/M25P128-Numonyx-Rev6-DigiKey.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/M25P128.pdf",
+          "publisher": "Numonyx",
+          "version": "Numonyx Rev 6, March 2010",
+          "publicationDate": "2010-03",
+          "versionPages": [
+            1,
+            46
+          ],
+          "pageCount": 47,
+          "pageNumbering": "one-based PDF pages",
+          "pages": {
+            "cover": [
+              1
+            ],
+            "timing": [
+              36,
+              37,
+              39
+            ],
+            "revision": [
+              46
+            ]
+          },
+          "sourceType": "manufacturer-authored-distributor-copy"
         }
       ],
       "reviewedFields": [
@@ -276225,6 +276551,122 @@
             "mask": "FFFFFF"
           }
         ]
+      },
+      "sourceDifferences": [
+        {
+          "field": "65nm.writeStatusTimeUnit",
+          "observations": [
+            {
+              "document": "datasheets/st-micron/M25P128-Numonyx-Rev6-DigiKey.pdf",
+              "pages": [
+                37
+              ],
+              "processNm": 65,
+              "symbol": "tW",
+              "typicalAsPrinted": 1.3,
+              "maximumAsPrinted": 15,
+              "unitAsPrinted": "s"
+            },
+            {
+              "document": "datasheets/st-micron/M25P128-Numonyx-Rev6-DigiKey.pdf",
+              "pages": [
+                39
+              ],
+              "processNm": 130,
+              "symbol": "tW",
+              "typicalAsPrinted": 5,
+              "maximumAsPrinted": 15,
+              "unitAsPrinted": "ms"
+            },
+            {
+              "document": "datasheets/st-micron/M25P128-DA10.pdf",
+              "pages": [
+                36
+              ],
+              "processNm": 65,
+              "symbol": "tW",
+              "maximumAsPrinted": 15,
+              "unitAsPrinted": "ms"
+            }
+          ],
+          "resolved": false,
+          "visualReviewImages": [
+            "datasheets/review-images/st-micron-dec18y/M25P128-N6-65nm-tW.png"
+          ],
+          "catalogDisposition": "The 130 nm row and the Micron-specific limit do not resolve the Numonyx 65 nm unit."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M25P128",
+          "url": "https://www.st.com/resource/en/datasheet/m25p128.pdf",
+          "httpStatus": 567,
+          "bytes": 7351,
+          "contentType": "text/html; charset=UTF-8",
+          "finalUrl": "https://www.st.com/resource/en/datasheet/m25p128.pdf",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M25P128",
+          "sourceLabel": "Micron-distributor",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/M25P128.pdf",
+          "exactPdfObtained": true,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/M25P128.pdf",
+          "contentType": "application/pdf",
+          "bytes": 921485,
+          "pdfRetrieved": true,
+          "savedPath": "tmp/M25P128-Micron-distributor-dec18y.pdf",
+          "pageCount": 47,
+          "inspectedPublication": {
+            "path": "datasheets/st-micron/M25P128-Numonyx-Rev6-DigiKey.pdf",
+            "version": "Numonyx Rev 6, March 2010",
+            "pageCount": 47,
+            "inspectedPages": [
+              1,
+              37,
+              39,
+              46
+            ]
+          },
+          "modelAndVersionReadFromPublication": true,
+          "newerEditionObtained": false,
+          "resolvesRemainingFields": false,
+          "result": "The retrieved manufacturer-authored publication is an already reviewed edition; its relevant unresolved table remains unchanged."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M25P128",
+          "sourceLabel": "Micron-dist-alt",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/M25P128-RevG-Mar2012.pdf",
+          "exactPdfObtained": false,
+          "appliedToCatalog": false,
+          "httpStatus": 404,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/M25P128-RevG-Mar2012.pdf",
+          "contentType": "text/html",
+          "bytes": 3340,
+          "pdfRetrieved": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        }
+      ],
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent read original-publication text and inspected three individual cropped timing tables.",
+        "exactDatasheetObtained": true,
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "fieldDifferences": [],
+        "correctedPublicationObtained": false
       }
     },
     {
@@ -583596,9 +584038,17 @@
           "url": "https://datasheet4u.com/pdf/398294/M29W040B.pdf",
           "pageCount": 20,
           "publisher": "STMicroelectronics",
-          "pages": [
-            1
-          ],
+          "pages": {
+            "cover": [
+              1
+            ],
+            "hardwareSignature": [
+              4
+            ],
+            "autoSelect": [
+              5
+            ]
+          },
           "pageNumbering": "one-based PDF pages",
           "version": "March 2000",
           "versionPages": [
@@ -584391,8 +584841,14 @@
         ]
       },
       "verification": {
-        "date": "2026-12-16",
-        "method": "Manufacturer-authored datasheet and AN1122 text with coordinate-positioned flowcharts",
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent read original-publication text and inspected three individual cropped timing tables.",
+        "exactDatasheetObtained": true,
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "fieldDifferences": [],
+        "correctedPublicationObtained": false,
         "sourceConflicts": [
           {
             "field": "hardwareSignatureDeviceAddressA0",
@@ -584405,9 +584861,6 @@
             "configured": false
           }
         ],
-        "fieldDifferences": [],
-        "executorProfileConfigured": false,
-        "hardwareTestPerformed": false,
         "clockMeaning": "0 means unset"
       },
       "sourceAttempts": [
@@ -584424,6 +584877,123 @@
           "version": "March 2001 Version -05",
           "pageCount": 11,
           "result": "AN1122 obtained; applicability and programmer protection/unprotection flowcharts checked."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M29W040B",
+          "url": "https://www.st.com/resource/en/datasheet/m29w040b.pdf",
+          "httpStatus": 567,
+          "bytes": 7351,
+          "contentType": "text/html; charset=UTF-8",
+          "finalUrl": "https://www.st.com/resource/en/datasheet/m29w040b.pdf",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M29W040B",
+          "url": "https://www.newark.com/wcsstore/ExtendedSitesCatalogAssetStore/cms/asset/pdf/americas/common/storefront/stmicroelectronics/m29w040b.pdf",
+          "error": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M29W040B",
+          "url": "https://www.farnell.com/datasheets/17952.pdf",
+          "httpStatus": 403,
+          "bytes": 397,
+          "contentType": "text/html",
+          "finalUrl": "https://www.farnell.com/datasheets/17952.pdf",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "exactPdfObtained": false,
+          "result": "No manufacturer PDF was retrieved from this request."
+        },
+        {
+          "date": "2026-12-18",
+          "requestMethod": "GET",
+          "model": "M29W040B",
+          "sourceLabel": "ST-distributor",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M29W040B.pdf",
+          "exactPdfObtained": true,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/M29W040B.pdf",
+          "contentType": "application/pdf",
+          "bytes": 444303,
+          "pdfRetrieved": true,
+          "savedPath": "tmp/M29W040B-ST-distributor-dec18y.pdf",
+          "pageCount": 20,
+          "inspectedPublication": {
+            "path": "datasheets/st-micron/M29W040B-2005-Rev5.0.pdf",
+            "version": "September 2005 Rev 5.0",
+            "pageCount": 20,
+            "inspectedPages": [
+              1,
+              4,
+              5,
+              19
+            ]
+          },
+          "modelAndVersionReadFromPublication": true,
+          "newerEditionObtained": false,
+          "resolvesRemainingFields": false,
+          "result": "The retrieved manufacturer-authored publication is an already reviewed edition; its relevant unresolved table remains unchanged."
+        }
+      ],
+      "sourceDifferences": [
+        {
+          "field": "identification.deviceA0Level",
+          "observations": [
+            {
+              "document": "datasheets/st-micron/M29W040B-online-398294.pdf",
+              "pages": [
+                4
+              ],
+              "mode": "hardware signature",
+              "table": "Table 4",
+              "manufacturerA0": "VIL",
+              "deviceA0": "VIL"
+            },
+            {
+              "document": "datasheets/st-micron/M29W040B-online-398294.pdf",
+              "pages": [
+                5
+              ],
+              "mode": "Auto Select",
+              "manufacturerA0": "VIL",
+              "deviceA0": "VIH"
+            },
+            {
+              "document": "datasheets/st-micron/M29W040B-2005-Rev5.0.pdf",
+              "pages": [
+                4
+              ],
+              "mode": "hardware signature",
+              "table": "Table 4",
+              "manufacturerA0": "VIL",
+              "deviceA0": "VIL"
+            },
+            {
+              "document": "datasheets/st-micron/M29W040B-2005-Rev5.0.pdf",
+              "pages": [
+                5
+              ],
+              "mode": "Auto Select",
+              "manufacturerA0": "VIL",
+              "deviceA0": "VIH"
+            }
+          ],
+          "resolved": false,
+          "catalogDisposition": "Hardware-signature device A0 remains unresolved and unconfigured; Auto Select addresses remain separately documented."
         }
       ]
     },
