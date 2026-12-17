@@ -267578,11 +267578,520 @@
     {
       "key": "spi-nor-zd25q256",
       "model": "ZD25Q256",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "url": "http://en.zettadevice.com/uploads/files/512Mb/256MB/17254375414b550de281f7bebf.pdf",
+          "publisher": "Zetta",
+          "model": "ZD25Q256",
+          "version": "1.0",
+          "publicationDate": "2023-12-01",
+          "pageCount": 131,
+          "versionPages": [
+            131
+          ],
+          "pages": {
+            "title": [
+              1
+            ],
+            "geometry": [
+              5,
+              6,
+              9
+            ],
+            "voltage": [
+              5,
+              6,
+              121
+            ],
+            "registers": [
+              13,
+              14,
+              15,
+              16,
+              25,
+              36,
+              37,
+              38,
+              39
+            ],
+            "identity": [
+              26,
+              27,
+              70,
+              71
+            ],
+            "ordering": [
+              130
+            ],
+            "addressing": [
+              11,
+              25,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "commands": [
+              27,
+              28,
+              29,
+              30,
+              32,
+              34,
+              35,
+              36,
+              37,
+              38,
+              40,
+              41,
+              42,
+              72,
+              76,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              85,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              99
+            ],
+            "timing": [
+              122,
+              123
+            ],
+            "protection": [
+              14,
+              16,
+              17,
+              18,
+              19,
+              95
+            ],
+            "revision": [
+              131
+            ]
+          },
+          "identityScope": "The manufacturer product directory labels this download ZD25Q256A; the PDF title names ZD25Q256. Table 18 p. 26 lists EF4019, while the catalog selects BA4019. The register definitions and device-specific operation limits are retained as unapplied publication facts pending identification clarification."
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv"
+      ],
       "remainingFields": [
-        "datasheet field review"
+        "Resolve the exact model and ID scope: the manufacturer directory labels ZD25Q256A, the PDF title names ZD25Q256, Table 18 p. 26 specifies EF4019, and the catalog specifies BA4019.",
+        "Resolve the die count: the p. 5 feature list says 2 x 256 Mbit, while the cover, p. 6 description and p. 9 single-die memory table describe 256 Mbit total.",
+        "Resolve ADS access: pp. 13 and 15 identify ADS as read-only, while the p. 37 WRSR writable-bit list includes ADS.",
+        "Obtain the WPS programming transaction: pp. 13 and 16 define WPS as OTP, but the p. 37 writable-bit list omits it.",
+        "Resolve suspend-bit positions: pp. 13 and 15 put SUS1 at S15 and SUS2 at S10; the p. 96 paragraph reverses these names.",
+        "Resolve the CMP-dependent chip-erase acceptance rule: p. 14 permits BP[2:0]=111 with CMP=1; p. 95 says only BP[2:0]=000.",
+        "Resolve the frequency statements: p. 6 gives 216/432 Mbit/s at 108 MHz equivalent, while p. 122 specifies 100 MHz at 3.0-3.6 V and 80 MHz at 2.7-2.9 V. The 2.9-3.0 V interval is not specified.",
+        "Resolve Security Register Erase transaction length: p. 78 describes termination after the opcode, while pp. 29-30 and 79 include address bytes.",
+        "Verify the status layout, operation timings and protocol for the BA4019 selection after manufacturer identification clarification.",
+        "Select and verify the host supply voltage, clock, timeout policy and program/erase execution configuration."
+      ],
+      "verifiedValues": {
+        "manufacturer": "Zetta",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": {
+          "value": 33554432,
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            1,
+            6,
+            9
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            5,
+            32,
+            83
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            5,
+            6,
+            121
+          ]
+        }
+      },
+      "candidateModelFacts": {
+        "ZD25Q256-Rev1.0-publication": {
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            11,
+            13,
+            14,
+            15,
+            16,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            72,
+            76,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            85,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            99,
+            122,
+            123
+          ],
+          "appliedToCatalog": false,
+          "facts": {
+            "jedecId": "EF4019",
+            "readId": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3
+            },
+            "registers": [
+              {
+                "name": "SR1",
+                "readCommand": "05",
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "BP4",
+                  "SRP0"
+                ]
+              },
+              {
+                "name": "SR2",
+                "readCommand": "35",
+                "bits": [
+                  "SRP1",
+                  "QE",
+                  "SUS2",
+                  "LB1",
+                  "LB2",
+                  "LB3",
+                  "CMP",
+                  "SUS1"
+                ]
+              },
+              {
+                "name": "SR3",
+                "readCommand": "15",
+                "bits": [
+                  "ADS",
+                  "ADP",
+                  "WPS",
+                  "",
+                  "",
+                  "DRV0",
+                  "DRV1",
+                  "HOLD/RST"
+                ]
+              }
+            ],
+            "statusRead": {
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "firstResponseBytes": 1,
+              "continuous": true
+            },
+            "statusWrite": {
+              "opcode01AcceptedDataBytes": [
+                1,
+                2
+              ],
+              "opcode31AcceptedDataBytes": [
+                1
+              ],
+              "opcode11AcceptedDataBytes": [
+                1
+              ],
+              "opcode01TwoByteOrder": [
+                "SR1",
+                "SR2"
+              ],
+              "nonvolatileWriteEnable": "06",
+              "volatileWriteEnable": "50",
+              "volatileEnableSetsWel": false,
+              "volatileWritableMasks": [
+                "FC",
+                "43",
+                "E0"
+              ],
+              "sr2OtpMask": "38",
+              "sr3OtpMask": "04",
+              "adsWritableResolved": false,
+              "wpsWriteTransactionResolved": false
+            },
+            "addressing": {
+              "powerUpAddressBits": 24,
+              "adpFactoryDefault": 0,
+              "adsMask": "01",
+              "adpMask": "02",
+              "enter4ByteOpcode": "B7",
+              "exit4ByteOpcode": "E9",
+              "extendedAddressRead": "C8",
+              "extendedAddressWrite": "C5",
+              "extendedAddressVolatile": true,
+              "extendedAddressWriteEnable": "06",
+              "dedicated4ByteReadOpcode": "13",
+              "dedicated4BytePageProgramOpcode": "12",
+              "dedicated4ByteEraseOpcodesByBytes": {
+                "4096": "21",
+                "32768": "5C",
+                "65536": "DC"
+              }
+            },
+            "pageProgram": {
+              "opcode": "02",
+              "pageBytes": 256,
+              "maximumDataBytes": 256,
+              "wrapsWithinPage": true,
+              "requiresWriteEnable": true
+            },
+            "erase": {
+              "opcodesByBytes": {
+                "4096": "20",
+                "32768": "52",
+                "65536": "D8"
+              },
+              "chipEraseOpcodes": [
+                "60",
+                "C7"
+              ],
+              "requiresWriteEnable": true,
+              "cmpAcceptanceResolved": false
+            },
+            "maxTimeUs": {
+              "statusWrite": 30000,
+              "pageProgram": 2400,
+              "sector4KiBErase": 300000,
+              "block32KiBErase": 1600000,
+              "block64KiBErase": 2000000,
+              "chipErase": 120000000,
+              "reset": 300,
+              "suspendLatency": 30
+            },
+            "clockLimits": {
+              "read03_13_E2MaxClockHz": 55000000,
+              "otherInstructionsByVoltage": [
+                {
+                  "minMv": 3000,
+                  "maxMv": 3600,
+                  "maxClockHz": 100000000
+                },
+                {
+                  "minMv": 2700,
+                  "maxMv": 2900,
+                  "maxClockHz": 80000000
+                }
+              ],
+              "dtrMaxClockHz": 54000000
+            },
+            "suspend": {
+              "opcode": "75",
+              "resumeOpcode": "7A",
+              "statusPositionsResolved": false
+            },
+            "reset": {
+              "enableOpcode": "66",
+              "opcode": "99"
+            },
+            "security": {
+              "registerCount": 3,
+              "bytesPerRegister": 512,
+              "readOpcode": "48",
+              "readDummyBytes": 1,
+              "programOpcode": "42",
+              "eraseOpcode": "44",
+              "eraseTransactionResolved": false
+            },
+            "uniqueId": {
+              "opcode": "4B",
+              "responseBytes": 16,
+              "dummyBytesByAddressMode": {
+                "24": 4,
+                "32": 5
+              }
+            },
+            "sfdp": {
+              "opcode": "5A",
+              "addressBytes": 3,
+              "dummyBytes": 1
+            }
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "BA4019",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "identityResearch": {
+        "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+        "pages": [
+          1,
+          26,
+          130
+        ],
+        "officialDirectoryModel": "ZD25Q256A",
+        "documentTitleModel": "ZD25Q256",
+        "documentJedecId": "EF4019",
+        "catalogJedecId": "BA4019",
+        "catalogIdMatchesThisPublication": false,
+        "statusDefinitionAppliedToCatalog": false
+      },
+      "documentDiscrepancies": [
+        {
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            26
+          ],
+          "field": "jedecManufacturerId",
+          "documentValue": "EF",
+          "catalogValue": "BA",
+          "image": "datasheets/zetta/ZD25Q256-Rev1.0-page26.jpg"
+        },
+        {
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            5,
+            6,
+            9
+          ],
+          "field": "dieCount",
+          "featureListDieCount": 2,
+          "memoryOrganizationDieCount": 1
+        },
+        {
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            13,
+            15,
+            37
+          ],
+          "field": "ADS.access",
+          "registerTable": "read-only",
+          "wrsrParagraph": "writable"
+        },
+        {
+          "document": "datasheets/zetta/ZD25Q256-Rev1.0-20231201.pdf",
+          "pages": [
+            13,
+            15,
+            96
+          ],
+          "field": "suspendPositions",
+          "registerTable": {
+            "SUS1": 15,
+            "SUS2": 10
+          },
+          "suspendParagraph": {
+            "SUS1": 10,
+            "SUS2": 15
+          }
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://en.zettadevice.com/uploads/files/512Mb/256MB/17254375414b550de281f7bebf.pdf",
+          "result": "TLS certificate validation failed with a self-signed certificate."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://en.zettadevice.com/uploads/files/512Mb/256MB/17254375414b550de281f7bebf.pdf",
+          "result": "Retrieved 131-page manufacturer PDF"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://en.zettadevice.com/uploads/files/512Mb/256MB/1723518984316294f1e616446e.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/uploads/files/256Mb/172351895427caea59854f473f.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/uploads/files/256Mb/17254374375ac628950f562612.pdf",
+          "result": "Retrieved 131-page manufacturer publication"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q256_RevA.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q256_RevA_20171120.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/pdf/ZD25Q256A.pdf",
+          "result": "HTTP Error 404: Not Found"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "http://www.zettadevice.com/upload/file/pdf/ZD25Q256.pdf",
+          "result": "HTTP Error 404: Not Found"
+        }
       ]
     },
     {
