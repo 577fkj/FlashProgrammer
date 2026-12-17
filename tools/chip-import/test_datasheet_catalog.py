@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import unittest
+import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -7898,6 +7899,57 @@ class DatasheetReviewChecks(unittest.TestCase):
             image = ROOT / relative
             self.assertTrue(image.is_file())
             self.assertLess(image.stat().st_size, 1024 * 1024)
+
+    def test_avr_645_649_exact_device_definition_brown_out_metadata(self):
+        for model in ("ATmega645P", "ATmega6450P", "ATmega649P", "ATmega6490P"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                definition = record["deviceDefinition"]
+                root = ET.parse(ROOT / definition["savedFile"]).getroot()
+                group = next(g for g in root.iter("register-group")
+                             if g.get("name") == "FUSE" and g.find("register") is not None)
+                extended = next(r for r in group if r.get("name") == "EXTENDED")
+                bod = next(f for f in extended if f.get("name") == "BODLEVEL")
+                self.assertEqual(bod.get("mask"), "0x06")
+                self.assertEqual(definition["extendedFuse"]["bodLevelMaskHex"], "06")
+                values = next(g for g in root.iter("value-group") if g.get("name") == "ENUM_BODLEVEL")
+                self.assertEqual({v.get("name"): v.get("value") for v in values},
+                                 {"DISABLED": "0x03", "1V8": "0x02", "2V7": "0x01", "4V3": "0x00"})
+                self.assertFalse(definition["extendedFuse"]["appliedToCatalog"])
+
+    def test_avr_645_649_extended_fuse_writes_disabled_for_source_disagreement(self):
+        for model in ("ATmega645P", "ATmega6450P", "ATmega649P", "ATmega6490P"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                register = next(r for r in chip["features"]["avr"]["registers"] if r["name"] == "ext")
+                self.assertEqual(register["bits"], ["RSTDISBL", "BODLEVEL0", "BODLEVEL1", "", "", "", "", ""])
+                self.assertFalse(register["writable"])
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertNotIn("features.avr.registers.ext.bits", record["reviewedFields"])
+                facts = record["protocolFacts"]["brownOutSources"]
+                self.assertEqual(facts["devicePackMaskHex"], "06")
+                self.assertEqual(facts["datasheetEncodings"]["110"]["typicalMv"], 1800)
+                self.assertFalse(facts["sourceAgreementResolved"])
+                self.assertFalse(facts["extendedFuseWritesEnabled"])
+                self.assertNotIn("ext", record["protocolFacts"]["isp"]["writeRegister"])
+                self.assertEqual(facts["documentedWriteExtendedFuseCommand"], "ACA4")
+                self.assertTrue(any("two-bit" in f for f in record["remainingFields"]))
+                for relative in facts["visualReviewImages"]:
+                    image = ROOT / relative
+                    self.assertTrue(image.is_file())
+                    self.assertLess(image.stat().st_size, 1024 * 1024)
+
+    def test_xtx_08b_full_s_version_datasheet_does_not_establish_unsuffixed_model(self):
+        record = self.reviews["XT25F08B"]
+        document = next(d for d in record["documents"] if d.get("version") == "0.2")
+        self.assertEqual((document["model"], document["publicationDate"], document["pageCount"]),
+                         ("XT25F08B-S", "2020-04-01", 51))
+        identity = record["candidateModelFacts"]["XT25F08B-S"]["fullDatasheetIdentity"]
+        self.assertEqual(identity["internalVersion"], "S")
+        self.assertEqual(identity["pages"], [47])
+        self.assertFalse(identity["appliedToCatalog"])
+        self.assertEqual(record["status"], "pending")
+        self.assertFalse(record.get("verifiedValues"))
 
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
