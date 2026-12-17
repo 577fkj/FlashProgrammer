@@ -276775,11 +276775,1034 @@
     {
       "key": "spi-nor-xt25w32b",
       "model": "XT25W32B",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "model": "XT25W32B",
+          "path": "datasheets/xtx/XT25W32B-Rev1.7-20210402.pdf",
+          "url": "https://cdn.semikey.com/upload/pdfs/2c/c3/2cc38eef54afa9e74d5c8a79b7acdbed.pdf",
+          "publisher": "XTX Technology Inc.",
+          "sourceType": "distributor-hosted manufacturer publication",
+          "version": "Rev.1.7",
+          "publicationDate": "2021-04-02",
+          "pageCount": 71,
+          "versionPages": [
+            1,
+            71
+          ],
+          "pages": {
+            "identity": [
+              1,
+              2,
+              5,
+              19,
+              46,
+              47,
+              66,
+              71
+            ],
+            "geometry": [
+              2,
+              8
+            ],
+            "pinout": [
+              6
+            ],
+            "spi": [
+              9,
+              15
+            ],
+            "status": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "commands": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59
+            ],
+            "electrical": [
+              60,
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            "ordering": [
+              5,
+              66
+            ],
+            "packages": [
+              67,
+              68,
+              69,
+              70
+            ]
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "manufacturerName",
+        "model",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "clockHz.deviceLimitCheck",
+        "idMatch.value",
+        "statusRegisters.layout",
+        "maxTimeUs",
+        "publicationVersion",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "Exact model/suffix datasheet not yet obtained"
+        "CMP=1 protection table p.12: six BP4=0/BP3=1 address ranges conflict with the corresponding block ranges, densities and portions",
+        "Security address mapping: command-table note p.18 uses 000100-0004FF; program/read tables pp.48-49 use 000000-0003FF",
+        "Security erase command length: p.47 text requires only opcode 44; command table p.16 and p.47 address table/diagram include three address bytes",
+        "QPI maximum clock: C0 parameter table p.50 gives 54MHz; AC table p.63 gives 45MHz",
+        "Software reset in deep power-down: p.10 allows 66/99; p.41 identifies only AB as accepted",
+        "WP# hardware-lock release condition: p.13 states next power-up for WP#=0 and permits writes when WP#=1",
+        "Permanent-lock ordering scope: SFDP p.59 advertises permanent lock; p.14 limits SRP power-supply and permanent modes to XT25W32BxxSx special orders",
+        "Hold timing symbols tHLQZ/tHHQX remain in p.65 diagram after their removal recorded on p.71; no numerical limits remain",
+        "Endurance classification: feature p.2 states minimum 100000 cycles; p.60 places 100000 in the Typical column",
+        "Complete WSON8 6x5mm package mapping: WO part p.5 lacks a corresponding code definition or package drawing on pp.66-70",
+        "Selected supply remains unspecified in the catalog; the confirmed operating range is 1.65-3.60V",
+        "Host status-write, protection, transfer and program/erase execution configuration"
+      ],
+      "verifiedValues": {
+        "manufacturer": "XTX",
+        "manufacturerName": "XTX Technology Inc.",
+        "model": "XT25W32B",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 4194304,
+        "geometry.pageBytes": 256,
+        "voltageMv.operatingRange": {
+          "min": 1650,
+          "max": 3600,
+          "pages": [
+            2,
+            5,
+            59,
+            62,
+            63
+          ]
+        },
+        "clockHz.deviceLimitCheck": {
+          "value": 468750,
+          "lowestPrintedReadMaximumHz": 40000000,
+          "selectedWithinAllPrintedReadLimits": true,
+          "selectedSupplyEstablished": false,
+          "pages": [
+            63,
+            64
+          ]
+        },
+        "idMatch.value": {
+          "value": "0B6016",
+          "opcode": "9F",
+          "pages": [
+            19,
+            46,
+            47
+          ]
+        },
+        "statusRegisters.layout": {
+          "value": {
+            "source": "Datasheet",
+            "model": "XT25W32B",
+            "match": "model",
+            "regtype": 2,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "BP4",
+                  "SRP0"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "SR2",
+                "readCommand": "35",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "SRP1",
+                  "QE",
+                  "LB",
+                  "",
+                  "",
+                  "",
+                  "CMP",
+                  ""
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            13,
+            14,
+            22,
+            23
+          ]
+        },
+        "maxTimeUs": {
+          "value": {
+            "statusWrite": 2000000,
+            "pageProgram": 5000,
+            "sectorErase": 2000000,
+            "blockErase32K": 1500000,
+            "blockErase64K": 2500000,
+            "chipErase": 70000000
+          },
+          "pages": [
+            63,
+            64
+          ]
+        },
+        "publicationVersion": {
+          "value": "Rev.1.7",
+          "publicationDate": "2021-04-02",
+          "pages": [
+            1,
+            71
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25W32B-Rev1.7-20210402.pdf",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "pages": [
+          9,
+          15
+        ],
+        "organization": {
+          "capacityBytes": 4194304,
+          "pageBytes": 256,
+          "pageCount": 16384,
+          "sectorBytes": 4096,
+          "sectorCount": 1024,
+          "blockSizesBytes": [
+            32768,
+            65536
+          ],
+          "arrayAddressRangeHex": [
+            "000000",
+            "3FFFFF"
+          ],
+          "pages": [
+            2,
+            8
+          ]
+        },
+        "operatingRangeMv": {
+          "min": 1650,
+          "max": 3600,
+          "pages": [
+            2,
+            5,
+            59,
+            62,
+            63
+          ]
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85,
+          "pages": [
+            2,
+            61,
+            62,
+            63,
+            66
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6016",
+          "supportedModes": [
+            "SPI"
+          ],
+          "pages": [
+            16,
+            19,
+            46,
+            47
+          ]
+        },
+        "status": {
+          "readOpcodes": [
+            "05",
+            "35"
+          ],
+          "writeOpcodes": [
+            "01"
+          ],
+          "readResponseBytesPerRegister": 1,
+          "writeDataBytesAccepted": [
+            1,
+            2
+          ],
+          "singleByteWriteClearsBits": [
+            "CMP",
+            "QE"
+          ],
+          "nonvolatileWriteEnableOpcode": "06",
+          "volatileWriteEnableOpcode": "50",
+          "volatileEnableSetsWel": false,
+          "volatileEnableRequiresAdjacentStatusWrite": true,
+          "writableMasks": [
+            "FC",
+            "47"
+          ],
+          "intrinsicReadOnlyMasks": [
+            "03",
+            "B8"
+          ],
+          "sr2PermanentLockMask": "04",
+          "factoryDefaultHex": [
+            "00",
+            "00"
+          ],
+          "nonvolatileWriteSetsWip": true,
+          "nonvolatileWriteCompletionClearsWel": true,
+          "pages": [
+            13,
+            14,
+            19,
+            20,
+            21,
+            22,
+            23,
+            60
+          ]
+        },
+        "protection": {
+          "sr1BpMask": "7C",
+          "sr2CmpMask": "40",
+          "fullProtectionTableEstablished": false,
+          "cmpOneBp4ZeroBp3OneRows": {
+            "printedBlockRanges": [
+              "1-63",
+              "2-63",
+              "4-63",
+              "8-63",
+              "16-63",
+              "32-63"
+            ],
+            "printedAddressRanges": [
+              "000000-00FFFF",
+              "000000-01FFFF",
+              "000000-03FFFF",
+              "000000-07FFFF",
+              "000000-0FFFFF",
+              "000000-1FFFFF"
+            ],
+            "consistent": false
+          },
+          "srpSpecialOrderPattern": "XT25W32BxxSx",
+          "powerSupplyAndPermanentSrpModesRequireSpecialOrder": true,
+          "wpLockReleaseConditionEstablished": false,
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            59
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "requiredBeforeEveryWrite": true,
+          "pages": [
+            10,
+            19
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            21
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "pages": [
+            15,
+            24
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "spiDummyCycles": 8,
+          "pages": [
+            15,
+            24,
+            25
+          ]
+        },
+        "readClockLimits": {
+          "applicableOpcodes": [
+            "03",
+            "0B",
+            "3B",
+            "BB",
+            "EB",
+            "6B"
+          ],
+          "fallingEdgeLimits": [
+            {
+              "minMv": 1650,
+              "maxMv": 2100,
+              "maxHz": 56000000
+            },
+            {
+              "minMv": 2100,
+              "maxMv": 3600,
+              "maxHz": 80000000
+            }
+          ],
+          "risingEdgeLimits": [
+            {
+              "minMv": 1650,
+              "maxMv": 2100,
+              "maxHz": 40000000
+            },
+            {
+              "minMv": 2100,
+              "maxMv": 3600,
+              "maxHz": 60000000
+            }
+          ],
+          "loadPf": 30,
+          "pages": [
+            5,
+            63,
+            64
+          ]
+        },
+        "multiIoRead": [
+          {
+            "opcode": "3B",
+            "lanes": [
+              1,
+              1,
+              2
+            ],
+            "dummyCycles": 8,
+            "pages": [
+              15,
+              25,
+              26
+            ]
+          },
+          {
+            "opcode": "6B",
+            "lanes": [
+              1,
+              1,
+              4
+            ],
+            "dummyCycles": 8,
+            "qeRequired": true,
+            "pages": [
+              15,
+              27
+            ]
+          },
+          {
+            "opcode": "BB",
+            "lanes": [
+              1,
+              2,
+              2
+            ],
+            "modeBits": 8,
+            "dummyCycles": 0,
+            "pages": [
+              15,
+              27,
+              28
+            ]
+          },
+          {
+            "opcode": "EB",
+            "lanes": [
+              1,
+              4,
+              4
+            ],
+            "modeBits": 8,
+            "dummyCycles": 4,
+            "qeRequired": true,
+            "pages": [
+              15,
+              18,
+              29,
+              30
+            ]
+          },
+          {
+            "opcode": "E7",
+            "lanes": [
+              1,
+              4,
+              4
+            ],
+            "modeBits": 8,
+            "dummyCycles": 2,
+            "addressAlignmentBytes": 2,
+            "qeRequired": true,
+            "pages": [
+              15,
+              18,
+              31,
+              32
+            ]
+          }
+        ],
+        "continuousRead": {
+          "modePatternHex": "AX",
+          "applicableOpcodes": [
+            "BB",
+            "EB",
+            "E7"
+          ],
+          "resetOpcode": "FF",
+          "pages": [
+            27,
+            29,
+            31,
+            52
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "pageWrapOnOverflow": true,
+          "writeEnableRequired": true,
+          "maxTimeUs": 5000,
+          "pages": [
+            15,
+            34,
+            35,
+            63
+          ]
+        },
+        "quadPageProgram": {
+          "opcode": "32",
+          "lanes": [
+            1,
+            1,
+            4
+          ],
+          "addressBytes": 3,
+          "qeRequired": true,
+          "pages": [
+            15,
+            35,
+            36
+          ]
+        },
+        "erase": {
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "types": [
+            {
+              "opcode": "20",
+              "sizeBytes": 4096,
+              "maxTimeUs": 2000000
+            },
+            {
+              "opcode": "52",
+              "sizeBytes": 32768,
+              "maxTimeUs": 1500000
+            },
+            {
+              "opcode": "D8",
+              "sizeBytes": 65536,
+              "maxTimeUs": 2500000
+            }
+          ],
+          "chipEraseOpcodes": [
+            "C7",
+            "60"
+          ],
+          "chipEraseAddressBytes": 0,
+          "chipEraseMaxTimeUs": 70000000,
+          "pages": [
+            15,
+            16,
+            36,
+            37,
+            38,
+            39,
+            40,
+            63,
+            64
+          ]
+        },
+        "maxTimeUs": {
+          "statusWrite": 2000000,
+          "pageProgram": 5000,
+          "sectorErase": 2000000,
+          "blockErase32K": 1500000,
+          "blockErase64K": 2500000,
+          "chipErase": 70000000
+        },
+        "timingPages": [
+          63,
+          64
+        ],
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "enterMaxUs": 0.1,
+          "releaseOpcode": "AB",
+          "releaseWithoutIdMaxUs": 20,
+          "releaseWithIdMaxUs": 20,
+          "softwareResetAvailabilityEstablished": false,
+          "pages": [
+            10,
+            41,
+            42,
+            43,
+            63
+          ]
+        },
+        "legacyIdentification": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressZeroResponseHex": "0B15",
+          "addressOneResponseHex": "150B",
+          "dualOpcode": "92",
+          "quadOpcode": "94",
+          "electronicSignatureOpcode": "AB",
+          "electronicSignatureHex": "15",
+          "pages": [
+            16,
+            19,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        },
+        "uniqueId": {
+          "opcode": "5A",
+          "addressHex": "000194",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "responseBytes": 16,
+          "readOnly": true,
+          "pages": [
+            16,
+            55
+          ]
+        },
+        "sfdp": {
+          "opcode": "5A",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "headerRevisionBytesHex": "0002",
+          "parameterHeaderCount": 2,
+          "jedecParameterPointerHex": "000030",
+          "jedecParameterLengthDwords": 9,
+          "manufacturerParameterPointerHex": "000060",
+          "manufacturerParameterLengthDwords": 3,
+          "densityFieldHex": "01FFFFFF",
+          "eraseDescriptors": [
+            {
+              "sizeExponent": 12,
+              "opcode": "20"
+            },
+            {
+              "sizeExponent": 15,
+              "opcode": "52"
+            },
+            {
+              "sizeExponent": 16,
+              "opcode": "D8"
+            }
+          ],
+          "manufacturerTablePermanentLockBit": 1,
+          "permanentLockOrderingScopeEstablished": false,
+          "pages": [
+            54,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        "security": {
+          "bytes": 1024,
+          "programPageBytes": 256,
+          "pageCount": 4,
+          "readOpcode": "48",
+          "readDummyBytes": 1,
+          "programOpcode": "42",
+          "eraseOpcode": "44",
+          "programAddressBytes": 3,
+          "readAddressBytes": 3,
+          "printedProgramReadAddressRangeHex": [
+            "000000",
+            "0003FF"
+          ],
+          "commandTableAddressRangeHex": [
+            "000100",
+            "0004FF"
+          ],
+          "addressMappingEstablished": false,
+          "eraseCommandLengthEstablished": false,
+          "eraseAllRegistersAtOnce": true,
+          "eraseBytes": 1024,
+          "eraseDiagramAddressBytes": 3,
+          "eraseTextAddressBytes": 0,
+          "permanentLockRegister": "SR2",
+          "permanentLockMask": "04",
+          "readRolloverAddressHex": "000000",
+          "pages": [
+            2,
+            14,
+            16,
+            18,
+            47,
+            48,
+            49
+          ]
+        },
+        "qpi": {
+          "enterOpcode": "38",
+          "exitOpcode": "FF",
+          "qeRequired": true,
+          "defaultMode": "SPI",
+          "exitFromContinuousReadCommandCount": 2,
+          "modeSwitchPreservesWel": true,
+          "modeSwitchPreservesWrapLength": true,
+          "readParameterOpcode": "C0",
+          "readParameterDataBytes": 1,
+          "dummyCycleField": "P5:P4",
+          "dummyCycleCounts": [
+            4,
+            4,
+            6,
+            8
+          ],
+          "printedParameterTableMaxHz": 54000000,
+          "printedAcTableMaxHz": 45000000,
+          "maxClockEstablished": false,
+          "wrapLengthsBytes": [
+            8,
+            16,
+            32,
+            64
+          ],
+          "wrapReadOpcode": "0C",
+          "addressZeroBitMustBeZeroForFourDummyCycles": true,
+          "pages": [
+            9,
+            17,
+            18,
+            50,
+            51,
+            52,
+            63
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "resetOpcode": "99",
+          "clearsVolatileSettings": true,
+          "nextInstructionDelayFromReadMaxUs": 20,
+          "nextInstructionDelayFromProgramMaxUs": 20,
+          "nextInstructionDelayFromEraseMaxUs": 12000,
+          "pages": [
+            53,
+            63
+          ]
+        },
+        "powerOn": {
+          "accessDelayMinUs": 10,
+          "writeInhibitMaxMv": 1500,
+          "nextPowerOnRequiresVccDropToMv": 500,
+          "pages": [
+            60
+          ]
+        },
+        "reliability": {
+          "retentionTypicalYears": 20,
+          "enduranceTableTypicalCycles": 100000,
+          "enduranceFeatureMinimumCycles": 100000,
+          "enduranceClassificationEstablished": false,
+          "pages": [
+            2,
+            60
+          ]
+        },
+        "ordering": {
+          "availablePartNumbers": [
+            "XT25W32BSOIGU",
+            "XT25W32BSOIGT",
+            "XT25W32BSSIGU",
+            "XT25W32BSSIGT",
+            "XT25W32BWOIGT",
+            "XT25W32BDFIGT",
+            "XT25W32BDXIGT"
+          ],
+          "completePackageMappingEstablished": false,
+          "packageCodes": {
+            "SO": "SOP8 150mil",
+            "SS": "SOP8 208mil",
+            "DF": "DFN8 2x3x0.55mm",
+            "DX": "DFN8 4x3x0.55mm"
+          },
+          "carrierCodes": {
+            "U": "Tube",
+            "T": "Tape and Reel",
+            "A": "Tray"
+          },
+          "pages": [
+            5,
+            66,
+            67,
+            68,
+            69,
+            70
+          ]
+        },
+        "visualReviewImages": [
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p11.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p12.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p13.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p14.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p23.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p47.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p48.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p50.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p56.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p58.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p59.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p63.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p64.jpg",
+          "datasheets/xtx/review-images/XT25W32B-Rev1.7-p66.jpg"
+        ]
+      },
+      "differences": [
+        {
+          "field": "statusRegisters",
+          "before": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "manufacturer-default",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "(BP3)",
+                  "(BP4)",
+                  "SRP(0)"
+                ],
+                "readOnlyMask": "E3",
+                "editableMask": "1C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "after": {
+            "source": "Datasheet",
+            "model": "XT25W32B",
+            "match": "model",
+            "regtype": 2,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "BP4",
+                  "SRP0"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "SR2",
+                "readCommand": "35",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "SRP1",
+                  "QE",
+                  "LB",
+                  "",
+                  "",
+                  "",
+                  "CMP",
+                  ""
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "reason": "The exact manufacturer publication defines two separately readable status bytes, all five BP bits, SRP1, QE, LB and CMP. Catalog status access is read-only."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "0B6016",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "method": "Text-first complete 71-page manufacturer-publication review; status, protection, security, SFDP, AC and ordering tables inspected as individual images below 1 MiB.",
+        "statusWriteExecutorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.xtxtech.com/Products/info.aspx?productModel=XT25W32BDFIGT",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "result": "Manufacturer product page returned no product data or downloadable exact-model manual."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://cdn.semikey.com/upload/pdfs/2c/c3/2cc38eef54afa9e74d5c8a79b7acdbed.pdf",
+          "httpStatus": 200,
+          "appliedToCatalog": true,
+          "savedFile": "datasheets/xtx/XT25W32B-Rev1.7-20210402.pdf",
+          "pageCount": 71,
+          "result": "Complete XT25W32B Rev.1.7 manufacturer publication obtained from Semikey archive."
+        }
       ]
     },
     {
