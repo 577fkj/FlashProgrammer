@@ -7951,6 +7951,39 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(record["status"], "pending")
         self.assertFalse(record.get("verifiedValues"))
 
+    def test_avr_exact_family_errata_preserve_brown_out_review_status(self):
+        for model, number, count, date in (
+                ("ATmega645P", "DS80001072A", 29, "2023-02"),
+                ("ATmega6450P", "DS80001072A", 29, "2023-02"),
+                ("ATmega649P", "DS80001006A", 26, "2022-03"),
+                ("ATmega6490P", "DS80001006A", 26, "2022-03")):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                document = next(d for d in record["documents"] if d.get("publicationNumber") == number)
+                self.assertEqual((document["version"], document["pageCount"],
+                                  document["publicationDate"]), ("A", count, date))
+                self.assertTrue(document["url"].startswith("https://ww1.microchip.com/"))
+                clarification = record["protocolFacts"]["brownOutSources"]["manufacturerClarificationReview"]
+                self.assertEqual(clarification["publicationNumber"], number)
+                self.assertFalse(clarification["bodFuseCodingClarificationPresent"])
+                self.assertEqual(record["status"], "fields-reviewed")
+
+    def test_avr_645_errata_bootloader_word_addresses_and_physical_pages(self):
+        for model in ("ATmega645P", "ATmega6450P"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]["bootloader"]
+                self.assertEqual(facts["addressUnitBytes"], 2)
+                self.assertEqual(facts["bootSizeWordsByBootsz"], {"11": 512, "10": 1024, "01": 2048, "00": 4096})
+                self.assertEqual(facts["bootResetWordAddressByBootsz"],
+                                 {"11": "7E00", "10": "7C00", "01": "7800", "00": "7000"})
+                self.assertEqual(facts["rww"]["pageCount"], 224)
+                self.assertEqual(facts["nrww"]["pageCount"], 32)
+                self.assertEqual(record["verifiedValues"]["physicalFlashPageBytes.errata"]["value"], 256)
+                image, = facts["visualReviewImages"]
+                self.assertTrue((ROOT / image).is_file())
+                self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
+
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
         access = record["protocolFacts"]["statusAccess"]
