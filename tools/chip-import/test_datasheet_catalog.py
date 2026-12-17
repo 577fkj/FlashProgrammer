@@ -8236,6 +8236,61 @@ class DatasheetReviewChecks(unittest.TestCase):
                                  "NeoProgrammer 2.2.0.10")
                 self.assertTrue(record["sourceAttempts"])
 
+    def test_everspin_mr25h128_a_ordering_remains_candidate_only(self):
+        record = self.reviews["MR25H128"]
+        self.assertEqual(record["status"], "pending")
+        self.assertFalse(record.get("verifiedValues"))
+        candidate = record["candidateModelFacts"]["MR25H128A"]
+        self.assertEqual(record["documents"][0]["publicationDate"], "2018-03-23")
+        ordering = candidate["facts"]["ordering"]
+        self.assertEqual(ordering["revisionCode"], "A")
+        self.assertTrue(ordering["revisionCodeMandatoryInPrintedDecoder"])
+        self.assertFalse(ordering["exactUnsuffixedCatalogRelationEstablished"])
+        self.assertEqual(ordering["industrial"], ["MR25H128ACDF", "MR25H128ACDFR"])
+        self.assertEqual(candidate["facts"]["powerOn"]["startupMinUs"], 400)
+        self.assertTrue(any(a.get("url") == "https://www.everspin.com/unisyst"
+                            for a in record["sourceAttempts"]))
+
+    def test_cypress_016q_automotive_a_timing_has_explicit_grade_scope(self):
+        chip, record = self.chips["CY15E016Q"], self.reviews["CY15E016Q"]
+        document = next(d for d in record["documents"]
+                        if d.get("publicationNumber") == "002-10236")
+        self.assertEqual((document["version"], document["publicationDate"], document["pageCount"]),
+                         ("*B", "2017-04-18", 20))
+        grade = record["verifiedValues"]["automotiveAGrade"]["value"]
+        self.assertEqual(grade["orderCodes"], ["CY15E016Q-SXA", "CY15E016Q-SXAT"])
+        self.assertEqual(grade["operatingTemperatureC"], dict(min=-40, max=85))
+        self.assertEqual((grade["clockMaxHz"], grade["clockHighMinNs"], grade["clockLowMinNs"]),
+                         (20000000, 22, 22))
+        self.assertEqual(grade["statusBitsLowFirst"],
+                         ["0", "WEL", "BP0", "BP1", "0", "0", "0", "WPEN"])
+        self.assertEqual(grade["retentionMinYearsByTemperatureC"], {"85": 10, "75": 38, "65": 151})
+        self.assertFalse(grade["automotiveEClockColumnsClarified"])
+        self.assertFalse(grade["catalogTemperatureGradeSelected"])
+        self.assertEqual((chip["clockHz"], chip["voltageMv"]["selected"]), (0, 0))
+        self.assertEqual(record["status"], "fields-reviewed")
+        image_facts = self.reviews["CY15E064Q"]["protocolFacts"]["clockTableVisualReview"]
+        self.assertFalse(image_facts["columnConditionsVisible"])
+        for image in image_facts["visualReviewImages"]:
+            self.assertTrue((ROOT / image).is_file())
+            self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
+
+    def test_exact_exel_siemens_ucun_searches_do_not_promote_pending_entries(self):
+        models = ["XL93C76", "XL93LC76", "XL93C86", "XL93LC86"]
+        models += [prefix + suffix for prefix in ("SLA", "SLE")
+                   for suffix in ("25010", "25020", "25040", "25080", "25160", "25320")]
+        models += ["UC25HQ80", "UC25HQ16", "UC25HQ32",
+                   "UC25WQ40", "UC25WQ80", "UC25WQ16", "UC25WQ32"]
+        for model in models:
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                self.assertEqual(record["status"], "pending")
+                self.assertFalse(record.get("verifiedValues"))
+                exact = [a for a in record["sourceAttempts"] if a.get("model") == model and
+                         a.get("url") == "https://datasheet4u.com/share_search.php?sWord=" + model]
+                self.assertTrue(exact)
+                self.assertFalse(exact[-1]["appliedToCatalog"])
+
 
 if __name__ == "__main__":
     unittest.main()
