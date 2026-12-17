@@ -97296,10 +97296,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "XT25W32B",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -97308,30 +97308,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
               "BP2",
-              "(BP3)",
-              "(BP4)",
-              "SRP(0)"
+              "BP3",
+              "BP4",
+              "SRP0"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "LB",
+              "",
+              "",
+              "",
+              "CMP",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://cdn.semikey.com/upload/pdfs/2c/c3/2cc38eef54afa9e74d5c8a79b7acdbed.pdf",
+          "details": "XTX XT25W32B Rev.1.7, April 2, 2021, 71 pages, original publication archived by Semikey. 0B6016 ID p.19; 4 MiB/256-byte pages pp.2,8; 1.65-3.60V pp.2,5,59,62-64; two status registers pp.13-14,22-23; maximum times pp.63-64. Catalog status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-xt25q64d",
