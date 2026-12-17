@@ -7579,6 +7579,68 @@ class DatasheetReviewChecks(unittest.TestCase):
                     self.assertTrue((ROOT / image).is_file())
                     self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
 
+    def test_zetta_q256_publication_geometry_and_identification_scope(self):
+        chip, record = self.chips["ZD25Q256"], self.reviews["ZD25Q256"]
+        document, = record["documents"]
+        self.assertEqual((document["version"], document["publicationDate"],
+                          document["pageCount"]), ("1.0", "2023-12-01", 131))
+        self.assertEqual(record["status"], "fields-reviewed")
+        self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"]["value"], 33554432)
+        self.assertEqual(record["verifiedValues"]["geometry.pageBytes"]["value"], 256)
+        self.assertEqual(record["verifiedValues"]["voltageOperatingRangeMv"]["value"],
+                         dict(min=2700, max=3600))
+        self.assertEqual(chip["idMatch"], [dict(value="BA4019", mask="FFFFFF")])
+        identity = record["identityResearch"]
+        self.assertEqual(identity["officialDirectoryModel"], "ZD25Q256A")
+        self.assertEqual(identity["documentJedecId"], "EF4019")
+        self.assertFalse(identity["catalogIdMatchesThisPublication"])
+        self.assertFalse(identity["statusDefinitionAppliedToCatalog"])
+        self.assertNotIn("idMatch", record["reviewedFields"])
+        self.assertNotIn("statusRegisters.layout", record["verifiedValues"])
+        self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+        self.assertEqual(len(chip["statusRegisters"]["registers"]), 2)
+
+    def test_zetta_q256_unapplied_publication_status_and_operation_facts(self):
+        candidate = self.reviews["ZD25Q256"]["candidateModelFacts"]["ZD25Q256-Rev1.0-publication"]
+        self.assertFalse(candidate["appliedToCatalog"])
+        facts = candidate["facts"]
+        self.assertEqual(facts["jedecId"], "EF4019")
+        self.assertEqual([r["readCommand"] for r in facts["registers"]], ["05", "35", "15"])
+        self.assertEqual(facts["registers"][2]["bits"],
+                         ["ADS", "ADP", "WPS", "", "", "DRV0", "DRV1", "HOLD/RST"])
+        self.assertEqual(facts["statusWrite"]["opcode01AcceptedDataBytes"], [1, 2])
+        self.assertFalse(facts["statusWrite"]["adsWritableResolved"])
+        self.assertFalse(facts["statusWrite"]["wpsWriteTransactionResolved"])
+        self.assertEqual(facts["statusWrite"]["sr3OtpMask"], "04")
+        self.assertEqual(facts["maxTimeUs"]["pageProgram"], 2400)
+        self.assertEqual(facts["maxTimeUs"]["block32KiBErase"], 1600000)
+        self.assertEqual(facts["maxTimeUs"]["block64KiBErase"], 2000000)
+        self.assertEqual(facts["maxTimeUs"]["chipErase"], 120000000)
+        self.assertEqual(facts["clockLimits"]["read03_13_E2MaxClockHz"], 55000000)
+        self.assertEqual(facts["addressing"]["dedicated4ByteEraseOpcodesByBytes"],
+                         {"4096": "21", "32768": "5C", "65536": "DC"})
+        self.assertFalse(facts["suspend"]["statusPositionsResolved"])
+
+    def test_zetta_q256_unresolved_fields_and_official_source_attempts(self):
+        record = self.reviews["ZD25Q256"]
+        self.assertTrue(any("EF4019" in field for field in record["remainingFields"]))
+        self.assertTrue(any("WPS" in field for field in record["remainingFields"]))
+        self.assertTrue(any("CMP" in field for field in record["remainingFields"]))
+        self.assertTrue(any("2.9-3.0 V" in field for field in record["remainingFields"]))
+        self.assertTrue(any("404" in attempt["result"] for attempt in record["sourceAttempts"]))
+        self.assertTrue(any("Retrieved 131-page" in attempt["result"]
+                            for attempt in record["sourceAttempts"]))
+        discrepancy = record["documentDiscrepancies"][0]
+        self.assertEqual((discrepancy["documentValue"], discrepancy["catalogValue"]), ("EF", "BA"))
+        for page in (13, 26, 122, 123):
+            image = ROOT / f"datasheets/zetta/ZD25Q256-Rev1.0-page{page}.jpg"
+            self.assertTrue(image.is_file())
+            self.assertLess(image.stat().st_size, 1024 * 1024)
+        source = json.loads((ROOT / "datasheets/zetta/source-directory-2026-12-17.json").read_text(
+            encoding="utf-8"))
+        self.assertFalse(source["zd25q256Research"]["deviceSpecificFactsApplied"])
+        self.assertEqual(self.chips["ZD25Q256"]["voltageMv"]["selected"], 0)
+
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
         access = record["protocolFacts"]["statusAccess"]
