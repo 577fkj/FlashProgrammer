@@ -62063,13 +62063,13 @@
         "pageBytes": 256
       },
       "voltageMv": {
-        "selected": 0
+        "selected": 3300
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
+        "source": "Datasheet",
+        "model": "ACE25C512",
+        "match": "model",
         "regtype": 1,
         "registers": [
           {
@@ -62079,30 +62079,30 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "TB",
+              "",
+              "SRP"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://www.sznotec.com/PDF/ACE25C512.pdf",
+          "details": "ACE Technology ACE25C512, VER 1.2. PDF p. 1: capacity, 256-byte page and 2.7-3.6V supply; pp. 9: identification; pp. 7/8/11/12: status registers; pp. 28/29: operation maxima. Selected 3300mV, 468750Hz. Configured status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-ace25c100",
@@ -62177,13 +62177,13 @@
         "pageBytes": 256
       },
       "voltageMv": {
-        "selected": 0
+        "selected": 3300
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
+        "source": "Datasheet",
+        "model": "ACE25C200",
+        "match": "model",
         "regtype": 1,
         "registers": [
           {
@@ -62193,30 +62193,30 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "",
+              "",
+              "SRP"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://www.sznotec.com/PDF/ACE25C200.pdf",
+          "details": "ACE Technology ACE25C200, VER 1.2. PDF p. 1: capacity, 256-byte page and 2.7-3.6V supply; pp. 10: identification; pp. 8/9/12/13: status registers; pp. 27/28: operation maxima. Selected 3300mV, 468750Hz. Configured status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-ace25c400g",
@@ -62234,14 +62234,14 @@
         "pageBytes": 256
       },
       "voltageMv": {
-        "selected": 0
+        "selected": 3300
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "ACE25C400G",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -62250,30 +62250,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://www.sznotec.com/PDF/ACE25C400G.pdf",
+          "details": "ACE Technology ACE25C400G, VER 1.4. PDF p. 1: capacity, 256-byte page and 2.7-3.6V supply; pp. 11: identification; pp. 7/8/9/12/13: status registers; pp. 33/34: operation maxima. Selected 3300mV, 468750Hz. Configured status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-ace25c800g",
@@ -62291,14 +62311,14 @@
         "pageBytes": 256
       },
       "voltageMv": {
-        "selected": 0
+        "selected": 3300
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "ACE25C800G",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -62307,30 +62327,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://www.sznotec.com/PDF/ACE25C800G.pdf",
+          "details": "ACE Technology ACE25C800G, VER 1.4. PDF p. 1: capacity, 256-byte page and 2.7-3.6V supply; pp. 11: identification; pp. 7/8/9/12/13: status registers; pp. 32/33: operation maxima. Selected 3300mV, 468750Hz. Configured status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-ace25c160g",
@@ -62405,14 +62445,14 @@
         "pageBytes": 256
       },
       "voltageMv": {
-        "selected": 0
+        "selected": 3300
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "ACE25C320G",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -62421,30 +62461,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "http://www.sznotec.com/PDF/ACE25C320G.pdf",
+          "details": "ACE Technology ACE25C320G, VER 1.4. PDF p. 1: capacity, 256-byte page and 2.7-3.6V supply; pp. 11: identification; pp. 7/8/9/12/13: status registers; pp. 32/33: operation maxima. Selected 3300mV, 468750Hz. Configured status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-ace25a128g",
