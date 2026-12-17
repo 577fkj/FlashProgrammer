@@ -478858,7 +478858,7 @@
     {
       "key": "i2c-eeprom-mic24aa01",
       "model": "MIC24AA01",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA01",
@@ -478875,7 +478875,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA01.",
+          "identityScope": "Original SKYGZ database 1.0 record 269 stores ChipName MIC24AA01 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA01; the catalog retains the database label.",
           "id": "DS21711J"
         }
       ],
@@ -478887,11 +478887,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
         "geometry.pageBytes": 8,
@@ -478919,7 +478918,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA01",
+          "databaseLabel": "MIC24AA01",
+          "manufacturerModel": "24AA01",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "269",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA01"
@@ -478943,6 +478959,34 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA01",
+        "databaseLabel": "MIC24AA01",
+        "manufacturerModel": "24AA01",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "269",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "269",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
@@ -478965,8 +479009,30 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA014.",
+          "identityScope": "Original SKYGZ database 1.0 record 270 stores ChipName MIC24AA014 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA014; the catalog retains the database label.",
           "id": "DS21809G"
+        },
+        {
+          "model": "24AA014/24LC014",
+          "path": "datasheets/microchip/24xx014-DS20001809H.pdf",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA014-24LC014-1-Kbit-I2C-Serial-EEPROM-Data-Sheet-DS20001809.pdf",
+          "version": "DS20001809H August 2022",
+          "versionPages": [
+            1,
+            37
+          ],
+          "pageCount": 41,
+          "pages": {
+            "deviceSelection": [
+              1
+            ],
+            "clock": [
+              4
+            ],
+            "revisionHistory": [
+              37
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -478977,11 +479043,11 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
       "remainingFields": [
-        "original importer prefix convention (inferred)",
-        "Minimum VCC at 400 kHz differs between page 1 Note 1 (2.5 V) and the AC table on page 3 (1.8 V)."
+        "Minimum VCC at 400 kHz differs between the selection-table note and AC table in both DS21809G and DS20001809H; manufacturer clarification remains required."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
@@ -479013,8 +479079,46 @@
                 "maxClockHz": 400000
               }
             ]
+          },
+          {
+            "document": "datasheets/microchip/24xx014-DS20001809H.pdf",
+            "pages": [
+              1,
+              4
+            ],
+            "limits": [
+              {
+                "condition": "VCC < 2.5 V, page 1 Note 1",
+                "maxClockHz": 100000
+              },
+              {
+                "condition": "VCC >= 2.5 V, selection-table note",
+                "maxClockHz": 400000
+              },
+              {
+                "condition": "VCC >= 1.8 V, AC table on page 4",
+                "maxClockHz": 400000
+              }
+            ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA014",
+          "databaseLabel": "MIC24AA014",
+          "manufacturerModel": "24AA014",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "270",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA014"
@@ -479042,12 +479146,62 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA014",
+        "databaseLabel": "MIC24AA014",
+        "manufacturerModel": "24AA014",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "270",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "270",
+        "originalSourceObtained": true,
+        "fieldDifferences": [],
+        "sourceConflicts": [
+          {
+            "field": "400kHzMinimumSupplyMv",
+            "observations": [
+              {
+                "document": "datasheets/microchip/24xx014-DS20001809H.pdf",
+                "pages": [
+                  1
+                ],
+                "value": 2500
+              },
+              {
+                "document": "datasheets/microchip/24xx014-DS20001809H.pdf",
+                "pages": [
+                  4
+                ],
+                "value": 1800
+              }
+            ],
+            "resolved": false
+          }
+        ]
       }
     },
     {
       "key": "i2c-eeprom-mic24lc01b",
       "model": "MIC24LC01B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC01B",
@@ -479064,7 +479218,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC01B.",
+          "identityScope": "Original SKYGZ database 1.0 record 271 stores ChipName MIC24LC01B and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC01B; the catalog retains the database label.",
           "id": "DS21711J"
         }
       ],
@@ -479076,11 +479230,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
         "geometry.pageBytes": 8,
@@ -479104,7 +479257,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC01B",
+          "databaseLabel": "MIC24LC01B",
+          "manufacturerModel": "24LC01B",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "271",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC01B"
@@ -479128,12 +479298,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC01B",
+        "databaseLabel": "MIC24LC01B",
+        "manufacturerModel": "24LC01B",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "271",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "271",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc014",
       "model": "MIC24LC014",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC014",
@@ -479150,8 +479348,30 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC014.",
+          "identityScope": "Original SKYGZ database 1.0 record 272 stores ChipName MIC24LC014 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC014; the catalog retains the database label.",
           "id": "DS21809G"
+        },
+        {
+          "model": "24AA014/24LC014",
+          "path": "datasheets/microchip/24xx014-DS20001809H.pdf",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA014-24LC014-1-Kbit-I2C-Serial-EEPROM-Data-Sheet-DS20001809.pdf",
+          "version": "DS20001809H August 2022",
+          "versionPages": [
+            1,
+            37
+          ],
+          "pageCount": 41,
+          "pages": {
+            "deviceSelection": [
+              1
+            ],
+            "clock": [
+              4
+            ],
+            "revisionHistory": [
+              37
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -479162,11 +479382,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
         "geometry.pageBytes": 16,
@@ -479189,8 +479408,38 @@
                 "maxClockHz": 400000
               }
             ]
+          },
+          {
+            "document": "datasheets/microchip/24xx014-DS20001809H.pdf",
+            "pages": [
+              1,
+              4
+            ],
+            "limits": [
+              {
+                "condition": "24LC014 rated supply 2.5-5.5 V",
+                "maxClockHz": 400000
+              }
+            ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC014",
+          "databaseLabel": "MIC24LC014",
+          "manufacturerModel": "24LC014",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "272",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC014"
@@ -479218,12 +479467,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC014",
+        "databaseLabel": "MIC24LC014",
+        "manufacturerModel": "24LC014",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "272",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "272",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa02",
       "model": "MIC24AA02",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA02",
@@ -479240,7 +479517,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA02.",
+          "identityScope": "Original SKYGZ database 1.0 record 273 stores ChipName MIC24AA02 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA02; the catalog retains the database label.",
           "id": "DS21709J"
         }
       ],
@@ -479252,11 +479529,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 8,
@@ -479284,7 +479560,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA02",
+          "databaseLabel": "MIC24AA02",
+          "manufacturerModel": "24AA02",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "273",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA02"
@@ -479308,12 +479601,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA02",
+        "databaseLabel": "MIC24AA02",
+        "manufacturerModel": "24AA02",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "273",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "273",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc02b",
       "model": "MIC24LC02B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC02B",
@@ -479330,7 +479651,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC02B.",
+          "identityScope": "Original SKYGZ database 1.0 record 274 stores ChipName MIC24LC02B and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC02B; the catalog retains the database label.",
           "id": "DS21709J"
         }
       ],
@@ -479342,11 +479663,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 8,
@@ -479370,7 +479690,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC02B",
+          "databaseLabel": "MIC24LC02B",
+          "manufacturerModel": "24LC02B",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "274",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC02B"
@@ -479394,12 +479731,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC02B",
+        "databaseLabel": "MIC24LC02B",
+        "manufacturerModel": "24LC02B",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "274",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "274",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa04",
       "model": "MIC24AA04",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA04",
@@ -479417,7 +479782,7 @@
             11,
             31
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA04.",
+          "identityScope": "Original SKYGZ database 1.0 record 275 stores ChipName MIC24AA04 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA04; the catalog retains the database label.",
           "id": "DS21708K"
         }
       ],
@@ -479429,11 +479794,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 512,
         "geometry.pageBytes": 16,
@@ -479461,7 +479825,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA04",
+          "databaseLabel": "MIC24AA04",
+          "manufacturerModel": "24AA04",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "275",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA04"
@@ -479490,12 +479871,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA04",
+        "databaseLabel": "MIC24AA04",
+        "manufacturerModel": "24AA04",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "275",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "275",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa024",
       "model": "MIC24AA024",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA024",
@@ -479512,7 +479921,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA024.",
+          "identityScope": "Original SKYGZ database 1.0 record 276 stores ChipName MIC24AA024 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA024; the catalog retains the database label.",
           "id": "DS21210K"
         }
       ],
@@ -479524,11 +479933,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 16,
@@ -479556,7 +479964,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA024",
+          "databaseLabel": "MIC24AA024",
+          "manufacturerModel": "24AA024",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "276",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA024"
@@ -479579,12 +480004,51 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA024",
+        "databaseLabel": "MIC24AA024",
+        "manufacturerModel": "24AA024",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "276",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "276",
+        "originalSourceObtained": true,
+        "fieldDifferences": [
+          {
+            "field": "geometry.capacityBytes",
+            "sourceValue": 512,
+            "catalogValue": 256,
+            "document": "datasheets/microchip/24xx024-21210K.pdf",
+            "pages": [
+              1
+            ],
+            "sourceRecordID": "276"
+          }
+        ]
       }
     },
     {
       "key": "i2c-eeprom-mic24aa025",
       "model": "MIC24AA025",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA025",
@@ -479601,7 +480065,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA025.",
+          "identityScope": "Original SKYGZ database 1.0 record 277 stores ChipName MIC24AA025 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA025; the catalog retains the database label.",
           "id": "DS21210K"
         }
       ],
@@ -479613,11 +480077,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 16,
@@ -479645,7 +480108,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA025",
+          "databaseLabel": "MIC24AA025",
+          "manufacturerModel": "24AA025",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "277",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA025"
@@ -479668,12 +480148,51 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA025",
+        "databaseLabel": "MIC24AA025",
+        "manufacturerModel": "24AA025",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "277",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "277",
+        "originalSourceObtained": true,
+        "fieldDifferences": [
+          {
+            "field": "geometry.capacityBytes",
+            "sourceValue": 512,
+            "catalogValue": 256,
+            "document": "datasheets/microchip/24xx024-21210K.pdf",
+            "pages": [
+              1
+            ],
+            "sourceRecordID": "277"
+          }
+        ]
       }
     },
     {
       "key": "i2c-eeprom-mic24c02c",
       "model": "MIC24C02C",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24C02C",
@@ -479692,7 +480211,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24C02C.",
+          "identityScope": "Original SKYGZ database 1.0 record 278 stores ChipName MIC24C02C and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24C02C; the catalog retains the database label.",
           "id": "DS21202J"
         }
       ],
@@ -479704,11 +480223,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 16,
@@ -479736,7 +480254,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24C02C",
+          "databaseLabel": "MIC24C02C",
+          "manufacturerModel": "24C02C",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "278",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24C02C"
@@ -479761,12 +480296,51 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24C02C",
+        "databaseLabel": "MIC24C02C",
+        "manufacturerModel": "24C02C",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "278",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "278",
+        "originalSourceObtained": true,
+        "fieldDifferences": [
+          {
+            "field": "geometry.capacityBytes",
+            "sourceValue": 512,
+            "catalogValue": 256,
+            "document": "datasheets/microchip/24C02C-21202J.pdf",
+            "pages": [
+              1
+            ],
+            "sourceRecordID": "278"
+          }
+        ]
       }
     },
     {
       "key": "i2c-eeprom-mic24lc04b",
       "model": "MIC24LC04B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC04B",
@@ -479783,7 +480357,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC04B.",
+          "identityScope": "Original SKYGZ database 1.0 record 279 stores ChipName MIC24LC04B and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC04B; the catalog retains the database label.",
           "id": "DS21708K"
         }
       ],
@@ -479795,11 +480369,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 512,
         "geometry.pageBytes": 16,
@@ -479823,7 +480396,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC04B",
+          "databaseLabel": "MIC24LC04B",
+          "manufacturerModel": "24LC04B",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "279",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC04B"
@@ -479847,12 +480437,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC04B",
+        "databaseLabel": "MIC24LC04B",
+        "manufacturerModel": "24LC04B",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "279",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "279",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc024",
       "model": "MIC24LC024",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC024",
@@ -479869,7 +480487,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC024.",
+          "identityScope": "Original SKYGZ database 1.0 record 280 stores ChipName MIC24LC024 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC024; the catalog retains the database label.",
           "id": "DS21210K"
         }
       ],
@@ -479881,11 +480499,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 16,
@@ -479909,7 +480526,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC024",
+          "databaseLabel": "MIC24LC024",
+          "manufacturerModel": "24LC024",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "280",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC024"
@@ -479932,12 +480566,51 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC024",
+        "databaseLabel": "MIC24LC024",
+        "manufacturerModel": "24LC024",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "280",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "280",
+        "originalSourceObtained": true,
+        "fieldDifferences": [
+          {
+            "field": "geometry.capacityBytes",
+            "sourceValue": 512,
+            "catalogValue": 256,
+            "document": "datasheets/microchip/24xx024-21210K.pdf",
+            "pages": [
+              1
+            ],
+            "sourceRecordID": "280"
+          }
+        ]
       }
     },
     {
       "key": "i2c-eeprom-mic24lc025",
       "model": "MIC24LC025",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC025",
@@ -479954,7 +480627,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC025.",
+          "identityScope": "Original SKYGZ database 1.0 record 281 stores ChipName MIC24LC025 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC025; the catalog retains the database label.",
           "id": "DS21210K"
         }
       ],
@@ -479966,11 +480639,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
         "geometry.pageBytes": 16,
@@ -479994,7 +480666,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC025",
+          "databaseLabel": "MIC24LC025",
+          "manufacturerModel": "24LC025",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "281",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC025"
@@ -480017,12 +480706,51 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC025",
+        "databaseLabel": "MIC24LC025",
+        "manufacturerModel": "24LC025",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "281",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "281",
+        "originalSourceObtained": true,
+        "fieldDifferences": [
+          {
+            "field": "geometry.capacityBytes",
+            "sourceValue": 512,
+            "catalogValue": 256,
+            "document": "datasheets/microchip/24xx024-21210K.pdf",
+            "pages": [
+              1
+            ],
+            "sourceRecordID": "281"
+          }
+        ]
       }
     },
     {
       "key": "i2c-eeprom-mic24aa08",
       "model": "MIC24AA08",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA08",
@@ -480040,7 +480768,7 @@
             10,
             37
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA08.",
+          "identityScope": "Original SKYGZ database 1.0 record 282 stores ChipName MIC24AA08 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA08; the catalog retains the database label.",
           "id": "DS21710K"
         }
       ],
@@ -480052,11 +480780,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1024,
         "geometry.pageBytes": 16,
@@ -480084,7 +480811,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA08",
+          "databaseLabel": "MIC24AA08",
+          "manufacturerModel": "24AA08",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "282",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA08"
@@ -480113,12 +480857,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA08",
+        "databaseLabel": "MIC24AA08",
+        "manufacturerModel": "24AA08",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "282",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "282",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc08b",
       "model": "MIC24LC08B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC08B",
@@ -480135,7 +480907,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC08B.",
+          "identityScope": "Original SKYGZ database 1.0 record 283 stores ChipName MIC24LC08B and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC08B; the catalog retains the database label.",
           "id": "DS21710K"
         }
       ],
@@ -480147,11 +480919,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 1024,
         "geometry.pageBytes": 16,
@@ -480175,7 +480946,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC08B",
+          "databaseLabel": "MIC24LC08B",
+          "manufacturerModel": "24LC08B",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "283",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC08B"
@@ -480199,12 +480987,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC08B",
+        "databaseLabel": "MIC24LC08B",
+        "manufacturerModel": "24LC08B",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "283",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "283",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa16",
       "model": "MIC24AA16",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA16",
@@ -480221,7 +481037,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA16.",
+          "identityScope": "Original SKYGZ database 1.0 record 284 stores ChipName MIC24AA16 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA16; the catalog retains the database label.",
           "id": "DS21703K"
         }
       ],
@@ -480233,11 +481049,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2048,
         "geometry.pageBytes": 16,
@@ -480265,7 +481080,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA16",
+          "databaseLabel": "MIC24AA16",
+          "manufacturerModel": "24AA16",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "284",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA16"
@@ -480289,12 +481121,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA16",
+        "databaseLabel": "MIC24AA16",
+        "manufacturerModel": "24AA16",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "284",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "284",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc16b",
       "model": "MIC24LC16B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC16B",
@@ -480311,7 +481171,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC16B.",
+          "identityScope": "Original SKYGZ database 1.0 record 285 stores ChipName MIC24LC16B and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC16B; the catalog retains the database label.",
           "id": "DS21703K"
         }
       ],
@@ -480323,11 +481183,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 2048,
         "geometry.pageBytes": 16,
@@ -480351,7 +481210,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC16B",
+          "databaseLabel": "MIC24LC16B",
+          "manufacturerModel": "24LC16B",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "285",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC16B"
@@ -480375,6 +481251,34 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC16B",
+        "databaseLabel": "MIC24LC16B",
+        "manufacturerModel": "24LC16B",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "285",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "285",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
@@ -480398,7 +481302,7 @@
             9,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA32.",
+          "identityScope": "Original SKYGZ database 1.0 record 286 stores ChipName MIC24AA32 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA32; the catalog retains the database label.",
           "id": "DS21124E"
         }
       ],
@@ -480412,10 +481316,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
       "remainingFields": [
-        "original importer prefix convention (inferred)",
         "Sequential reads after 07FFh: p. 8 describes unused space and p. 11 says 16 Kbit; pp. 1 and 5 specify 4096 bytes and A11:A0."
       ],
       "verifiedValues": {
@@ -480447,7 +481351,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA32",
+          "databaseLabel": "MIC24AA32",
+          "manufacturerModel": "24AA32",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "286",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA32"
@@ -480473,6 +481394,34 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA32",
+        "databaseLabel": "MIC24AA32",
+        "manufacturerModel": "24AA32",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "286",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "286",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
@@ -480497,7 +481446,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC32.",
+          "identityScope": "Original SKYGZ database 1.0 record 287 stores ChipName MIC24LC32 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC32; the catalog retains the database label.",
           "id": "DS21072G"
         }
       ],
@@ -480511,10 +481460,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
       "remainingFields": [
-        "original importer prefix convention (inferred)",
         "Sequential reads after 07FFh: p. 8 describes unused space but pp. 1 and 5 specify 4096 bytes and A11:A0."
       ],
       "verifiedValues": {
@@ -480546,7 +481495,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC32",
+          "databaseLabel": "MIC24LC32",
+          "manufacturerModel": "24LC32",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "287",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC32"
@@ -480572,12 +481538,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC32",
+        "databaseLabel": "MIC24LC32",
+        "manufacturerModel": "24LC32",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "287",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "287",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa64",
       "model": "MIC24AA64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA64",
@@ -480595,7 +481589,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA64.",
+          "identityScope": "Original SKYGZ database 1.0 record 288 stores ChipName MIC24AA64 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA64; the catalog retains the database label.",
           "id": "DS21189T"
         }
       ],
@@ -480607,11 +481601,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8192,
         "geometry.pageBytes": 32,
@@ -480640,7 +481633,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA64",
+          "databaseLabel": "MIC24AA64",
+          "manufacturerModel": "24AA64",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "288",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA64"
@@ -480672,12 +481682,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA64",
+        "databaseLabel": "MIC24AA64",
+        "manufacturerModel": "24AA64",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "288",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "288",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc64",
       "model": "MIC24LC64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC64",
@@ -480695,7 +481733,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC64.",
+          "identityScope": "Original SKYGZ database 1.0 record 289 stores ChipName MIC24LC64 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC64; the catalog retains the database label.",
           "id": "DS21189T"
         }
       ],
@@ -480707,11 +481745,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8192,
         "geometry.pageBytes": 32,
@@ -480736,7 +481773,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC64",
+          "databaseLabel": "MIC24LC64",
+          "manufacturerModel": "24LC64",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "289",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC64"
@@ -480768,12 +481822,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC64",
+        "databaseLabel": "MIC24LC64",
+        "manufacturerModel": "24LC64",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "289",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "289",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24fc64",
       "model": "MIC24FC64",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24FC64",
@@ -480791,7 +481873,7 @@
             10,
             11
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24FC64.",
+          "identityScope": "Original SKYGZ database 1.0 record 290 stores ChipName MIC24FC64 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24FC64; the catalog retains the database label.",
           "id": "DS21189T"
         }
       ],
@@ -480803,11 +481885,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 8192,
         "geometry.pageBytes": 32,
@@ -480836,7 +481917,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24FC64",
+          "databaseLabel": "MIC24FC64",
+          "manufacturerModel": "24FC64",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "290",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24FC64"
@@ -480868,12 +481966,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24FC64",
+        "databaseLabel": "MIC24FC64",
+        "manufacturerModel": "24FC64",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "290",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "290",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa128",
       "model": "MIC24AA128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA128",
@@ -480891,7 +482017,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA128.",
+          "identityScope": "Original SKYGZ database 1.0 record 291 stores ChipName MIC24AA128 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA128; the catalog retains the database label.",
           "id": "DS21191S"
         }
       ],
@@ -480903,11 +482029,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16384,
         "geometry.pageBytes": 64,
@@ -480936,7 +482061,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA128",
+          "databaseLabel": "MIC24AA128",
+          "manufacturerModel": "24AA128",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "291",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA128"
@@ -480965,12 +482107,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA128",
+        "databaseLabel": "MIC24AA128",
+        "manufacturerModel": "24AA128",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "291",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "291",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc128",
       "model": "MIC24LC128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC128",
@@ -480988,7 +482158,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC128.",
+          "identityScope": "Original SKYGZ database 1.0 record 292 stores ChipName MIC24LC128 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC128; the catalog retains the database label.",
           "id": "DS21191S"
         }
       ],
@@ -481000,11 +482170,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16384,
         "geometry.pageBytes": 64,
@@ -481029,7 +482198,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC128",
+          "databaseLabel": "MIC24LC128",
+          "manufacturerModel": "24LC128",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "292",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC128"
@@ -481058,12 +482244,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC128",
+        "databaseLabel": "MIC24LC128",
+        "manufacturerModel": "24LC128",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "292",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "292",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24fc128",
       "model": "MIC24FC128",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24FC128",
@@ -481081,7 +482295,7 @@
             9,
             10
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24FC128.",
+          "identityScope": "Original SKYGZ database 1.0 record 293 stores ChipName MIC24FC128 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24FC128; the catalog retains the database label.",
           "id": "DS21191S"
         }
       ],
@@ -481093,11 +482307,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 16384,
         "geometry.pageBytes": 64,
@@ -481126,7 +482339,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24FC128",
+          "databaseLabel": "MIC24FC128",
+          "manufacturerModel": "24FC128",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "293",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24FC128"
@@ -481155,12 +482385,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24FC128",
+        "databaseLabel": "MIC24FC128",
+        "manufacturerModel": "24FC128",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "293",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "293",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa256",
       "model": "MIC24AA256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA256",
@@ -481179,7 +482437,7 @@
             13,
             40
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA256.",
+          "identityScope": "Original SKYGZ database 1.0 record 294 stores ChipName MIC24AA256 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA256; the catalog retains the database label.",
           "id": "DS20001203W"
         }
       ],
@@ -481191,11 +482449,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 32768,
         "geometry.pageBytes": 64,
@@ -481224,7 +482481,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA256",
+          "databaseLabel": "MIC24AA256",
+          "manufacturerModel": "24AA256",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "294",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA256"
@@ -481253,12 +482527,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA256",
+        "databaseLabel": "MIC24AA256",
+        "manufacturerModel": "24AA256",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "294",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "294",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc256",
       "model": "MIC24LC256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC256",
@@ -481277,7 +482579,7 @@
             13,
             40
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC256.",
+          "identityScope": "Original SKYGZ database 1.0 record 295 stores ChipName MIC24LC256 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC256; the catalog retains the database label.",
           "id": "DS20001203W"
         }
       ],
@@ -481289,11 +482591,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 32768,
         "geometry.pageBytes": 64,
@@ -481318,7 +482619,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC256",
+          "databaseLabel": "MIC24LC256",
+          "manufacturerModel": "24LC256",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "295",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC256"
@@ -481347,12 +482665,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC256",
+        "databaseLabel": "MIC24LC256",
+        "manufacturerModel": "24LC256",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "295",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "295",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24fc256",
       "model": "MIC24FC256",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24FC256",
@@ -481371,7 +482717,7 @@
             13,
             40
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24FC256.",
+          "identityScope": "Original SKYGZ database 1.0 record 296 stores ChipName MIC24FC256 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24FC256; the catalog retains the database label.",
           "id": "DS20001203W"
         }
       ],
@@ -481383,11 +482729,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 32768,
         "geometry.pageBytes": 64,
@@ -481416,7 +482761,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24FC256",
+          "databaseLabel": "MIC24FC256",
+          "manufacturerModel": "24FC256",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "296",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24FC256"
@@ -481445,12 +482807,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24FC256",
+        "databaseLabel": "MIC24FC256",
+        "manufacturerModel": "24FC256",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "296",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "296",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24aa512",
       "model": "MIC24AA512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24AA512",
@@ -481468,7 +482858,7 @@
             12,
             13
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24AA512.",
+          "identityScope": "Original SKYGZ database 1.0 record 297 stores ChipName MIC24AA512 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24AA512; the catalog retains the database label.",
           "id": "DS21754M"
         }
       ],
@@ -481480,11 +482870,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 128,
@@ -481513,7 +482902,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24AA512",
+          "databaseLabel": "MIC24AA512",
+          "manufacturerModel": "24AA512",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "297",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24AA512"
@@ -481537,12 +482943,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA512",
+        "databaseLabel": "MIC24AA512",
+        "manufacturerModel": "24AA512",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "297",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "297",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24lc512",
       "model": "MIC24LC512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24LC512",
@@ -481560,7 +482994,7 @@
             12,
             13
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24LC512.",
+          "identityScope": "Original SKYGZ database 1.0 record 298 stores ChipName MIC24LC512 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24LC512; the catalog retains the database label.",
           "id": "DS21754M"
         }
       ],
@@ -481572,11 +483006,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 128,
@@ -481601,7 +483034,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24LC512",
+          "databaseLabel": "MIC24LC512",
+          "manufacturerModel": "24LC512",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "298",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24LC512"
@@ -481625,12 +483075,40 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24LC512",
+        "databaseLabel": "MIC24LC512",
+        "manufacturerModel": "24LC512",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "298",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "298",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
       "key": "i2c-eeprom-mic24fc512",
       "model": "MIC24FC512",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "24FC512",
@@ -481648,7 +483126,7 @@
             12,
             13
           ],
-          "identityScope": "MIC is interpreted as the catalog manufacturer prefix for MICROCHIP, not as part of the order code. All 19 overlapping prefix-free I2C entries agree on manufacturer, bus and capacity. The manual explicitly names 24FC512.",
+          "identityScope": "Original SKYGZ database 1.0 record 299 stores ChipName MIC24FC512 and Manufacture MICROCHIP. The importer preserves ChipName. The manufacturer publication names 24FC512; the catalog retains the database label.",
           "id": "DS21754M"
         }
       ],
@@ -481660,11 +483138,10 @@
         "manufacturer",
         "acLimitsByDocument",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "sourceIdentity"
       ],
-      "remainingFields": [
-        "original importer prefix convention (inferred)"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 128,
@@ -481693,7 +483170,24 @@
               }
             ]
           }
-        ]
+        ],
+        "sourceIdentity": {
+          "catalogLabel": "MIC24FC512",
+          "databaseLabel": "MIC24FC512",
+          "manufacturerModel": "24FC512",
+          "manufacturer": "MICROCHIP",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "299",
+          "sourceFormat": "skygz-database",
+          "sourceLabelStoredVerbatim": true,
+          "normalizerPreservesModel": true,
+          "sourceFile": "tools/chip-import/import_catalogs.py",
+          "sourceLines": [
+            168,
+            169,
+            170
+          ]
+        }
       },
       "referenceModels": [
         "24FC512"
@@ -481717,6 +483211,34 @@
         "clockHz": 0,
         "supplyMv": 0,
         "idMatch": []
+      },
+      "sourceIdentity": {
+        "catalogLabel": "MIC24FC512",
+        "databaseLabel": "MIC24FC512",
+        "manufacturerModel": "24FC512",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "299",
+        "sourceFormat": "skygz-database",
+        "sourceLabelStoredVerbatim": true,
+        "normalizerPreservesModel": true,
+        "sourceFile": "tools/chip-import/import_catalogs.py",
+        "sourceLines": [
+          168,
+          169,
+          170
+        ]
+      },
+      "verification": {
+        "date": "2026-12-18",
+        "reviewerModel": "Inherited current primary agent model",
+        "method": "Primary agent matched the stored source label and manufacturer to the exact manufacturer model and rechecked catalog geometry and protocol facts.",
+        "hardwareTestPerformed": false,
+        "executorProfileConfigured": false,
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "299",
+        "originalSourceObtained": true,
+        "fieldDifferences": []
       }
     },
     {
@@ -481807,8 +483329,23 @@
           "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/24AA1025-24LC1025-24FC1025-1024-Kbit-I2C-Serial-EEPROM-20001941M.pdf",
           "httpStatus": 200,
           "result": "Manufacturer revision M retrieved and its exact device-selection and ordering names checked"
+        },
+        {
+          "date": "2026-12-18",
+          "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+          "sourceRecordID": "300",
+          "result": "Original database stores MIC24AA1024. The retained publication names 24AA1025; the exact manufacturer model remains unconfirmed."
         }
-      ]
+      ],
+      "sourceIdentity": {
+        "catalogLabel": "MIC24AA1024",
+        "databaseLabel": "MIC24AA1024",
+        "manufacturer": "MICROCHIP",
+        "sourceRecordFile": "datasheets/import-sources/skygz-database-1.0-dec18zc.json",
+        "sourceRecordID": "300",
+        "sourceLabelStoredVerbatim": true,
+        "exactManufacturerModelCovered": false
+      }
     },
     {
       "key": "i2c-eeprom-ht24c128",
