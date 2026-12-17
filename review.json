@@ -266864,8 +266864,112 @@
     {
       "key": "spi-nor-zd25q64a",
       "model": "ZD25Q64A",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
+        {
+          "path": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "url": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q64_RevA_20171120.pdf",
+          "publisher": "Zetta",
+          "model": "ZD25Q64",
+          "version": "A",
+          "publicationDate": "2017-07-14",
+          "pageCount": 42,
+          "pages": {
+            "title": [
+              1
+            ],
+            "ordering": [
+              2
+            ],
+            "geometry": [
+              1,
+              6
+            ],
+            "spi": [
+              7
+            ],
+            "registers": [
+              8,
+              9,
+              15,
+              16
+            ],
+            "protection": [
+              10,
+              11
+            ],
+            "commands": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "id": [
+              13,
+              14,
+              29,
+              30
+            ],
+            "voltage": [
+              1,
+              32,
+              33
+            ],
+            "timing": [
+              35
+            ],
+            "revision": [
+              42
+            ]
+          },
+          "versionPages": [
+            42
+          ],
+          "identityScope": "The title names ZD25Q64, the ordering diagram assigns A to the part-version position, and p. 14 gives BA4017. This publication is applied to the BA4017 catalog selection; publication revision alone is not used to infer the suffix."
+        },
+        {
+          "path": "datasheets/zetta/ZD25Q64-VersionA-2016.pdf",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q64_RevA.pdf",
+          "publisher": "Zetta",
+          "model": "ZD25Q64",
+          "version": "A",
+          "publicationDate": "2016-04-19",
+          "pageCount": 38,
+          "pages": {
+            "title": [
+              1
+            ],
+            "ordering": [
+              2
+            ],
+            "registers": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "id": [
+              16
+            ],
+            "revision": [
+              38
+            ]
+          },
+          "versionPages": [
+            38
+          ],
+          "identityScope": "Same base model, with a different BA BA17 identification and configuration-register architecture. Its device-specific register and identification fields are not applied to the BA4017 selection."
+        },
         {
           "path": "datasheets/zetta/ZD25Q64B-Rev1.2.pdf",
           "url": "http://www.zettadevice.com/uploads/files/NOR%E6%96%B0/Q64M/1649814465f08045e31fe865ec.pdf",
@@ -266884,9 +266988,27 @@
           ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "maxClockByInstructionHz",
+        "maxTimeUs",
+        "protocolFacts",
+        "selectionSettings",
+        "clockHz"
+      ],
       "remainingFields": [
-        "Obtain the exact ZD25Q64A datasheet. ZD25Q64B pp. 1, 5, 19 describes BA3217, not BA4017."
+        "Resolve the manufacturer ordering-table discrepancy: p. 2 labels density code 64 as 16 Mbit, while pp. 1 and 6 specify 64 Mbit / 8 MiB.",
+        "Obtain a specified maximum completion time for the 32 KiB 52h erase. The p. 35 tBE row explicitly describes only 64 KiB erase.",
+        "Resolve the 3Bh clock limit: the p. 35 FR row excludes Dual Output 3Bh, but the fR row does not list 3Bh.",
+        "Resolve the reset paragraph's references to a SUS bit and suspend states: the pp. 8-9 register layouts and pp. 12-13 command table define neither a SUS field nor suspend/resume commands.",
+        "Select and verify the host supply voltage, completion timeout policy and program/erase execution configuration."
       ],
       "candidateModelFacts": {
         "ZD25Q64B": {
@@ -266905,8 +267027,402 @@
             19
           ],
           "appliedToCatalog": false
+        },
+        "ZD25Q64-2016-publication": {
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2016.pdf",
+          "pages": [
+            8,
+            9,
+            10,
+            11,
+            16
+          ],
+          "facts": {
+            "jedecId": "BABA17",
+            "registerArchitecture": "Status plus nonvolatile/volatile configuration and flag status"
+          },
+          "appliedToCatalog": false
         }
-      }
+      },
+      "verifiedValues": {
+        "manufacturer": "Zetta",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": {
+          "value": 8388608,
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            6
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            6,
+            23
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            32,
+            33
+          ]
+        },
+        "idMatch.value": {
+          "value": "BA4017",
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            13,
+            14,
+            29
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseHex": "BA4017"
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            13,
+            14,
+            29
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "ZD25Q64A",
+          "match": "model",
+          "regtype": 2,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP0"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                ""
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "maxClockByInstructionHz": {
+          "value": {
+            "read03": 50000000,
+            "readId90_9F_AB": 50000000,
+            "readStatus05_35": 50000000,
+            "fastRead0B": 108000000
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            16,
+            35
+          ]
+        },
+        "maxTimeUs": {
+          "value": {
+            "statusWrite": 15000,
+            "pageProgram": 4000,
+            "sector4KiBErase": 2000000,
+            "block64KiBErase": 3000000,
+            "chipErase": 60000000,
+            "reset": 30
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            35
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "valid": true,
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            35
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+        "pages": [
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          23,
+          25,
+          26,
+          27,
+          31,
+          35
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 50000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 108000000
+        },
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseHex": "BA4017",
+          "maxClockHz": 50000000
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "35"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "maxClockHz": 50000000
+        },
+        "statusAccess": {
+          "busyMask": "01",
+          "welMask": "02",
+          "sr1BpMask": "7C",
+          "sr1Srp0Mask": "80",
+          "sr2Srp1Mask": "01",
+          "sr2QeMask": "02",
+          "sr2CmpMask": "40",
+          "sr2ReservedMask": "BC",
+          "nonvolatileWritableMasks": [
+            "FC",
+            "43"
+          ],
+          "volatileWritableMasks": [
+            "FC",
+            "43"
+          ],
+          "lockBitDefined": false,
+          "suspendBitDefined": false,
+          "visualReviewImages": [
+            "datasheets/zetta/ZD25Q64-VersionA-2017-page8.jpg",
+            "datasheets/zetta/ZD25Q64-VersionA-2017-page9.jpg"
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1,
+            2
+          ],
+          "twoByteRegisterOrder": [
+            "SR1",
+            "SR2"
+          ],
+          "nonvolatileWriteEnable": "06",
+          "volatileWriteEnable": "50",
+          "volatileEnableSetsWel": false,
+          "maxTimeUs": 15000,
+          "singleByteAcceptanceResolved": true,
+          "hardwareWriteProtection": {
+            "srp0Mask": "80",
+            "wpLevel": 0
+          }
+        },
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minimumDataBytes": 1,
+          "maximumDataBytes": 256,
+          "wrapsWithinPage": true,
+          "requiresWriteEnable": true,
+          "maxTimeUs": 4000
+        },
+        "erase": {
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "C7",
+            "60"
+          ],
+          "requiresWriteEnable": true,
+          "maxTimeUsByBytes": {
+            "4096": 2000000,
+            "65536": 3000000
+          },
+          "chipEraseMaxTimeUs": 60000000
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "maxTimeUs": 30
+        },
+        "deepPowerDown": {
+          "opcode": "B9",
+          "releaseOpcode": "AB",
+          "entryMaxTimeUs": 3,
+          "releaseWithoutIdMaxTimeUs": 3,
+          "releaseWithIdMaxTimeUs": 1.8
+        },
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 4,
+          "responseBytes": 8,
+          "availability": "special order only"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "BA4017",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "identityResearch": {
+        "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+        "pages": [
+          1,
+          2,
+          14
+        ],
+        "partVersionPosition": "Immediately after the density code",
+        "partVersionCodes": {
+          "A": "A Version",
+          "B": "B Version",
+          "C": "C Version"
+        },
+        "catalogIdMatchesThisPublication": true
+      },
+      "catalogFieldDifferences": {
+        "geometryBefore": {
+          "capacityBytes": 8388608,
+          "pageBytes": 256
+        },
+        "geometryAfter": {
+          "capacityBytes": 8388608,
+          "pageBytes": 256
+        },
+        "sr2BitsBefore": [
+          "SRP1",
+          "QE",
+          "LB",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "sr2BitsAfter": [
+          "SRP1",
+          "QE",
+          "",
+          "",
+          "",
+          "",
+          "CMP",
+          ""
+        ]
+      },
+      "documentDiscrepancies": [
+        {
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            2,
+            6
+          ],
+          "field": "ordering.density64",
+          "orderingTableMbit": 16,
+          "titleAndGeometryMbit": 64,
+          "image": "datasheets/zetta/ZD25Q64-VersionA-2017-page2.jpg"
+        },
+        {
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            8,
+            9,
+            12,
+            13,
+            31
+          ],
+          "field": "reset.suspendReferences",
+          "paragraphMentionsSus": true,
+          "susBitDefined": false,
+          "suspendResumeCommandsDefined": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q64_RevA_20171120.pdf",
+          "result": "Retrieved the manufacturer-hosted 42-page publication; ordering, status figures and device identification were checked individually."
+        }
+      ]
     },
     {
       "key": "spi-nor-zd25q128",
@@ -584254,8 +584770,112 @@
     {
       "key": "spi-nor-zd25q64",
       "model": "ZD25Q64",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
+        {
+          "path": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "url": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q64_RevA_20171120.pdf",
+          "publisher": "Zetta",
+          "model": "ZD25Q64",
+          "version": "A",
+          "publicationDate": "2017-07-14",
+          "pageCount": 42,
+          "pages": {
+            "title": [
+              1
+            ],
+            "ordering": [
+              2
+            ],
+            "geometry": [
+              1,
+              6
+            ],
+            "spi": [
+              7
+            ],
+            "registers": [
+              8,
+              9,
+              15,
+              16
+            ],
+            "protection": [
+              10,
+              11
+            ],
+            "commands": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "id": [
+              13,
+              14,
+              29,
+              30
+            ],
+            "voltage": [
+              1,
+              32,
+              33
+            ],
+            "timing": [
+              35
+            ],
+            "revision": [
+              42
+            ]
+          },
+          "versionPages": [
+            42
+          ],
+          "identityScope": "The title names ZD25Q64, the ordering diagram assigns A to the part-version position, and p. 14 gives BA4017. This publication is applied to the BA4017 catalog selection; publication revision alone is not used to infer the suffix."
+        },
+        {
+          "path": "datasheets/zetta/ZD25Q64-VersionA-2016.pdf",
+          "url": "http://www.zettadevice.com/upload/file/20150821/DS_Zetta_25Q64_RevA.pdf",
+          "publisher": "Zetta",
+          "model": "ZD25Q64",
+          "version": "A",
+          "publicationDate": "2016-04-19",
+          "pageCount": 38,
+          "pages": {
+            "title": [
+              1
+            ],
+            "ordering": [
+              2
+            ],
+            "registers": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "id": [
+              16
+            ],
+            "revision": [
+              38
+            ]
+          },
+          "versionPages": [
+            38
+          ],
+          "identityScope": "Same base model, with a different BA BA17 identification and configuration-register architecture. Its device-specific register and identification fields are not applied to the BA4017 selection."
+        },
         {
           "path": "datasheets/zetta/ZD25Q64B-Rev1.2.pdf",
           "url": "http://www.zettadevice.com/uploads/files/NOR%E6%96%B0/Q64M/1649814465f08045e31fe865ec.pdf",
@@ -584274,9 +584894,27 @@
           ]
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "maxClockByInstructionHz",
+        "maxTimeUs",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "Obtain the exact ZD25Q64 datasheet. ZD25Q64B pp. 1, 5, 19 describes BA3217, not BA4017."
+        "Resolve the manufacturer ordering-table discrepancy: p. 2 labels density code 64 as 16 Mbit, while pp. 1 and 6 specify 64 Mbit / 8 MiB.",
+        "Obtain a specified maximum completion time for the 32 KiB 52h erase. The p. 35 tBE row explicitly describes only 64 KiB erase.",
+        "Resolve the 3Bh clock limit: the p. 35 FR row excludes Dual Output 3Bh, but the fR row does not list 3Bh.",
+        "Resolve the reset paragraph's references to a SUS bit and suspend states: the pp. 8-9 register layouts and pp. 12-13 command table define neither a SUS field nor suspend/resume commands.",
+        "Select and verify the host supply voltage, completion timeout policy and program/erase execution configuration.",
+        "The host clock remains unspecified."
       ],
       "candidateModelFacts": {
         "ZD25Q64B": {
@@ -584295,8 +584933,394 @@
             19
           ],
           "appliedToCatalog": false
+        },
+        "ZD25Q64-2016-publication": {
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2016.pdf",
+          "pages": [
+            8,
+            9,
+            10,
+            11,
+            16
+          ],
+          "facts": {
+            "jedecId": "BABA17",
+            "registerArchitecture": "Status plus nonvolatile/volatile configuration and flag status"
+          },
+          "appliedToCatalog": false
         }
-      }
+      },
+      "verifiedValues": {
+        "manufacturer": "Zetta",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": {
+          "value": 8388608,
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            6
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            6,
+            23
+          ]
+        },
+        "voltageOperatingRangeMv": {
+          "value": {
+            "min": 2700,
+            "max": 3600
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            32,
+            33
+          ]
+        },
+        "idMatch.value": {
+          "value": "BA4017",
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            13,
+            14,
+            29
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseHex": "BA4017"
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            13,
+            14,
+            29
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "ZD25Q64",
+          "match": "model",
+          "regtype": 2,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP0"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "SRP1",
+                "QE",
+                "",
+                "",
+                "",
+                "",
+                "CMP",
+                ""
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "maxClockByInstructionHz": {
+          "value": {
+            "read03": 50000000,
+            "readId90_9F_AB": 50000000,
+            "readStatus05_35": 50000000,
+            "fastRead0B": 108000000
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            16,
+            35
+          ]
+        },
+        "maxTimeUs": {
+          "value": {
+            "statusWrite": 15000,
+            "pageProgram": 4000,
+            "sector4KiBErase": 2000000,
+            "block64KiBErase": 3000000,
+            "chipErase": 60000000,
+            "reset": 30
+          },
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            35
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+        "pages": [
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          23,
+          25,
+          26,
+          27,
+          31,
+          35
+        ],
+        "spiModes": [
+          0,
+          3
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 50000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 108000000
+        },
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseHex": "BA4017",
+          "maxClockHz": 50000000
+        },
+        "statusRead": {
+          "opcodes": [
+            "05",
+            "35"
+          ],
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "firstResponseBytes": 1,
+          "continuous": true,
+          "maxClockHz": 50000000
+        },
+        "statusAccess": {
+          "busyMask": "01",
+          "welMask": "02",
+          "sr1BpMask": "7C",
+          "sr1Srp0Mask": "80",
+          "sr2Srp1Mask": "01",
+          "sr2QeMask": "02",
+          "sr2CmpMask": "40",
+          "sr2ReservedMask": "BC",
+          "nonvolatileWritableMasks": [
+            "FC",
+            "43"
+          ],
+          "volatileWritableMasks": [
+            "FC",
+            "43"
+          ],
+          "lockBitDefined": false,
+          "suspendBitDefined": false,
+          "visualReviewImages": [
+            "datasheets/zetta/ZD25Q64-VersionA-2017-page8.jpg",
+            "datasheets/zetta/ZD25Q64-VersionA-2017-page9.jpg"
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1,
+            2
+          ],
+          "twoByteRegisterOrder": [
+            "SR1",
+            "SR2"
+          ],
+          "nonvolatileWriteEnable": "06",
+          "volatileWriteEnable": "50",
+          "volatileEnableSetsWel": false,
+          "maxTimeUs": 15000,
+          "singleByteAcceptanceResolved": true,
+          "hardwareWriteProtection": {
+            "srp0Mask": "80",
+            "wpLevel": 0
+          }
+        },
+        "writeEnable": "06",
+        "writeDisable": "04",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minimumDataBytes": 1,
+          "maximumDataBytes": 256,
+          "wrapsWithinPage": true,
+          "requiresWriteEnable": true,
+          "maxTimeUs": 4000
+        },
+        "erase": {
+          "opcodesByBytes": {
+            "4096": "20",
+            "32768": "52",
+            "65536": "D8"
+          },
+          "addressBytes": 3,
+          "chipEraseOpcodes": [
+            "C7",
+            "60"
+          ],
+          "requiresWriteEnable": true,
+          "maxTimeUsByBytes": {
+            "4096": 2000000,
+            "65536": 3000000
+          },
+          "chipEraseMaxTimeUs": 60000000
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "opcode": "99",
+          "maxTimeUs": 30
+        },
+        "deepPowerDown": {
+          "opcode": "B9",
+          "releaseOpcode": "AB",
+          "entryMaxTimeUs": 3,
+          "releaseWithoutIdMaxTimeUs": 3,
+          "releaseWithIdMaxTimeUs": 1.8
+        },
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 4,
+          "responseBytes": 8,
+          "availability": "special order only"
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 0,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "BA4017",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "statusEditorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "identityResearch": {
+        "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+        "pages": [
+          1,
+          2,
+          14
+        ],
+        "partVersionPosition": "Immediately after the density code",
+        "partVersionCodes": {
+          "A": "A Version",
+          "B": "B Version",
+          "C": "C Version"
+        },
+        "catalogIdMatchesThisPublication": true
+      },
+      "catalogFieldDifferences": {
+        "geometryBefore": {
+          "capacityBytes": 0,
+          "pageBytes": 0
+        },
+        "geometryAfter": {
+          "capacityBytes": 8388608,
+          "pageBytes": 256
+        },
+        "sr2BitsBefore": [
+          "SRP1",
+          "QE",
+          "LB",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "sr2BitsAfter": [
+          "SRP1",
+          "QE",
+          "",
+          "",
+          "",
+          "",
+          "CMP",
+          ""
+        ]
+      },
+      "documentDiscrepancies": [
+        {
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            1,
+            2,
+            6
+          ],
+          "field": "ordering.density64",
+          "orderingTableMbit": 16,
+          "titleAndGeometryMbit": 64,
+          "image": "datasheets/zetta/ZD25Q64-VersionA-2017-page2.jpg"
+        },
+        {
+          "document": "datasheets/zetta/ZD25Q64-VersionA-2017.pdf",
+          "pages": [
+            8,
+            9,
+            12,
+            13,
+            31
+          ],
+          "field": "reset.suspendReferences",
+          "paragraphMentionsSus": true,
+          "susBitDefined": false,
+          "suspendResumeCommandsDefined": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "http://zettadevice.com/upload/file/20150821/DS_Zetta_25Q64_RevA_20171120.pdf",
+          "result": "Retrieved the manufacturer-hosted 42-page publication; ordering, status figures and device identification were checked individually."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-m35080",
