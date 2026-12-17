@@ -371,7 +371,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                 if jedec and chip["model"] == "SST25VF040B.REMS":
                     self.assertEqual(jedec, "BF258D")
                     self.assertEqual(values["remsId"], "BF8D")
-                    self.assertEqual(chip["idMatch"][0]["value"], "BF008D")
+                    self.assertEqual(chip["idMatch"], [])
                 elif jedec:
                     ids = [match["value"] for match in chip["idMatch"]]
                     if jedec not in ids and chip["manufacturer"].upper() == "GIGADEVICE":
@@ -1616,7 +1616,7 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertEqual(status["registers"][0]["bits"][7], "BUSY")
                 self.assertEqual(status["registers"][0]["readOnlyMask"], "FF")
         self.assertEqual(self.chips["SST26WF032"]["idMatch"][0]["value"], "BF2622")
-        self.assertEqual(self.chips["SST25VF040B.REMS"]["idMatch"][0]["value"], "BF008D")
+        self.assertEqual(self.chips["SST25VF040B.REMS"]["idMatch"], [])
         status = self.chips["SST25VF020B"]["statusRegisters"]
         self.assertEqual(status["registers"][1]["bits"][2:4], ["TSP", "BSP"])
         self.assertEqual(status["writeCommands"], [dict(command="01", registers=[0, 1])])
@@ -2404,7 +2404,8 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertEqual(chip["geometry"]["pageBytes"], 1)
             self.assertEqual((facts["aaiCommand"], facts["aaiUnitBytes"]), ("AD", 2))
             self.assertEqual(facts["statusWriteEnableCommand"], "06")
-            mask = "0C" if suffix in ("VF020B", "WF512", "WF010", "WF020") else "1C"
+            mask = {"VF020B": "0C", "WF512": "0C", "WF010": "0C", "WF020": "0C",
+                    "VF040B.REMS": "00"}.get(suffix, "1C")
             self.assertEqual(chip["statusRegisters"]["registers"][0]["editableMask"], mask)
         for model, size in (("SST25VF010A", 32768), ("SST25VF512A", 32768), ("SST25VF040B", 65536)):
             self.assertEqual(self.reviews[model]["verifiedValues"]["eraseBytesByCommand"]["D8"], size)
