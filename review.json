@@ -281453,37 +281453,80 @@
           "url": "https://datasheet4u.com/pdf/1556429/XT25F04B.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/XTX-Technology/XT25F04B/1556429",
           "title": " Rev 1.5 Sep/17/2019 Page 0 XT25F04B 3V Single IO Serial Flash XT25F04B Single IO Serial NOR Flash Datasheet 深圳市芯天下技术有限公司 XTX Technology Limited Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Limited as- sumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implica- tion or otherwise under any patent rights of XTX Technology Limited. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all infor- mation previously supplied. XTX Technology Limited products are not authorized for use as critical components in life support devices or systems without express written approval of XTX Technology Limited. The XTX logo is a registered trademark of XTX Technology Limited. All other names are the property of their respective own. ",
-          "version": [
-            "1.5"
-          ],
+          "version": "Rev. 1.5",
           "pageCount": 29,
           "pages": {
+            "identity": [
+              1,
+              10,
+              15,
+              16,
+              23,
+              29
+            ],
             "geometry": [
-              2
+              2,
+              7,
+              13
             ],
             "voltage": [
-              2
+              2,
+              20,
+              21,
+              23
             ],
-            "statusRegisters": [
+            "registers": [
+              8,
               9,
+              10,
+              12
+            ],
+            "instructions": [
+              8,
+              10,
+              11,
               12,
-              13
+              13,
+              14,
+              15,
+              16
+            ],
+            "timing": [
+              18,
+              21,
+              22
+            ],
+            "ordering": [
+              23
+            ],
+            "revision": [
+              1,
+              29
             ]
-          }
+          },
+          "publicationDate": "2019-09-17",
+          "publisher": "XTX Technology Limited",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25F04B; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
         "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "readId.transaction",
         "statusRegisters.layout",
-        "statusRegisters.otpBits"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Numerical JEDEC ID response not located in the obtained PDF",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "The 90h unique-ID transaction is referred to XTX FAE on PDF p. 16; the command-table entry does not establish its complete framing. No unique-ID executor is configured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -281509,7 +281552,10 @@
                 "",
                 "",
                 "SRWD(OTP)"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             }
           ],
           "writeCommands": [
@@ -281519,11 +281565,267 @@
                 0
               ]
             }
-          ]
+          ],
+          "source": "Datasheet",
+          "model": "XT25F04B",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
         },
         "statusRegisters.otpBits": {
           "SR1": "80"
+        },
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "voltageMv.selectedValid": true,
+        "idMatch": [
+          {
+            "value": "0B4013",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B4013",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4013"
         }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25F04B.pdf",
+        "physicalModel": "XT25F04B",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 524288,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4013"
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B12"
+        },
+        "identityPages": [
+          1,
+          10,
+          15,
+          16,
+          23,
+          29
+        ],
+        "geometryPages": [
+          2,
+          7,
+          13
+        ],
+        "voltagePages": [
+          2,
+          20,
+          21,
+          23
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 120000000
+        },
+        "maxClockHz": 40000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "",
+            "SRWD(OTP)"
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 200,
+          "pageProgram": 5,
+          "sectorErase": 300,
+          "blockErase64K": 1500,
+          "chipErase": 10000
+        },
+        "instructionPages": [
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "registerPages": [
+          8,
+          9,
+          10,
+          12
+        ],
+        "timingPages": [
+          18,
+          21,
+          22
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 3300,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "statusRegisterSrwdBit": 7,
+        "srwdOneTimeProgrammable": true,
+        "srwdOneDisablesAllStatusWrites": true,
+        "protectionBlocksByBpCode": [
+          [],
+          [
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "uniqueId": {
+          "opcode": "90",
+          "completeTransactionSpecified": false,
+          "manufacturerContactRequired": true
+        },
+        "enduranceDependentEraseLimits": {
+          "sectorMaxMsBefore50000Cycles": 180,
+          "sectorTableMaxMs": 300,
+          "block64KMaxMsBefore50000Cycles": 1100,
+          "block64KTableMaxMs": 1500
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "0B4013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -281636,38 +281938,86 @@
           "url": "https://datasheet4u.com/pdf/1556553/XT25F16B.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/XTX-Technology/XT25F16B/1556553",
           "title": " Rev 1.9 April/8/2020 Page 1 XT25F16B 3.3V QUAD IO Serial Flash XT25F16B Quad IO Serial NOR Flash Datasheet 深圳市芯天下技术有限公司 XTX Technology Limited Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Limited as- sumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implica- tion or otherwise under any patent rights of XTX Technology Limited. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all infor- mation previously supplied. XTX Technology Limited products are not authorized for use as critical components in life support devices or systems without express written approval of XTX Technology Limited. The XTX logo is a registered trademark of XTX Technology Limited. All other names are the property of their respective own. Technology Limited ",
-          "version": [
-            "1.9"
-          ],
+          "version": "Rev. 1.9",
           "pageCount": 49,
           "pages": {
+            "identity": [
+              1,
+              16,
+              31,
+              32,
+              43,
+              49
+            ],
             "geometry": [
-              2
+              2,
+              9,
+              25
             ],
             "voltage": [
-              2
+              2,
+              39,
+              40,
+              43
             ],
-            "statusRegisters": [
+            "registers": [
               12,
               13,
+              14,
               18,
               19
+            ],
+            "instructions": [
+              10,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              25,
+              26,
+              27,
+              28,
+              31,
+              32
+            ],
+            "timing": [
+              37,
+              40,
+              41
+            ],
+            "ordering": [
+              43
+            ],
+            "revision": [
+              1,
+              49
             ]
-          }
+          },
+          "publicationDate": "2020-04-08",
+          "publisher": "XTX Technology Limited",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25F16B; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
-        "voltageMv.operatingRange",
         "geometry.pageBytes",
+        "voltageOperatingRangeMv",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "readId.transaction",
         "statusRegisters.layout",
-        "statusRegisters.writeBehavior"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Numerical JEDEC ID response not located in the obtained PDF",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "The 90h unique-ID transaction is referred to XTX FAE on PDF p. 31; its complete framing is not specified."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -281693,7 +282043,10 @@
                 "BP3",
                 "BP4",
                 "SRP"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             },
             {
               "index": 1,
@@ -281710,7 +282063,10 @@
                 "",
                 "CMP",
                 ""
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
           "writeCommands": [
@@ -281721,9 +282077,222 @@
                 1
               ]
             }
-          ]
+          ],
+          "source": "Datasheet",
+          "model": "XT25F16B",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
         },
-        "statusRegisters.writeBehavior": "01h takes SR1 and SR2; a one-byte write clears CMP and QE"
+        "statusRegisters.writeBehavior": "01h takes SR1 and SR2; a one-byte write clears CMP and QE",
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "voltageMv.selectedValid": true,
+        "idMatch": [
+          {
+            "value": "0B4015",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B4015",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4015",
+          "maxClockHz": 80000000
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25F16B.pdf",
+        "physicalModel": "XT25F16B",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 2097152,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 2300,
+          "max": 3600
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4015",
+          "maxClockHz": 80000000
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B14"
+        },
+        "identityPages": [
+          1,
+          16,
+          31,
+          32,
+          43,
+          49
+        ],
+        "geometryPages": [
+          2,
+          9,
+          25
+        ],
+        "voltagePages": [
+          2,
+          39,
+          40,
+          43
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 80000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 120000000
+        },
+        "maxClockHz": 80000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536,
+          "52": 32768
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05",
+          "35"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ],
+            "dataBytes": [
+              1,
+              2
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP"
+          ],
+          [
+            "",
+            "QE",
+            "LB(OTP)",
+            "",
+            "",
+            "",
+            "CMP",
+            ""
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 3000,
+          "pageProgram": 0.7,
+          "sectorErase": 4000,
+          "blockErase32K": 3000,
+          "blockErase64K": 4000,
+          "chipErase": 20000
+        },
+        "instructionPages": [
+          10,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32
+        ],
+        "registerPages": [
+          12,
+          13,
+          14,
+          18,
+          19
+        ],
+        "timingPages": [
+          37,
+          40,
+          41
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 3300,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "oneByte01Clears": [
+          "CMP",
+          "QE"
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "0B4015",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -281910,37 +282479,89 @@
           "url": "https://datasheet4u.com/pdf/1556428/XT25F128B.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/XTX-Technology/XT25F128B/1556428",
           "title": " Rev 1.2 Mar/20/2020 Page 0 XT25F128B 3.3V QUAD IO Serial Flash XT25F128B Quad IO Serial NOR Flash Datasheet 深圳市芯天下技术有限公司 XTX Technology Limited Tel: (86 755) 28229862 Fax: (86 755) 28229847 Website: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Limited as- sumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implica- tion or otherwise under any patent rights of XTX Technology Limited. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all infor- mation previously supplied. XTX Technology Limited products are not authorized for use as critical components in life support devices or systems without express written approval of XTX Technology Limited. The XTX logo is a registered trademark of XTX Technology Limited. All other names are the property of their respective own. ",
-          "version": [
-            "1.2"
-          ],
+          "version": "Rev. 1.2",
           "pageCount": 75,
           "pages": {
+            "identity": [
+              1,
+              20,
+              46,
+              75
+            ],
             "geometry": [
-              2
+              2,
+              11,
+              34,
+              35
             ],
             "voltage": [
-              2
+              2,
+              65,
+              66
             ],
-            "statusRegisters": [
+            "registers": [
               15,
               16,
+              17,
               23,
               24
+            ],
+            "instructions": [
+              12,
+              17,
+              18,
+              19,
+              20,
+              21,
+              23,
+              24,
+              34,
+              35,
+              37,
+              38,
+              39,
+              40,
+              46
+            ],
+            "timing": [
+              63,
+              66,
+              67
+            ],
+            "protection": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "revision": [
+              1,
+              75
             ]
-          }
+          },
+          "publicationDate": "2020-03-20",
+          "publisher": "XTX Technology Limited",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25F128B; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "voltageOperatingRangeMv",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Numerical JEDEC ID response not located in obtained PDF",
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 16 describes both individual LB0/LB1 security-page locks and an all-four-pages lock when any LB bit is set; the exact lock scope requires manufacturer clarification."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -281966,7 +282587,10 @@
                 "BP3",
                 "BP4",
                 "SRP0"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 1,
@@ -281983,19 +282607,240 @@
                 "",
                 "CMP",
                 ""
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
-          ]
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "XT25F128B",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
+        },
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "voltageMv.selectedValid": true,
+        "idMatch": [
+          {
+            "value": "0B4018",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B4018",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4018",
+          "maxClockHz": 60000000
         }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25F128B.pdf",
+        "physicalModel": "XT25F128B",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 16777216,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4018",
+          "maxClockHz": 60000000
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B17"
+        },
+        "identityPages": [
+          1,
+          20,
+          46,
+          75
+        ],
+        "geometryPages": [
+          2,
+          11,
+          34,
+          35
+        ],
+        "voltagePages": [
+          2,
+          65,
+          66
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 60000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 96000000
+        },
+        "maxClockHz": 60000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536,
+          "52": 32768
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05",
+          "35"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ],
+            "dataBytes": [
+              1,
+              2
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "LB0(OTP)",
+            "LB1(OTP)",
+            "WPS",
+            "",
+            "CMP",
+            ""
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 800,
+          "pageProgram": 0.75,
+          "sectorErase": 800,
+          "blockErase32K": 1200,
+          "blockErase64K": 1600,
+          "chipErase": 120000
+        },
+        "instructionPages": [
+          12,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          34,
+          35,
+          37,
+          38,
+          39,
+          40,
+          46
+        ],
+        "registerPages": [
+          15,
+          16,
+          17,
+          23,
+          24
+        ],
+        "timingPages": [
+          63,
+          66,
+          67
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 3300,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "oneByte01Clears": [
+          "CMP",
+          "QE"
+        ],
+        "clockLimitsBySampleEdge": {
+          "falling": {
+            "03": 60000000,
+            "9F": 108000000,
+            "0B": 108000000
+          },
+          "rising": {
+            "03": 60000000,
+            "9F": 60000000,
+            "0B": 96000000
+          }
+        },
+        "securityLockScopeEstablished": false
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "0B4018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -282008,38 +282853,85 @@
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1053496&dataId=102187",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 1.5 Aug 02, 2022 Page 0 XT25W02E Wide Range Voltage Dual I/O Serial Flash XT25W02E Dual I/O Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "1.5"
-          ],
+          "version": "Rev. 1.5",
           "pageCount": 33,
           "pages": {
+            "identity": [
+              1,
+              12,
+              21,
+              22,
+              28,
+              33
+            ],
             "geometry": [
               2,
-              8
+              8,
+              18
             ],
             "voltage": [
-              2
+              2,
+              25,
+              26,
+              28
             ],
-            "statusRegisters": [
+            "registers": [
               9,
+              10,
               11,
+              13,
               14,
               15
+            ],
+            "instructions": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "timing": [
+              23,
+              26
+            ],
+            "ordering": [
+              28
+            ],
+            "revision": [
+              1,
+              33
             ]
-          }
+          },
+          "publicationDate": "2022-08-02",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25W02E; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "voltageOperatingRangeMv",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "The unique-ID prose on PDF p. 22 names XT25F02E. The XT25W02E command table and diagram specify 4Bh with three dummy bytes, but the named-device scope requires manufacturer clarification."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -282057,7 +282949,7 @@
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
-                "BUSY",
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -282078,8 +282970,231 @@
                 0
               ]
             }
-          ]
+          ],
+          "source": "Datasheet",
+          "model": "XT25W02E",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "voltageMv.selectedValid": true,
+        "idMatch": [
+          {
+            "value": "0B6012",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B6012",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6012"
         }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25W02E.pdf",
+        "physicalModel": "XT25W02E",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 262144,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 1650,
+          "max": 3600
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6012"
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B11"
+        },
+        "identityPages": [
+          1,
+          12,
+          21,
+          22,
+          28,
+          33
+        ],
+        "geometryPages": [
+          2,
+          8,
+          18
+        ],
+        "voltagePages": [
+          2,
+          25,
+          26,
+          28
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 60000000
+        },
+        "maxClockHz": 40000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 1600,
+          "pageProgram": 5,
+          "sectorErase": 1600,
+          "blockErase64K": 2000,
+          "chipErase": 10000
+        },
+        "instructionPages": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "registerPages": [
+          9,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "timingPages": [
+          23,
+          26
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 1800,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "protectionRangesByBpCode": [
+          [],
+          [
+            {
+              "start": 0,
+              "endExclusive": 65536
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "endExclusive": 131072
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "endExclusive": 262144
+            }
+          ]
+        ],
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 3,
+          "responseBytes": 16,
+          "deviceNameInProse": "XT25F02E",
+          "namedDeviceScopeEstablished": false
+        },
+        "statusNonvolatileWritableMask": "0C",
+        "volatileStatusEnableOpcode": "50",
+        "volatileStatusEnableSetsWel": false,
+        "volatileStatusEnableMustImmediatelyPrecede01": true
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "0B6012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -282092,38 +283207,132 @@
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1053179&dataId=102158",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 2.0 Aug 02, 2022 Page 0 XT25W04D Wide Range Voltage Dual I/O Serial Flash XT25W04D Dual I/O Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (+86 755) 28229862 Fax: (+86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "2.0"
-          ],
+          "version": "Rev. 2.0",
           "pageCount": 40,
           "pages": {
+            "identity": [
+              1,
+              11,
+              21,
+              22,
+              37,
+              40
+            ],
             "geometry": [
               2,
-              7
+              7,
+              17
             ],
             "voltage": [
-              2
+              2,
+              35,
+              36,
+              37
             ],
-            "statusRegisters": [
+            "registers": [
               8,
+              9,
               10,
               13,
               14
+            ],
+            "instructions": [
+              8,
+              10,
+              11,
+              12,
+              13,
+              14,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "timing": [
+              33,
+              35,
+              36
+            ],
+            "ordering": [
+              37
+            ],
+            "revision": [
+              1,
+              40
             ]
-          }
+          },
+          "publicationDate": "2022-08-02",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25W04D; package and temperature options remain ordering-dependent."
+        },
+        {
+          "id": "AN10082-V1.2",
+          "path": "datasheets/xtx/XT25W04D-to-XTD25W04A-AN10082.pdf",
+          "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=714403308710178816&dataId=103152",
+          "publisher": "XTX Technology Inc.",
+          "version": "AN10082 V1.2",
+          "publicationDateAsPrinted": "2025-05-25",
+          "pageCount": 8,
+          "model": "XT25W04D",
+          "sourceType": "manufacturer application note",
+          "pages": {
+            "identity": [
+              1,
+              2,
+              4
+            ],
+            "commands": [
+              3,
+              4
+            ],
+            "registers": [
+              5
+            ],
+            "timing": [
+              6
+            ],
+            "package": [
+              7
+            ],
+            "revision": [
+              8
+            ]
+          },
+          "versionPages": [
+            8
+          ],
+          "identityScope": "The XT25W04D comparison column is reviewed independently of the replacement XTD25W04A.",
+          "revisionDatesAsPrinted": {
+            "V1.0": "2025-05-19",
+            "V1.1": "2025-10-21",
+            "V1.2": "2025-05-25"
+          },
+          "revisionDateSequenceEstablished": false
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "statusRegisters.layout"
+        "voltageOperatingRangeMv",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Selected voltage is unspecified; operating range is confirmed only",
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 22 specifies four dummy clocks for 4Bh in prose and four dummy bytes in the diagram and command table.",
+        "PDF p. 8 and AN10082 p. 5 reserve S7, whereas PDF p. 13 describes SRWD OTP. The optional SRWD ordering scope is not specified.",
+        "The exact data-sheet ID table assigns ABh=12, while AN10082 p. 4 marks ABh unsupported for XT25W04D.",
+        "AN10082 p. 2 gives 30 MHz normal read without a voltage condition; the data sheet p. 35 allows 50 MHz at 2.3-3.6 V. The selected 1.8 V clock uses the 30 MHz limit."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -282141,7 +283350,7 @@
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
-                "BUSY",
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -282150,19 +283359,35 @@
                 "LB (OTP)",
                 ""
               ],
-              "readOnlyMask": "E3",
-              "editableMask": "1C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
-          ]
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "XT25W04D",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
+        },
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "voltageMv.selectedValid": true,
+        "idMatch": [
+          {
+            "value": "0B6013",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B6013",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6013",
+          "maxClockHz": 30000000
         }
       },
       "sourceAttempts": [
@@ -282188,7 +283413,226 @@
           "appliedToCatalog": false,
           "result": "Manufacturer static product URL returned an access-denial page."
         }
-      ]
+      ],
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25W04D.pdf",
+        "physicalModel": "XT25W04D",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 524288,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 1650,
+          "max": 3600
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6013",
+          "maxClockHz": 30000000
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B12"
+        },
+        "identityPages": [
+          1,
+          11,
+          21,
+          22,
+          37,
+          40
+        ],
+        "geometryPages": [
+          2,
+          7,
+          17
+        ],
+        "voltagePages": [
+          2,
+          35,
+          36,
+          37
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 30000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 50000000
+        },
+        "maxClockHz": 30000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536,
+          "52": 32768
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "LB (OTP)",
+            ""
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 1000,
+          "pageProgram": 7.2,
+          "sectorErase": 5000,
+          "blockErase32K": 6000,
+          "blockErase64K": 7000,
+          "chipErase": 10000
+        },
+        "instructionPages": [
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "registerPages": [
+          8,
+          9,
+          10,
+          13,
+          14
+        ],
+        "timingPages": [
+          33,
+          35,
+          36
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 1800,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "migrationNote": {
+          "document": "datasheets/xtx/XT25W04D-to-XTD25W04A-AN10082.pdf",
+          "version": "AN10082 V1.2",
+          "readId": {
+            "opcode": "9F",
+            "responseHex": "0B6013"
+          },
+          "idPages": [
+            4
+          ],
+          "statusBitsLowFirst": [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "LB",
+            ""
+          ],
+          "registerPages": [
+            5
+          ],
+          "operationMaxMs": {
+            "statusWrite": 1000,
+            "pageProgram": 7.2,
+            "sectorErase": 5000,
+            "blockErase32K": 6000,
+            "blockErase64K": 7000,
+            "chipErase": 10000
+          },
+          "timingPages": [
+            6
+          ],
+          "electronicSignatureSupported": false,
+          "commandPages": [
+            3,
+            4
+          ]
+        },
+        "uniqueId": {
+          "opcode": "4B",
+          "proseDummyClocks": 4,
+          "diagramDummyBytes": 4,
+          "framingEstablished": false
+        },
+        "optionalSrwdOrderingScopeEstablished": false
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "0B6013",
+            "mask": "FFFFFF"
+          }
+        ]
+      }
     },
     {
       "key": "spi-nor-xt25q08d",
@@ -282200,37 +283644,93 @@
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1056436&dataId=102256",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 1.4 Sep 30, 2022 Page 1 XT25Q08D 1.8V Quad IO Serial Flash XT25Q08D Quad IO Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (+86 755) 28229862 Fax: (+86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "1.4"
-          ],
+          "version": "Rev. 1.4",
           "pageCount": 81,
           "pages": {
+            "identity": [
+              1,
+              19,
+              54,
+              55,
+              78,
+              81
+            ],
             "geometry": [
               2,
-              9
+              8,
+              37
             ],
             "voltage": [
-              2
+              2,
+              75,
+              78
             ],
-            "statusRegisters": [
+            "registers": [
               11,
+              12,
+              13,
+              46,
+              47
+            ],
+            "instructions": [
+              13,
               17,
-              18
+              18,
+              19,
+              20,
+              21,
+              37,
+              40,
+              41,
+              42,
+              43,
+              46,
+              47,
+              54,
+              55
+            ],
+            "protection": [
+              13,
+              14,
+              15,
+              16,
+              63
+            ],
+            "timing": [
+              75,
+              76
+            ],
+            "ordering": [
+              78
+            ],
+            "revision": [
+              1,
+              81
             ]
-          }
+          },
+          "publicationDate": "2022-09-30",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25Q08D; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
+        "voltageOperatingRangeMv",
         "voltageMv.selectedValid",
-        "statusRegisters.layout"
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "The SFDP vendor table on PDF p. 63 advertises permanent lock; PDF p. 13 restricts the SRP one-time-program mode to special orders. The exact ordering scope is not specified."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1048576,
@@ -282249,7 +283749,7 @@
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
-                "BUSY",
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -282322,8 +283822,257 @@
                 2
               ]
             }
+          ],
+          "source": "Datasheet",
+          "model": "XT25Q08D",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "idMatch": [
+          {
+            "value": "0B6014",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B6014",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6014",
+          "maxClockHz": 108000000
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25Q08D.pdf",
+        "physicalModel": "XT25Q08D",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 1048576,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 1650,
+          "max": 2000
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6014",
+          "maxClockHz": 108000000
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B13"
+        },
+        "identityPages": [
+          1,
+          19,
+          54,
+          55,
+          78,
+          81
+        ],
+        "geometryPages": [
+          2,
+          8,
+          37
+        ],
+        "voltagePages": [
+          2,
+          75,
+          78
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 80000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 108000000
+        },
+        "maxClockHz": 80000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536,
+          "52": 32768
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05",
+          "35",
+          "15"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ],
+            "dataBytes": [
+              1
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ],
+            "dataBytes": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "SUS2",
+            "LB1 (OTP)",
+            "LB2 (OTP)",
+            "",
+            "CMP",
+            "SUS1"
+          ],
+          [
+            "",
+            "LC",
+            "WPS",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 10,
+          "pageProgram": 1,
+          "sectorErase": 700,
+          "blockErase32K": 1600,
+          "blockErase64K": 3500,
+          "chipErase": 5000
+        },
+        "instructionPages": [
+          13,
+          17,
+          18,
+          19,
+          20,
+          21,
+          37,
+          40,
+          41,
+          42,
+          43,
+          46,
+          47,
+          54,
+          55
+        ],
+        "registerPages": [
+          11,
+          12,
+          13,
+          46,
+          47
+        ],
+        "timingPages": [
+          75,
+          76
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 1800,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 4,
+          "responseBytes": 16
+        },
+        "permanentLock": {
+          "sfdpAdvertised": true,
+          "srpOneTimeModeRequiresSpecialOrder": true,
+          "exactOrderingScopeSpecified": false,
+          "pages": [
+            13,
+            63
           ]
         }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "0B6014",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -283544,37 +285293,92 @@
           "url": "https://datasheet4u.com/pdf/1556565/XT25Q64D.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/XTX-Technology/XT25Q64D/1556565",
           "title": " XT25Q64D 1.8V Quad IO Serial Flash XT25Q64D Quad IO Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own. Rev 1.3 Apr 23, 2021 Page 1 ",
-          "version": [
-            "1.3"
-          ],
+          "version": "Rev. 1.3",
           "pageCount": 82,
           "pages": {
+            "identity": [
+              1,
+              19,
+              32,
+              33,
+              77,
+              82
+            ],
             "geometry": [
-              2
+              2,
+              8,
+              44
             ],
             "voltage": [
-              2
+              2,
+              75,
+              77
             ],
-            "statusRegisters": [
+            "registers": [
               11,
               12,
+              13,
               20,
               21
+            ],
+            "instructions": [
+              13,
+              17,
+              18,
+              19,
+              20,
+              21,
+              32,
+              33,
+              34,
+              44,
+              47,
+              48,
+              49,
+              50
+            ],
+            "protection": [
+              13,
+              14,
+              15,
+              16,
+              31
+            ],
+            "timing": [
+              75,
+              76
+            ],
+            "ordering": [
+              77
+            ],
+            "revision": [
+              1,
+              82
             ]
-          }
+          },
+          "publicationDate": "2021-04-23",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25Q64D; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
+        "voltageOperatingRangeMv",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "readId.transaction",
         "statusRegisters.layout",
-        "voltageMv.selectedValid"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Numerical JEDEC ID response not located in obtained PDF",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "The SFDP vendor table on PDF p. 31 advertises permanent lock; PDF p. 13 restricts the SRP one-time-program mode to special orders. The exact ordering scope is not specified."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -283600,7 +285404,10 @@
                 "BP3",
                 "BP4",
                 "SRP0"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             },
             {
               "index": 1,
@@ -283617,7 +285424,10 @@
                 "LB3(OTP)",
                 "CMP",
                 "SUS1"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
@@ -283634,14 +285444,18 @@
                 "DRV0",
                 "DRV1",
                 "HOLD/RST"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
           "writeCommands": [
             {
               "command": "01",
               "registers": [
-                0
+                0,
+                1
               ]
             },
             {
@@ -283656,9 +285470,259 @@
                 2
               ]
             }
-          ]
+          ],
+          "source": "Datasheet",
+          "model": "XT25Q64D",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
         },
-        "voltageMv.selectedValid": true
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "idMatch": [
+          {
+            "value": "0B6017",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B6017",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6017",
+          "maxClockHz": 133000000
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25Q64D.pdf",
+        "physicalModel": "XT25Q64D",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 8388608,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 1650,
+          "max": 2000
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6017",
+          "maxClockHz": 133000000
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B16"
+        },
+        "identityPages": [
+          1,
+          19,
+          32,
+          33,
+          77,
+          82
+        ],
+        "geometryPages": [
+          2,
+          8,
+          44
+        ],
+        "voltagePages": [
+          2,
+          75,
+          77
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 80000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 133000000
+        },
+        "maxClockHz": 80000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536,
+          "52": 32768
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05",
+          "35",
+          "15"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ],
+            "dataBytes": [
+              1,
+              2
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ],
+            "dataBytes": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "SUS2",
+            "LB1(OTP)",
+            "LB2(OTP)",
+            "LB3(OTP)",
+            "CMP",
+            "SUS1"
+          ],
+          [
+            "",
+            "LC",
+            "WPS",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 20,
+          "pageProgram": 1,
+          "sectorErase": 300,
+          "blockErase32K": 1000,
+          "blockErase64K": 1200,
+          "chipErase": 50000
+        },
+        "instructionPages": [
+          13,
+          17,
+          18,
+          19,
+          20,
+          21,
+          32,
+          33,
+          34,
+          44,
+          47,
+          48,
+          49,
+          50
+        ],
+        "registerPages": [
+          11,
+          12,
+          13,
+          20,
+          21
+        ],
+        "timingPages": [
+          75,
+          76
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 1800,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 4,
+          "responseBytes": 16
+        },
+        "permanentLock": {
+          "sfdpAdvertised": true,
+          "srpOneTimeModeRequiresSpecialOrder": true,
+          "exactOrderingScopeSpecified": false,
+          "pages": [
+            13,
+            31
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "0B6017",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -283671,37 +285735,93 @@
           "url": "https://datasheet4u.com/pdf/1556566/XT25Q128D.pdf",
           "landingUrl": "https://datasheet4u.com/datasheets/XTX-Technology/XT25Q128D/1556566",
           "title": " Rev 1.5 May 11, 2021 Page 1 XT25Q128D 1.8V Quad IO Serial Flash XT25Q128D Quad IO Serial NOR Flash Datasheet XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own. ",
-          "version": [
-            "1.5"
-          ],
+          "version": "Rev. 1.5",
           "pageCount": 82,
           "pages": {
+            "identity": [
+              1,
+              19,
+              31,
+              32,
+              78,
+              82
+            ],
             "geometry": [
-              2
+              2,
+              8,
+              44
             ],
             "voltage": [
-              2
+              2,
+              75,
+              76,
+              78
             ],
-            "statusRegisters": [
+            "registers": [
               11,
               12,
+              13,
               20,
               21
+            ],
+            "instructions": [
+              13,
+              17,
+              18,
+              19,
+              20,
+              21,
+              31,
+              32,
+              33,
+              44,
+              47,
+              48,
+              49,
+              50
+            ],
+            "protection": [
+              13,
+              14,
+              15,
+              16,
+              30
+            ],
+            "timing": [
+              75,
+              76
+            ],
+            "ordering": [
+              78
+            ],
+            "revision": [
+              1,
+              82
             ]
-          }
+          },
+          "publicationDate": "2021-05-11",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25Q128D; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
+        "voltageOperatingRangeMv",
+        "voltageMv.selectedValid",
+        "idMatch",
+        "readId.transaction",
         "statusRegisters.layout",
-        "voltageMv.selectedValid"
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Numerical JEDEC ID response not located in obtained PDF",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "The SFDP vendor table on PDF p. 30 advertises permanent lock; PDF p. 13 restricts the SRP one-time-program mode to special orders. The exact ordering scope is not specified."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -283727,7 +285847,10 @@
                 "BP3",
                 "BP4",
                 "SRP0"
-              ]
+              ],
+              "editableMask": "1C",
+              "oneTimeMask": "00",
+              "readOnlyMask": "E3"
             },
             {
               "index": 1,
@@ -283744,7 +285867,10 @@
                 "LB3(OTP)",
                 "CMP",
                 "SUS1"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             },
             {
               "index": 2,
@@ -283761,7 +285887,10 @@
                 "DRV0",
                 "DRV1",
                 "HOLD/RST"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
           "writeCommands": [
@@ -283783,9 +285912,259 @@
                 2
               ]
             }
+          ],
+          "source": "Datasheet",
+          "model": "XT25Q128D",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "voltageMv.selectedValid": true,
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "idMatch": [
+          {
+            "value": "0B6018",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B6018",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6018",
+          "maxClockHz": 108000000
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25Q128D.pdf",
+        "physicalModel": "XT25Q128D",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 16777216,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 1650,
+          "max": 2000
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B6018",
+          "maxClockHz": 108000000
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B17"
+        },
+        "identityPages": [
+          1,
+          19,
+          31,
+          32,
+          78,
+          82
+        ],
+        "geometryPages": [
+          2,
+          8,
+          44
+        ],
+        "voltagePages": [
+          2,
+          75,
+          76,
+          78
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 80000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 108000000
+        },
+        "maxClockHz": 80000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536,
+          "52": 32768
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05",
+          "35",
+          "15"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ],
+            "dataBytes": [
+              1
+            ]
+          },
+          {
+            "command": "31",
+            "registers": [
+              1
+            ],
+            "dataBytes": [
+              1
+            ]
+          },
+          {
+            "command": "11",
+            "registers": [
+              2
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BP4",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "SUS2",
+            "LB1(OTP)",
+            "LB2(OTP)",
+            "LB3(OTP)",
+            "CMP",
+            "SUS1"
+          ],
+          [
+            "",
+            "LC",
+            "WPS",
+            "",
+            "",
+            "DRV0",
+            "DRV1",
+            "HOLD/RST"
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 20,
+          "pageProgram": 1,
+          "sectorErase": 700,
+          "blockErase32K": 1600,
+          "blockErase64K": 3500,
+          "chipErase": 100000
+        },
+        "instructionPages": [
+          13,
+          17,
+          18,
+          19,
+          20,
+          21,
+          31,
+          32,
+          33,
+          44,
+          47,
+          48,
+          49,
+          50
+        ],
+        "registerPages": [
+          11,
+          12,
+          13,
+          20,
+          21
+        ],
+        "timingPages": [
+          75,
+          76
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 1800,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 4,
+          "responseBytes": 16
+        },
+        "permanentLock": {
+          "sfdpAdvertised": true,
+          "srpOneTimeModeRequiresSpecialOrder": true,
+          "exactOrderingScopeSpecified": false,
+          "pages": [
+            13,
+            30
           ]
         },
-        "voltageMv.selectedValid": true
+        "maximumClockVoltageConditionMv": 1800
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "0B6018",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -448026,64 +450405,321 @@
     {
       "key": "spi-nor-xt25f02es",
       "model": "XT25F02ES",
-      "status": "fields-reviewed",
+      "status": "pending",
       "documents": [
         {
           "path": "datasheets/xtx/XT25F02E.pdf",
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1052898&dataId=102201",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 1.4 Jul 27, 2022 Page 0 XT25F02E 3.3V Dual IO Serial Flash XT25F02E Dual IO Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "1.4"
-          ],
+          "version": "Rev. 1.4",
           "pageCount": 28,
           "pages": {
+            "identity": [
+              1,
+              11,
+              18,
+              19,
+              25,
+              28
+            ],
             "geometry": [
               2,
-              7
+              7,
+              15
             ],
             "voltage": [
-              2
+              2,
+              22,
+              23,
+              25
             ],
-            "statusRegisters": [
+            "registers": [
               8,
+              9,
               10,
+              11,
+              12,
+              13
+            ],
+            "instructions": [
+              8,
+              9,
+              10,
+              11,
+              12,
               13,
-              14
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "ordering": [
+              25
+            ],
+            "revision": [
+              1,
+              28
             ]
-          }
+          },
+          "publicationDate": "2022-07-27",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base XT25F02E; PDF ordering information defines SO and DT package codes. The catalog label XT25F02ES is not defined."
         }
       ],
-      "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "voltageMv.selectedValid",
-        "statusRegisters.layout"
-      ],
+      "reviewedFields": [],
       "remainingFields": [
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "An original-manufacturer publication explicitly defining XT25F02ES is still required. The XT25F02E base-device manual and matching imported ID do not establish the abbreviated suffix."
       ],
-      "verifiedValues": {
-        "geometry.capacityBytes": 262144,
-        "geometry.pageBytes": 256,
-        "voltageMv.operatingRange": {
-          "min": 2700,
-          "max": 3600
-        },
-        "voltageMv.selectedValid": true,
-        "statusRegisters.layout": {
-          "registers": [
+      "verifiedValues": {},
+      "candidateModelFacts": {
+        "XT25F02E": {
+          "documents": [
             {
-              "index": 0,
-              "name": "SR1",
-              "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "BUSY",
+              "path": "datasheets/xtx/XT25F02E.pdf",
+              "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1052898&dataId=102201",
+              "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
+              "title": "Rev 1.4 Jul 27, 2022 Page 0 XT25F02E 3.3V Dual IO Serial Flash XT25F02E Dual IO Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
+              "version": "Rev. 1.4",
+              "pageCount": 28,
+              "pages": {
+                "identity": [
+                  1,
+                  11,
+                  18,
+                  19,
+                  25,
+                  28
+                ],
+                "geometry": [
+                  2,
+                  7,
+                  15
+                ],
+                "voltage": [
+                  2,
+                  22,
+                  23,
+                  25
+                ],
+                "registers": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13
+                ],
+                "instructions": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                "timing": [
+                  20,
+                  23
+                ],
+                "ordering": [
+                  25
+                ],
+                "revision": [
+                  1,
+                  28
+                ]
+              },
+              "publicationDate": "2022-07-27",
+              "publisher": "XTX Technology Inc.",
+              "versionPages": [
+                1
+              ],
+              "identityScope": "Exact base device XT25F02E; package and temperature options remain ordering-dependent."
+            }
+          ],
+          "verifiedValues": {
+            "geometry.capacityBytes": 262144,
+            "geometry.pageBytes": 256,
+            "voltageMv.operatingRange": {
+              "min": 2700,
+              "max": 3600
+            },
+            "voltageMv.selectedValid": true,
+            "statusRegisters.layout": {
+              "registers": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readCommand": "05",
+                  "readLength": 1,
+                  "readByteIndex": 0,
+                  "bits": [
+                    "WIP",
+                    "WEL",
+                    "BP0",
+                    "BP1",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "readOnlyMask": "F3",
+                  "editableMask": "0C",
+                  "oneTimeMask": "00"
+                }
+              ],
+              "writeCommands": [
+                {
+                  "command": "01",
+                  "registers": [
+                    0
+                  ]
+                }
+              ],
+              "source": "Datasheet",
+              "model": "XT25F02E",
+              "match": "model",
+              "regtype": 1,
+              "protocol": "catalog-status-v1"
+            },
+            "manufacturer": "XTX",
+            "bus": "SPI_NOR",
+            "idMatch": [
+              {
+                "value": "0B4012",
+                "mask": "FFFFFF"
+              }
+            ],
+            "idMatch.value": "0B4012",
+            "readId.transaction": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B4012"
+            }
+          },
+          "protocolFacts": {
+            "document": "datasheets/xtx/XT25F02E.pdf",
+            "physicalModel": "XT25F02E",
+            "spiModes": [
+              0,
+              3
+            ],
+            "csActiveLevel": 0,
+            "dataOrder": "MSB first",
+            "inputSampleEdge": "rising SCLK",
+            "outputChangeEdge": "falling SCLK",
+            "capacityBytes": 262144,
+            "pageBytes": 256,
+            "operatingSupplyMv": {
+              "min": 2700,
+              "max": 3600
+            },
+            "operatingTemperatureC": {
+              "min": -40,
+              "max": 85
+            },
+            "loadPf": 30,
+            "readId": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B4012"
+            },
+            "legacyReadId": {
+              "opcode": "90",
+              "addressBytes": 3,
+              "addressHex": "000000",
+              "responseHex": "0B11"
+            },
+            "identityPages": [
+              1,
+              11,
+              18,
+              19,
+              25,
+              28
+            ],
+            "geometryPages": [
+              2,
+              7,
+              15
+            ],
+            "voltagePages": [
+              2,
+              22,
+              23,
+              25
+            ],
+            "read": {
+              "opcode": "03",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "maxClockHz": 50000000
+            },
+            "fastRead": {
+              "opcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 1,
+              "maxClockHz": 120000000
+            },
+            "maxClockHz": 50000000,
+            "writeEnableOpcode": "06",
+            "writeDisableOpcode": "04",
+            "busyMask": "01",
+            "welMask": "02",
+            "pageProgram": {
+              "opcode": "02",
+              "addressBytes": 3,
+              "minDataBytes": 1,
+              "maxDataBytes": 256,
+              "wrapsWithinPage": true
+            },
+            "eraseAddressBytes": 3,
+            "eraseBytesByCommand": {
+              "20": 4096,
+              "D8": 65536
+            },
+            "chipErase": {
+              "opcodes": [
+                "C7",
+                "60"
+              ],
+              "addressBytes": 0
+            },
+            "statusReadCommands": [
+              "05"
+            ],
+            "documentedStatusWriteCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ],
+                "dataBytes": [
+                  1
+                ]
+              }
+            ],
+            "statusBitsLowFirst": [
+              [
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -448091,84 +450727,414 @@
                 "",
                 "",
                 ""
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
-            }
-          ]
+            ],
+            "operationMaxMs": {
+              "statusWrite": 1000,
+              "pageProgram": 3,
+              "sectorErase": 2000,
+              "blockErase64K": 2000,
+              "chipErase": 5000
+            },
+            "instructionPages": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "registerPages": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "timingPages": [
+              20,
+              23
+            ],
+            "host": {
+              "clockHz": 468750,
+              "supplyMv": 2700,
+              "clockWithinNormalReadLimit": true,
+              "supplyWithinOperatingRange": true,
+              "programEraseExecutorConfigured": false,
+              "hardwareTestPerformed": false
+            },
+            "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+            "protectionRangesByBpCode": [
+              [],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 65536
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 131072
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 262144
+                }
+              ]
+            ],
+            "uniqueId": {
+              "opcode": "4B",
+              "dummyBytes": 3,
+              "responseBytes": 16
+            },
+            "statusNonvolatileWritableMask": "0C",
+            "volatileStatusEnableOpcode": "50",
+            "volatileStatusEnableSetsWel": false,
+            "volatileStatusEnableMustImmediatelyPrecede01": true,
+            "sectorEraseMaxMsByTemperature": [
+              {
+                "minC": 25,
+                "maxC": 85,
+                "maxMs": 1000
+              },
+              {
+                "minC": -40,
+                "maxC": 25,
+                "maxMs": 2000
+              }
+            ]
+          },
+          "exactCatalogLabelEstablished": false
         }
       }
     },
     {
       "key": "spi-nor-xt25f02ed",
       "model": "XT25F02ED",
-      "status": "fields-reviewed",
+      "status": "pending",
       "documents": [
         {
           "path": "datasheets/xtx/XT25F02E.pdf",
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1052898&dataId=102201",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 1.4 Jul 27, 2022 Page 0 XT25F02E 3.3V Dual IO Serial Flash XT25F02E Dual IO Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "1.4"
-          ],
+          "version": "Rev. 1.4",
           "pageCount": 28,
           "pages": {
+            "identity": [
+              1,
+              11,
+              18,
+              19,
+              25,
+              28
+            ],
             "geometry": [
               2,
-              7
+              7,
+              15
             ],
             "voltage": [
-              2
+              2,
+              22,
+              23,
+              25
             ],
-            "statusRegisters": [
+            "registers": [
               8,
+              9,
               10,
+              11,
+              12,
+              13
+            ],
+            "instructions": [
+              8,
+              9,
+              10,
+              11,
+              12,
               13,
-              14
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "ordering": [
+              25
+            ],
+            "revision": [
+              1,
+              28
             ]
-          }
+          },
+          "publicationDate": "2022-07-27",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base XT25F02E; PDF ordering information defines SO and DT package codes. The catalog label XT25F02ED is not defined."
         }
       ],
-      "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "voltageMv.selectedValid",
-        "statusRegisters.layout"
-      ],
+      "reviewedFields": [],
       "remainingFields": [
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "An original-manufacturer publication explicitly defining XT25F02ED is still required. The XT25F02E base-device manual and matching imported ID do not establish the abbreviated suffix."
       ],
-      "verifiedValues": {
-        "geometry.capacityBytes": 262144,
-        "geometry.pageBytes": 256,
-        "voltageMv.operatingRange": {
-          "min": 2700,
-          "max": 3600
-        },
-        "voltageMv.selectedValid": true,
-        "statusRegisters.layout": {
-          "registers": [
+      "verifiedValues": {},
+      "candidateModelFacts": {
+        "XT25F02E": {
+          "documents": [
             {
-              "index": 0,
-              "name": "SR1",
-              "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "BUSY",
+              "path": "datasheets/xtx/XT25F02E.pdf",
+              "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1052898&dataId=102201",
+              "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
+              "title": "Rev 1.4 Jul 27, 2022 Page 0 XT25F02E 3.3V Dual IO Serial Flash XT25F02E Dual IO Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
+              "version": "Rev. 1.4",
+              "pageCount": 28,
+              "pages": {
+                "identity": [
+                  1,
+                  11,
+                  18,
+                  19,
+                  25,
+                  28
+                ],
+                "geometry": [
+                  2,
+                  7,
+                  15
+                ],
+                "voltage": [
+                  2,
+                  22,
+                  23,
+                  25
+                ],
+                "registers": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13
+                ],
+                "instructions": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                "timing": [
+                  20,
+                  23
+                ],
+                "ordering": [
+                  25
+                ],
+                "revision": [
+                  1,
+                  28
+                ]
+              },
+              "publicationDate": "2022-07-27",
+              "publisher": "XTX Technology Inc.",
+              "versionPages": [
+                1
+              ],
+              "identityScope": "Exact base device XT25F02E; package and temperature options remain ordering-dependent."
+            }
+          ],
+          "verifiedValues": {
+            "geometry.capacityBytes": 262144,
+            "geometry.pageBytes": 256,
+            "voltageMv.operatingRange": {
+              "min": 2700,
+              "max": 3600
+            },
+            "voltageMv.selectedValid": true,
+            "statusRegisters.layout": {
+              "registers": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readCommand": "05",
+                  "readLength": 1,
+                  "readByteIndex": 0,
+                  "bits": [
+                    "WIP",
+                    "WEL",
+                    "BP0",
+                    "BP1",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "readOnlyMask": "F3",
+                  "editableMask": "0C",
+                  "oneTimeMask": "00"
+                }
+              ],
+              "writeCommands": [
+                {
+                  "command": "01",
+                  "registers": [
+                    0
+                  ]
+                }
+              ],
+              "source": "Datasheet",
+              "model": "XT25F02E",
+              "match": "model",
+              "regtype": 1,
+              "protocol": "catalog-status-v1"
+            },
+            "manufacturer": "XTX",
+            "bus": "SPI_NOR",
+            "idMatch": [
+              {
+                "value": "0B4012",
+                "mask": "FFFFFF"
+              }
+            ],
+            "idMatch.value": "0B4012",
+            "readId.transaction": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B4012"
+            }
+          },
+          "protocolFacts": {
+            "document": "datasheets/xtx/XT25F02E.pdf",
+            "physicalModel": "XT25F02E",
+            "spiModes": [
+              0,
+              3
+            ],
+            "csActiveLevel": 0,
+            "dataOrder": "MSB first",
+            "inputSampleEdge": "rising SCLK",
+            "outputChangeEdge": "falling SCLK",
+            "capacityBytes": 262144,
+            "pageBytes": 256,
+            "operatingSupplyMv": {
+              "min": 2700,
+              "max": 3600
+            },
+            "operatingTemperatureC": {
+              "min": -40,
+              "max": 85
+            },
+            "loadPf": 30,
+            "readId": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B4012"
+            },
+            "legacyReadId": {
+              "opcode": "90",
+              "addressBytes": 3,
+              "addressHex": "000000",
+              "responseHex": "0B11"
+            },
+            "identityPages": [
+              1,
+              11,
+              18,
+              19,
+              25,
+              28
+            ],
+            "geometryPages": [
+              2,
+              7,
+              15
+            ],
+            "voltagePages": [
+              2,
+              22,
+              23,
+              25
+            ],
+            "read": {
+              "opcode": "03",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "maxClockHz": 50000000
+            },
+            "fastRead": {
+              "opcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 1,
+              "maxClockHz": 120000000
+            },
+            "maxClockHz": 50000000,
+            "writeEnableOpcode": "06",
+            "writeDisableOpcode": "04",
+            "busyMask": "01",
+            "welMask": "02",
+            "pageProgram": {
+              "opcode": "02",
+              "addressBytes": 3,
+              "minDataBytes": 1,
+              "maxDataBytes": 256,
+              "wrapsWithinPage": true
+            },
+            "eraseAddressBytes": 3,
+            "eraseBytesByCommand": {
+              "20": 4096,
+              "D8": 65536
+            },
+            "chipErase": {
+              "opcodes": [
+                "C7",
+                "60"
+              ],
+              "addressBytes": 0
+            },
+            "statusReadCommands": [
+              "05"
+            ],
+            "documentedStatusWriteCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ],
+                "dataBytes": [
+                  1
+                ]
+              }
+            ],
+            "statusBitsLowFirst": [
+              [
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -448176,84 +451142,416 @@
                 "",
                 "",
                 ""
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
-            }
-          ]
+            ],
+            "operationMaxMs": {
+              "statusWrite": 1000,
+              "pageProgram": 3,
+              "sectorErase": 2000,
+              "blockErase64K": 2000,
+              "chipErase": 5000
+            },
+            "instructionPages": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "registerPages": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "timingPages": [
+              20,
+              23
+            ],
+            "host": {
+              "clockHz": 468750,
+              "supplyMv": 2700,
+              "clockWithinNormalReadLimit": true,
+              "supplyWithinOperatingRange": true,
+              "programEraseExecutorConfigured": false,
+              "hardwareTestPerformed": false
+            },
+            "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+            "protectionRangesByBpCode": [
+              [],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 65536
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 131072
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 262144
+                }
+              ]
+            ],
+            "uniqueId": {
+              "opcode": "4B",
+              "dummyBytes": 3,
+              "responseBytes": 16
+            },
+            "statusNonvolatileWritableMask": "0C",
+            "volatileStatusEnableOpcode": "50",
+            "volatileStatusEnableSetsWel": false,
+            "volatileStatusEnableMustImmediatelyPrecede01": true,
+            "sectorEraseMaxMsByTemperature": [
+              {
+                "minC": 25,
+                "maxC": 85,
+                "maxMs": 1000
+              },
+              {
+                "minC": -40,
+                "maxC": 25,
+                "maxMs": 2000
+              }
+            ]
+          },
+          "exactCatalogLabelEstablished": false
         }
       }
     },
     {
       "key": "spi-nor-xt25w02es",
       "model": "XT25W02ES",
-      "status": "fields-reviewed",
+      "status": "pending",
       "documents": [
         {
           "path": "datasheets/xtx/XT25W02E.pdf",
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1053496&dataId=102187",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 1.5 Aug 02, 2022 Page 0 XT25W02E Wide Range Voltage Dual I/O Serial Flash XT25W02E Dual I/O Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "1.5"
-          ],
+          "version": "Rev. 1.5",
           "pageCount": 33,
           "pages": {
+            "identity": [
+              1,
+              12,
+              21,
+              22,
+              28,
+              33
+            ],
             "geometry": [
               2,
-              8
+              8,
+              18
             ],
             "voltage": [
-              2
+              2,
+              25,
+              26,
+              28
             ],
-            "statusRegisters": [
+            "registers": [
               9,
+              10,
               11,
+              13,
               14,
               15
+            ],
+            "instructions": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "timing": [
+              23,
+              26
+            ],
+            "ordering": [
+              28
+            ],
+            "revision": [
+              1,
+              33
             ]
-          }
+          },
+          "publicationDate": "2022-08-02",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base XT25W02E; PDF ordering information defines SO and DT package codes. The catalog label XT25W02ES is not defined."
         }
       ],
-      "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "voltageMv.selectedValid",
-        "statusRegisters.layout"
-      ],
+      "reviewedFields": [],
       "remainingFields": [
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "An original-manufacturer publication explicitly defining XT25W02ES is still required. The XT25W02E base-device manual and matching imported ID do not establish the abbreviated suffix."
       ],
-      "verifiedValues": {
-        "geometry.capacityBytes": 262144,
-        "geometry.pageBytes": 256,
-        "voltageMv.operatingRange": {
-          "min": 1650,
-          "max": 3600
-        },
-        "voltageMv.selectedValid": true,
-        "statusRegisters.layout": {
-          "registers": [
+      "verifiedValues": {},
+      "candidateModelFacts": {
+        "XT25W02E": {
+          "documents": [
             {
-              "index": 0,
-              "name": "SR1",
-              "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "BUSY",
+              "path": "datasheets/xtx/XT25W02E.pdf",
+              "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1053496&dataId=102187",
+              "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
+              "title": "Rev 1.5 Aug 02, 2022 Page 0 XT25W02E Wide Range Voltage Dual I/O Serial Flash XT25W02E Dual I/O Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
+              "version": "Rev. 1.5",
+              "pageCount": 33,
+              "pages": {
+                "identity": [
+                  1,
+                  12,
+                  21,
+                  22,
+                  28,
+                  33
+                ],
+                "geometry": [
+                  2,
+                  8,
+                  18
+                ],
+                "voltage": [
+                  2,
+                  25,
+                  26,
+                  28
+                ],
+                "registers": [
+                  9,
+                  10,
+                  11,
+                  13,
+                  14,
+                  15
+                ],
+                "instructions": [
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22
+                ],
+                "timing": [
+                  23,
+                  26
+                ],
+                "ordering": [
+                  28
+                ],
+                "revision": [
+                  1,
+                  33
+                ]
+              },
+              "publicationDate": "2022-08-02",
+              "publisher": "XTX Technology Inc.",
+              "versionPages": [
+                1
+              ],
+              "identityScope": "Exact base device XT25W02E; package and temperature options remain ordering-dependent."
+            }
+          ],
+          "verifiedValues": {
+            "geometry.capacityBytes": 262144,
+            "geometry.pageBytes": 256,
+            "voltageMv.operatingRange": {
+              "min": 1650,
+              "max": 3600
+            },
+            "statusRegisters.layout": {
+              "registers": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readCommand": "05",
+                  "readLength": 1,
+                  "readByteIndex": 0,
+                  "bits": [
+                    "WIP",
+                    "WEL",
+                    "BP0",
+                    "BP1",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "readOnlyMask": "F3",
+                  "editableMask": "0C",
+                  "oneTimeMask": "00"
+                }
+              ],
+              "writeCommands": [
+                {
+                  "command": "01",
+                  "registers": [
+                    0
+                  ]
+                }
+              ],
+              "source": "Datasheet",
+              "model": "XT25W02E",
+              "match": "model",
+              "regtype": 1,
+              "protocol": "catalog-status-v1"
+            },
+            "manufacturer": "XTX",
+            "bus": "SPI_NOR",
+            "voltageMv.selectedValid": true,
+            "idMatch": [
+              {
+                "value": "0B6012",
+                "mask": "FFFFFF"
+              }
+            ],
+            "idMatch.value": "0B6012",
+            "readId.transaction": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B6012"
+            }
+          },
+          "protocolFacts": {
+            "document": "datasheets/xtx/XT25W02E.pdf",
+            "physicalModel": "XT25W02E",
+            "spiModes": [
+              0,
+              3
+            ],
+            "csActiveLevel": 0,
+            "dataOrder": "MSB first",
+            "inputSampleEdge": "rising SCLK",
+            "outputChangeEdge": "falling SCLK",
+            "capacityBytes": 262144,
+            "pageBytes": 256,
+            "operatingSupplyMv": {
+              "min": 1650,
+              "max": 3600
+            },
+            "operatingTemperatureC": {
+              "min": -40,
+              "max": 85
+            },
+            "loadPf": 30,
+            "readId": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B6012"
+            },
+            "legacyReadId": {
+              "opcode": "90",
+              "addressBytes": 3,
+              "addressHex": "000000",
+              "responseHex": "0B11"
+            },
+            "identityPages": [
+              1,
+              12,
+              21,
+              22,
+              28,
+              33
+            ],
+            "geometryPages": [
+              2,
+              8,
+              18
+            ],
+            "voltagePages": [
+              2,
+              25,
+              26,
+              28
+            ],
+            "read": {
+              "opcode": "03",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "maxClockHz": 40000000
+            },
+            "fastRead": {
+              "opcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 1,
+              "maxClockHz": 60000000
+            },
+            "maxClockHz": 40000000,
+            "writeEnableOpcode": "06",
+            "writeDisableOpcode": "04",
+            "busyMask": "01",
+            "welMask": "02",
+            "pageProgram": {
+              "opcode": "02",
+              "addressBytes": 3,
+              "minDataBytes": 1,
+              "maxDataBytes": 256,
+              "wrapsWithinPage": true
+            },
+            "eraseAddressBytes": 3,
+            "eraseBytesByCommand": {
+              "20": 4096,
+              "D8": 65536
+            },
+            "chipErase": {
+              "opcodes": [
+                "C7",
+                "60"
+              ],
+              "addressBytes": 0
+            },
+            "statusReadCommands": [
+              "05"
+            ],
+            "documentedStatusWriteCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ],
+                "dataBytes": [
+                  1
+                ]
+              }
+            ],
+            "statusBitsLowFirst": [
+              [
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -448261,84 +451559,407 @@
                 "",
                 "",
                 ""
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
-            }
-          ]
+            ],
+            "operationMaxMs": {
+              "statusWrite": 1600,
+              "pageProgram": 5,
+              "sectorErase": 1600,
+              "blockErase64K": 2000,
+              "chipErase": 10000
+            },
+            "instructionPages": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "registerPages": [
+              9,
+              10,
+              11,
+              13,
+              14,
+              15
+            ],
+            "timingPages": [
+              23,
+              26
+            ],
+            "host": {
+              "clockHz": 468750,
+              "supplyMv": 1800,
+              "clockWithinNormalReadLimit": true,
+              "supplyWithinOperatingRange": true,
+              "programEraseExecutorConfigured": false,
+              "hardwareTestPerformed": false
+            },
+            "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+            "protectionRangesByBpCode": [
+              [],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 65536
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 131072
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 262144
+                }
+              ]
+            ],
+            "uniqueId": {
+              "opcode": "4B",
+              "dummyBytes": 3,
+              "responseBytes": 16,
+              "deviceNameInProse": "XT25F02E",
+              "namedDeviceScopeEstablished": false
+            },
+            "statusNonvolatileWritableMask": "0C",
+            "volatileStatusEnableOpcode": "50",
+            "volatileStatusEnableSetsWel": false,
+            "volatileStatusEnableMustImmediatelyPrecede01": true
+          },
+          "exactCatalogLabelEstablished": false
         }
       }
     },
     {
       "key": "spi-nor-xt25w02ed",
       "model": "XT25W02ED",
-      "status": "fields-reviewed",
+      "status": "pending",
       "documents": [
         {
           "path": "datasheets/xtx/XT25W02E.pdf",
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1053496&dataId=102187",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 1.5 Aug 02, 2022 Page 0 XT25W02E Wide Range Voltage Dual I/O Serial Flash XT25W02E Dual I/O Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "1.5"
-          ],
+          "version": "Rev. 1.5",
           "pageCount": 33,
           "pages": {
+            "identity": [
+              1,
+              12,
+              21,
+              22,
+              28,
+              33
+            ],
             "geometry": [
               2,
-              8
+              8,
+              18
             ],
             "voltage": [
-              2
+              2,
+              25,
+              26,
+              28
             ],
-            "statusRegisters": [
+            "registers": [
               9,
+              10,
               11,
+              13,
               14,
               15
+            ],
+            "instructions": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "timing": [
+              23,
+              26
+            ],
+            "ordering": [
+              28
+            ],
+            "revision": [
+              1,
+              33
             ]
-          }
+          },
+          "publicationDate": "2022-08-02",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base XT25W02E; PDF ordering information defines SO and DT package codes. The catalog label XT25W02ED is not defined."
         }
       ],
-      "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "voltageMv.selectedValid",
-        "statusRegisters.layout"
-      ],
+      "reviewedFields": [],
       "remainingFields": [
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "An original-manufacturer publication explicitly defining XT25W02ED is still required. The XT25W02E base-device manual and matching imported ID do not establish the abbreviated suffix."
       ],
-      "verifiedValues": {
-        "geometry.capacityBytes": 262144,
-        "geometry.pageBytes": 256,
-        "voltageMv.operatingRange": {
-          "min": 1650,
-          "max": 3600
-        },
-        "voltageMv.selectedValid": true,
-        "statusRegisters.layout": {
-          "registers": [
+      "verifiedValues": {},
+      "candidateModelFacts": {
+        "XT25W02E": {
+          "documents": [
             {
-              "index": 0,
-              "name": "SR1",
-              "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "BUSY",
+              "path": "datasheets/xtx/XT25W02E.pdf",
+              "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1053496&dataId=102187",
+              "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
+              "title": "Rev 1.5 Aug 02, 2022 Page 0 XT25W02E Wide Range Voltage Dual I/O Serial Flash XT25W02E Dual I/O Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
+              "version": "Rev. 1.5",
+              "pageCount": 33,
+              "pages": {
+                "identity": [
+                  1,
+                  12,
+                  21,
+                  22,
+                  28,
+                  33
+                ],
+                "geometry": [
+                  2,
+                  8,
+                  18
+                ],
+                "voltage": [
+                  2,
+                  25,
+                  26,
+                  28
+                ],
+                "registers": [
+                  9,
+                  10,
+                  11,
+                  13,
+                  14,
+                  15
+                ],
+                "instructions": [
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22
+                ],
+                "timing": [
+                  23,
+                  26
+                ],
+                "ordering": [
+                  28
+                ],
+                "revision": [
+                  1,
+                  33
+                ]
+              },
+              "publicationDate": "2022-08-02",
+              "publisher": "XTX Technology Inc.",
+              "versionPages": [
+                1
+              ],
+              "identityScope": "Exact base device XT25W02E; package and temperature options remain ordering-dependent."
+            }
+          ],
+          "verifiedValues": {
+            "geometry.capacityBytes": 262144,
+            "geometry.pageBytes": 256,
+            "voltageMv.operatingRange": {
+              "min": 1650,
+              "max": 3600
+            },
+            "statusRegisters.layout": {
+              "registers": [
+                {
+                  "index": 0,
+                  "name": "SR1",
+                  "readCommand": "05",
+                  "readLength": 1,
+                  "readByteIndex": 0,
+                  "bits": [
+                    "WIP",
+                    "WEL",
+                    "BP0",
+                    "BP1",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "readOnlyMask": "F3",
+                  "editableMask": "0C",
+                  "oneTimeMask": "00"
+                }
+              ],
+              "writeCommands": [
+                {
+                  "command": "01",
+                  "registers": [
+                    0
+                  ]
+                }
+              ],
+              "source": "Datasheet",
+              "model": "XT25W02E",
+              "match": "model",
+              "regtype": 1,
+              "protocol": "catalog-status-v1"
+            },
+            "manufacturer": "XTX",
+            "bus": "SPI_NOR",
+            "voltageMv.selectedValid": true,
+            "idMatch": [
+              {
+                "value": "0B6012",
+                "mask": "FFFFFF"
+              }
+            ],
+            "idMatch.value": "0B6012",
+            "readId.transaction": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B6012"
+            }
+          },
+          "protocolFacts": {
+            "document": "datasheets/xtx/XT25W02E.pdf",
+            "physicalModel": "XT25W02E",
+            "spiModes": [
+              0,
+              3
+            ],
+            "csActiveLevel": 0,
+            "dataOrder": "MSB first",
+            "inputSampleEdge": "rising SCLK",
+            "outputChangeEdge": "falling SCLK",
+            "capacityBytes": 262144,
+            "pageBytes": 256,
+            "operatingSupplyMv": {
+              "min": 1650,
+              "max": 3600
+            },
+            "operatingTemperatureC": {
+              "min": -40,
+              "max": 85
+            },
+            "loadPf": 30,
+            "readId": {
+              "opcode": "9F",
+              "addressBytes": 0,
+              "dummyBytes": 0,
+              "responseBytes": 3,
+              "responseHex": "0B6012"
+            },
+            "legacyReadId": {
+              "opcode": "90",
+              "addressBytes": 3,
+              "addressHex": "000000",
+              "responseHex": "0B11"
+            },
+            "identityPages": [
+              1,
+              12,
+              21,
+              22,
+              28,
+              33
+            ],
+            "geometryPages": [
+              2,
+              8,
+              18
+            ],
+            "voltagePages": [
+              2,
+              25,
+              26,
+              28
+            ],
+            "read": {
+              "opcode": "03",
+              "addressBytes": 3,
+              "dummyBytes": 0,
+              "maxClockHz": 40000000
+            },
+            "fastRead": {
+              "opcode": "0B",
+              "addressBytes": 3,
+              "dummyBytes": 1,
+              "maxClockHz": 60000000
+            },
+            "maxClockHz": 40000000,
+            "writeEnableOpcode": "06",
+            "writeDisableOpcode": "04",
+            "busyMask": "01",
+            "welMask": "02",
+            "pageProgram": {
+              "opcode": "02",
+              "addressBytes": 3,
+              "minDataBytes": 1,
+              "maxDataBytes": 256,
+              "wrapsWithinPage": true
+            },
+            "eraseAddressBytes": 3,
+            "eraseBytesByCommand": {
+              "20": 4096,
+              "D8": 65536
+            },
+            "chipErase": {
+              "opcodes": [
+                "C7",
+                "60"
+              ],
+              "addressBytes": 0
+            },
+            "statusReadCommands": [
+              "05"
+            ],
+            "documentedStatusWriteCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ],
+                "dataBytes": [
+                  1
+                ]
+              }
+            ],
+            "statusBitsLowFirst": [
+              [
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -448346,20 +451967,84 @@
                 "",
                 "",
                 ""
-              ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
-              "oneTimeMask": "00"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
               ]
-            }
-          ]
+            ],
+            "operationMaxMs": {
+              "statusWrite": 1600,
+              "pageProgram": 5,
+              "sectorErase": 1600,
+              "blockErase64K": 2000,
+              "chipErase": 10000
+            },
+            "instructionPages": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "registerPages": [
+              9,
+              10,
+              11,
+              13,
+              14,
+              15
+            ],
+            "timingPages": [
+              23,
+              26
+            ],
+            "host": {
+              "clockHz": 468750,
+              "supplyMv": 1800,
+              "clockWithinNormalReadLimit": true,
+              "supplyWithinOperatingRange": true,
+              "programEraseExecutorConfigured": false,
+              "hardwareTestPerformed": false
+            },
+            "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+            "protectionRangesByBpCode": [
+              [],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 65536
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 131072
+                }
+              ],
+              [
+                {
+                  "start": 0,
+                  "endExclusive": 262144
+                }
+              ]
+            ],
+            "uniqueId": {
+              "opcode": "4B",
+              "dummyBytes": 3,
+              "responseBytes": 16,
+              "deviceNameInProse": "XT25F02E",
+              "namedDeviceScopeEstablished": false
+            },
+            "statusNonvolatileWritableMask": "0C",
+            "volatileStatusEnableOpcode": "50",
+            "volatileStatusEnableSetsWel": false,
+            "volatileStatusEnableMustImmediatelyPrecede01": true
+          },
+          "exactCatalogLabelEstablished": false
         }
       }
     },
@@ -448373,38 +452058,123 @@
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1053178&dataId=102148",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev2.2 Aug 02, 2022 Page 0 XT25F04D 3.3V Dual I/O Serial Flash XT25F04D Dual I/O Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (+86 755) 28229862 Fax: (+86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "2.2"
-          ],
+          "version": "Rev. 2.2",
           "pageCount": 40,
           "pages": {
+            "identity": [
+              1,
+              11,
+              21,
+              22,
+              37,
+              40
+            ],
             "geometry": [
               2,
-              7
+              7,
+              17
             ],
             "voltage": [
-              2
+              2,
+              35,
+              37
             ],
-            "statusRegisters": [
+            "registers": [
               8,
+              9,
               10,
               13,
               14
+            ],
+            "instructions": [
+              8,
+              10,
+              11,
+              12,
+              13,
+              14,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "timing": [
+              33,
+              35
+            ],
+            "ordering": [
+              37
+            ],
+            "revision": [
+              1,
+              40
             ]
-          }
+          },
+          "publicationDate": "2022-08-02",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25F04D; package and temperature options remain ordering-dependent."
+        },
+        {
+          "id": "AN10083-V1.2",
+          "path": "datasheets/xtx/XT25F04D-to-XTD25W04A-AN10083.pdf",
+          "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=714403792384733184&dataId=103152",
+          "publisher": "XTX Technology Inc.",
+          "version": "AN10083 V1.2",
+          "publicationDate": "2026-05-25",
+          "pageCount": 8,
+          "model": "XT25F04D",
+          "sourceType": "manufacturer application note",
+          "pages": {
+            "identity": [
+              1,
+              2,
+              4
+            ],
+            "commands": [
+              3,
+              4
+            ],
+            "registers": [
+              5
+            ],
+            "timing": [
+              6
+            ],
+            "package": [
+              7
+            ],
+            "revision": [
+              8
+            ]
+          },
+          "versionPages": [
+            8
+          ],
+          "identityScope": "The XT25F04D comparison column is reviewed independently of the replacement XTD25W04A."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
+        "voltageOperatingRangeMv",
         "voltageMv.selectedValid",
-        "statusRegisters.layout"
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
       "remainingFields": [
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
+        "PDF p. 22 specifies four dummy clocks for 4Bh in prose and four dummy bytes in the diagram and command table.",
+        "PDF p. 8 and AN10083 p. 5 reserve S7, whereas PDF p. 13 describes SRWD OTP. The optional SRWD ordering scope is not specified.",
+        "The exact data-sheet ID table assigns ABh=12, while AN10083 p. 4 marks ABh unsupported for XT25F04D."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -448423,7 +452193,7 @@
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
-                "BUSY",
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -448432,20 +452202,252 @@
                 "LB (OTP)",
                 ""
               ],
-              "readOnlyMask": "E3",
-              "editableMask": "1C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
-          ]
+          "writeCommands": [],
+          "source": "Datasheet",
+          "model": "XT25F04D",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "datasheet-only"
+        },
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "idMatch": [
+          {
+            "value": "0B4013",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B4013",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4013",
+          "maxClockHz": 40000000
         }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25F04D.pdf",
+        "physicalModel": "XT25F04D",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 524288,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4013",
+          "maxClockHz": 40000000
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B12"
+        },
+        "identityPages": [
+          1,
+          11,
+          21,
+          22,
+          37,
+          40
+        ],
+        "geometryPages": [
+          2,
+          7,
+          17
+        ],
+        "voltagePages": [
+          2,
+          35,
+          37
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 120000000
+        },
+        "maxClockHz": 40000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536,
+          "52": 32768
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "LB (OTP)",
+            ""
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 600,
+          "pageProgram": 3,
+          "sectorErase": 2500,
+          "blockErase32K": 3000,
+          "blockErase64K": 4000,
+          "chipErase": 10000
+        },
+        "instructionPages": [
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "registerPages": [
+          8,
+          9,
+          10,
+          13,
+          14
+        ],
+        "timingPages": [
+          33,
+          35
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 3300,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "migrationNote": {
+          "document": "datasheets/xtx/XT25F04D-to-XTD25W04A-AN10083.pdf",
+          "version": "AN10083 V1.2",
+          "readId": {
+            "opcode": "9F",
+            "responseHex": "0B4013"
+          },
+          "idPages": [
+            4
+          ],
+          "statusBitsLowFirst": [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "",
+            "LB",
+            ""
+          ],
+          "registerPages": [
+            5
+          ],
+          "operationMaxMs": {
+            "statusWrite": 600,
+            "pageProgram": 3,
+            "sectorErase": 2500,
+            "blockErase32K": 3000,
+            "blockErase64K": 4000,
+            "chipErase": 10000
+          },
+          "timingPages": [
+            6
+          ],
+          "electronicSignatureSupported": false,
+          "commandPages": [
+            3,
+            4
+          ]
+        },
+        "uniqueId": {
+          "opcode": "4B",
+          "proseDummyClocks": 4,
+          "diagramDummyBytes": 4,
+          "framingEstablished": false
+        },
+        "optionalSrwdOrderingScopeEstablished": false
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "0B4013",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
@@ -610644,46 +614646,90 @@
     {
       "key": "spi-nor-xt25f02e",
       "model": "XT25F02E",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "path": "datasheets/xtx/XT25F02E.pdf",
           "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1052898&dataId=102201",
           "landingUrl": "https://www.xtxtech.com/Products/list_lcid_64.html",
           "title": "Rev 1.4 Jul 27, 2022 Page 0 XT25F02E 3.3V Dual IO Serial Flash XT25F02E Dual IO Serial NOR Flash Datasheet 芯天下技术股份有限公司 XTX Technology Inc. Tel: (86 755) 28229862 Fax: (86 755) 28229847 Web Site: http://www.xtxtech.com/ Technical Contact: fae@xtxtech.com * Information furnished is believed to be accurate and reliable. However, XTX Technology Inc. assumes no responsibility for the consequences of use of such information or for any infringement of patents of other rights of third parties which may result from its use. No license is granted by implication or oth- erwise under any patent rights of XTX Technology Inc. Specifications mentioned in this publication are subject to change without notice. This publication supersedes and replaces all information previously supplied. XTX Technology Inc. products are not authorized for use as critical components in life sup- port devices or systems without express written approval of XTX Technology Inc. The XTX logo is a reg- istered trademark of XTX Technology Inc. All other names are the property of their respective own.",
-          "version": [
-            "1.4"
-          ],
+          "version": "Rev. 1.4",
           "pageCount": 28,
           "pages": {
+            "identity": [
+              1,
+              11,
+              18,
+              19,
+              25,
+              28
+            ],
             "geometry": [
               2,
-              7
+              7,
+              15
             ],
             "voltage": [
-              2
+              2,
+              22,
+              23,
+              25
             ],
-            "statusRegisters": [
+            "registers": [
               8,
+              9,
               10,
+              11,
+              12,
+              13
+            ],
+            "instructions": [
+              8,
+              9,
+              10,
+              11,
+              12,
               13,
-              14
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "timing": [
+              20,
+              23
+            ],
+            "ordering": [
+              25
+            ],
+            "revision": [
+              1,
+              28
             ]
-          }
+          },
+          "publicationDate": "2022-07-27",
+          "publisher": "XTX Technology Inc.",
+          "versionPages": [
+            1
+          ],
+          "identityScope": "Exact base device XT25F02E; package and temperature options remain ordering-dependent."
         }
       ],
       "reviewedFields": [
+        "manufacturer",
+        "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "voltageMv.operatingRange",
+        "voltageOperatingRangeMv",
         "voltageMv.selectedValid",
-        "statusRegisters.layout"
+        "idMatch",
+        "readId.transaction",
+        "statusRegisters.layout",
+        "protocolFacts",
+        "selectionSettings"
       ],
-      "remainingFields": [
-        "Numerical JEDEC ID bytes are not explicitly found in this PDF; existing ID is not qualified",
-        "clockHz host operating policy",
-        "transfer profile, addressing and timeout policy"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
         "geometry.pageBytes": 256,
@@ -610701,7 +614747,7 @@
               "readLength": 1,
               "readByteIndex": 0,
               "bits": [
-                "BUSY",
+                "WIP",
                 "WEL",
                 "BP0",
                 "BP1",
@@ -610722,8 +614768,239 @@
                 0
               ]
             }
-          ]
+          ],
+          "source": "Datasheet",
+          "model": "XT25F02E",
+          "match": "model",
+          "regtype": 1,
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": "XTX",
+        "bus": "SPI_NOR",
+        "idMatch": [
+          {
+            "value": "0B4012",
+            "mask": "FFFFFF"
+          }
+        ],
+        "idMatch.value": "0B4012",
+        "readId.transaction": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4012"
         }
+      },
+      "protocolFacts": {
+        "document": "datasheets/xtx/XT25F02E.pdf",
+        "physicalModel": "XT25F02E",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "dataOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "capacityBytes": 262144,
+        "pageBytes": 256,
+        "operatingSupplyMv": {
+          "min": 2700,
+          "max": 3600
+        },
+        "operatingTemperatureC": {
+          "min": -40,
+          "max": 85
+        },
+        "loadPf": 30,
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "responseHex": "0B4012"
+        },
+        "legacyReadId": {
+          "opcode": "90",
+          "addressBytes": 3,
+          "addressHex": "000000",
+          "responseHex": "0B11"
+        },
+        "identityPages": [
+          1,
+          11,
+          18,
+          19,
+          25,
+          28
+        ],
+        "geometryPages": [
+          2,
+          7,
+          15
+        ],
+        "voltagePages": [
+          2,
+          22,
+          23,
+          25
+        ],
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 50000000
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 120000000
+        },
+        "maxClockHz": 50000000,
+        "writeEnableOpcode": "06",
+        "writeDisableOpcode": "04",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "wrapsWithinPage": true
+        },
+        "eraseAddressBytes": 3,
+        "eraseBytesByCommand": {
+          "20": 4096,
+          "D8": 65536
+        },
+        "chipErase": {
+          "opcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 0
+        },
+        "statusReadCommands": [
+          "05"
+        ],
+        "documentedStatusWriteCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0
+            ],
+            "dataBytes": [
+              1
+            ]
+          }
+        ],
+        "statusBitsLowFirst": [
+          [
+            "WIP",
+            "WEL",
+            "BP0",
+            "BP1",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "operationMaxMs": {
+          "statusWrite": 1000,
+          "pageProgram": 3,
+          "sectorErase": 2000,
+          "blockErase64K": 2000,
+          "chipErase": 5000
+        },
+        "instructionPages": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "registerPages": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "timingPages": [
+          20,
+          23
+        ],
+        "host": {
+          "clockHz": 468750,
+          "supplyMv": 2700,
+          "clockWithinNormalReadLimit": true,
+          "supplyWithinOperatingRange": true,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        },
+        "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
+        "protectionRangesByBpCode": [
+          [],
+          [
+            {
+              "start": 0,
+              "endExclusive": 65536
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "endExclusive": 131072
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "endExclusive": 262144
+            }
+          ]
+        ],
+        "uniqueId": {
+          "opcode": "4B",
+          "dummyBytes": 3,
+          "responseBytes": 16
+        },
+        "statusNonvolatileWritableMask": "0C",
+        "volatileStatusEnableOpcode": "50",
+        "volatileStatusEnableSetsWel": false,
+        "volatileStatusEnableMustImmediatelyPrecede01": true,
+        "sectorEraseMaxMsByTemperature": [
+          {
+            "minC": 25,
+            "maxC": 85,
+            "maxMs": 1000
+          },
+          {
+            "minC": -40,
+            "maxC": 25,
+            "maxMs": 2000
+          }
+        ]
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "0B4012",
+            "mask": "FFFFFF"
+          }
+        ]
       }
     },
     {
