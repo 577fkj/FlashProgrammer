@@ -3999,16 +3999,18 @@ class DatasheetReviewChecks(unittest.TestCase):
                 self.assertGreaterEqual(len(record["verification"]["sourceConflicts"]), 7)
                 self.assertTrue(record["verification"]["reviewerModel"])
 
-    def test_eon_d80_support_list_is_limited_to_documented_fields(self):
+    def test_eon_d80_exact_publication_and_readonly_status(self):
         chip, record = self.chips["EN25D80"], self.reviews["EN25D80"]
         self.assertEqual(record["status"], "fields-reviewed")
         self.assertEqual(record["verifiedValues"]["geometry.capacityBytes"]["value"], 1048576)
-        self.assertEqual(record["verifiedValues"]["physicalModelBase"]["documentedVariants"],
-                         ["EN25D80-H", "EN25D80-Q"])
-        self.assertFalse(record["verifiedValues"]["nominalVoltageOnly"]["isOperatingRange"])
-        self.assertFalse(record["verification"]["exactDatasheetObtained"])
-        self.assertEqual(chip["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
-        self.assertNotIn("protocolFacts", record)
+        self.assertTrue(record["verification"]["exactDatasheetObtained"])
+        self.assertEqual(chip["idMatch"], [dict(value="1C3014", mask="FFFFFF")])
+        self.assertEqual(chip["geometry"]["pageBytes"], 256)
+        self.assertEqual(chip["voltageMv"], dict(selected=3300))
+        self.assertEqual(chip["statusRegisters"]["source"], "Datasheet")
+        self.assertEqual(chip["statusRegisters"]["protocol"], "datasheet-only")
+        self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
+        self.assertFalse(record["protocolFacts"]["otp"]["value"]["byteAddressMappingEstablished"])
         self.assertTrue(record["remainingFields"])
         self.assertTrue(record["sourceAttempts"])
         lf05 = self.reviews["EN25LF05"]

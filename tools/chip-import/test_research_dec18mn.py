@@ -24,7 +24,13 @@ class FurtherManufacturerResearchChecks(unittest.TestCase):
             self.assertFalse(entry['attempt']['exactPdfObtained'])
             self.assertFalse(entry['attempt']['appliedToCatalog'])
             for model in entry['models']:
-                self.assertEqual(self.reviews[model]['status'], 'pending')
+                row = self.reviews[model]
+                if row['status'] != 'pending':
+                    self.assertTrue(row['documents'])
+                    self.assertTrue(any(attempt.get('exactPdfObtained') and
+                                        attempt.get('appliedToCatalog') and
+                                        attempt['date'] >= entry['attempt']['date']
+                                        for attempt in row.get('sourceAttempts', [])))
         obstacle, = [x for x in self.research['parallelResearchObstacles']
                      if all('dec18m' in group for group in x['groups'])]
         self.assertEqual(len(obstacle['groups']), 3)
