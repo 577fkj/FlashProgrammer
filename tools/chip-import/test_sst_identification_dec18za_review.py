@@ -19,14 +19,15 @@ class SstOrderingAndIdentificationReviewChecks(unittest.TestCase):
         cls.documents = load('datasheets/document-review.json')
         cls.research = load('datasheets/research-status.json')['parallelResearchObstacles']
 
-    def test_unselected_ordering_and_import_source_keep_partial_reviews(self):
+    def test_ordering_and_original_source_define_review_status(self):
         self.assertEqual(set(self.entries), {'SST25VF010A', 'SST25VF010(A)', 'SST25VF512(A)', 'SST25VF040B.REMS'})
         for model, entry in self.entries.items():
             row = self.rows[model]
-            self.assertEqual(row['status'], 'fields-reviewed')
+            expected = 'fields-reviewed' if model in ('SST25VF010A', 'SST25VF010(A)') else 'reviewed'
+            self.assertEqual(row['status'], expected)
             self.assertEqual(entry['status'], row['status'])
             self.assertEqual(entry['remainingFields'], row['remainingFields'])
-            self.assertTrue(row['remainingFields'])
+            self.assertEqual(bool(row['remainingFields']), expected == 'fields-reviewed')
             self.assertFalse(row['verification']['hardwareTestPerformed'])
             self.assertFalse(row['verification']['executorProfileConfigured'])
 
@@ -66,9 +67,9 @@ class SstOrderingAndIdentificationReviewChecks(unittest.TestCase):
             self.assertEqual((observation['catalogIdentifier'], observation['manufacturerResponseHex']), (padded, wire))
             self.assertEqual(observation['manufacturerResponseBytes'], 2)
             self.assertFalse(observation['automaticMatchingConfigured'])
-            self.assertFalse(observation['sourceConventionEstablished'])
-            self.assertFalse(observation['legacySourceRecordObtained'])
-            self.assertFalse(observation['importerFormatRule']['originOfThisCatalogLabelEstablished'])
+            self.assertTrue(observation['sourceConventionEstablished'])
+            self.assertTrue(observation['legacySourceRecordObtained'])
+            self.assertTrue(observation['importerFormatRule']['originOfThisCatalogLabelEstablished'])
             self.assertEqual(chip['statusRegisters']['protocol'], 'datasheet-only')
             self.assertEqual(chip['statusRegisters']['writeCommands'], [])
             for register in chip['statusRegisters']['registers']:

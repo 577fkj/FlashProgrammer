@@ -64,8 +64,16 @@ class NeoStatusTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         chips = json.loads((root / "chips.json").read_text(encoding="utf-8"))["chips"]
         count = 0
+        pending_sst = {"SST25LF080(A)", "SST25VF020A", "SST25VF040A"}
         for chip in chips:
             if chip["bus"] not in ("SPI_NOR", "SPI_NAND", "SPI_EEPROM"):
+                continue
+            if chip["model"] in pending_sst:
+                with self.subTest(key=chip["key"]):
+                    self.assertNotIn("statusRegisters", chip)
+                    self.assertEqual(chip["idMatch"], [])
+                    self.assertEqual(chip["clockHz"], 0)
+                    self.assertEqual(chip["voltageMv"]["selected"], 0)
                 continue
             count += 1
             with self.subTest(key=chip["key"]):
