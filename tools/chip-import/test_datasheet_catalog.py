@@ -4355,7 +4355,11 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model in ("HN58X2502", "HN58X2504", "R1EX25002A", "R1EX25004A"):
             self.assertEqual(self.chips[model]["geometry"]["pageBytes"], 16)
             self.assertEqual(self.chips[model]["statusRegisters"]["registers"][0]["bits"][4:], [""] * 4)
+        for model in ("HN58X2502", "HN58X2504"):
             self.assertEqual(self.reviews[model]["status"], "fields-reviewed")
+        for model in ("R1EX25002A", "R1EX25004A"):
+            self.assertEqual(self.reviews[model]["status"], "reviewed")
+            self.assertEqual(self.reviews[model]["protocolFacts"]["status"]["fixedReadValue"], "F0")
         for prefix in ("S-25A", "S-25C"):
             for density in ("010", "020", "040"):
                 model = prefix + density + "A"
