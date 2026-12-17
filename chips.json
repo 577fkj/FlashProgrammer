@@ -145388,10 +145388,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "FM25F01B",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -145400,30 +145400,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "LB",
+              "DRV0",
+              "DRV1",
+              "ERR",
+              "CMP",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://atta.szlcsc.com/upload/public/pdf/source/20210913/2BB2058EDCA569D2D00929EE13AE2306.pdf",
+          "details": "Fudan FM25F01B Ver.1.0, August 2020, 69 pages, original publication archived by LCSC. A13111 identification pp.14-15,47-48; 128 KiB/256-byte pages and 2.3-3.6V pp.3,6,59; two status registers pp.10-13,20-22; maximum times p.60. Catalog status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-fm25f0005",
