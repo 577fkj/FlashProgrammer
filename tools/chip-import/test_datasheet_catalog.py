@@ -7505,6 +7505,80 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(chip["idMatch"], [dict(value="C22014", mask="FFFFFF")])
         self.assertEqual(chip["voltageMv"]["selected"], 0)
 
+    def test_zetta_q64_ba4017_publication_and_ordering_scope(self):
+        for model in ("ZD25Q64", "ZD25Q64A"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(record["status"], "fields-reviewed")
+                document = record["documents"][0]
+                self.assertEqual((document["version"], document["publicationDate"],
+                                  document["pageCount"]), ("A", "2017-07-14", 42))
+                self.assertEqual(document["model"], "ZD25Q64")
+                self.assertEqual(record["identityResearch"]["partVersionCodes"]["A"], "A Version")
+                self.assertTrue(record["identityResearch"]["catalogIdMatchesThisPublication"])
+                self.assertEqual(chip["geometry"], dict(capacityBytes=8388608, pageBytes=256))
+                self.assertEqual(chip["idMatch"], [dict(value="BA4017", mask="FFFFFF")])
+                self.assertEqual(record["verifiedValues"]["readId.transaction"]["value"],
+                                 dict(opcode="9F", addressBytes=0, dummyBytes=0,
+                                      responseHex="BA4017"))
+                candidate = record["candidateModelFacts"]["ZD25Q64-2016-publication"]
+                self.assertEqual(candidate["facts"]["jedecId"], "BABA17")
+                self.assertFalse(candidate["appliedToCatalog"])
+                self.assertFalse(record["candidateModelFacts"]["ZD25Q64B"]["appliedToCatalog"])
+                self.assertEqual(record["documents"][1]["publicationDate"], "2016-04-19")
+
+    def test_zetta_q64_status_registers_and_write_frames(self):
+        for model in ("ZD25Q64", "ZD25Q64A"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                status = chip["statusRegisters"]
+                self.assertEqual((status["source"], status["model"], status["match"],
+                                  status["protocol"]), ("Datasheet", model, "model", "datasheet-only"))
+                self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35"])
+                self.assertEqual(status["registers"][0]["bits"],
+                                 ["BUSY", "WEL", "BP0", "BP1", "BP2", "BP3", "BP4", "SRP0"])
+                self.assertEqual(status["registers"][1]["bits"],
+                                 ["SRP1", "QE", "", "", "", "", "CMP", ""])
+                self.assertTrue(all((r["readOnlyMask"], r["editableMask"], r["oneTimeMask"]) ==
+                                    ("FF", "00", "00") for r in status["registers"]))
+                self.assertEqual(status["writeCommands"], [])
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+                facts = record["protocolFacts"]
+                self.assertFalse(facts["statusAccess"]["lockBitDefined"])
+                self.assertFalse(facts["statusAccess"]["suspendBitDefined"])
+                self.assertEqual(facts["statusAccess"]["sr2ReservedMask"], "BC")
+                self.assertEqual(facts["statusWrite"]["acceptedDataBytes"], [1, 2])
+                self.assertTrue(facts["statusWrite"]["singleByteAcceptanceResolved"])
+                self.assertEqual(facts["statusWrite"]["volatileWriteEnable"], "50")
+                self.assertFalse(facts["statusWrite"]["volatileEnableSetsWel"])
+                self.assertFalse(record["verification"]["statusEditorConfigured"])
+
+    def test_zetta_q64_operation_limits_and_unresolved_document_fields(self):
+        for model in ("ZD25Q64", "ZD25Q64A"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                self.assertEqual((facts["read"]["maxClockHz"], facts["fastRead"]["maxClockHz"]),
+                                 (50000000, 108000000))
+                self.assertEqual(facts["readId"]["maxClockHz"], 50000000)
+                self.assertEqual(facts["statusRead"]["maxClockHz"], 50000000)
+                self.assertEqual(facts["pageProgram"]["maxTimeUs"], 4000)
+                self.assertEqual(facts["erase"]["opcodesByBytes"],
+                                 {"4096": "20", "32768": "52", "65536": "D8"})
+                self.assertEqual(facts["erase"]["maxTimeUsByBytes"],
+                                 {"4096": 2000000, "65536": 3000000})
+                self.assertNotIn("32768", facts["erase"]["maxTimeUsByBytes"])
+                self.assertEqual(facts["uniqueId"]["availability"], "special order only")
+                self.assertEqual(facts["reset"]["maxTimeUs"], 30)
+                self.assertEqual(self.chips[model]["voltageMv"]["selected"], 0)
+                self.assertTrue(any("32 KiB" in field for field in record["remainingFields"]))
+                discrepancy = record["documentDiscrepancies"][0]
+                self.assertEqual((discrepancy["orderingTableMbit"],
+                                  discrepancy["titleAndGeometryMbit"]), (16, 64))
+                for image in [discrepancy["image"]] + facts["statusAccess"]["visualReviewImages"]:
+                    self.assertTrue((ROOT / image).is_file())
+                    self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
+
     def test_macronix_3273f_ods_default_remains_unresolved(self):
         record = self.reviews["MX25L3273F"]
         access = record["protocolFacts"]["statusAccess"]
