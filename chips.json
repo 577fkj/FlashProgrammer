@@ -136612,10 +136612,10 @@
       },
       "clockHz": 0,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "MX25L51243G",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -136624,30 +136624,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "BP3",
+              "QE",
+              "SRWD"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SCUR",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "OTP_IND",
+              "LDSO",
+              "PSB",
+              "ESB",
+              "",
+              "P_FAIL",
+              "E_FAIL",
+              "WPSEL"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.macronix.com/Lists/ApplicationNote/Attachments/2083/AN0812V1-Comparison%20of%20MX25L51243G%20and%20MX25L51245G.pdf",
+          "details": "Macronix AN0812 Rev.1, December 28 2020, 14 pages; MX25L51243G source specification is Rev.0.0 dated November 18 2020 (p.13). Supply/page/OTP p.2; opcodes pp.4-7; register bits pp.8-10; maximum times p.11; C2201A identification p.12. Register access is read-only; the complete device datasheet remains required."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx25l51273g",
