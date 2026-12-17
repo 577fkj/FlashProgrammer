@@ -258589,7 +258589,7 @@
     {
       "key": "spi-nor-sst26vf032b",
       "model": "SST26VF032B",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST26VF032B",
@@ -258677,6 +258677,98 @@
             "SST26VF032BA"
           ],
           "identityScope": "Physical models listed on this exact revision."
+        },
+        {
+          "id": "SST26VF032B-DS20005218L",
+          "path": "datasheets/sst/SST26VF032B-DS20005218L.pdf",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-SST26VF032BA-DS20005218.pdf",
+          "publisher": "Microchip Technology Inc.",
+          "version": "DS20005218L",
+          "publicationDate": "2025-05",
+          "pageCount": 81,
+          "physicalModels": [
+            "SST26VF032B",
+            "SST26VF032BA"
+          ],
+          "pages": {
+            "identity": [
+              1,
+              24,
+              79,
+              80
+            ],
+            "geometry": [
+              1,
+              6,
+              26,
+              27,
+              28,
+              40,
+              41
+            ],
+            "voltage": [
+              1,
+              42,
+              44
+            ],
+            "status": [
+              9,
+              10,
+              11,
+              31,
+              32
+            ],
+            "instructions": [
+              12,
+              13,
+              14,
+              24,
+              26,
+              27,
+              28
+            ],
+            "security": [
+              8,
+              14,
+              30,
+              31
+            ],
+            "protection": [
+              6,
+              7,
+              8,
+              14,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            "timing": [
+              42,
+              45,
+              46
+            ],
+            "history": [
+              58
+            ],
+            "ordering": [
+              79,
+              80
+            ]
+          },
+          "versionPages": [
+            1,
+            58
+          ],
+          "pdfToPrintedPages": {
+            "79": 78,
+            "80": 79,
+            "81": 80
+          },
+          "identityScope": "Both B and BA physical models, with distinct power-up IOC settings."
         }
       ],
       "reviewedFields": [
@@ -258690,11 +258782,10 @@
         "bus",
         "protocolFacts",
         "selectionSettings",
-        "revisionFacts"
+        "revisionFacts",
+        "statusRegisters.layout"
       ],
-      "remainingFields": [
-        "DS20005218H specifies 80 protection bits; the command table permits up to 18 data cycles and the WBPR description specifies 18. Exact complete-register transfer length remains unresolved."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "jedecId": "BF2642",
@@ -258769,7 +258860,65 @@
         "manufacturer": "SST",
         "bus": "SPI_NOR",
         "geometry.capacityBytes": 4194304,
-        "geometry.pageBytes": 256
+        "geometry.pageBytes": 256,
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "SST26VF032B",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "WSE",
+                "WSP",
+                "WPLD",
+                "SEC",
+                "",
+                "BUSY"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "",
+                "IOC",
+                "",
+                "BPNV",
+                "",
+                "",
+                "",
+                "WPEN"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
+        }
       },
       "protocolFacts": {
         "readIdCommand": "9F",
@@ -258810,15 +258959,25 @@
           "write": "42",
           "lockUntilPowerCycle": "8D",
           "globalUnlock": "98",
-          "permanentWriteLock": "E8"
+          "permanentWriteLock": "E8",
+          "registerBytes": 10,
+          "readDataBytes": 10,
+          "writeDataBytes": 10,
+          "nonvolatileLockDataBytes": 10,
+          "nonvolatileLockMeaningfulBits": 72,
+          "dataOrder": "most-significant bit and byte first",
+          "readWraps": false,
+          "readAfterEndHex": "00",
+          "specificationVersion": "DS20005218L"
         },
         "statusWriteBytes": 2,
-        "protection": "Use the separate block-protection register, not BP bits in 05h. E8h uses nonvolatile lockdown and cannot be undone by global unlock.",
+        "protection": "The 80-bit block-protection register uses ten data bytes. E8h transfers ten bytes with 72 meaningful one-time write-lock bits. Global unlock preserves permanently locked blocks.",
         "powerUpIOC": 0,
         "maxClockHzByMinSupplyMv": {
           "2300": 80000000,
           "2700": 104000000
-        }
+        },
+        "statusWriteAcceptedDataByte": 2
       },
       "selectionSettings": {
         "clockHz": 468750,
@@ -258871,6 +259030,561 @@
           "historyPages": [
             58
           ]
+        },
+        {
+          "document": "datasheets/sst/SST26VF032B-DS20005218L.pdf",
+          "version": "DS20005218L",
+          "publicationDate": "2025-05",
+          "physicalModels": [
+            "SST26VF032B",
+            "SST26VF032BA"
+          ],
+          "protectionRegisterBits": 80,
+          "protectionRegisterBytes": 10,
+          "commandTableMaxProtectionDataCycles": 10,
+          "commandTablePages": [
+            14
+          ],
+          "writeProtectionCommand": "42",
+          "writeProtectionDataBytes": 10,
+          "writeProtectionPages": [
+            36
+          ],
+          "readProtectionCommand": "72",
+          "readProtectionDataBytes": 10,
+          "readProtectionSpiDummyBytes": 0,
+          "readProtectionSqiDummyCycles": 1,
+          "readProtectionWraps": false,
+          "readProtectionAfterEndHex": "00",
+          "readProtectionPages": [
+            35
+          ],
+          "nonvolatileLockCommand": "E8",
+          "nonvolatileLockDataBytes": 10,
+          "nonvolatileLockMeaningfulBits": 72,
+          "nonvolatileLockPages": [
+            7,
+            38,
+            40,
+            41
+          ],
+          "nonvolatileLockOneTimeProgrammable": true,
+          "protectionDataOrder": "most-significant bit and byte first",
+          "protectionMap": [
+            {
+              "writeBit": 0,
+              "firstAddressHex": "010000",
+              "lastAddressHex": "01FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 1,
+              "firstAddressHex": "020000",
+              "lastAddressHex": "02FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 2,
+              "firstAddressHex": "030000",
+              "lastAddressHex": "03FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 3,
+              "firstAddressHex": "040000",
+              "lastAddressHex": "04FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 4,
+              "firstAddressHex": "050000",
+              "lastAddressHex": "05FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 5,
+              "firstAddressHex": "060000",
+              "lastAddressHex": "06FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 6,
+              "firstAddressHex": "070000",
+              "lastAddressHex": "07FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 7,
+              "firstAddressHex": "080000",
+              "lastAddressHex": "08FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 8,
+              "firstAddressHex": "090000",
+              "lastAddressHex": "09FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 9,
+              "firstAddressHex": "0A0000",
+              "lastAddressHex": "0AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 10,
+              "firstAddressHex": "0B0000",
+              "lastAddressHex": "0BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 11,
+              "firstAddressHex": "0C0000",
+              "lastAddressHex": "0CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 12,
+              "firstAddressHex": "0D0000",
+              "lastAddressHex": "0DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 13,
+              "firstAddressHex": "0E0000",
+              "lastAddressHex": "0EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 14,
+              "firstAddressHex": "0F0000",
+              "lastAddressHex": "0FFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 15,
+              "firstAddressHex": "100000",
+              "lastAddressHex": "10FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 16,
+              "firstAddressHex": "110000",
+              "lastAddressHex": "11FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 17,
+              "firstAddressHex": "120000",
+              "lastAddressHex": "12FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 18,
+              "firstAddressHex": "130000",
+              "lastAddressHex": "13FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 19,
+              "firstAddressHex": "140000",
+              "lastAddressHex": "14FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 20,
+              "firstAddressHex": "150000",
+              "lastAddressHex": "15FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 21,
+              "firstAddressHex": "160000",
+              "lastAddressHex": "16FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 22,
+              "firstAddressHex": "170000",
+              "lastAddressHex": "17FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 23,
+              "firstAddressHex": "180000",
+              "lastAddressHex": "18FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 24,
+              "firstAddressHex": "190000",
+              "lastAddressHex": "19FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 25,
+              "firstAddressHex": "1A0000",
+              "lastAddressHex": "1AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 26,
+              "firstAddressHex": "1B0000",
+              "lastAddressHex": "1BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 27,
+              "firstAddressHex": "1C0000",
+              "lastAddressHex": "1CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 28,
+              "firstAddressHex": "1D0000",
+              "lastAddressHex": "1DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 29,
+              "firstAddressHex": "1E0000",
+              "lastAddressHex": "1EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 30,
+              "firstAddressHex": "1F0000",
+              "lastAddressHex": "1FFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 31,
+              "firstAddressHex": "200000",
+              "lastAddressHex": "20FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 32,
+              "firstAddressHex": "210000",
+              "lastAddressHex": "21FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 33,
+              "firstAddressHex": "220000",
+              "lastAddressHex": "22FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 34,
+              "firstAddressHex": "230000",
+              "lastAddressHex": "23FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 35,
+              "firstAddressHex": "240000",
+              "lastAddressHex": "24FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 36,
+              "firstAddressHex": "250000",
+              "lastAddressHex": "25FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 37,
+              "firstAddressHex": "260000",
+              "lastAddressHex": "26FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 38,
+              "firstAddressHex": "270000",
+              "lastAddressHex": "27FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 39,
+              "firstAddressHex": "280000",
+              "lastAddressHex": "28FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 40,
+              "firstAddressHex": "290000",
+              "lastAddressHex": "29FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 41,
+              "firstAddressHex": "2A0000",
+              "lastAddressHex": "2AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 42,
+              "firstAddressHex": "2B0000",
+              "lastAddressHex": "2BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 43,
+              "firstAddressHex": "2C0000",
+              "lastAddressHex": "2CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 44,
+              "firstAddressHex": "2D0000",
+              "lastAddressHex": "2DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 45,
+              "firstAddressHex": "2E0000",
+              "lastAddressHex": "2EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 46,
+              "firstAddressHex": "2F0000",
+              "lastAddressHex": "2FFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 47,
+              "firstAddressHex": "300000",
+              "lastAddressHex": "30FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 48,
+              "firstAddressHex": "310000",
+              "lastAddressHex": "31FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 49,
+              "firstAddressHex": "320000",
+              "lastAddressHex": "32FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 50,
+              "firstAddressHex": "330000",
+              "lastAddressHex": "33FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 51,
+              "firstAddressHex": "340000",
+              "lastAddressHex": "34FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 52,
+              "firstAddressHex": "350000",
+              "lastAddressHex": "35FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 53,
+              "firstAddressHex": "360000",
+              "lastAddressHex": "36FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 54,
+              "firstAddressHex": "370000",
+              "lastAddressHex": "37FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 55,
+              "firstAddressHex": "380000",
+              "lastAddressHex": "38FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 56,
+              "firstAddressHex": "390000",
+              "lastAddressHex": "39FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 57,
+              "firstAddressHex": "3A0000",
+              "lastAddressHex": "3AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 58,
+              "firstAddressHex": "3B0000",
+              "lastAddressHex": "3BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 59,
+              "firstAddressHex": "3C0000",
+              "lastAddressHex": "3CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 60,
+              "firstAddressHex": "3D0000",
+              "lastAddressHex": "3DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 61,
+              "firstAddressHex": "3E0000",
+              "lastAddressHex": "3EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 62,
+              "firstAddressHex": "008000",
+              "lastAddressHex": "00FFFF",
+              "sizeBytes": 32768
+            },
+            {
+              "writeBit": 63,
+              "firstAddressHex": "3F0000",
+              "lastAddressHex": "3F7FFF",
+              "sizeBytes": 32768
+            },
+            {
+              "writeBit": 64,
+              "readBit": 65,
+              "firstAddressHex": "000000",
+              "lastAddressHex": "001FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 66,
+              "readBit": 67,
+              "firstAddressHex": "002000",
+              "lastAddressHex": "003FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 68,
+              "readBit": 69,
+              "firstAddressHex": "004000",
+              "lastAddressHex": "005FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 70,
+              "readBit": 71,
+              "firstAddressHex": "006000",
+              "lastAddressHex": "007FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 72,
+              "readBit": 73,
+              "firstAddressHex": "3F8000",
+              "lastAddressHex": "3F9FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 74,
+              "readBit": 75,
+              "firstAddressHex": "3FA000",
+              "lastAddressHex": "3FBFFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 76,
+              "readBit": 77,
+              "firstAddressHex": "3FC000",
+              "lastAddressHex": "3FDFFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 78,
+              "readBit": 79,
+              "firstAddressHex": "3FE000",
+              "lastAddressHex": "3FFFFF",
+              "sizeBytes": 8192
+            }
+          ],
+          "protectionMapPages": [
+            40,
+            41
+          ],
+          "defaultProtectionHex": "5555FFFFFFFFFFFFFFFF",
+          "defaultProtectionPages": [
+            40,
+            41
+          ],
+          "statusWriteCommand": "01",
+          "statusWriteDataBytes": 2,
+          "statusWriteAcceptedDataByte": 2,
+          "statusWritePages": [
+            32
+          ],
+          "powerUpIOCByModel": {
+            "SST26VF032B": 0,
+            "SST26VF032BA": 1
+          },
+          "powerUpIOCPages": [
+            8,
+            10,
+            11,
+            79,
+            80
+          ],
+          "readId": {
+            "command": "9F",
+            "dummyBytes": 0,
+            "responseHex": "BF2642"
+          },
+          "readIdPages": [
+            24
+          ],
+          "capacityBytes": 4194304,
+          "pageBytes": 256,
+          "operatingSupplyMv": {
+            "min": 2300,
+            "max": 3600
+          },
+          "maxRead03Hz": 40000000,
+          "maxClockHzByMinSupplyMv": {
+            "2300": 80000000,
+            "2700": 104000000
+          },
+          "extendedTemperatureMaxClockHz": 80000000,
+          "operationMaxMs": {
+            "pageProgram": 1.5,
+            "sectorErase": 25,
+            "blockErase": 25,
+            "chipErase": 50,
+            "programSecurityId": 1.5,
+            "wpEnable": 25
+          },
+          "operationTimingPages": [
+            45
+          ],
+          "clockPages": [
+            12,
+            14,
+            46
+          ],
+          "history": {
+            "version": "L",
+            "publicationDate": "2025-05",
+            "protectionDataCycles": 10,
+            "pages": [
+              58
+            ]
+          },
+          "executableProtectionTransferConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
         }
       ],
       "sourceAttempts": [
@@ -258881,8 +259595,90 @@
           "exactModelPublicationObtained": true,
           "result": "Exact manufacturer revision obtained; protection specification remains unresolved",
           "appliedToCatalog": true
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2-5V-3-0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-DS20005218.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218K.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218J.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218H.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-2-5V-3-0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-DS20005218.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-SST26VF032BA-DS20005218.pdf",
+          "httpStatus": 200,
+          "manufacturerPdfObtained": true,
+          "savedFile": "datasheets/sst/SST26VF032B-DS20005218L.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": true,
+          "result": "Exact manufacturer revision L obtained."
         }
-      ]
+      ],
+      "activeRevision": "DS20005218L"
     },
     {
       "key": "spi-nor-sst26vf064b",
@@ -544044,7 +544840,7 @@
     {
       "key": "spi-nor-sst26vf032b-a",
       "model": "SST26VF032B(A)",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "SST26VF032B",
@@ -544191,6 +544987,98 @@
             "SST26VF032BA"
           ],
           "identityScope": "Physical models listed on this exact revision."
+        },
+        {
+          "id": "SST26VF032B-DS20005218L",
+          "path": "datasheets/sst/SST26VF032B-DS20005218L.pdf",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-SST26VF032BA-DS20005218.pdf",
+          "publisher": "Microchip Technology Inc.",
+          "version": "DS20005218L",
+          "publicationDate": "2025-05",
+          "pageCount": 81,
+          "physicalModels": [
+            "SST26VF032B",
+            "SST26VF032BA"
+          ],
+          "pages": {
+            "identity": [
+              1,
+              24,
+              79,
+              80
+            ],
+            "geometry": [
+              1,
+              6,
+              26,
+              27,
+              28,
+              40,
+              41
+            ],
+            "voltage": [
+              1,
+              42,
+              44
+            ],
+            "status": [
+              9,
+              10,
+              11,
+              31,
+              32
+            ],
+            "instructions": [
+              12,
+              13,
+              14,
+              24,
+              26,
+              27,
+              28
+            ],
+            "security": [
+              8,
+              14,
+              30,
+              31
+            ],
+            "protection": [
+              6,
+              7,
+              8,
+              14,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            "timing": [
+              42,
+              45,
+              46
+            ],
+            "history": [
+              58
+            ],
+            "ordering": [
+              79,
+              80
+            ]
+          },
+          "versionPages": [
+            1,
+            58
+          ],
+          "pdfToPrintedPages": {
+            "79": 78,
+            "80": 79,
+            "81": 80
+          },
+          "identityScope": "Both B and BA physical models, with distinct power-up IOC settings."
         }
       ],
       "reviewedFields": [
@@ -544204,11 +545092,10 @@
         "bus",
         "protocolFacts",
         "selectionSettings",
-        "revisionFacts"
+        "revisionFacts",
+        "statusRegisters.layout"
       ],
-      "remainingFields": [
-        "DS20005218H specifies 80 protection bits; the command table permits up to 18 data cycles and the WBPR description specifies 18. Exact complete-register transfer length remains unresolved."
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "capacityBytes": 4194304,
         "jedecId": "BF2642",
@@ -544283,7 +545170,65 @@
         "manufacturer": "SST",
         "bus": "SPI_NOR",
         "geometry.capacityBytes": 4194304,
-        "geometry.pageBytes": 256
+        "geometry.pageBytes": 256,
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "SST26VF032B(A)",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "WSE",
+                "WSP",
+                "WPLD",
+                "SEC",
+                "",
+                "BUSY"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "",
+                "IOC",
+                "",
+                "BPNV",
+                "",
+                "",
+                "",
+                "WPEN"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
+        }
       },
       "protocolFacts": {
         "readIdCommand": "9F",
@@ -544324,10 +545269,19 @@
           "write": "42",
           "lockUntilPowerCycle": "8D",
           "globalUnlock": "98",
-          "permanentWriteLock": "E8"
+          "permanentWriteLock": "E8",
+          "registerBytes": 10,
+          "readDataBytes": 10,
+          "writeDataBytes": 10,
+          "nonvolatileLockDataBytes": 10,
+          "nonvolatileLockMeaningfulBits": 72,
+          "dataOrder": "most-significant bit and byte first",
+          "readWraps": false,
+          "readAfterEndHex": "00",
+          "specificationVersion": "DS20005218L"
         },
         "statusWriteBytes": 2,
-        "protection": "Use the separate block-protection register, not BP bits in 05h. E8h uses nonvolatile lockdown and cannot be undone by global unlock.",
+        "protection": "The 80-bit block-protection register uses ten data bytes. E8h transfers ten bytes with 72 meaningful one-time write-lock bits. Global unlock preserves permanently locked blocks.",
         "maxClockHzByMinSupplyMv": {
           "2300": 80000000,
           "2700": 104000000
@@ -544335,7 +545289,8 @@
         "powerUpIOCByModel": {
           "SST26VF032B": 0,
           "SST26VF032BA": 1
-        }
+        },
+        "statusWriteAcceptedDataByte": 2
       },
       "selectionSettings": {
         "clockHz": 468750,
@@ -544388,6 +545343,561 @@
           "historyPages": [
             58
           ]
+        },
+        {
+          "document": "datasheets/sst/SST26VF032B-DS20005218L.pdf",
+          "version": "DS20005218L",
+          "publicationDate": "2025-05",
+          "physicalModels": [
+            "SST26VF032B",
+            "SST26VF032BA"
+          ],
+          "protectionRegisterBits": 80,
+          "protectionRegisterBytes": 10,
+          "commandTableMaxProtectionDataCycles": 10,
+          "commandTablePages": [
+            14
+          ],
+          "writeProtectionCommand": "42",
+          "writeProtectionDataBytes": 10,
+          "writeProtectionPages": [
+            36
+          ],
+          "readProtectionCommand": "72",
+          "readProtectionDataBytes": 10,
+          "readProtectionSpiDummyBytes": 0,
+          "readProtectionSqiDummyCycles": 1,
+          "readProtectionWraps": false,
+          "readProtectionAfterEndHex": "00",
+          "readProtectionPages": [
+            35
+          ],
+          "nonvolatileLockCommand": "E8",
+          "nonvolatileLockDataBytes": 10,
+          "nonvolatileLockMeaningfulBits": 72,
+          "nonvolatileLockPages": [
+            7,
+            38,
+            40,
+            41
+          ],
+          "nonvolatileLockOneTimeProgrammable": true,
+          "protectionDataOrder": "most-significant bit and byte first",
+          "protectionMap": [
+            {
+              "writeBit": 0,
+              "firstAddressHex": "010000",
+              "lastAddressHex": "01FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 1,
+              "firstAddressHex": "020000",
+              "lastAddressHex": "02FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 2,
+              "firstAddressHex": "030000",
+              "lastAddressHex": "03FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 3,
+              "firstAddressHex": "040000",
+              "lastAddressHex": "04FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 4,
+              "firstAddressHex": "050000",
+              "lastAddressHex": "05FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 5,
+              "firstAddressHex": "060000",
+              "lastAddressHex": "06FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 6,
+              "firstAddressHex": "070000",
+              "lastAddressHex": "07FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 7,
+              "firstAddressHex": "080000",
+              "lastAddressHex": "08FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 8,
+              "firstAddressHex": "090000",
+              "lastAddressHex": "09FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 9,
+              "firstAddressHex": "0A0000",
+              "lastAddressHex": "0AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 10,
+              "firstAddressHex": "0B0000",
+              "lastAddressHex": "0BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 11,
+              "firstAddressHex": "0C0000",
+              "lastAddressHex": "0CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 12,
+              "firstAddressHex": "0D0000",
+              "lastAddressHex": "0DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 13,
+              "firstAddressHex": "0E0000",
+              "lastAddressHex": "0EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 14,
+              "firstAddressHex": "0F0000",
+              "lastAddressHex": "0FFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 15,
+              "firstAddressHex": "100000",
+              "lastAddressHex": "10FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 16,
+              "firstAddressHex": "110000",
+              "lastAddressHex": "11FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 17,
+              "firstAddressHex": "120000",
+              "lastAddressHex": "12FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 18,
+              "firstAddressHex": "130000",
+              "lastAddressHex": "13FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 19,
+              "firstAddressHex": "140000",
+              "lastAddressHex": "14FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 20,
+              "firstAddressHex": "150000",
+              "lastAddressHex": "15FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 21,
+              "firstAddressHex": "160000",
+              "lastAddressHex": "16FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 22,
+              "firstAddressHex": "170000",
+              "lastAddressHex": "17FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 23,
+              "firstAddressHex": "180000",
+              "lastAddressHex": "18FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 24,
+              "firstAddressHex": "190000",
+              "lastAddressHex": "19FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 25,
+              "firstAddressHex": "1A0000",
+              "lastAddressHex": "1AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 26,
+              "firstAddressHex": "1B0000",
+              "lastAddressHex": "1BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 27,
+              "firstAddressHex": "1C0000",
+              "lastAddressHex": "1CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 28,
+              "firstAddressHex": "1D0000",
+              "lastAddressHex": "1DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 29,
+              "firstAddressHex": "1E0000",
+              "lastAddressHex": "1EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 30,
+              "firstAddressHex": "1F0000",
+              "lastAddressHex": "1FFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 31,
+              "firstAddressHex": "200000",
+              "lastAddressHex": "20FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 32,
+              "firstAddressHex": "210000",
+              "lastAddressHex": "21FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 33,
+              "firstAddressHex": "220000",
+              "lastAddressHex": "22FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 34,
+              "firstAddressHex": "230000",
+              "lastAddressHex": "23FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 35,
+              "firstAddressHex": "240000",
+              "lastAddressHex": "24FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 36,
+              "firstAddressHex": "250000",
+              "lastAddressHex": "25FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 37,
+              "firstAddressHex": "260000",
+              "lastAddressHex": "26FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 38,
+              "firstAddressHex": "270000",
+              "lastAddressHex": "27FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 39,
+              "firstAddressHex": "280000",
+              "lastAddressHex": "28FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 40,
+              "firstAddressHex": "290000",
+              "lastAddressHex": "29FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 41,
+              "firstAddressHex": "2A0000",
+              "lastAddressHex": "2AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 42,
+              "firstAddressHex": "2B0000",
+              "lastAddressHex": "2BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 43,
+              "firstAddressHex": "2C0000",
+              "lastAddressHex": "2CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 44,
+              "firstAddressHex": "2D0000",
+              "lastAddressHex": "2DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 45,
+              "firstAddressHex": "2E0000",
+              "lastAddressHex": "2EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 46,
+              "firstAddressHex": "2F0000",
+              "lastAddressHex": "2FFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 47,
+              "firstAddressHex": "300000",
+              "lastAddressHex": "30FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 48,
+              "firstAddressHex": "310000",
+              "lastAddressHex": "31FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 49,
+              "firstAddressHex": "320000",
+              "lastAddressHex": "32FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 50,
+              "firstAddressHex": "330000",
+              "lastAddressHex": "33FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 51,
+              "firstAddressHex": "340000",
+              "lastAddressHex": "34FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 52,
+              "firstAddressHex": "350000",
+              "lastAddressHex": "35FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 53,
+              "firstAddressHex": "360000",
+              "lastAddressHex": "36FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 54,
+              "firstAddressHex": "370000",
+              "lastAddressHex": "37FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 55,
+              "firstAddressHex": "380000",
+              "lastAddressHex": "38FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 56,
+              "firstAddressHex": "390000",
+              "lastAddressHex": "39FFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 57,
+              "firstAddressHex": "3A0000",
+              "lastAddressHex": "3AFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 58,
+              "firstAddressHex": "3B0000",
+              "lastAddressHex": "3BFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 59,
+              "firstAddressHex": "3C0000",
+              "lastAddressHex": "3CFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 60,
+              "firstAddressHex": "3D0000",
+              "lastAddressHex": "3DFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 61,
+              "firstAddressHex": "3E0000",
+              "lastAddressHex": "3EFFFF",
+              "sizeBytes": 65536
+            },
+            {
+              "writeBit": 62,
+              "firstAddressHex": "008000",
+              "lastAddressHex": "00FFFF",
+              "sizeBytes": 32768
+            },
+            {
+              "writeBit": 63,
+              "firstAddressHex": "3F0000",
+              "lastAddressHex": "3F7FFF",
+              "sizeBytes": 32768
+            },
+            {
+              "writeBit": 64,
+              "readBit": 65,
+              "firstAddressHex": "000000",
+              "lastAddressHex": "001FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 66,
+              "readBit": 67,
+              "firstAddressHex": "002000",
+              "lastAddressHex": "003FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 68,
+              "readBit": 69,
+              "firstAddressHex": "004000",
+              "lastAddressHex": "005FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 70,
+              "readBit": 71,
+              "firstAddressHex": "006000",
+              "lastAddressHex": "007FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 72,
+              "readBit": 73,
+              "firstAddressHex": "3F8000",
+              "lastAddressHex": "3F9FFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 74,
+              "readBit": 75,
+              "firstAddressHex": "3FA000",
+              "lastAddressHex": "3FBFFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 76,
+              "readBit": 77,
+              "firstAddressHex": "3FC000",
+              "lastAddressHex": "3FDFFF",
+              "sizeBytes": 8192
+            },
+            {
+              "writeBit": 78,
+              "readBit": 79,
+              "firstAddressHex": "3FE000",
+              "lastAddressHex": "3FFFFF",
+              "sizeBytes": 8192
+            }
+          ],
+          "protectionMapPages": [
+            40,
+            41
+          ],
+          "defaultProtectionHex": "5555FFFFFFFFFFFFFFFF",
+          "defaultProtectionPages": [
+            40,
+            41
+          ],
+          "statusWriteCommand": "01",
+          "statusWriteDataBytes": 2,
+          "statusWriteAcceptedDataByte": 2,
+          "statusWritePages": [
+            32
+          ],
+          "powerUpIOCByModel": {
+            "SST26VF032B": 0,
+            "SST26VF032BA": 1
+          },
+          "powerUpIOCPages": [
+            8,
+            10,
+            11,
+            79,
+            80
+          ],
+          "readId": {
+            "command": "9F",
+            "dummyBytes": 0,
+            "responseHex": "BF2642"
+          },
+          "readIdPages": [
+            24
+          ],
+          "capacityBytes": 4194304,
+          "pageBytes": 256,
+          "operatingSupplyMv": {
+            "min": 2300,
+            "max": 3600
+          },
+          "maxRead03Hz": 40000000,
+          "maxClockHzByMinSupplyMv": {
+            "2300": 80000000,
+            "2700": 104000000
+          },
+          "extendedTemperatureMaxClockHz": 80000000,
+          "operationMaxMs": {
+            "pageProgram": 1.5,
+            "sectorErase": 25,
+            "blockErase": 25,
+            "chipErase": 50,
+            "programSecurityId": 1.5,
+            "wpEnable": 25
+          },
+          "operationTimingPages": [
+            45
+          ],
+          "clockPages": [
+            12,
+            14,
+            46
+          ],
+          "history": {
+            "version": "L",
+            "publicationDate": "2025-05",
+            "protectionDataCycles": 10,
+            "pages": [
+              58
+            ]
+          },
+          "executableProtectionTransferConfigured": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
         }
       ],
       "sourceAttempts": [
@@ -544398,8 +545908,90 @@
           "exactModelPublicationObtained": true,
           "result": "Exact manufacturer revision obtained; protection specification remains unresolved",
           "appliedToCatalog": true
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2-5V-3-0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-DS20005218.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218K.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218J.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218H.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-%28SQI%29-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-2.5V-3.0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-20005218L.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-2-5V-3-0V-32-Mbit-Serial-Quad-IO-SQI-Flash-Memory-DS20005218.pdf",
+          "httpStatus": 403,
+          "manufacturerPdfObtained": false,
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "result": "HTTP 403; no PDF obtained."
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST26VF032B-SST26VF032BA-DS20005218.pdf",
+          "httpStatus": 200,
+          "manufacturerPdfObtained": true,
+          "savedFile": "datasheets/sst/SST26VF032B-DS20005218L.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": true,
+          "result": "Exact manufacturer revision L obtained."
         }
-      ]
+      ],
+      "activeRevision": "DS20005218L"
     },
     {
       "key": "spi-nor-sst26vf064b-a",
