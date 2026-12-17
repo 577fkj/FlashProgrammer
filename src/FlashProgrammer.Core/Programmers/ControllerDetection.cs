@@ -14,6 +14,7 @@ public static class ControllerDetection
         await Task.Delay(30, token).ConfigureAwait(false);
         byte[] enabled = await transfer([0xAC, 0x53, 0, 0], token).ConfigureAwait(false);
         if (enabled.Length != 4 || enabled[2] != 0x53) throw new IOException("AVR programming-enable response is invalid.");
+        await Task.Delay(2, token).ConfigureAwait(false);
         byte[] id = new byte[3];
         for (byte index = 0; index < 3; index++)
         {
