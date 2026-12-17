@@ -75064,10 +75064,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
+        "source": "Datasheet",
         "model": "IS25LQ064",
-        "match": "id",
-        "regtype": 1,
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -75076,7 +75076,7 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
@@ -75085,21 +75085,41 @@
               "QE",
               "SRWD"
             ],
-            "readOnlyMask": "C3",
-            "editableMask": "3C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "FR",
+            "readCommand": "48",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "TBS",
+              "PSUS",
+              "ESUS",
+              "IRL0 (Reserved)",
+              "IRL1",
+              "IRL2",
+              "IRL3"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS70/DSAH00215214.pdf",
+          "details": "ISSI IS25LQ064 preliminary Rev.0A, November 12, 2012, 80 pages, original publication archived by Datasheet Archive. 8 MiB/256-byte pages pp.1,7,29; 2.3-3.6V pp.1,64; SR1 and FR pp.8-10,39-42. Product-ID table p.49 gives 9D/16/47 while p.51 JEDEC text gives 9D/16/48; existing catalog ID is retained pending clarification. Catalog status access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-is25lq128",
