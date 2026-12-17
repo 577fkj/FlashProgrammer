@@ -215167,15 +215167,959 @@
     {
       "key": "spi-nor-is25lq064",
       "model": "IS25LQ064",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "model": "IS25LQ064",
+          "path": "datasheets/issi/IS25LQ064-Rev0A-20121112.pdf",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS70/DSAH00215214.pdf",
+          "publisher": "Integrated Silicon Solution, Inc.",
+          "sourceType": "archive-hosted manufacturer publication",
+          "version": "Rev.0A",
+          "publicationDate": "2012-11-12",
+          "preliminary": true,
+          "pageCount": 80,
+          "versionPages": [
+            1,
+            80
+          ],
+          "pages": {
+            "identity": [
+              1,
+              49,
+              51,
+              52,
+              53,
+              79,
+              80
+            ],
+            "geometry": [
+              1,
+              7,
+              29,
+              30,
+              31
+            ],
+            "pinout": [
+              2,
+              3
+            ],
+            "spi": [
+              5,
+              6,
+              12
+            ],
+            "status": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
+              39,
+              40,
+              41,
+              42,
+              44,
+              57
+            ],
+            "commands": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ],
+            "electrical": [
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69
+            ],
+            "packages": [
+              70,
+              71,
+              72,
+              73,
+              74
+            ],
+            "safeGuard": [
+              75,
+              76,
+              77,
+              78
+            ],
+            "ordering": [
+              79,
+              80
+            ]
+          }
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "manufacturerName",
+        "model",
+        "bus",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "clockHz.deviceLimitCheck",
+        "statusRegisters.layout",
+        "consistentMaximumTimeUs",
+        "publicationVersion",
+        "protocolFacts",
+        "selectionSettings"
+      ],
       "remainingFields": [
-        "exact-model datasheet",
-        "JEDEC ID",
-        "geometry",
-        "voltage",
-        "status registers and commands"
+        "Exact JEDEC response: product table p.49 gives 9D/16/47; JEDEC text p.51 gives 9D/16/48. Existing catalog 9D1647 is retained without qualification",
+        "Sector erase opcode: instruction table p.14 and diagram p.33 give D7; SFDP pp.17-18 gives 20",
+        "Quad page-program opcode: instruction table p.14 gives 38; p.31 diagram gives 52",
+        "Function-register write mapping: p.42 refers to IR lock at bit0; p.10 reserves bit0 and places IR locks at bits4-7",
+        "Function-register QPI support: instruction table p.14 specifies SPI; pp.41-42 contain QPI read/write diagrams",
+        "Sector/block/chip erase limits differ between AC p.65 and performance p.69; the p.65 chip-erase row is labeled 32Mb",
+        "SFDP header/pointer/density: p.16 count declares one header despite a second table, pointer bytes give 000080 while the comment says 000030, and p.17 density 07FFFFFF conflicts with 64Mbit organization",
+        "Wrap-enable polarity: table p.13 enables with P3=0; p.47 states that P3=0 exits wrapping",
+        "QPI and DTR read dummy-cycle mapping: p.13 tables, pp.23/28 diagrams and pp.60-63 descriptions provide inconsistent or incomplete values",
+        "Safe Guard mapping and command address requirements: p.75 begins block127 at sector2031 instead of memory-map sector2032; pp.77-78 show symbolic addresses without numerical values",
+        "Complete security row0 access and permanent-protection behavior: p.1 reserves 240 bytes; pp.10/57 provide differing row0 lock descriptions",
+        "Final manufacturer publication and package-specific timing qualification; obtained Rev.0A is preliminary",
+        "Selected supply remains unspecified in the catalog; the confirmed operating range is 2.3-3.6V",
+        "Host status-write, protection, transfer and program/erase execution configuration"
+      ],
+      "verifiedValues": {
+        "manufacturer": "ISSI",
+        "manufacturerName": "Integrated Silicon Solution, Inc.",
+        "model": "IS25LQ064",
+        "bus": "SPI_NOR",
+        "geometry.capacityBytes": 8388608,
+        "geometry.pageBytes": 256,
+        "voltageMv.operatingRange": {
+          "min": 2300,
+          "max": 3600,
+          "pages": [
+            1,
+            19,
+            64,
+            65
+          ]
+        },
+        "clockHz.deviceLimitCheck": {
+          "value": 468750,
+          "read03MaximumHz": 50000000,
+          "selectedWithinLimit": true,
+          "selectedSupplyEstablished": false,
+          "pages": [
+            1,
+            65
+          ]
+        },
+        "statusRegisters.layout": {
+          "value": {
+            "source": "Datasheet",
+            "model": "IS25LQ064",
+            "match": "model",
+            "regtype": 2,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "QE",
+                  "SRWD"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "FR",
+                "readCommand": "48",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "",
+                  "TBS",
+                  "PSUS",
+                  "ESUS",
+                  "IRL0 (Reserved)",
+                  "IRL1",
+                  "IRL2",
+                  "IRL3"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            9,
+            10,
+            14,
+            39,
+            40,
+            41
+          ]
+        },
+        "consistentMaximumTimeUs": {
+          "value": {
+            "statusWrite": 15000,
+            "pageProgram": 1500,
+            "byteProgram": 25
+          },
+          "pages": [
+            65,
+            69
+          ]
+        },
+        "publicationVersion": {
+          "value": "Rev.0A",
+          "publicationDate": "2012-11-12",
+          "preliminary": true,
+          "pages": [
+            1,
+            80
+          ]
+        }
+      },
+      "protocolFacts": {
+        "document": "datasheets/issi/IS25LQ064-Rev0A-20121112.pdf",
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCK",
+        "outputChangeEdge": "falling SCK",
+        "pages": [
+          5,
+          12
+        ],
+        "organization": {
+          "capacityBytes": 8388608,
+          "pageBytes": 256,
+          "pageCount": 32768,
+          "sectorBytes": 4096,
+          "sectorCount": 2048,
+          "blockSizesBytes": [
+            32768,
+            65536
+          ],
+          "arrayAddressRangeHex": [
+            "000000",
+            "7FFFFF"
+          ],
+          "pages": [
+            1,
+            7,
+            29
+          ]
+        },
+        "operatingRangeMv": {
+          "min": 2300,
+          "max": 3600,
+          "pages": [
+            1,
+            19,
+            64,
+            65
+          ]
+        },
+        "readId": {
+          "opcode": "9F",
+          "addressBytes": 0,
+          "dummyBytes": 0,
+          "responseBytes": 3,
+          "manufacturerHex": "9D",
+          "firstDeviceByteHex": "16",
+          "productTableSecondDeviceByteHex": "47",
+          "jedecTextSecondDeviceByteHex": "48",
+          "exactResponseEstablished": false,
+          "qpiReadIdOpcode": "AF",
+          "qpiOpcodeTableIncludes9F": true,
+          "pages": [
+            15,
+            49,
+            51
+          ]
+        },
+        "status": {
+          "readOpcodes": [
+            "05",
+            "48"
+          ],
+          "writeOpcodes": [
+            "01",
+            "42"
+          ],
+          "readResponseBytesPerRegister": 1,
+          "writableSr1Mask": "FC",
+          "intrinsicReadOnlySr1Mask": "03",
+          "sr1NonvolatileBits": [
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "QE",
+            "SRWD"
+          ],
+          "factoryDefaultHex": [
+            "00",
+            "00"
+          ],
+          "frTopBottomMask": "02",
+          "frProgramSuspendMask": "04",
+          "frEraseSuspendMask": "08",
+          "frInformationRowLockMask": "F0",
+          "frTopBottomIsOtp": true,
+          "frReservedInformationRowLockMask": "10",
+          "frWriteMappingEstablished": false,
+          "qpiFunctionRegisterSupportEstablished": false,
+          "pages": [
+            8,
+            9,
+            10,
+            14,
+            39,
+            40,
+            41,
+            42,
+            44,
+            57
+          ]
+        },
+        "protection": {
+          "sr1BpMask": "3C",
+          "sr1SrwdMask": "80",
+          "srwdAndWpLowPreventStatusWrite": true,
+          "topBottomInFunctionRegister": true,
+          "fullProtectionConfigurationEstablished": false,
+          "pages": [
+            8,
+            10,
+            11,
+            12,
+            57,
+            75,
+            76,
+            77,
+            78
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 50000000,
+          "pages": [
+            1,
+            13,
+            14,
+            21,
+            65
+          ]
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "spiDummyCycles": 8,
+          "maxClockHz": 133000000,
+          "qpiDummyCyclesEstablished": false,
+          "pages": [
+            13,
+            14,
+            22,
+            23,
+            65
+          ]
+        },
+        "multiIoRead": [
+          {
+            "opcode": "BB",
+            "lanes": [
+              1,
+              2,
+              2
+            ],
+            "modeBits": 8,
+            "dummyCyclesByP5P4": [
+              4,
+              4,
+              8
+            ],
+            "maxHzByDummyCycles": {
+              "4": 104000000,
+              "8": 133000000
+            },
+            "pages": [
+              13,
+              14,
+              24,
+              25
+            ]
+          },
+          {
+            "opcode": "EB",
+            "lanes": [
+              1,
+              4,
+              4
+            ],
+            "modeBits": 8,
+            "dummyCyclesByP5P4": [
+              6,
+              4,
+              8
+            ],
+            "maxHzByDummyCycles": {
+              "4": 84000000,
+              "6": 103000000,
+              "8": 133000000
+            },
+            "pages": [
+              13,
+              14,
+              26,
+              27,
+              28
+            ]
+          },
+          {
+            "opcode": "E7",
+            "printedMaxHz": 133000000,
+            "dummyCycles": 4,
+            "fullOperationEstablished": false,
+            "pages": [
+              14
+            ]
+          }
+        ],
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "pageWrapOnOverflow": true,
+          "writeEnableRequired": true,
+          "maxTimeUs": 1500,
+          "pages": [
+            14,
+            29,
+            30,
+            65,
+            69
+          ]
+        },
+        "quadPageProgram": {
+          "instructionTableOpcode": "38",
+          "diagramOpcode": "52",
+          "opcodeEstablished": false,
+          "qeRequired": true,
+          "addressBytes": 3,
+          "pages": [
+            14,
+            31
+          ]
+        },
+        "erase": {
+          "sectorBytes": 4096,
+          "instructionTableSectorOpcode": "D7",
+          "diagramSectorOpcode": "D7",
+          "sfdpSectorOpcode": "20",
+          "sectorOpcodeEstablished": false,
+          "blockErase32KOpcode": "52",
+          "blockErase64KOpcode": "D8",
+          "chipEraseOpcodes": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 3,
+          "chipEraseAddressBytes": 0,
+          "pages": [
+            14,
+            17,
+            18,
+            19,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        "consistentMaximumTimeUs": {
+          "statusWrite": 15000,
+          "pageProgram": 1500,
+          "byteProgram": 25
+        },
+        "timingTables": {
+          "acTable": {
+            "statusWriteUs": 15000,
+            "sectorEraseUs": 150000,
+            "blockErase32KUs": 750000,
+            "blockErase64KUs": 1500000,
+            "printedChipEraseDensity": "32Mb",
+            "chipEraseUs": 60000000,
+            "pageProgramUs": 1500,
+            "softwareResetUs": 15000,
+            "pages": [
+              65
+            ]
+          },
+          "performanceTable": {
+            "sectorEraseUs": 200000,
+            "unspecifiedBlockEraseUs": 1000000,
+            "chipEraseDensity": "64Mb",
+            "chipEraseUs": 30000000,
+            "pageProgramUs": 1500,
+            "byteProgramUs": 25,
+            "pages": [
+              69
+            ]
+          },
+          "eraseLimitsEstablished": false
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "requiredBeforeEveryWrite": true,
+          "pages": [
+            14,
+            37
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            14,
+            38
+          ]
+        },
+        "suspendResume": {
+          "suspendOpcode": "B0",
+          "resumeOpcode": "30",
+          "suspendReadyMaxUs": 20,
+          "nextSuspendAfterResumePrintedUs": 1000,
+          "supportModes": [
+            "SPI",
+            "QPI"
+          ],
+          "pages": [
+            14,
+            44,
+            65
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "enterMaxUs": 3,
+          "releaseMaxUs": 3,
+          "pages": [
+            14,
+            45,
+            46,
+            47,
+            49,
+            65
+          ]
+        },
+        "qpi": {
+          "enterOpcode": "35",
+          "exitOpcode": "F5",
+          "enterRequiresQeEstablished": false,
+          "pages": [
+            14,
+            43
+          ]
+        },
+        "readParameters": {
+          "opcode": "C0",
+          "dataBytes": 1,
+          "dummyCycleField": "P5:P4",
+          "wrapEnableField": "P3",
+          "wrapLengthField": "P1:P0",
+          "wrapLengthsBytes": [
+            8,
+            16,
+            32,
+            64
+          ],
+          "wrapEnablePolarityEstablished": false,
+          "qpiDummyCycleMappingEstablished": false,
+          "pages": [
+            13,
+            23,
+            26,
+            27,
+            28,
+            47,
+            48
+          ]
+        },
+        "reset": {
+          "enableOpcode": "66",
+          "resetOpcode": "99",
+          "consecutiveCommandsRequired": true,
+          "cancelsResetEnableOpcode": "00",
+          "modeResetOpcode": "FF",
+          "recoveryMaxUs": 15000,
+          "pages": [
+            15,
+            55,
+            56,
+            65
+          ]
+        },
+        "sfdp": {
+          "opcode": "5A",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "revision": "1.0",
+          "parameterLengthDwords": 9,
+          "printedJedecPointerHex": "000080",
+          "pointerCommentHex": "000030",
+          "manufacturerTablePointerHex": "000060",
+          "headerCountEstablished": false,
+          "densityFieldHex": "07FFFFFF",
+          "densityMatchesDocumentedCapacity": false,
+          "tablesEstablished": false,
+          "pages": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            54
+          ]
+        },
+        "security": {
+          "eraseOpcode": "64",
+          "programOpcode": "62",
+          "readOpcode": "68",
+          "addressBytes": 3,
+          "readDummyBytes": 1,
+          "programPageBytes": 256,
+          "rowBaseAddressesHex": [
+            "000000",
+            "001000",
+            "002000",
+            "003000"
+          ],
+          "manufacturerAssignedFirstRowBytes": 16,
+          "reservedFirstRowBytes": 240,
+          "userRowsBytes": 768,
+          "permanentLockRegister": "FR",
+          "lockMask": "F0",
+          "completeFirstRowAccessEstablished": false,
+          "pages": [
+            1,
+            10,
+            15,
+            57,
+            58,
+            59,
+            60
+          ]
+        },
+        "safeGuard": {
+          "readOpcode": "2F",
+          "addressBytes": 3,
+          "protectedBitValue": 0,
+          "unprotectedBitValue": 1,
+          "registerBytes": 256,
+          "fullMappingEstablished": false,
+          "printedLastBlockFirstSector": 2031,
+          "lastBlockFirstSectorFromMemoryMap": 2032,
+          "eraseSequenceOpcodes": [
+            "55",
+            "AA",
+            "80",
+            "AA",
+            "2B"
+          ],
+          "programSequenceOpcodes": [
+            "55",
+            "AA",
+            "A0",
+            "55",
+            "23"
+          ],
+          "fullSequenceAddressValuesEstablished": false,
+          "pages": [
+            7,
+            75,
+            76,
+            77,
+            78
+          ]
+        },
+        "powerOn": {
+          "accessDelayMinUs": 10,
+          "writeDelayMinUs": 1000,
+          "writeDelayMaxUs": 10000,
+          "writeInhibitPrintedMv": 1900,
+          "pages": [
+            12,
+            68
+          ]
+        },
+        "reliability": {
+          "enduranceMinCycles": 100000,
+          "retentionMinYears": 20,
+          "pages": [
+            1,
+            69
+          ]
+        },
+        "ordering": {
+          "printedDeviceNumber": "IS25LQ064",
+          "packageCodes": {
+            "JN": "SOIC 150mil",
+            "JB": "SOIC 208mil",
+            "JK": "WSON",
+            "JF": "VSOP 208mil",
+            "JM": "SOIC 300mil"
+          },
+          "temperatureRangesC": {
+            "E": [
+              -40,
+              105
+            ],
+            "I": [
+              -40,
+              85
+            ],
+            "A1": [
+              -40,
+              85
+            ],
+            "A2": [
+              -40,
+              105
+            ],
+            "A3": [
+              -40,
+              125
+            ]
+          },
+          "environmentalCode": "L: lead-free",
+          "pages": [
+            64,
+            70,
+            71,
+            72,
+            73,
+            74,
+            79,
+            80
+          ]
+        },
+        "visualReviewImages": [
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p10.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p13.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p16.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p17.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p31.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p49.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p51.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p65.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p68.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p69.jpg",
+          "datasheets/issi/review-images/IS25LQ064-Rev0A-p75.jpg"
+        ]
+      },
+      "differences": [
+        {
+          "field": "statusRegisters",
+          "before": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "IS25LQ064",
+            "match": "id",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "QE",
+                  "SRWD"
+                ],
+                "readOnlyMask": "C3",
+                "editableMask": "3C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "after": {
+            "source": "Datasheet",
+            "model": "IS25LQ064",
+            "match": "model",
+            "regtype": 2,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "QE",
+                  "SRWD"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "FR",
+                "readCommand": "48",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "",
+                  "TBS",
+                  "PSUS",
+                  "ESUS",
+                  "IRL0 (Reserved)",
+                  "IRL1",
+                  "IRL2",
+                  "IRL3"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "reason": "The model-specific manufacturer publication defines SR1 and the separate FR containing OTP TBS, suspend status and information-row locks. Catalog access is read-only."
+        }
+      ],
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 0,
+        "idMatch": [
+          {
+            "value": "9D1647",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "method": "Text-first review of model identity, memory map, register and instruction tables, command descriptions, electrical limits, security, Safe Guard and ordering in the 80-page preliminary publication; selected tables inspected as individual images below 1 MiB.",
+        "idResponseEstablished": false,
+        "statusWriteExecutorConfigured": false,
+        "programEraseExecutorConfigured": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.issi.com/WW/pdf/IS25LQ064.pdf",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "result": "Manufacturer PDF URL returned HTML rather than a PDF publication."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet.datasheetarchive.com/originals/library/Datasheets-IS70/DSAH00215214.pdf",
+          "httpStatus": 200,
+          "appliedToCatalog": true,
+          "savedFile": "datasheets/issi/IS25LQ064-Rev0A-20121112.pdf",
+          "pageCount": 80,
+          "result": "Complete IS25LQ064 preliminary Rev.0A manufacturer publication obtained from Datasheet Archive."
+        }
       ]
     },
     {
@@ -243638,7 +244582,20 @@
             }
           }
         }
-      }
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=LE25U20A",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [
+            "LE25U20AQG",
+            "LE25U20AFD"
+          ],
+          "result": "Search returned only suffixed model publications already requiring exact-model applicability review."
+        }
+      ]
     },
     {
       "key": "spi-nor-le25u40c",
@@ -244033,7 +244990,22 @@
             "sourceType": "manufacturer"
           }
         }
-      }
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=LE25U40C",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [
+            "LE25U40CQE",
+            "LE25U40CQH",
+            "LE25U40CMD",
+            "LE25U40CMC"
+          ],
+          "result": "Search returned only suffixed model publications already requiring exact-model applicability review."
+        }
+      ]
     },
     {
       "key": "spi-nor-le25s20",
@@ -244602,7 +245574,21 @@
             "sourceType": "manufacturer"
           }
         }
-      }
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=LE25S20",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [
+            "LE25S20MB",
+            "LE25S20XA",
+            "LE25S20FD"
+          ],
+          "result": "Search returned only suffixed model publications already requiring exact-model applicability review."
+        }
+      ]
     },
     {
       "key": "spi-nor-le25s40q",
@@ -245203,7 +246189,22 @@
             "sourceType": "manufacturer"
           }
         }
-      }
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=LE25S81",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [
+            "LE25S81A",
+            "LE25S81QE",
+            "LE25S81FD",
+            "LE25S81MC"
+          ],
+          "result": "Search returned only suffixed model publications already requiring exact-model applicability review."
+        }
+      ]
     },
     {
       "key": "spi-nor-le25s161",
@@ -275918,6 +276919,13 @@
             "XT25F08B-S",
             "XT25F08B-S"
           ]
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.xtxtech.com/en/Products/info.aspx?productModel=XT25F08BSOIGT",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "result": "Manufacturer product URL returned HTML with no exact unsuffixed-model document link."
         }
       ]
     },
@@ -276459,7 +277467,31 @@
             }
           ]
         }
-      }
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=XT25W04D",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [],
+          "result": "Exact-model search returned zero manufacturer-publication results."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.xtxtech.com/en/Products/info.aspx?productModel=XT25W04DSOIGT",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "result": "Manufacturer product URL returned HTML with no exact-model document link."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.xtxtech.com/en/Products/info_productModel_XT25W04DSOIGT.html",
+          "httpStatus": 403,
+          "appliedToCatalog": false,
+          "result": "Manufacturer static product URL returned an access-denial page."
+        }
+      ]
     },
     {
       "key": "spi-nor-xt25q08d",
@@ -305421,7 +306453,26 @@
         "geometry.pageBytes",
         "voltageMv.selected",
         "clockHz",
-        "idMatch"
+        "idMatch",
+        "Exact MB85RDP16L manufacturer publication or explicit manufacturer mapping from MB85RDP16L to MB85RDP16LX"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.ramxeed.com/assets/images/products/datasheet/ASIC-ASSP/MB85RDP16LX-DS3v0-E.pdf",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "savedFile": "datasheets/fujitsu/MB85RDP16LX-DS501-00031-3v0-E.pdf",
+          "pageCount": 35,
+          "returnedModel": "MB85RDP16LX",
+          "version": "DS501-00031-3v0-E",
+          "publicationYear": 2024,
+          "identityPages": [
+            1,
+            34
+          ],
+          "result": "Original manufacturer publication specifies MB85RDP16LX, 2048 bytes and 1.65-1.95V on p.1; it does not establish applicability to exact catalog model MB85RDP16L. Catalog fields remain unchanged."
+        }
       ]
     },
     {
@@ -377559,13 +378610,22 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageMv.selected",
-        "clockHz"
+        "clockHz",
+        "Exact unsuffixed Ramtron model publication remains unavailable after the additional source search"
       ],
       "sourceAttempts": [
         {
           "date": "2026-12-17",
           "url": "https://www.datasheetarchive.com/?q=FM24CL08",
           "result": "404 Client Error: Not Found for url: https://www.datasheetarchive.com/?q=FM24CL08"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=FM24CL08",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [],
+          "result": "Exact-model search returned zero manufacturer-publication results."
         }
       ]
     },
@@ -378065,13 +379125,22 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageMv.selected",
-        "clockHz"
+        "clockHz",
+        "Exact unsuffixed Ramtron model publication remains unavailable after the additional source search"
       ],
       "sourceAttempts": [
         {
           "date": "2026-12-17",
           "url": "https://www.datasheetarchive.com/?q=FM24CL128",
           "result": "404 Client Error: Not Found for url: https://www.datasheetarchive.com/?q=FM24CL128"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=FM24CL128",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [],
+          "result": "Exact-model search returned zero manufacturer-publication results."
         }
       ]
     },
@@ -378088,13 +379157,29 @@
         "geometry.capacityBytes",
         "geometry.pageBytes",
         "voltageMv.selected",
-        "clockHz"
+        "clockHz",
+        "Exact unsuffixed Ramtron model publication remains unavailable after the additional source search"
       ],
       "sourceAttempts": [
         {
           "date": "2026-12-17",
           "url": "https://www.datasheetarchive.com/?q=FM24CL256",
           "result": "404 Client Error: Not Found for url: https://www.datasheetarchive.com/?q=FM24CL256"
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=FM24CL256",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [],
+          "result": "Exact-model search returned zero manufacturer-publication results."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.abc-semi.com/datasheets/FM24CL256-G.pdf",
+          "httpStatus": 403,
+          "appliedToCatalog": false,
+          "result": "Candidate distributor URL returned an HTML access-denial page; no publication obtained."
         }
       ]
     },
@@ -436472,6 +437557,16 @@
       "reviewedFields": [],
       "remainingFields": [
         "Exact model/suffix datasheet not yet obtained"
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://datasheet4u.com/share_search.php?sWord=XT25W04E",
+          "httpStatus": 200,
+          "appliedToCatalog": false,
+          "returnedPartNames": [],
+          "result": "Exact-model search returned zero manufacturer-publication results."
+        }
       ]
     },
     {
