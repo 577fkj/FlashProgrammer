@@ -45371,6 +45371,11 @@
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q64FV.pdf",
           "details": "W25Q64FV Publication Release Date: December 19, 2011 - 1 - Revision D 3V 64M-BIT SERIAL FLASH MEMORY WITH DUAL/QUAD SPI & QPI. PDF pages by field: {\"geometry\": [5], \"voltage\": [5], \"id\": [20], \"statusRegisters\": [17, 27], \"statusVerification\": [17, 27], \"spiCommands\": [21, 22], \"acLimits\": [77]}. Operating supply 2700-3600 mV."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q64FV_Rev_S.pdf",
+          "details": "Winbond W25Q64FV, Revision S, 2017-07-18; PDF pages {\"statusRegisters\": [17, 18, 27, 28, 29], \"timing\": [76, 77]}."
         }
       ]
     },
@@ -45631,9 +45636,9 @@
               "CMP",
               "SUS"
             ],
-            "readOnlyMask": "87",
+            "readOnlyMask": "83",
             "editableMask": "40",
-            "oneTimeMask": "38"
+            "oneTimeMask": "3C"
           }
         ],
         "writeCommands": [
@@ -45737,6 +45742,11 @@
           "kind": "datasheet",
           "location": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
           "details": "W25Q80DV Publication Release Date:July 21, 2015 - 1 - Preli mry-Revision G 3V 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI. PDF pages by field: {\"geometry\": [5], \"voltage\": [5], \"id\": [18], \"statusRegisters\": [15, 25], \"statusVerification\": [15, 25], \"spiCommands\": [19, 20], \"acLimits\": [59]}. Operating supply 2700-3600 mV."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
+          "details": "Winbond W25Q80DV, Revision J, 2021-05-13; PDF pages {\"geometry\": [5], \"voltage\": [54], \"id\": [17, 48], \"statusRegisters\": [13, 14, 23, 24], \"spiCommands\": [18, 19, 20], \"timing\": [58, 59]}."
         }
       ]
     },
@@ -172015,9 +172025,9 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "W25Q64xV",
-        "match": "id",
+        "source": "Datasheet",
+        "model": "W25Q64BV/W25Q64CV/W25Q64FV",
+        "match": "model",
         "regtype": 2,
         "registers": [
           {
@@ -172036,8 +172046,8 @@
               "SEC",
               "SRP0"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           },
           {
@@ -172050,43 +172060,40 @@
               "SRP1",
               "QE",
               "",
-              "LB1",
-              "LB2",
-              "LB3",
-              "CMP",
-              "SUS"
+              "LB1 (CV/FV)",
+              "LB2 (CV/FV)",
+              "LB3 (CV/FV)",
+              "CMP (CV/FV)",
+              "SUS (CV/FV)"
             ],
-            "readOnlyMask": "87",
-            "editableMask": "40",
-            "oneTimeMask": "38"
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
+        "writeCommands": [],
+        "protocol": "datasheet-only"
       },
       "source": [
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q64BV.pdf",
-          "details": "W25Q64BV Publication Release Date: July 08, 2010 - 1 - Revision E 64M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI. PDF pages by field: {\"geometry\": [5], \"voltage\": [5], \"id\": [17], \"statusRegisters\": [22]}. Operating supply 2700-3600 mV."
+          "details": "Winbond W25Q64BV, Revision E, 2010-07-08. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 48], \"id\": [17, 46], \"statusRegisters\": [14, 15, 21, 22], \"spiCommands\": [18, 19, 23], \"pageProgram\": [33], \"erase\": [35, 36, 37, 38], \"timing\": [52, 53]}. Operating supply 2700-3600 mV."
         },
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q64CV.pdf",
-          "details": "W25Q64CV Publication Release Date: April 01, 2011 - 1 - Revision C 3V 64M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI. PDF pages by field: {\"geometry\": [5], \"voltage\": [5], \"id\": [19], \"statusRegisters\": [16, 25]}. Operating supply 2700-3600 mV."
+          "details": "Winbond W25Q64CV, Revision C, 2011-04-01. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 63], \"id\": [19], \"statusRegisters\": [15, 16, 25, 26], \"spiCommands\": [20, 21], \"pageProgram\": [41], \"erase\": [43, 44, 45, 46], \"timing\": [67, 68]}. Operating supply 2700-3600 mV."
         },
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q64FV.pdf",
-          "details": "W25Q64FV Publication Release Date: December 19, 2011 - 1 - Revision D 3V 64M-BIT SERIAL FLASH MEMORY WITH DUAL/QUAD SPI & QPI. PDF pages by field: {\"geometry\": [5], \"voltage\": [5], \"id\": [20], \"statusRegisters\": [17, 27]}. Operating supply 2700-3600 mV."
+          "details": "Winbond W25Q64FV, Revision D, 2011-12-19. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 73], \"id\": [20], \"statusRegisters\": [16, 17, 26, 27, 28], \"spiCommands\": [21, 22], \"pageProgram\": [44], \"erase\": [46, 47, 48, 49], \"timing\": [77, 78]}. Operating supply 2700-3600 mV."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q64FV_Rev_S.pdf",
+          "details": "Winbond W25Q64FV, Revision S, 2017-07-18. PDF pages by field: {\"statusRegisters\": [17, 18, 27, 28, 29], \"timing\": [76, 77]}."
         }
       ]
     },
@@ -172553,10 +172560,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "W25Q80",
-        "match": "id",
-        "regtype": 3,
+        "source": "Datasheet",
+        "model": "W25Q80BV/W25Q80DV",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -172587,36 +172594,16 @@
             "bits": [
               "SRP1",
               "QE",
-              "",
-              "LB1",
-              "LB2",
-              "LB3",
+              "LB0 (BV)/Reserved (DV)",
+              "LB1 (OTP)",
+              "LB2 (OTP)",
+              "LB3 (OTP)",
               "CMP",
               "SUS"
             ],
             "readOnlyMask": "87",
             "editableMask": "40",
             "oneTimeMask": "38"
-          },
-          {
-            "index": 2,
-            "name": "SR3",
-            "readCommand": "15",
-            "readLength": 1,
-            "readByteIndex": 0,
-            "bits": [
-              "",
-              "",
-              "WPS",
-              "",
-              "",
-              "DRV0",
-              "DRV1",
-              "(R)"
-            ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
-            "oneTimeMask": "00"
           }
         ],
         "writeCommands": [
@@ -172626,12 +172613,6 @@
               0,
               1
             ]
-          },
-          {
-            "command": "11",
-            "registers": [
-              2
-            ]
           }
         ],
         "protocol": "catalog-status-v1"
@@ -172640,12 +172621,17 @@
         {
           "kind": "datasheet",
           "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q80BV.pdf",
-          "details": "W25Q80BV Publication Release Date: August 20, 2009 - 1 - Preliminary - Revision B 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI. PDF pages by field: {\"geometry\": [5], \"voltage\": [5], \"id\": [17], \"statusRegisters\": [14, 23]}. Operating supply 2700-3600 mV."
+          "details": "Winbond W25Q80BV, Revision B, 2009-08-20. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 58], \"id\": [17], \"statusRegisters\": [13, 14, 23, 24], \"spiCommands\": [18, 19], \"pageProgram\": [39], \"erase\": [41, 42, 43, 44], \"timing\": [62, 63]}. Operating supply 2700-3600 mV."
         },
         {
           "kind": "datasheet",
           "location": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
-          "details": "W25Q80DV Publication Release Date:July 21, 2015 - 1 - Preli mry-Revision G 3V 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI. PDF pages by field: {\"geometry\": [5], \"voltage\": [5], \"id\": [18], \"statusRegisters\": [15, 25]}. Operating supply 2700-3600 mV."
+          "details": "Winbond W25Q80DV, Revision G, 2015-07-21. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 55], \"id\": [18], \"statusRegisters\": [14, 15, 24, 25], \"spiCommands\": [19, 20], \"pageProgram\": [34], \"erase\": [36, 37, 38, 39], \"timing\": [59, 60]}. Operating supply 2700-3600 mV."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
+          "details": "Winbond W25Q80DV, Revision J, 2021-05-13. PDF pages by field: {\"geometry\": [5], \"voltage\": [54], \"id\": [17, 48], \"statusRegisters\": [13, 14, 23, 24], \"spiCommands\": [18, 19, 20], \"timing\": [58, 59]}."
         }
       ]
     },
