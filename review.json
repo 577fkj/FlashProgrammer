@@ -348115,7 +348115,8 @@
         "features.avr.eepromWriteDelayMs",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "selectionSettings"
+        "selectionSettings",
+        "hostPostEnableWaitMs"
       ],
       "remainingFields": [
         "host clock during programming enable"
@@ -348131,7 +348132,15 @@
           "max": 3600
         },
         "geometry.capacityBytes": 32768,
-        "geometry.pageBytes": 64
+        "geometry.pageBytes": 64,
+        "hostPostEnableWaitMs": {
+          "document": "datasheets/avr/ATA9999-8096C.pdf",
+          "pages": [
+            184
+          ],
+          "value": 2,
+          "requiredMinimumUs": 1300
+        }
       },
       "protocolFacts": {
         "catalogWriteUnitBytes": 64,
@@ -348155,7 +348164,8 @@
           "echo": "53",
           "eepromWaitMs": 4,
           "fuseWaitMs": 4.5,
-          "clock": "Both SCK phases >2.2 CPU cycles below 12 MHz and 3 cycles at or above 12 MHz. Double these minima during programming enable."
+          "clock": "Both SCK phases >2.2 CPU cycles below 12 MHz and 3 cycles at or above 12 MHz. Double these minima during programming enable.",
+          "postEnableMinimumUs": 1300
         },
         "host": {
           "clockHz": [
@@ -348167,7 +348177,8 @@
           "resetPulseMs": 2,
           "settleMs": 30,
           "eepromWriteDelayMs": 10,
-          "fuseWriteDelayMs": 10
+          "fuseWriteDelayMs": 10,
+          "postEnableWaitMs": 2
         }
       },
       "controllerFeatureFacts": [
@@ -348301,7 +348312,8 @@
         "features.avr.eepromWriteDelayMs",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "selectionSettings"
+        "selectionSettings",
+        "hostPostEnableWaitMs"
       ],
       "remainingFields": [
         "host clock during programming enable"
@@ -348317,7 +348329,15 @@
           "max": 3600
         },
         "geometry.capacityBytes": 65536,
-        "geometry.pageBytes": 64
+        "geometry.pageBytes": 64,
+        "hostPostEnableWaitMs": {
+          "document": "datasheets/avr/ATA9999-8096C.pdf",
+          "pages": [
+            184
+          ],
+          "value": 2,
+          "requiredMinimumUs": 1300
+        }
       },
       "protocolFacts": {
         "catalogWriteUnitBytes": 64,
@@ -348341,7 +348361,8 @@
           "echo": "53",
           "eepromWaitMs": 4,
           "fuseWaitMs": 4.5,
-          "clock": "Both SCK phases >2.2 CPU cycles below 12 MHz and 3 cycles at or above 12 MHz. Double these minima during programming enable."
+          "clock": "Both SCK phases >2.2 CPU cycles below 12 MHz and 3 cycles at or above 12 MHz. Double these minima during programming enable.",
+          "postEnableMinimumUs": 1300
         },
         "host": {
           "clockHz": [
@@ -348353,7 +348374,8 @@
           "resetPulseMs": 2,
           "settleMs": 30,
           "eepromWriteDelayMs": 10,
-          "fuseWriteDelayMs": 10
+          "fuseWriteDelayMs": 10,
+          "postEnableWaitMs": 2
         }
       },
       "controllerFeatureFacts": [
@@ -349818,7 +349840,7 @@
     {
       "key": "avr-at90s1200",
       "model": "AT90S1200",
-      "status": "fields-reviewed",
+      "status": "reviewed",
       "documents": [
         {
           "model": "AT90S1200",
@@ -349839,6 +349861,18 @@
               45,
               46,
               47
+            ],
+            "programmingSupply": [
+              38
+            ],
+            "ordering": [
+              65
+            ],
+            "electrical": [
+              48
+            ],
+            "lockAndFuse": [
+              37
             ]
           },
           "pageCount": 71,
@@ -349846,6 +349880,55 @@
           "versionPages": [
             1
           ]
+        },
+        {
+          "path": "datasheets/avr/AVR910-0943F-201611.pdf",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-0943-In-System-Programming_ApplicationNote_AVR910.pdf",
+          "model": "AT90S1200",
+          "version": "Atmel AVR910 0943F, November 2016",
+          "publicationDate": "2016-11",
+          "pageCount": 15,
+          "pages": [
+            1,
+            5,
+            7,
+            8,
+            14
+          ],
+          "textReviewPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "identityScope": "The note names AT90S1200 in its SCK and programming-protocol sections and gives its signature example."
+        },
+        {
+          "path": "datasheets/avr/AT90S1200-A-1190D-errata.pdf",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/DOC1190.PDF",
+          "model": "AT90S1200/A Rev. F",
+          "version": "Atmel 1190D, September 2001",
+          "publicationDate": "2001-09",
+          "pageCount": 2,
+          "pages": [
+            1
+          ],
+          "textReviewPages": [
+            1,
+            2
+          ],
+          "identityScope": "Silicon revision F of AT90S1200/A."
         }
       ],
       "reviewedFields": [
@@ -349865,11 +349948,13 @@
         "bus",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "selectionSettings"
+        "selectionSettings",
+        "protocolFacts",
+        "programmingEnableEcho",
+        "siliconRevisionFProgrammingMinimumMv",
+        "voltageMv.selected"
       ],
-      "remainingFields": [
-        "third-byte programming enable echo"
-      ],
+      "remainingFields": [],
       "verifiedValues": {
         "signature": "1E9001",
         "capacityBytes": 1024,
@@ -349892,7 +349977,35 @@
         "manufacturer": "ATMEL",
         "bus": "AVR",
         "geometry.capacityBytes": 1024,
-        "geometry.pageBytes": 1
+        "geometry.pageBytes": 1,
+        "features.avr.eepromWriteDelayMs": 10,
+        "voltageMv.selected": {
+          "value": 5000,
+          "valid": true,
+          "pages": [
+            1,
+            38,
+            65
+          ]
+        },
+        "voltageMv.selectedValid": true,
+        "programmingEnableEcho": {
+          "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+          "pages": [
+            5,
+            7
+          ],
+          "value": "53",
+          "responseByteIndex": 2,
+          "commandBytes": 4
+        },
+        "siliconRevisionFProgrammingMinimumMv": {
+          "document": "datasheets/avr/AT90S1200-A-1190D-errata.pdf",
+          "pages": [
+            1
+          ],
+          "value": 2900
+        }
       },
       "protocolFacts": {
         "catalogWriteUnitBytes": 1,
@@ -349908,7 +350021,31 @@
           "settleMs": 20,
           "eepromWaitMs": 4,
           "waitSupplyMv": 5000,
-          "clock": "SCK low >1 and high >4 XTAL1 cycles."
+          "clock": "SCK low >1 and high >4 XTAL1 cycles.",
+          "echo": "53",
+          "echoResponseByteIndex": 2,
+          "enableCommandBytes": 4,
+          "signatureAddresses": [
+            0,
+            1,
+            2
+          ],
+          "lockedSignature": "000102",
+          "sckMinimumTargetClockCycles": {
+            "low": 1,
+            "high": 4,
+            "strictGreaterThan": true
+          },
+          "siliconRevisionF": {
+            "programmingMinimumSupplyMv": 2900,
+            "targetClockRequiredDuringReset": true,
+            "resetDuringEepromWriteCanCorruptAddresses": [
+              "written address",
+              "0"
+            ],
+            "hostSupplyMv": 5000
+          },
+          "eepromWriteDelayScope": "10 ms host delay; the 5 V datasheet minimum is 4 ms."
         },
         "host": {
           "clockHz": [
@@ -349920,6 +350057,27 @@
           "resetPulseMs": 2,
           "settleMs": 30,
           "eepromWriteDelayMs": 10
+        },
+        "ordering": {
+          "packages": {
+            "P": "20-lead PDIP",
+            "S": "20-lead SOIC",
+            "Y": "20-lead SSOP"
+          },
+          "temperatureCodes": {
+            "C": "0 to 70 C",
+            "I": "-40 to 85 C"
+          },
+          "speedGradesMHz": [
+            4,
+            12
+          ],
+          "rcEnableDefault": 1,
+          "aOptionRcEnable": 0
+        },
+        "enduranceCycles": {
+          "flash": 1000,
+          "eeprom": 100000
         }
       },
       "controllerFeatureFacts": [
@@ -349951,7 +350109,39 @@
             "mask": "FFFFFF"
           }
         ]
-      }
+      },
+      "visualReviews": [
+        {
+          "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+          "pdfPage": 5,
+          "image": "datasheets/review-images/at90s1200/AVR910-0943F-p5.png",
+          "reviewed": true
+        },
+        {
+          "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+          "pdfPage": 7,
+          "image": "datasheets/review-images/at90s1200/AVR910-0943F-p7.png",
+          "reviewed": true
+        },
+        {
+          "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+          "pdfPage": 8,
+          "image": "datasheets/review-images/at90s1200/AVR910-0943F-p8.png",
+          "reviewed": true
+        },
+        {
+          "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+          "pdfPage": 14,
+          "image": "datasheets/review-images/at90s1200/AVR910-0943F-p14.png",
+          "reviewed": true
+        },
+        {
+          "document": "datasheets/avr/AT90S1200-A-1190D-errata.pdf",
+          "pdfPage": 1,
+          "image": "datasheets/review-images/at90s1200/AT90S1200-A-1190D-p1.png",
+          "reviewed": true
+        }
+      ]
     },
     {
       "key": "avr-at90s2313",

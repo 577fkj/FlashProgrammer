@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-17",
+  "model": "AT90S1200",
+  "status": "reviewed",
+  "sources": [
+    {
+      "path": "datasheets/avr/AVR910-0943F-201611.pdf",
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-0943-In-System-Programming_ApplicationNote_AVR910.pdf",
+      "model": "AT90S1200",
+      "version": "Atmel AVR910 0943F, November 2016",
+      "publicationDate": "2016-11",
+      "pageCount": 15,
+      "pages": [
+        1,
+        5,
+        7,
+        8,
+        14
+      ],
+      "textReviewPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "identityScope": "The note names AT90S1200 in its SCK and programming-protocol sections and gives its signature example."
+    },
+    {
+      "path": "datasheets/avr/AT90S1200-A-1190D-errata.pdf",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/DOC1190.PDF",
+      "model": "AT90S1200/A Rev. F",
+      "version": "Atmel 1190D, September 2001",
+      "publicationDate": "2001-09",
+      "pageCount": 2,
+      "pages": [
+        1
+      ],
+      "textReviewPages": [
+        1,
+        2
+      ],
+      "identityScope": "Silicon revision F of AT90S1200/A."
+    }
+  ],
+  "signature": "1E9001",
+  "capacityBytes": 1024,
+  "eepromBytes": 64,
+  "programUnitBytes": 1,
+  "eepromWriteDelayMs": 10,
+  "programmingEnable": {
+    "command": "AC530000",
+    "responseByteIndex": 2,
+    "responseValue": "53",
+    "acceptanceCheck": "Read signature bytes after the complete enable command"
+  },
+  "siliconRevisionF": {
+    "programmingMinimumSupplyMv": 2900,
+    "targetClockRequiredDuringReset": true,
+    "resetDuringEepromWriteCanCorruptAddresses": [
+      "written address",
+      "0"
+    ],
+    "hostSupplyMv": 5000
+  },
+  "visualReviews": [
+    {
+      "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+      "pdfPage": 5,
+      "image": "datasheets/review-images/at90s1200/AVR910-0943F-p5.png",
+      "reviewed": true
+    },
+    {
+      "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+      "pdfPage": 7,
+      "image": "datasheets/review-images/at90s1200/AVR910-0943F-p7.png",
+      "reviewed": true
+    },
+    {
+      "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+      "pdfPage": 8,
+      "image": "datasheets/review-images/at90s1200/AVR910-0943F-p8.png",
+      "reviewed": true
+    },
+    {
+      "document": "datasheets/avr/AVR910-0943F-201611.pdf",
+      "pdfPage": 14,
+      "image": "datasheets/review-images/at90s1200/AVR910-0943F-p14.png",
+      "reviewed": true
+    },
+    {
+      "document": "datasheets/avr/AT90S1200-A-1190D-errata.pdf",
+      "pdfPage": 1,
+      "image": "datasheets/review-images/at90s1200/AT90S1200-A-1190D-p1.png",
+      "reviewed": true
+    }
+  ],
+  "remainingFields": [],
+  "relatedHostTiming": {
+    "models": [
+      "ATmega32HVE",
+      "ATmega64HVE"
+    ],
+    "document": "datasheets/avr/ATA9999-8096C.pdf",
+    "pages": [
+      184
+    ],
+    "minimumPostEnableUs": 1300,
+    "hostPostEnableMs": 2,
+    "remainingFields": [
+      "host clock during programming enable"
+    ]
+  },
+  "validation": {
+    "pythonTests": 402,
+    "catalogGeneratedCases": 242,
+    "avrEnableRuns": 5,
+    "i2cDirectAddressChecks": "passed",
+    "existingI2cReadChecks": "passed",
+    "applicationBuild": "passed"
+  }
+}
