@@ -158057,19 +158057,81 @@
         {
           "path": "datasheets/spi-nor/FT25H16-DA.pdf",
           "url": "https://www.datasheetarchive.com/datasheet/FT25H16S-RT/Fremont-Micro-Devices",
-          "version": "Fremont Micro Devices Preliminary Rev1.1",
+          "version": "Preliminary 1.1",
           "pageCount": 49,
           "pages": {
-            "geometry": [
-              4
+            "identity": [
+              1,
+              4,
+              6,
+              42
             ],
-            "supply": [
-              4
+            "organization": [
+              8
             ],
-            "identification": [
-              17
+            "spi": [
+              9,
+              14
+            ],
+            "status": [
+              12,
+              13,
+              18,
+              19
+            ],
+            "protection": [
+              10,
+              11,
+              12
+            ],
+            "commands": [
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "electrical": [
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            "ordering": [
+              42
+            ],
+            "history": [
+              48
             ]
-          }
+          },
+          "publisher": "Fremont Micro Devices Inc.",
+          "sourceType": "manufacturer publication on mirror",
+          "model": "FT25H16",
+          "identityScope": "The exact catalog model is explicitly named in this shared manufacturer publication.",
+          "publicationDate": "2014-10-29",
+          "versionPages": [
+            1,
+            48
+          ]
         }
       ],
       "reviewedFields": [
@@ -158077,12 +158139,24 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusRegisters.deviceAccess",
+        "readId.transaction",
+        "protocolFacts",
+        "selectionSettings",
+        "orderingInformation",
+        "publicationVersion",
+        "voltageMv.selected",
+        "clockHz"
       ],
       "remainingFields": [
-        "status, protection, program and erase commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "CMP=0 protection mapping and conflicting CMP=1 protection-table rows",
+        "Chip-erase permission for CMP=1 versus the protection tables",
+        "Continuous-read reset FFh/06h waveform agreement",
+        "Security-register erase address length and erase granularity"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -158092,8 +158166,659 @@
           "max": 3600
         },
         "idMatch.value": "0E4015",
-        "readId.command": "9F"
-      }
+        "readId.command": "9F",
+        "manufacturer": "Fremont",
+        "manufacturerPublicationName": {
+          "value": "Fremont Micro Devices Inc.",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "pages": [
+            6
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "FT25H16",
+          "match": "model",
+          "regtype": 2,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "",
+                "QE",
+                "LB (OTP)",
+                "",
+                "",
+                "",
+                "CMP",
+                "SUS"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.deviceAccess": {
+          "value": {
+            "sr1ReadOnlyMask": "03",
+            "sr1NonvolatileWritableMask": "FC",
+            "sr2ReadOnlyOrReservedMask": "B9",
+            "sr2NonvolatileWritableMask": "42",
+            "sr2OtpMask": "04"
+          },
+          "pages": [
+            12,
+            13,
+            18,
+            19
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E4015"
+          },
+          "pages": [
+            17,
+            32
+          ]
+        },
+        "orderingInformation": {
+          "value": {
+            "productFamily": "25",
+            "voltageCode": "H",
+            "densityCode": "16",
+            "defaultPartVersion": "A",
+            "packageCodes": [
+              "S",
+              "W",
+              "D",
+              "V",
+              "T"
+            ],
+            "industrialTemperatureC": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "pages": [
+            42
+          ]
+        },
+        "publicationVersion": {
+          "value": "Preliminary 1.1",
+          "pages": [
+            1,
+            48
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 3300,
+          "insideDocumentedRange": true,
+          "pages": [
+            4
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "read03MaximumHz": 80000000,
+          "selectionWithinLimit": true,
+          "pages": [
+            40
+          ]
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "pages": [
+          9,
+          14
+        ],
+        "organization": {
+          "capacityBytes": 2097152,
+          "pageBytes": 256,
+          "sectorBytes": 4096,
+          "blockBytes": 65536,
+          "pages": [
+            8
+          ]
+        },
+        "readId": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E4015"
+          },
+          "pages": [
+            17,
+            32
+          ]
+        },
+        "readStatus": {
+          "opcodes": [
+            "05",
+            "35"
+          ],
+          "responseBytesPerOpcode": 1,
+          "busyMask": "01",
+          "welMask": "02",
+          "continuous": true,
+          "pages": [
+            12,
+            13,
+            18,
+            19
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1,
+            2
+          ],
+          "writeEnableRequired": true,
+          "maxTimeUs": 200000,
+          "oneByteClearsFields": [
+            "CMP",
+            "QE"
+          ],
+          "welClearedAfterCompletion": true,
+          "pages": [
+            12,
+            13,
+            18,
+            19,
+            40,
+            41,
+            48
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            18
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            18
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 80000000,
+          "pages": [
+            19,
+            20,
+            40
+          ],
+          "maxClockSupplyScope": "Documented operating supply"
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 120000000,
+          "pages": [
+            20,
+            40
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "Wrap within the same page; last 256 bytes retained for oversize input.",
+          "writeEnableRequired": true,
+          "maxTimeUs": 2400,
+          "maxTimeSupplyScope": "Documented operating supply",
+          "pages": [
+            25,
+            26,
+            41
+          ]
+        },
+        "erase": {
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "types": [
+            {
+              "opcode": "20",
+              "sizeBytes": 4096,
+              "maxTimeUs": 300000
+            },
+            {
+              "opcode": "52",
+              "sizeBytes": 32768,
+              "maxTimeUs": 500000
+            },
+            {
+              "opcode": "D8",
+              "sizeBytes": 65536,
+              "maxTimeUs": 600000
+            }
+          ],
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "chipEraseMaxTimeUs": 25000000,
+          "pages": [
+            27,
+            28,
+            29,
+            41
+          ]
+        },
+        "maxTimeUs": {
+          "statusWrite": 200000,
+          "pageProgram": 2400,
+          "sectorErase": 300000,
+          "blockErase32K": 500000,
+          "blockErase64K": 600000,
+          "chipErase": 25000000
+        },
+        "powerOn": {
+          "readAccessDelayMinUs": 10,
+          "writeAccessDelayMs": {
+            "min": 1,
+            "max": 10
+          },
+          "writeInhibitMv": {
+            "min": 1000,
+            "max": 2500
+          },
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "writeInhibitRangeCompatibleWithOperatingSupply": true,
+          "pages": [
+            37
+          ]
+        },
+        "operatingClockLimits": {
+          "read03MaxHz": 80000000,
+          "fastReadMaxHz": 120000000,
+          "clockHighMinNs": 4,
+          "clockLowMinNs": 4,
+          "csDeselectMinNs": 20,
+          "lowVoltageConditionsEstablished": true,
+          "pages": [
+            40
+          ]
+        },
+        "statusProtection": {
+          "srpRegister": 0,
+          "srpMask": "80",
+          "hardwareInhibit": "SRP=1 and WP#=0",
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "protectionTables": {
+          "table10PrintedCmp": 1,
+          "table11PrintedCmp": 1,
+          "cmp0TablePresent": false,
+          "code17Cmp1ByTable10": [
+            "1FF000",
+            "1FFFFF"
+          ],
+          "code17Cmp1ByTable11": [
+            "000000",
+            "1FEFFF"
+          ],
+          "code10Table10Blocks": [
+            2,
+            31
+          ],
+          "code10Table10Addresses": [
+            "000000",
+            "01FFFF"
+          ],
+          "code10Table11Blocks": [
+            2,
+            31
+          ],
+          "code10Table11Addresses": [
+            "020000",
+            "1FFFFF"
+          ],
+          "agreementResolved": false,
+          "pages": [
+            10,
+            11
+          ],
+          "chipEraseConditionByStatusDescription": {
+            "bpBits": [
+              2,
+              3,
+              4
+            ],
+            "cmpBit": 14,
+            "permittedWhenAllZeroOrAllOne": true,
+            "agreementWithProtectionTablesResolved": false,
+            "pages": [
+              12
+            ]
+          }
+        },
+        "continuousReadReset": {
+          "opcodeByCommandTable": "FF",
+          "opcodeByFigure28": "06",
+          "agreementResolved": false,
+          "pages": [
+            14,
+            33
+          ]
+        },
+        "security": {
+          "registerCount": 4,
+          "bytesPerRegister": 256,
+          "baseAddressesHex": [
+            "000000",
+            "000100",
+            "000200",
+            "000300"
+          ],
+          "readOpcode": "48",
+          "programOpcode": "42",
+          "eraseOpcode": "44",
+          "readAddressBytes": 3,
+          "readDummyBytes": 1,
+          "readRolloverBytes": 1024,
+          "eraseAddressBytesByCommandTable": 3,
+          "eraseAddressBytesByFigure31": 3,
+          "eraseAddressBytesBySection26": 0,
+          "eraseAddressLengthAgreementResolved": false,
+          "eraseIndividuallyBySection26": true,
+          "eraseAddressLow10BitsIgnoredByTable": true,
+          "eraseGranularityAgreementResolved": false,
+          "otpLockRegister": 1,
+          "otpLockMask": "04",
+          "pages": [
+            13,
+            15,
+            16,
+            34,
+            35,
+            36
+          ]
+        },
+        "highSpeedMode": {
+          "opcode": "A3",
+          "dummyBytes": 3,
+          "releaseOpcodes": [
+            "AB",
+            "06",
+            "B9"
+          ],
+          "dualQuadIoMaxWithoutModeHz": 40000000,
+          "dualQuadIoMaxWithModeHz": 120000000,
+          "pages": [
+            32,
+            33,
+            40,
+            48
+          ]
+        },
+        "deepPowerDown": {
+          "enterOpcode": "B9",
+          "releaseOpcode": "AB",
+          "entryMaxUs": 0.1,
+          "releaseMaxUs": 0.1,
+          "pages": [
+            29,
+            30,
+            31,
+            40
+          ]
+        },
+        "suspendResume": {
+          "suspendOpcode": "75",
+          "resumeOpcode": "7A",
+          "suspendStatusRegister": 1,
+          "suspendMask": "80",
+          "suspendMaxUs": 2,
+          "busySetAfterResumeMaxNs": 200,
+          "pages": [
+            13,
+            33,
+            34,
+            40
+          ]
+        },
+        "document": "datasheets/spi-nor/FT25H16-DA.pdf",
+        "timingConditions": {
+          "supplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "temperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "loadPf": 30,
+          "appliesToSelectedSupply": true,
+          "pages": [
+            40,
+            41
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "0E4015",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog metadata, status access, SPI commands, protection and electrical limits",
+        "method": "Complete manufacturer PDF text and cross-checks of instruction tables, descriptions and timing tables.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": false,
+        "hardwareTestPerformed": false,
+        "sourceQuestions": [
+          "CMP=0 protection mapping and conflicting CMP=1 protection-table rows",
+          "Chip-erase permission for CMP=1 versus the protection tables",
+          "Continuous-read reset FFh/06h waveform agreement",
+          "Security-register erase address length and erase granularity"
+        ]
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters",
+          "previous": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "default",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "S4",
+                  "S5",
+                  "S6",
+                  "S7"
+                ],
+                "readOnlyMask": "F3",
+                "editableMask": "0C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "value": {
+            "source": "Datasheet",
+            "model": "FT25H16",
+            "match": "model",
+            "regtype": 2,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "BP4",
+                  "SRP"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "SR2",
+                "readCommand": "35",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "",
+                  "QE",
+                  "LB (OTP)",
+                  "",
+                  "",
+                  "",
+                  "CMP",
+                  "SUS"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            12,
+            13,
+            18,
+            19
+          ],
+          "reason": "Manufacturer-defined registers and OTP fields are preserved as read-only metadata."
+        },
+        {
+          "field": "voltageMv.selected",
+          "previous": 0,
+          "value": 3300,
+          "pages": [
+            4
+          ],
+          "reason": "Selected supply lies within the documented operating range."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/datasheet/FT25H16S-RT/Fremont-Micro-Devices",
+          "reusedLocalPublication": "datasheets/spi-nor/FT25H16-DA.pdf",
+          "result": "Read the complete stored manufacturer publication and checked the exact model's status, commands, protection and electrical limits."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/fmdweb/web/get/document/list?ttype=g&dsname=ds_eeprom",
+          "httpStatus": 200,
+          "savedFile": "datasheets/fmd/manufacturer-eeprom-document-index-20261217.json",
+          "result": "The manufacturer's public EEPROM datasheet listing contains 30 records and no FT25H/FT25L entries. No corrected NOR publication was obtained from this listing."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/view.jsp?Searchword=FT25H16",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "result": "The exact-model search returned HTTP 403; no publication retrieved.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/",
+          "httpStatus": 200,
+          "contentType": "text/html",
+          "result": "Manufacturer homepage retrieved; the inspected page had no FT25 publication link.",
+          "appliedToCatalog": false
+        }
+      ]
     },
     {
       "key": "spi-nor-fm25q32",
@@ -204281,17 +205006,71 @@
         {
           "path": "datasheets/spi-nor/FT25H04-DA.pdf",
           "url": "https://www.datasheetarchive.com/datasheet/FT25H04S-RT/Fremont-Micro-Devices",
-          "version": "Fremont Micro Devices Preliminary Rev1.0",
+          "version": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
           "pageCount": 32,
           "pages": {
-            "geometry": [
-              3
+            "identity": [
+              1,
+              3,
+              4,
+              25
             ],
-            "supply": [
-              3
+            "organization": [
+              6,
+              7
             ],
-            "identification": [
-              12
+            "spi": [
+              8,
+              11
+            ],
+            "status": [
+              8,
+              9,
+              10,
+              13,
+              14
+            ],
+            "commands": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electrical": [
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "ordering": [
+              25
+            ],
+            "history": [
+              31
+            ]
+          },
+          "publisher": "Fremont Micro Devices Inc.",
+          "sourceType": "manufacturer publication on mirror",
+          "model": "FT25H04/02",
+          "identityScope": "The exact catalog model is explicitly named in this shared manufacturer publication.",
+          "versionPages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ],
+          "revisionHistory": {
+            "version": "Preliminary 1.0",
+            "date": "2014-12-12",
+            "pages": [
+              31
             ]
           }
         }
@@ -204301,12 +205080,24 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusRegisters.deviceAccess",
+        "readId.transaction",
+        "protocolFacts",
+        "selectionSettings",
+        "orderingInformation",
+        "publicationVersion",
+        "voltageMv.selected",
+        "clockHz"
       ],
       "remainingFields": [
-        "status, protection, program and erase commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+        "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+        "BP2=1 protection-code coverage for the 2-Mbit member",
+        "Obtain complete Preliminary 1.2 PDF and resolve 200 ms status-write / 5 ms page-program maxima against the saved 2014 edition"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -204316,8 +205107,572 @@
           "max": 3600
         },
         "idMatch.value": "0E4012",
-        "readId.command": "9F"
-      }
+        "readId.command": "9F",
+        "manufacturer": "FMD",
+        "manufacturerPublicationName": {
+          "value": "Fremont Micro Devices Inc.",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "pages": [
+            4,
+            8
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "FT25H02",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD (OTP)"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.deviceAccess": {
+          "value": {
+            "readOnlyOrReservedMask": "63",
+            "nonvolatileWritableMask": "1C",
+            "otpMask": "80",
+            "srwdPermanentlyLocksStatusWrites": true,
+            "hardwareWpPin": false,
+            "hardwareHoldPin": false
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E4012"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "orderingInformation": {
+          "value": {
+            "productFamily": "25",
+            "voltageCode": "H",
+            "densityCode": "02",
+            "defaultPartVersion": "A",
+            "packageCodes": [
+              "S",
+              "W",
+              "D",
+              "V",
+              "T"
+            ],
+            "industrialTemperatureC": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "pages": [
+            25
+          ]
+        },
+        "publicationVersion": {
+          "value": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 3300,
+          "insideDocumentedRange": true,
+          "pages": [
+            3
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "read03MaximumHz": 40000000,
+          "selectionWithinLimit": true,
+          "pages": [
+            23
+          ]
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "pages": [
+          8,
+          11
+        ],
+        "organization": {
+          "capacityBytes": 262144,
+          "pageBytes": 256,
+          "sectorBytes": 4096,
+          "blockBytes": 65536,
+          "pages": [
+            6,
+            7
+          ]
+        },
+        "readId": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E4012"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "readStatus": {
+          "opcodes": [
+            "05"
+          ],
+          "responseBytesPerOpcode": 1,
+          "busyMask": "01",
+          "welMask": "02",
+          "continuous": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1
+          ],
+          "writeEnableRequired": true,
+          "maxTimeUs": 100000,
+          "oneByteClearsFields": [],
+          "welClearedAfterCompletion": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14,
+            23
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            13
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            13
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000,
+          "pages": [
+            14,
+            15,
+            23
+          ],
+          "maxClockSupplyScope": "Documented operating supply"
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 120000000,
+          "pages": [
+            15,
+            23
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "Wrap within the same page; last 256 bytes retained for oversize input.",
+          "writeEnableRequired": true,
+          "maxTimeUs": 2000,
+          "maxTimeSupplyScope": "Documented operating supply",
+          "pages": [
+            15,
+            16,
+            23
+          ]
+        },
+        "erase": {
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "types": [
+            {
+              "opcode": "20",
+              "sizeBytes": 4096,
+              "maxTimeUs": 300000
+            },
+            {
+              "opcode": "D8",
+              "sizeBytes": 65536,
+              "maxTimeUs": 1500000
+            }
+          ],
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "chipEraseMaxTimeUs": 5000000,
+          "pages": [
+            16,
+            17,
+            18,
+            23
+          ]
+        },
+        "maxTimeUs": {
+          "statusWrite": 100000,
+          "pageProgram": 2000,
+          "sectorErase": 300000,
+          "blockErase64K": 1500000,
+          "chipErase": 5000000
+        },
+        "powerOn": {
+          "readAccessDelayMinUs": 10,
+          "writeAccessDelayMs": {
+            "min": 1,
+            "max": 10
+          },
+          "writeInhibitMv": {
+            "min": 1000,
+            "max": 2500
+          },
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "writeInhibitRangeCompatibleWithOperatingSupply": true,
+          "pages": [
+            20
+          ]
+        },
+        "operatingClockLimits": {
+          "read03MaxHz": 40000000,
+          "fastReadMaxHz": 120000000,
+          "clockHighMinNs": 4,
+          "clockLowMinNs": 4,
+          "csDeselectMinNs": 20,
+          "lowVoltageConditionsEstablished": true,
+          "pages": [
+            23
+          ]
+        },
+        "pinCapabilities": {
+          "wp": false,
+          "hold": false,
+          "pin3": "NC",
+          "pin7": "NC",
+          "pages": [
+            4
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBits": [
+            2,
+            3,
+            4
+          ],
+          "srwdMask": "80",
+          "srwdPermanent": true,
+          "statusWritesDisabledAfterSrwd": true,
+          "chipEraseRequiresAllBpZero": true,
+          "codeRanges": [
+            {
+              "code": 0,
+              "protectedBlocks": []
+            },
+            {
+              "code": 1,
+              "protectedBlocks": [
+                3
+              ]
+            },
+            {
+              "code": 2,
+              "protectedBlocks": [
+                2,
+                3
+              ]
+            },
+            {
+              "code": 3,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "bp2HighCodesSpecified": false,
+          "pages": [
+            8,
+            9,
+            10,
+            14,
+            18
+          ]
+        },
+        "publication": {
+          "printedVersions": [
+            {
+              "version": "1.0",
+              "firstPdfPage": 1,
+              "lastPdfPage": 13
+            },
+            {
+              "version": "1.1",
+              "firstPdfPage": 14,
+              "lastPdfPage": 32
+            }
+          ],
+          "revisionHistoryEntry": {
+            "version": "1.0",
+            "date": "2014-12-12"
+          },
+          "version11HistoryEntryPresent": false,
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "currentSpecification": {
+          "featureActiveMaximumMa": 10,
+          "dcFastReadMaximumMa": 20,
+          "dcReadMaximumMa": 18,
+          "dcFastReadTestClockHz": 120000000,
+          "dcReadTestClockHz": 40000000,
+          "agreementResolved": false,
+          "pages": [
+            3,
+            22
+          ]
+        },
+        "document": "datasheets/spi-nor/FT25H04-DA.pdf",
+        "timingConditions": {
+          "supplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "temperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "loadPf": 30,
+          "appliesToSelectedSupply": true,
+          "pages": [
+            23
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "0E4012",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog metadata, status access, SPI commands, protection and electrical limits",
+        "method": "Complete manufacturer PDF text and cross-checks of instruction tables, descriptions and timing tables.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": false,
+        "hardwareTestPerformed": false,
+        "sourceQuestions": [
+          "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+          "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+          "BP2=1 protection-code coverage for the 2-Mbit member",
+          "Obtain complete Preliminary 1.2 PDF and resolve 200 ms status-write / 5 ms page-program maxima against the saved 2014 edition"
+        ]
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters",
+          "previous": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "default",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "S4",
+                  "S5",
+                  "S6",
+                  "S7"
+                ],
+                "readOnlyMask": "F3",
+                "editableMask": "0C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "value": {
+            "source": "Datasheet",
+            "model": "FT25H02",
+            "match": "model",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "",
+                  "",
+                  "SRWD (OTP)"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ],
+          "reason": "Manufacturer-defined registers and OTP fields are preserved as read-only metadata."
+        },
+        {
+          "field": "voltageMv.selected",
+          "previous": 0,
+          "value": 3300,
+          "pages": [
+            3
+          ],
+          "reason": "Selected supply lies within the documented operating range."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/datasheet/FT25H04S-RT/Fremont-Micro-Devices",
+          "reusedLocalPublication": "datasheets/spi-nor/FT25H04-DA.pdf",
+          "result": "Read the complete stored manufacturer publication and checked the exact model's status, commands, protection and electrical limits."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/fmdweb/web/get/document/list?ttype=g&dsname=ds_eeprom",
+          "httpStatus": 200,
+          "savedFile": "datasheets/fmd/manufacturer-eeprom-document-index-20261217.json",
+          "result": "The manufacturer's public EEPROM datasheet listing contains 30 records and no FT25H/FT25L entries. No corrected NOR publication was obtained from this listing."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/",
+          "httpStatus": 200,
+          "contentType": "text/html",
+          "result": "Manufacturer homepage retrieved; the inspected page had no FT25 publication link.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://famousconnections.eu/wp-content/uploads/2017/10/FT25H04.pdf",
+          "publicationVersion": "Preliminary 1.2",
+          "publicationDate": "2017-05-15",
+          "retrievalMethod": "Web-index extracted text; direct request returned an HTML challenge",
+          "binaryPdfSaved": false,
+          "savedFile": "datasheets/fmd/FT25H04-Rev1.2-source-observation-20261217.json",
+          "result": "Indexed manufacturer-publication text reports 200 ms status-write and 5 ms page-program maxima. The saved 2014 edition specifies 100 ms and 2 ms. Obtain the complete revision with PDF page references before resolving execution timing.",
+          "appliedToCatalog": false
+        }
+      ]
     },
     {
       "key": "spi-nor-ft25h04",
@@ -204327,17 +205682,71 @@
         {
           "path": "datasheets/spi-nor/FT25H04-DA.pdf",
           "url": "https://www.datasheetarchive.com/datasheet/FT25H04S-RT/Fremont-Micro-Devices",
-          "version": "Fremont Micro Devices Preliminary Rev1.0",
+          "version": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
           "pageCount": 32,
           "pages": {
-            "geometry": [
-              3
+            "identity": [
+              1,
+              3,
+              4,
+              25
             ],
-            "supply": [
-              3
+            "organization": [
+              6,
+              7
             ],
-            "identification": [
-              12
+            "spi": [
+              8,
+              11
+            ],
+            "status": [
+              8,
+              9,
+              10,
+              13,
+              14
+            ],
+            "commands": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electrical": [
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "ordering": [
+              25
+            ],
+            "history": [
+              31
+            ]
+          },
+          "publisher": "Fremont Micro Devices Inc.",
+          "sourceType": "manufacturer publication on mirror",
+          "model": "FT25H04/02",
+          "identityScope": "The exact catalog model is explicitly named in this shared manufacturer publication.",
+          "versionPages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ],
+          "revisionHistory": {
+            "version": "Preliminary 1.0",
+            "date": "2014-12-12",
+            "pages": [
+              31
             ]
           }
         }
@@ -204347,12 +205756,23 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusRegisters.deviceAccess",
+        "readId.transaction",
+        "protocolFacts",
+        "selectionSettings",
+        "orderingInformation",
+        "publicationVersion",
+        "voltageMv.selected",
+        "clockHz"
       ],
       "remainingFields": [
-        "status, protection, program and erase commands",
-        "host clock and timeout policy",
-        "selected supply voltage"
+        "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+        "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+        "Obtain complete Preliminary 1.2 PDF and resolve 200 ms status-write / 5 ms page-program maxima against the saved 2014 edition"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -204362,8 +205782,639 @@
           "max": 3600
         },
         "idMatch.value": "0E4013",
-        "readId.command": "9F"
-      }
+        "readId.command": "9F",
+        "manufacturer": "FMD",
+        "manufacturerPublicationName": {
+          "value": "Fremont Micro Devices Inc.",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "pages": [
+            4,
+            8
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "FT25H04",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD (OTP)"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.deviceAccess": {
+          "value": {
+            "readOnlyOrReservedMask": "63",
+            "nonvolatileWritableMask": "1C",
+            "otpMask": "80",
+            "srwdPermanentlyLocksStatusWrites": true,
+            "hardwareWpPin": false,
+            "hardwareHoldPin": false
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E4013"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "orderingInformation": {
+          "value": {
+            "productFamily": "25",
+            "voltageCode": "H",
+            "densityCode": "04",
+            "defaultPartVersion": "A",
+            "packageCodes": [
+              "S",
+              "W",
+              "D",
+              "V",
+              "T"
+            ],
+            "industrialTemperatureC": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "pages": [
+            25
+          ]
+        },
+        "publicationVersion": {
+          "value": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 3300,
+          "insideDocumentedRange": true,
+          "pages": [
+            3
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "read03MaximumHz": 40000000,
+          "selectionWithinLimit": true,
+          "pages": [
+            23
+          ]
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "pages": [
+          8,
+          11
+        ],
+        "organization": {
+          "capacityBytes": 524288,
+          "pageBytes": 256,
+          "sectorBytes": 4096,
+          "blockBytes": 65536,
+          "pages": [
+            6,
+            7
+          ]
+        },
+        "readId": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E4013"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "readStatus": {
+          "opcodes": [
+            "05"
+          ],
+          "responseBytesPerOpcode": 1,
+          "busyMask": "01",
+          "welMask": "02",
+          "continuous": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1
+          ],
+          "writeEnableRequired": true,
+          "maxTimeUs": 100000,
+          "oneByteClearsFields": [],
+          "welClearedAfterCompletion": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14,
+            23
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            13
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            13
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000,
+          "pages": [
+            14,
+            15,
+            23
+          ],
+          "maxClockSupplyScope": "Documented operating supply"
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 120000000,
+          "pages": [
+            15,
+            23
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "Wrap within the same page; last 256 bytes retained for oversize input.",
+          "writeEnableRequired": true,
+          "maxTimeUs": 2000,
+          "maxTimeSupplyScope": "Documented operating supply",
+          "pages": [
+            15,
+            16,
+            23
+          ]
+        },
+        "erase": {
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "types": [
+            {
+              "opcode": "20",
+              "sizeBytes": 4096,
+              "maxTimeUs": 300000
+            },
+            {
+              "opcode": "D8",
+              "sizeBytes": 65536,
+              "maxTimeUs": 1500000
+            }
+          ],
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "chipEraseMaxTimeUs": 10000000,
+          "pages": [
+            16,
+            17,
+            18,
+            23
+          ]
+        },
+        "maxTimeUs": {
+          "statusWrite": 100000,
+          "pageProgram": 2000,
+          "sectorErase": 300000,
+          "blockErase64K": 1500000,
+          "chipErase": 10000000
+        },
+        "powerOn": {
+          "readAccessDelayMinUs": 10,
+          "writeAccessDelayMs": {
+            "min": 1,
+            "max": 10
+          },
+          "writeInhibitMv": {
+            "min": 1000,
+            "max": 2500
+          },
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "writeInhibitRangeCompatibleWithOperatingSupply": true,
+          "pages": [
+            20
+          ]
+        },
+        "operatingClockLimits": {
+          "read03MaxHz": 40000000,
+          "fastReadMaxHz": 120000000,
+          "clockHighMinNs": 4,
+          "clockLowMinNs": 4,
+          "csDeselectMinNs": 20,
+          "lowVoltageConditionsEstablished": true,
+          "pages": [
+            23
+          ]
+        },
+        "pinCapabilities": {
+          "wp": false,
+          "hold": false,
+          "pin3": "NC",
+          "pin7": "NC",
+          "pages": [
+            4
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBits": [
+            2,
+            3,
+            4
+          ],
+          "srwdMask": "80",
+          "srwdPermanent": true,
+          "statusWritesDisabledAfterSrwd": true,
+          "chipEraseRequiresAllBpZero": true,
+          "codeRanges": [
+            {
+              "code": 0,
+              "protectedBlocks": []
+            },
+            {
+              "code": 1,
+              "protectedBlocks": [
+                7
+              ]
+            },
+            {
+              "code": 2,
+              "protectedBlocks": [
+                6,
+                7
+              ]
+            },
+            {
+              "code": 3,
+              "protectedBlocks": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 4,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 5,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 6,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 7,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "bp2HighCodesSpecified": true,
+          "pages": [
+            8,
+            9,
+            10,
+            14,
+            18
+          ]
+        },
+        "publication": {
+          "printedVersions": [
+            {
+              "version": "1.0",
+              "firstPdfPage": 1,
+              "lastPdfPage": 13
+            },
+            {
+              "version": "1.1",
+              "firstPdfPage": 14,
+              "lastPdfPage": 32
+            }
+          ],
+          "revisionHistoryEntry": {
+            "version": "1.0",
+            "date": "2014-12-12"
+          },
+          "version11HistoryEntryPresent": false,
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "currentSpecification": {
+          "featureActiveMaximumMa": 10,
+          "dcFastReadMaximumMa": 20,
+          "dcReadMaximumMa": 18,
+          "dcFastReadTestClockHz": 120000000,
+          "dcReadTestClockHz": 40000000,
+          "agreementResolved": false,
+          "pages": [
+            3,
+            22
+          ]
+        },
+        "document": "datasheets/spi-nor/FT25H04-DA.pdf",
+        "timingConditions": {
+          "supplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "temperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "loadPf": 30,
+          "appliesToSelectedSupply": true,
+          "pages": [
+            23
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 3300,
+        "idMatch": [
+          {
+            "value": "0E4013",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog metadata, status access, SPI commands, protection and electrical limits",
+        "method": "Complete manufacturer PDF text and cross-checks of instruction tables, descriptions and timing tables.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": false,
+        "hardwareTestPerformed": false,
+        "sourceQuestions": [
+          "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+          "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+          "Obtain complete Preliminary 1.2 PDF and resolve 200 ms status-write / 5 ms page-program maxima against the saved 2014 edition"
+        ]
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters",
+          "previous": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "default",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "S4",
+                  "S5",
+                  "S6",
+                  "S7"
+                ],
+                "readOnlyMask": "F3",
+                "editableMask": "0C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "value": {
+            "source": "Datasheet",
+            "model": "FT25H04",
+            "match": "model",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "",
+                  "",
+                  "SRWD (OTP)"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ],
+          "reason": "Manufacturer-defined registers and OTP fields are preserved as read-only metadata."
+        },
+        {
+          "field": "voltageMv.selected",
+          "previous": 0,
+          "value": 3300,
+          "pages": [
+            3
+          ],
+          "reason": "Selected supply lies within the documented operating range."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/datasheet/FT25H04S-RT/Fremont-Micro-Devices",
+          "reusedLocalPublication": "datasheets/spi-nor/FT25H04-DA.pdf",
+          "result": "Read the complete stored manufacturer publication and checked the exact model's status, commands, protection and electrical limits."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/fmdweb/web/get/document/list?ttype=g&dsname=ds_eeprom",
+          "httpStatus": 200,
+          "savedFile": "datasheets/fmd/manufacturer-eeprom-document-index-20261217.json",
+          "result": "The manufacturer's public EEPROM datasheet listing contains 30 records and no FT25H/FT25L entries. No corrected NOR publication was obtained from this listing."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://famousconnections.eu/wp-content/uploads/2017/10/FT25H04.pdf",
+          "httpStatus": 200,
+          "contentType": "text/html; charset=utf-8",
+          "result": "The requested publication address returned an HTML challenge, not a PDF.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/view.jsp?Searchword=FT25H04",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "result": "The exact-model search returned HTTP 403; no publication retrieved.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/",
+          "httpStatus": 200,
+          "contentType": "text/html",
+          "result": "Manufacturer homepage retrieved; the inspected page had no FT25 publication link.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://famousconnections.eu/wp-content/uploads/2017/10/FT25H04.pdf",
+          "publicationVersion": "Preliminary 1.2",
+          "publicationDate": "2017-05-15",
+          "retrievalMethod": "Web-index extracted text; direct request returned an HTML challenge",
+          "binaryPdfSaved": false,
+          "savedFile": "datasheets/fmd/FT25H04-Rev1.2-source-observation-20261217.json",
+          "result": "Indexed manufacturer-publication text reports 200 ms status-write and 5 ms page-program maxima. The saved 2014 edition specifies 100 ms and 2 ms. Obtain the complete revision with PDF page references before resolving execution timing.",
+          "appliedToCatalog": false
+        }
+      ]
     },
     {
       "key": "spi-nor-ft25h08",
@@ -204486,17 +206537,71 @@
         {
           "path": "datasheets/spi-nor/FT25L04-DA.pdf",
           "url": "https://www.datasheetarchive.com/datasheet/FT25L04S-RT/Fremont-Micro-Devices",
-          "version": "Fremont Micro Devices Preliminary Rev1.0",
+          "version": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
           "pageCount": 32,
           "pages": {
-            "geometry": [
-              3
+            "identity": [
+              1,
+              3,
+              4,
+              25
             ],
-            "supply": [
-              3
+            "organization": [
+              6,
+              7
             ],
-            "identification": [
-              12
+            "spi": [
+              8,
+              11
+            ],
+            "status": [
+              8,
+              9,
+              10,
+              13,
+              14
+            ],
+            "commands": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electrical": [
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "ordering": [
+              25
+            ],
+            "history": [
+              31
+            ]
+          },
+          "publisher": "Fremont Micro Devices Inc.",
+          "sourceType": "manufacturer publication on mirror",
+          "model": "FT25L04/02",
+          "identityScope": "The exact catalog model is explicitly named in this shared manufacturer publication.",
+          "versionPages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ],
+          "revisionHistory": {
+            "version": "Preliminary 1.0",
+            "date": "2014-12-12",
+            "pages": [
+              31
             ]
           }
         }
@@ -204506,11 +206611,25 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusRegisters.deviceAccess",
+        "readId.transaction",
+        "protocolFacts",
+        "selectionSettings",
+        "orderingInformation",
+        "publicationVersion",
+        "voltageMv.selected"
       ],
       "remainingFields": [
-        "status, protection, program and erase commands",
-        "host clock and timeout policy"
+        "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+        "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+        "BP2=1 protection-code coverage for the 2-Mbit member",
+        "Low-voltage AC conditions: p. 3 gives 1.65-1.95 V; p. 23 states 2.7-3.6 V",
+        "Low-voltage page-program typical time: p. 3 gives 2.0 ms; p. 23 gives 1.8 ms",
+        "Low-voltage write-inhibit threshold: p. 20 gives 1.0-2.5 V for a 1.65-1.95 V device"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 262144,
@@ -204520,8 +206639,564 @@
           "max": 1950
         },
         "idMatch.value": "0E6012",
-        "readId.command": "9F"
-      }
+        "readId.command": "9F",
+        "manufacturer": "FMD",
+        "manufacturerPublicationName": {
+          "value": "Fremont Micro Devices Inc.",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "pages": [
+            4,
+            8
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "FT25L02",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD (OTP)"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.deviceAccess": {
+          "value": {
+            "readOnlyOrReservedMask": "63",
+            "nonvolatileWritableMask": "1C",
+            "otpMask": "80",
+            "srwdPermanentlyLocksStatusWrites": true,
+            "hardwareWpPin": false,
+            "hardwareHoldPin": false
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E6012"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "orderingInformation": {
+          "value": {
+            "productFamily": "25",
+            "voltageCode": "L",
+            "densityCode": "02",
+            "defaultPartVersion": "A",
+            "packageCodes": [
+              "S",
+              "W",
+              "D",
+              "V",
+              "T"
+            ],
+            "industrialTemperatureC": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "pages": [
+            25
+          ]
+        },
+        "publicationVersion": {
+          "value": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 1800,
+          "insideDocumentedRange": true,
+          "pages": [
+            3
+          ]
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "pages": [
+          8,
+          11
+        ],
+        "organization": {
+          "capacityBytes": 262144,
+          "pageBytes": 256,
+          "sectorBytes": 4096,
+          "blockBytes": 65536,
+          "pages": [
+            6,
+            7
+          ]
+        },
+        "readId": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E6012"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "readStatus": {
+          "opcodes": [
+            "05"
+          ],
+          "responseBytesPerOpcode": 1,
+          "busyMask": "01",
+          "welMask": "02",
+          "continuous": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1
+          ],
+          "writeEnableRequired": true,
+          "maxTimeUs": 200000,
+          "oneByteClearsFields": [],
+          "welClearedAfterCompletion": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14,
+            23
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            13
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            13
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000,
+          "pages": [
+            14,
+            15,
+            23
+          ],
+          "maxClockSupplyScope": "2.7-3.6 V printed AC condition"
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 40000000,
+          "pages": [
+            15,
+            23
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "Wrap within the same page; last 256 bytes retained for oversize input.",
+          "writeEnableRequired": true,
+          "maxTimeUs": 2600,
+          "maxTimeSupplyScope": "2.7-3.6 V printed AC condition",
+          "pages": [
+            15,
+            16,
+            23
+          ]
+        },
+        "erase": {
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "types": [
+            {
+              "opcode": "20",
+              "sizeBytes": 4096,
+              "maxTimeUs": 360000
+            },
+            {
+              "opcode": "D8",
+              "sizeBytes": 65536,
+              "maxTimeUs": 1500000
+            }
+          ],
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "chipEraseMaxTimeUs": 5000000,
+          "pages": [
+            16,
+            17,
+            18,
+            23
+          ]
+        },
+        "maxTimeUs": {
+          "statusWrite": 200000,
+          "pageProgram": 2600,
+          "sectorErase": 360000,
+          "blockErase64K": 1500000,
+          "chipErase": 5000000
+        },
+        "powerOn": {
+          "readAccessDelayMinUs": 10,
+          "writeAccessDelayMs": {
+            "min": 1,
+            "max": 10
+          },
+          "writeInhibitMv": {
+            "min": 1000,
+            "max": 2500
+          },
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "writeInhibitRangeCompatibleWithOperatingSupply": false,
+          "pages": [
+            20
+          ]
+        },
+        "operatingClockLimits": {
+          "read03MaxHz": 40000000,
+          "fastReadMaxHz": 40000000,
+          "clockHighMinNs": 4,
+          "clockLowMinNs": 4,
+          "csDeselectMinNs": 20,
+          "lowVoltageConditionsEstablished": false,
+          "pages": [
+            23
+          ]
+        },
+        "pinCapabilities": {
+          "wp": false,
+          "hold": false,
+          "pin3": "NC",
+          "pin7": "NC",
+          "pages": [
+            4
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBits": [
+            2,
+            3,
+            4
+          ],
+          "srwdMask": "80",
+          "srwdPermanent": true,
+          "statusWritesDisabledAfterSrwd": true,
+          "chipEraseRequiresAllBpZero": true,
+          "codeRanges": [
+            {
+              "code": 0,
+              "protectedBlocks": []
+            },
+            {
+              "code": 1,
+              "protectedBlocks": [
+                3
+              ]
+            },
+            {
+              "code": 2,
+              "protectedBlocks": [
+                2,
+                3
+              ]
+            },
+            {
+              "code": 3,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "bp2HighCodesSpecified": false,
+          "pages": [
+            8,
+            9,
+            10,
+            14,
+            18
+          ]
+        },
+        "publication": {
+          "printedVersions": [
+            {
+              "version": "1.0",
+              "firstPdfPage": 1,
+              "lastPdfPage": 13
+            },
+            {
+              "version": "1.1",
+              "firstPdfPage": 14,
+              "lastPdfPage": 32
+            }
+          ],
+          "revisionHistoryEntry": {
+            "version": "1.0",
+            "date": "2014-12-12"
+          },
+          "version11HistoryEntryPresent": false,
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "currentSpecification": {
+          "featureActiveMaximumMa": 10,
+          "dcFastReadMaximumMa": 20,
+          "dcReadMaximumMa": 18,
+          "dcFastReadTestClockHz": 120000000,
+          "dcReadTestClockHz": 40000000,
+          "agreementResolved": false,
+          "pages": [
+            3,
+            22
+          ]
+        },
+        "electricalSourceDifferences": {
+          "featureSupplyMv": {
+            "min": 1650,
+            "max": 1950
+          },
+          "acHeadingSupplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "featurePageProgramTypicalUs": 2000,
+          "acPageProgramTypicalUs": 1800,
+          "acLimitsApplicableToSelectedSupplyEstablished": false,
+          "pages": [
+            3,
+            22,
+            23
+          ]
+        },
+        "document": "datasheets/spi-nor/FT25L04-DA.pdf",
+        "timingConditions": {
+          "supplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "temperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "loadPf": 30,
+          "appliesToSelectedSupply": false,
+          "pages": [
+            23
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "0E6012",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog metadata, status access, SPI commands, protection and electrical limits",
+        "method": "Complete manufacturer PDF text and cross-checks of instruction tables, descriptions and timing tables.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": false,
+        "hardwareTestPerformed": false,
+        "sourceQuestions": [
+          "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+          "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+          "BP2=1 protection-code coverage for the 2-Mbit member",
+          "Low-voltage AC conditions: p. 3 gives 1.65-1.95 V; p. 23 states 2.7-3.6 V",
+          "Low-voltage page-program typical time: p. 3 gives 2.0 ms; p. 23 gives 1.8 ms",
+          "Low-voltage write-inhibit threshold: p. 20 gives 1.0-2.5 V for a 1.65-1.95 V device"
+        ]
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters",
+          "previous": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "default",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "S4",
+                  "S5",
+                  "S6",
+                  "S7"
+                ],
+                "readOnlyMask": "F3",
+                "editableMask": "0C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "value": {
+            "source": "Datasheet",
+            "model": "FT25L02",
+            "match": "model",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "",
+                  "",
+                  "SRWD (OTP)"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ],
+          "reason": "Manufacturer-defined registers and OTP fields are preserved as read-only metadata."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/datasheet/FT25L04S-RT/Fremont-Micro-Devices",
+          "reusedLocalPublication": "datasheets/spi-nor/FT25L04-DA.pdf",
+          "result": "Read the complete stored manufacturer publication and checked the exact model's status, commands, protection and electrical limits."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/fmdweb/web/get/document/list?ttype=g&dsname=ds_eeprom",
+          "httpStatus": 200,
+          "savedFile": "datasheets/fmd/manufacturer-eeprom-document-index-20261217.json",
+          "result": "The manufacturer's public EEPROM datasheet listing contains 30 records and no FT25H/FT25L entries. No corrected NOR publication was obtained from this listing."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/",
+          "httpStatus": 200,
+          "contentType": "text/html",
+          "result": "Manufacturer homepage retrieved; the inspected page had no FT25 publication link.",
+          "appliedToCatalog": false
+        }
+      ]
     },
     {
       "key": "spi-nor-ft25l04",
@@ -204531,17 +207206,71 @@
         {
           "path": "datasheets/spi-nor/FT25L04-DA.pdf",
           "url": "https://www.datasheetarchive.com/datasheet/FT25L04S-RT/Fremont-Micro-Devices",
-          "version": "Fremont Micro Devices Preliminary Rev1.0",
+          "version": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
           "pageCount": 32,
           "pages": {
-            "geometry": [
-              3
+            "identity": [
+              1,
+              3,
+              4,
+              25
             ],
-            "supply": [
-              3
+            "organization": [
+              6,
+              7
             ],
-            "identification": [
-              12
+            "spi": [
+              8,
+              11
+            ],
+            "status": [
+              8,
+              9,
+              10,
+              13,
+              14
+            ],
+            "commands": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "electrical": [
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "ordering": [
+              25
+            ],
+            "history": [
+              31
+            ]
+          },
+          "publisher": "Fremont Micro Devices Inc.",
+          "sourceType": "manufacturer publication on mirror",
+          "model": "FT25L04/02",
+          "identityScope": "The exact catalog model is explicitly named in this shared manufacturer publication.",
+          "versionPages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ],
+          "revisionHistory": {
+            "version": "Preliminary 1.0",
+            "date": "2014-12-12",
+            "pages": [
+              31
             ]
           }
         }
@@ -204551,11 +207280,24 @@
         "geometry.pageBytes",
         "voltageMv.operatingRange",
         "idMatch.value",
-        "readId.command"
+        "readId.command",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusRegisters.deviceAccess",
+        "readId.transaction",
+        "protocolFacts",
+        "selectionSettings",
+        "orderingInformation",
+        "publicationVersion",
+        "voltageMv.selected"
       ],
       "remainingFields": [
-        "status, protection, program and erase commands",
-        "host clock and timeout policy"
+        "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+        "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+        "Low-voltage AC conditions: p. 3 gives 1.65-1.95 V; p. 23 states 2.7-3.6 V",
+        "Low-voltage page-program typical time: p. 3 gives 2.0 ms; p. 23 gives 1.8 ms",
+        "Low-voltage write-inhibit threshold: p. 20 gives 1.0-2.5 V for a 1.65-1.95 V device"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 524288,
@@ -204565,8 +207307,623 @@
           "max": 1950
         },
         "idMatch.value": "0E6013",
-        "readId.command": "9F"
-      }
+        "readId.command": "9F",
+        "manufacturer": "FMD",
+        "manufacturerPublicationName": {
+          "value": "Fremont Micro Devices Inc.",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "pages": [
+            4,
+            8
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "FT25L04",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "",
+                "",
+                "SRWD (OTP)"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "datasheet-only"
+        },
+        "statusRegisters.deviceAccess": {
+          "value": {
+            "readOnlyOrReservedMask": "63",
+            "nonvolatileWritableMask": "1C",
+            "otpMask": "80",
+            "srwdPermanentlyLocksStatusWrites": true,
+            "hardwareWpPin": false,
+            "hardwareHoldPin": false
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E6013"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "orderingInformation": {
+          "value": {
+            "productFamily": "25",
+            "voltageCode": "L",
+            "densityCode": "04",
+            "defaultPartVersion": "A",
+            "packageCodes": [
+              "S",
+              "W",
+              "D",
+              "V",
+              "T"
+            ],
+            "industrialTemperatureC": {
+              "min": -40,
+              "max": 85
+            }
+          },
+          "pages": [
+            25
+          ]
+        },
+        "publicationVersion": {
+          "value": "Printed Preliminary 1.0 on PDF pp. 1-13; Preliminary 1.1 on PDF pp. 14-32",
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "voltageMv.selected": {
+          "value": 1800,
+          "insideDocumentedRange": true,
+          "pages": [
+            3
+          ]
+        }
+      },
+      "protocolFacts": {
+        "spiModes": [
+          0,
+          3
+        ],
+        "csActiveLevel": 0,
+        "bitOrder": "MSB first",
+        "inputSampleEdge": "rising SCLK",
+        "outputChangeEdge": "falling SCLK",
+        "pages": [
+          8,
+          11
+        ],
+        "organization": {
+          "capacityBytes": 524288,
+          "pageBytes": 256,
+          "sectorBytes": 4096,
+          "blockBytes": 65536,
+          "pages": [
+            6,
+            7
+          ]
+        },
+        "readId": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3,
+            "responseHex": "0E6013"
+          },
+          "pages": [
+            12,
+            19
+          ]
+        },
+        "readStatus": {
+          "opcodes": [
+            "05"
+          ],
+          "responseBytesPerOpcode": 1,
+          "busyMask": "01",
+          "welMask": "02",
+          "continuous": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "statusWrite": {
+          "opcode": "01",
+          "acceptedDataBytes": [
+            1
+          ],
+          "writeEnableRequired": true,
+          "maxTimeUs": 200000,
+          "oneByteClearsFields": [],
+          "welClearedAfterCompletion": true,
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14,
+            23
+          ]
+        },
+        "writeEnable": {
+          "opcode": "06",
+          "welMask": "02",
+          "pages": [
+            13
+          ]
+        },
+        "writeDisable": {
+          "opcode": "04",
+          "pages": [
+            13
+          ]
+        },
+        "read": {
+          "opcode": "03",
+          "addressBytes": 3,
+          "dummyBytes": 0,
+          "maxClockHz": 40000000,
+          "pages": [
+            14,
+            15,
+            23
+          ],
+          "maxClockSupplyScope": "2.7-3.6 V printed AC condition"
+        },
+        "fastRead": {
+          "opcode": "0B",
+          "addressBytes": 3,
+          "dummyBytes": 1,
+          "maxClockHz": 40000000,
+          "pages": [
+            15,
+            23
+          ]
+        },
+        "pageProgram": {
+          "opcode": "02",
+          "addressBytes": 3,
+          "minDataBytes": 1,
+          "maxDataBytes": 256,
+          "pageBytes": 256,
+          "overflow": "Wrap within the same page; last 256 bytes retained for oversize input.",
+          "writeEnableRequired": true,
+          "maxTimeUs": 2600,
+          "maxTimeSupplyScope": "2.7-3.6 V printed AC condition",
+          "pages": [
+            15,
+            16,
+            23
+          ]
+        },
+        "erase": {
+          "addressBytes": 3,
+          "writeEnableRequired": true,
+          "types": [
+            {
+              "opcode": "20",
+              "sizeBytes": 4096,
+              "maxTimeUs": 360000
+            },
+            {
+              "opcode": "D8",
+              "sizeBytes": 65536,
+              "maxTimeUs": 1500000
+            }
+          ],
+          "chipEraseOpcodes": [
+            "60",
+            "C7"
+          ],
+          "chipEraseAddressBytes": 0,
+          "chipEraseMaxTimeUs": 10000000,
+          "pages": [
+            16,
+            17,
+            18,
+            23
+          ]
+        },
+        "maxTimeUs": {
+          "statusWrite": 200000,
+          "pageProgram": 2600,
+          "sectorErase": 360000,
+          "blockErase64K": 1500000,
+          "chipErase": 10000000
+        },
+        "powerOn": {
+          "readAccessDelayMinUs": 10,
+          "writeAccessDelayMs": {
+            "min": 1,
+            "max": 10
+          },
+          "writeInhibitMv": {
+            "min": 1000,
+            "max": 2500
+          },
+          "initialArrayByteHex": "FF",
+          "initialStatusHex": "00",
+          "writeInhibitRangeCompatibleWithOperatingSupply": false,
+          "pages": [
+            20
+          ]
+        },
+        "operatingClockLimits": {
+          "read03MaxHz": 40000000,
+          "fastReadMaxHz": 40000000,
+          "clockHighMinNs": 4,
+          "clockLowMinNs": 4,
+          "csDeselectMinNs": 20,
+          "lowVoltageConditionsEstablished": false,
+          "pages": [
+            23
+          ]
+        },
+        "pinCapabilities": {
+          "wp": false,
+          "hold": false,
+          "pin3": "NC",
+          "pin7": "NC",
+          "pages": [
+            4
+          ]
+        },
+        "protection": {
+          "bpMask": "1C",
+          "bpBits": [
+            2,
+            3,
+            4
+          ],
+          "srwdMask": "80",
+          "srwdPermanent": true,
+          "statusWritesDisabledAfterSrwd": true,
+          "chipEraseRequiresAllBpZero": true,
+          "codeRanges": [
+            {
+              "code": 0,
+              "protectedBlocks": []
+            },
+            {
+              "code": 1,
+              "protectedBlocks": [
+                7
+              ]
+            },
+            {
+              "code": 2,
+              "protectedBlocks": [
+                6,
+                7
+              ]
+            },
+            {
+              "code": 3,
+              "protectedBlocks": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 4,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 5,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 6,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "code": 7,
+              "protectedBlocks": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "bp2HighCodesSpecified": true,
+          "pages": [
+            8,
+            9,
+            10,
+            14,
+            18
+          ]
+        },
+        "publication": {
+          "printedVersions": [
+            {
+              "version": "1.0",
+              "firstPdfPage": 1,
+              "lastPdfPage": 13
+            },
+            {
+              "version": "1.1",
+              "firstPdfPage": 14,
+              "lastPdfPage": 32
+            }
+          ],
+          "revisionHistoryEntry": {
+            "version": "1.0",
+            "date": "2014-12-12"
+          },
+          "version11HistoryEntryPresent": false,
+          "pages": [
+            1,
+            13,
+            14,
+            31,
+            32
+          ]
+        },
+        "currentSpecification": {
+          "featureActiveMaximumMa": 10,
+          "dcFastReadMaximumMa": 20,
+          "dcReadMaximumMa": 18,
+          "dcFastReadTestClockHz": 120000000,
+          "dcReadTestClockHz": 40000000,
+          "agreementResolved": false,
+          "pages": [
+            3,
+            22
+          ]
+        },
+        "electricalSourceDifferences": {
+          "featureSupplyMv": {
+            "min": 1650,
+            "max": 1950
+          },
+          "acHeadingSupplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "featurePageProgramTypicalUs": 2000,
+          "acPageProgramTypicalUs": 1800,
+          "acLimitsApplicableToSelectedSupplyEstablished": false,
+          "pages": [
+            3,
+            22,
+            23
+          ]
+        },
+        "document": "datasheets/spi-nor/FT25L04-DA.pdf",
+        "timingConditions": {
+          "supplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "temperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "loadPf": 30,
+          "appliesToSelectedSupply": false,
+          "pages": [
+            23
+          ]
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 1800,
+        "idMatch": [
+          {
+            "value": "0E6013",
+            "mask": "FFFFFF"
+          }
+        ]
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "scope": "Exact-model catalog metadata, status access, SPI commands, protection and electrical limits",
+        "method": "Complete manufacturer PDF text and cross-checks of instruction tables, descriptions and timing tables.",
+        "programEraseExecutorConfigured": false,
+        "statusEditorConfigured": false,
+        "hardwareTestPerformed": false,
+        "sourceQuestions": [
+          "Publication revision consistency: PDF pp. 1-13 print 1.0; pp. 14-32 print 1.1",
+          "Maximum active current: p. 3 gives 10 mA; p. 22 gives 20 mA for fast read and 18 mA for read",
+          "Low-voltage AC conditions: p. 3 gives 1.65-1.95 V; p. 23 states 2.7-3.6 V",
+          "Low-voltage page-program typical time: p. 3 gives 2.0 ms; p. 23 gives 1.8 ms",
+          "Low-voltage write-inhibit threshold: p. 20 gives 1.0-2.5 V for a 1.65-1.95 V device"
+        ]
+      },
+      "fieldChanges": [
+        {
+          "field": "statusRegisters",
+          "previous": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "default",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "S4",
+                  "S5",
+                  "S6",
+                  "S7"
+                ],
+                "readOnlyMask": "F3",
+                "editableMask": "0C",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "value": {
+            "source": "Datasheet",
+            "model": "FT25L04",
+            "match": "model",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "",
+                  "",
+                  "SRWD (OTP)"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "datasheet-only"
+          },
+          "pages": [
+            8,
+            9,
+            10,
+            13,
+            14
+          ],
+          "reason": "Manufacturer-defined registers and OTP fields are preserved as read-only metadata."
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-17",
+          "url": "https://www.datasheetarchive.com/datasheet/FT25L04S-RT/Fremont-Micro-Devices",
+          "reusedLocalPublication": "datasheets/spi-nor/FT25L04-DA.pdf",
+          "result": "Read the complete stored manufacturer publication and checked the exact model's status, commands, protection and electrical limits."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/fmdweb/web/get/document/list?ttype=g&dsname=ds_eeprom",
+          "httpStatus": 200,
+          "savedFile": "datasheets/fmd/manufacturer-eeprom-document-index-20261217.json",
+          "result": "The manufacturer's public EEPROM datasheet listing contains 30 records and no FT25H/FT25L entries. No corrected NOR publication was obtained from this listing."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.alldatasheet.com/view.jsp?Searchword=FT25L04",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "result": "The exact-model search returned HTTP 403; no publication retrieved.",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.fremontmicro.com/",
+          "httpStatus": 200,
+          "contentType": "text/html",
+          "result": "Manufacturer homepage retrieved; the inspected page had no FT25 publication link.",
+          "appliedToCatalog": false
+        }
+      ]
     },
     {
       "key": "spi-nor-gt25f512",
