@@ -25,7 +25,7 @@ public sealed record NorChipProtocol(string AddressStrategy, byte ReadOpcode, by
 
 public sealed record I2cEepromChipProtocol(byte BaseAddress7Bit, int WordAddressBytes, int WordAddressBits,
     int BankAddressBits, int PinAddressBits, string WriteCompletion, int WriteCycleTimeoutMs, bool BankBitsLow = false,
-    int ControlByteAddressBits = 0);
+    int ControlByteAddressBits = 0, string? PageSelectStrategy = null);
 
 public sealed record SpiEepromChipProtocol(int AddressBytes, byte ReadOpcode, byte WriteOpcode, byte ReadStatusOpcode,
     byte WriteEnableOpcode, byte WriteDisableOpcode, byte BusyMask, byte WelMask, byte ProtectionMask,
@@ -311,7 +311,7 @@ public sealed partial class ChipEntry
     public bool WritesAllowed => Bus switch
     {
         "SPI_NOR" => NorProtocol is not null,
-        "I2C_EEPROM" => I2cEepromProtocol is not null && (!IsImported || I2cOptions?.ByteReadWrite == true),
+        "I2C_EEPROM" or "I2C_SPD" => I2cEepromProtocol is not null && (!IsImported || I2cOptions?.ByteReadWrite == true),
         "SPI_NAND" => SpiNandProgrammingProtocol is not null,
         "SPI_EEPROM" => SpiEepromProtocol is not null,
         "MICROWIRE" => MicrowireProtocol is not null,

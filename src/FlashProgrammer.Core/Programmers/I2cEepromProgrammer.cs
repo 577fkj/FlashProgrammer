@@ -29,6 +29,7 @@ public sealed class I2cEepromProgramProfile
     public int WriteCycleTimeoutMs { get; }
     public I2cSpeed Speed => addressing.Speed;
     public long BankWindowBytes => addressing.BankWindowBytes;
+    public string? PageSelectStrategy => addressing.PageSelectStrategy;
 
     public static I2cEepromProgramProfile FromCatalog(ChipCatalog catalog, ChipEntry chip, int maximumClockHz = int.MaxValue, bool byteReadWrite = false, byte? deviceAddress7Bit = null)
     {
@@ -36,7 +37,7 @@ public sealed class I2cEepromProgramProfile
         ArgumentNullException.ThrowIfNull(chip);
         if (!catalog.SelectableChips.Any(candidate => ReferenceEquals(candidate, chip)))
             throw new ArgumentException("The chip entry is not from this catalog snapshot.", nameof(chip));
-        if (chip.Bus != "I2C_EEPROM" || !chip.WritesAllowed)
+        if (chip.Bus is not ("I2C_EEPROM" or "I2C_SPD") || !chip.WritesAllowed)
             throw new InvalidOperationException("The selected EEPROM profile does not support programming.");
         I2cEepromChipProtocol protocol = chip.I2cEepromProtocol
             ?? throw new NotSupportedException("The selected EEPROM has no validated programming profile.");
@@ -53,6 +54,9 @@ public sealed class I2cEepromProgramProfile
 
     internal void ValidateRange(long address, long length)
         => addressing.ValidateRange(address, length);
+
+    internal Task SelectPageAsync(long memoryAddress, IProgrammerI2cDebugger bus, CancellationToken token)
+        => addressing.SelectPageAsync(memoryAddress, bus, token);
 
     private void Validate()
     {
@@ -121,42 +125,47 @@ public static class I2cEepromProgrammer
         bool targetMayHaveChanged = false;
         try
         {
-            frozenImage.Position = imageOffset;
-            while (completed < length)
+            return await I2cEepromPageSelection.ExecuteAsync(profile.PageSelectStrategy, bus, profile.Speed, async () =>
             {
+                frozenImage.Position = imageOffset;
+                while (completed < length)
+                {
+                    token.ThrowIfCancellationRequested();
+                    operationAddress = checked(address + completed);
+                    byte targetAddress = profile.GetDeviceAddress(operationAddress, addressPins);
+                    int pageRemaining = (int)Math.Min(profile.PageBytes - operationAddress % profile.PageBytes,
+                        profile.CapacityBytes - operationAddress);
+                    int transferLimit = profile.ByteReadWrite ? 1 : MaximumI2cTransferBytes - profile.WordAddressBytes - 1;
+                    int count = (int)Math.Min(Math.Min(pageRemaining, length - completed), transferLimit);
+                    var page = new byte[count];
+                    await frozenImage.ReadExactlyAsync(page, token).ConfigureAwait(false);
+
+                    byte[] wordAddress = profile.BuildWordAddress(operationAddress);
+                    var payload = new byte[wordAddress.Length + page.Length];
+                    wordAddress.CopyTo(payload, 0);
+                    page.CopyTo(payload, wordAddress.Length);
+                    await profile.SelectPageAsync(operationAddress, bus, token).ConfigureAwait(false);
+                    targetMayHaveChanged = true;
+                    await bus.WriteI2cAsync(targetAddress, payload, profile.Speed, token).ConfigureAwait(false);
+                    await WaitForReadyAsync(profile, targetAddress, addressProbe, token).ConfigureAwait(false);
+
+                    await profile.SelectPageAsync(operationAddress, bus, token).ConfigureAwait(false);
+                    byte[] readback = await bus.ReadI2cAsync(targetAddress, wordAddress, count, profile.Speed, token)
+                        .ConfigureAwait(false);
+                    if (readback.Length != count)
+                        throw new IOException($"EEPROM verification returned {readback.Length} bytes for a {count}-byte range.");
+                    int mismatch = -1;
+                    for (int i = 0; i < count; i++)
+                        if (page[i] != readback[i]) { mismatch = i; break; }
+                    if (mismatch >= 0)
+                        throw new IOException($"EEPROM verification failed at 0x{operationAddress + mismatch:X8}: expected 0x{page[mismatch]:X2}, actual 0x{readback[mismatch]:X2}.");
+
+                    completed += count;
+                    progress?.Report(completed);
+                }
                 token.ThrowIfCancellationRequested();
-                operationAddress = checked(address + completed);
-                byte targetAddress = profile.GetDeviceAddress(operationAddress, addressPins);
-                int pageRemaining = (int)Math.Min(profile.PageBytes - operationAddress % profile.PageBytes,
-                    profile.CapacityBytes - operationAddress);
-                int transferLimit = profile.ByteReadWrite ? 1 : MaximumI2cTransferBytes - profile.WordAddressBytes - 1;
-                int count = (int)Math.Min(Math.Min(pageRemaining, length - completed), transferLimit);
-                var page = new byte[count];
-                await frozenImage.ReadExactlyAsync(page, token).ConfigureAwait(false);
-
-                byte[] wordAddress = profile.BuildWordAddress(operationAddress);
-                var payload = new byte[wordAddress.Length + page.Length];
-                wordAddress.CopyTo(payload, 0);
-                page.CopyTo(payload, wordAddress.Length);
-                targetMayHaveChanged = true;
-                await bus.WriteI2cAsync(targetAddress, payload, profile.Speed, token).ConfigureAwait(false);
-                await WaitForReadyAsync(profile, targetAddress, addressProbe, token).ConfigureAwait(false);
-
-                byte[] readback = await bus.ReadI2cAsync(targetAddress, wordAddress, count, profile.Speed, token)
-                    .ConfigureAwait(false);
-                if (readback.Length != count)
-                    throw new IOException($"EEPROM verification returned {readback.Length} bytes for a {count}-byte range.");
-                int mismatch = -1;
-                for (int i = 0; i < count; i++)
-                    if (page[i] != readback[i]) { mismatch = i; break; }
-                if (mismatch >= 0)
-                    throw new IOException($"EEPROM verification failed at 0x{operationAddress + mismatch:X8}: expected 0x{page[mismatch]:X2}, actual 0x{readback[mismatch]:X2}.");
-
-                completed += count;
-                progress?.Report(completed);
-            }
-            token.ThrowIfCancellationRequested();
-            return completed;
+                return completed;
+            }).ConfigureAwait(false);
         }
         catch (OperationCanceledException error)
         {

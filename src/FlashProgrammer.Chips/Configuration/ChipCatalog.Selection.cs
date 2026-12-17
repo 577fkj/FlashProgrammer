@@ -21,7 +21,8 @@ public sealed partial class ChipEntry
                 p.GetProperty("bankAddressBits").GetInt32(), p.GetProperty("pinAddressBits").GetInt32(),
                 p.GetProperty("writeCompletion").GetString()!, p.GetProperty("writeCycleTimeoutMs").GetInt32(),
                 p.GetProperty("bankBitsLow").GetBoolean(),
-                p.TryGetProperty("controlByteAddressBits", out JsonElement directBits) ? directBits.GetInt32() : 0);
+                p.TryGetProperty("controlByteAddressBits", out JsonElement directBits) ? directBits.GetInt32() : 0,
+                p.TryGetProperty("pageSelectStrategy", out JsonElement pageSelect) ? pageSelect.GetString() : null);
     }
 
     internal ChipEntry(string key, string manufacturer, string model, string bus, string id,

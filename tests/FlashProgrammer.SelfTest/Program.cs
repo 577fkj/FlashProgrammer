@@ -45,6 +45,12 @@ try
         Console.WriteLine("I2C DIRECT-ADDRESS CHECKS PASSED");
         return 0;
     }
+    if (args is ["--i2c-spd"])
+    {
+        await I2cSpdChecks.RunAsync();
+        Console.WriteLine("I2C SPD CHECKS PASSED");
+        return 0;
+    }
     if (args is ["--i2c-eeprom"])
     {
         await I2cEepromReadChecks.RunAsync();

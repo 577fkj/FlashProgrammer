@@ -514,7 +514,7 @@ public partial class MainWindow
             ProgrammerFunctions function = requiredFunction ?? (bus is "I2C EEPROM" or "I2C SPD" ? ProgrammerFunctions.I2c : bus is "Microwire" or "MCU" ? ProgrammerFunctions.Gpio : ProgrammerFunctions.Spi);
             if (!_programmers.Current!.Device.Functions.HasFlag(function)) reason = "当前编程器不支持所选接口。";
             else if (requireChip && (_catalog is null || ChipList.SelectedItem is not ChipEntry chip || !_catalog.SelectableChips.Contains(chip) ||
-                chip.IsImported && !(bus == "I2C EEPROM" && chip.I2cEepromProtocol is not null ||
+                chip.IsImported && !((bus is "I2C EEPROM" or "I2C SPD") && chip.I2cEepromProtocol is not null ||
                     bus == "SPI NOR" && chip.ReadOpcode is not null || chip.AvrOptions is not null || chip.McuOptions is not null || chip.I2cOptions?.Protection is not null)))
                 reason = "请选择有效芯片配置。";
             else if (requireDocument && Current is null) reason = "请先打开或读取文档。";

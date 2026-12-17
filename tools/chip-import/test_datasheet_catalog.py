@@ -3429,7 +3429,8 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model in ("S-34C02B", "S-34C04A"):
             chip = self.chips[model]
             self.assertEqual(chip["bus"], "I2C_SPD")
-            self.assertNotIn("features", chip)
+            self.assertEqual(chip["features"]["i2c"], dict(byteReadWrite=True, address=True))
+            self.assertEqual(chip["geometry"]["pageBytes"], 16)
             facts = self.reviews[model]["protocolFacts"]
             self.assertEqual(facts["sequentialReadBoundaryBytes"], 256)
             self.assertEqual(facts["pageWriteBytes"], 16)

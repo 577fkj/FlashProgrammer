@@ -46,6 +46,8 @@ public partial class MainWindow
                     break;
                 case "I2C SPD":
                     unlock = chip.CanClearSpdProtection;
+                    read = Supports(() => I2cEepromReadProfile.FromCatalog(catalog, chip, _i2cFrequency.Hertz));
+                    write = erase = Supports(() => I2cEepromProgramProfile.FromCatalog(catalog, chip, _i2cFrequency.Hertz));
                     break;
                 case "AVR":
                     read = write = erase = chip.AvrOptions is { EepromBytes: > 0 };
@@ -143,7 +145,7 @@ public partial class MainWindow
                 string action = stage == NorFlowEraseItem ? "Erase" : stage == NorFlowBlankItem ? "Blank" : stage == NorFlowWriteItem ? "Program" : "Verify";
                 completed = bus switch
                 {
-                    "I2C EEPROM" => action == "Program" ? await ProgramEepromAsync() : action == "Erase" ? await EepromClearAsync() : await EepromCheckAsync(action == "Verify"),
+                    "I2C EEPROM" or "I2C SPD" => action == "Program" ? await ProgramEepromAsync() : action == "Erase" ? await EepromClearAsync() : await EepromCheckAsync(action == "Verify"),
                     "SPI EEPROM" or "Microwire" => await SerialEepromActionAsync(action == "Erase" ? "Fill" : action),
                     "SPI NAND" when action == "Program" && NandAreaInput.SelectedIndex == 1 => await NandRawProgramAsync(),
                     "SPI NAND" when NandAreaInput.SelectedIndex == 2 => await NandLogicalActionAsync(action),
@@ -216,6 +218,7 @@ public partial class MainWindow
                 }
                 break;
             case "I2C EEPROM":
+            case "I2C SPD":
                 switch (action)
                 {
                     case "Read": ReadEeprom_Click(sender, e); break;

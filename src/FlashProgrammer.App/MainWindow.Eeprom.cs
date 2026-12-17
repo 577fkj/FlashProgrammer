@@ -8,6 +8,8 @@ namespace FlashProgrammer.App;
 
 public partial class MainWindow
 {
+    private string SelectedEepromBus => BusList.SelectedItem as string == "I2C SPD" ? "I2C SPD" : "I2C EEPROM";
+
     private async Task<byte> ResolveEepromAddressPinsAsync(I2cEepromReadProfile profile, Guid session, CancellationToken token)
     {
         var probe = RequireActiveDebugger<IProgrammerI2cAddressProbe>(session);
@@ -55,9 +57,11 @@ public partial class MainWindow
 
     private async void ReadEeprom_Click(object sender, RoutedEventArgs e)
     {
-        if (!CanStartProgrammerOperation("I2C EEPROM", requireChip: false)) return;
-        if (ChipList.SelectedItem is not ChipEntry { I2cEepromProtocol: not null }) ApplyDetection("I2C EEPROM");
-        if (!CanStartProgrammerOperation("I2C EEPROM")) return;
+        string busName = SelectedEepromBus;
+        if (!CanStartProgrammerOperation(busName, requireChip: false)) return;
+        if (busName == "I2C EEPROM" && ChipList.SelectedItem is not ChipEntry { I2cEepromProtocol: not null })
+            ApplyDetection("I2C EEPROM");
+        if (!CanStartProgrammerOperation(busName)) return;
         ProgrammerConnection session = _programmers.Current!;
         try
         {
@@ -86,7 +90,7 @@ public partial class MainWindow
 
     private async Task<bool> EepromCheckAsync(bool verify)
     {
-        if (!CanStartProgrammerOperation("I2C EEPROM", requireDocument: verify)) return false;
+        if (!CanStartProgrammerOperation(SelectedEepromBus, requireDocument: verify)) return false;
         bool succeeded = false;
         ProgrammerConnection session = _programmers.Current!;
         DocumentTab? tab = Current;
@@ -119,7 +123,7 @@ public partial class MainWindow
 
     private async Task<bool> EepromClearAsync()
     {
-        if (!CanStartProgrammerOperation("I2C EEPROM")) return false;
+        if (!CanStartProgrammerOperation(SelectedEepromBus)) return false;
         bool succeeded = false;
         ProgrammerConnection session = _programmers.Current!;
         ChipCatalog catalog = _catalog!;

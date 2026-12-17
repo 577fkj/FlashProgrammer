@@ -96,9 +96,22 @@ internal static partial class CatalogValidator
         if (chip.TryGetProperty("i2cRead", out JsonElement read))
         {
             string rp = At(path, "i2cRead");
-            Need(chip.GetProperty("bus").GetString() == "I2C_EEPROM", rp, "I2C read parameters require I2C EEPROM");
+            string bus = chip.GetProperty("bus").GetString()!;
+            Need(bus is "I2C_EEPROM" or "I2C_SPD", rp, "I2C read parameters require I2C EEPROM or SPD");
             Object(read, rp, "baseAddress7Bit wordAddressBytes wordAddressBits bankAddressBits pinAddressBits writeCompletion writeCycleTimeoutMs bankBitsLow",
-                "controlByteAddressBits");
+                "controlByteAddressBits pageSelectStrategy");
+            bool pageSelect = read.TryGetProperty("pageSelectStrategy", out JsonElement selection);
+            if (pageSelect)
+            {
+                Is(selection, At(rp, "pageSelectStrategy"), "spd-256");
+                Need(bus == "I2C_SPD" && !read.TryGetProperty("controlByteAddressBits", out _), rp,
+                    "SPD page selection requires a separate word address");
+                Need(capacity == 512 && page == 16, rp, "SPD page selection requires two 256-byte windows and 16-byte writes");
+                N(read, "wordAddressBytes", rp, 1, 1);
+                N(read, "wordAddressBits", rp, 8, 8);
+                N(read, "bankAddressBits", rp, 0, 0);
+                N(read, "pinAddressBits", rp, 3, 3);
+            }
             if (read.TryGetProperty("controlByteAddressBits", out _))
             {
                 N(read, "controlByteAddressBits", rp, 7, 7);
@@ -113,7 +126,7 @@ internal static partial class CatalogValidator
                 long banks = N(read, "bankAddressBits", rp, 0, 3), pins = N(read, "pinAddressBits", rp, 0, 3);
                 bool ignoresAddressPins = capacity == 16 && banks == 0 && pins == 0;
                 Need(bits <= width * 8 && (banks + pins == 3 || ignoresAddressPins) && capacity <= 65536 &&
-                    capacity == 1L << (int)(bits + banks), rp, "I2C address capacity mismatch");
+                    capacity == (1L << (int)(bits + banks)) * (pageSelect ? 2 : 1), rp, "I2C address capacity mismatch");
             }
             Is(read.GetProperty("writeCompletion"), At(rp, "writeCompletion"), "ack-poll");
             N(read, "writeCycleTimeoutMs", rp, 1, 1000);

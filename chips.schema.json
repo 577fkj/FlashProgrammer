@@ -2469,6 +2469,9 @@
             },
             "controlByteAddressBits": {
               "const": 7
+            },
+            "pageSelectStrategy": {
+              "const": "spd-256"
             }
           },
           "allOf": [
@@ -2510,6 +2513,37 @@
                   }
                 }
               }
+            },
+            {
+              "if": {
+                "required": [
+                  "pageSelectStrategy"
+                ]
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "controlByteAddressBits"
+                  ]
+                },
+                "properties": {
+                  "baseAddress7Bit": {
+                    "const": 80
+                  },
+                  "wordAddressBytes": {
+                    "const": 1
+                  },
+                  "wordAddressBits": {
+                    "const": 8
+                  },
+                  "bankAddressBits": {
+                    "const": 0
+                  },
+                  "pinAddressBits": {
+                    "const": 3
+                  }
+                }
+              }
             }
           ]
         },
@@ -2548,7 +2582,10 @@
           "then": {
             "properties": {
               "bus": {
-                "const": "I2C_EEPROM"
+                "enum": [
+                  "I2C_EEPROM",
+                  "I2C_SPD"
+                ]
               },
               "clockHz": {
                 "type": "integer",
@@ -2751,6 +2788,37 @@
                         "const": false
                       }
                     }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "i2cRead"
+            ],
+            "properties": {
+              "i2cRead": {
+                "required": [
+                  "pageSelectStrategy"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bus": {
+                "const": "I2C_SPD"
+              },
+              "geometry": {
+                "properties": {
+                  "capacityBytes": {
+                    "const": 512
+                  },
+                  "pageBytes": {
+                    "const": 16
                   }
                 }
               }

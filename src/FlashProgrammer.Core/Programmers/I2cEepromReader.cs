@@ -12,6 +12,7 @@ public sealed class I2cEepromReadProfile
         CatalogSha256 = catalog.Sha256;
         CapacityBytes = chip.CapacityBytes;
         ControlByteAddressBits = protocol.ControlByteAddressBits;
+        PageSelectStrategy = protocol.PageSelectStrategy;
         BaseAddress7Bit = deviceAddress7Bit.HasValue
             ? (byte)(deviceAddress7Bit.Value & ~((1 << (protocol.BankAddressBits + protocol.PinAddressBits)) - 1))
             : protocol.BaseAddress7Bit;
@@ -43,6 +44,7 @@ public sealed class I2cEepromReadProfile
     public int BankAddressShift { get; }
     public int PinAddressShift { get; }
     public int ControlByteAddressBits { get; }
+    public string? PageSelectStrategy { get; }
     public I2cSpeed Speed { get; }
     public long BankWindowBytes => 1L << (ControlByteAddressBits == 0 ? WordAddressBits : ControlByteAddressBits);
 
@@ -52,7 +54,7 @@ public sealed class I2cEepromReadProfile
         ArgumentNullException.ThrowIfNull(chip);
         if (!catalog.SelectableChips.Any(candidate => ReferenceEquals(candidate, chip)))
             throw new ArgumentException("The chip entry is not from this catalog snapshot.", nameof(chip));
-        if (chip.Bus != "I2C_EEPROM")
+        if (chip.Bus is not ("I2C_EEPROM" or "I2C_SPD"))
             throw new NotSupportedException("The selected chip is not an I2C EEPROM.");
         if (byteReadWrite && chip.I2cOptions?.ByteReadWrite != true)
             throw new NotSupportedException("Byte R/W is not configured for this chip.");
@@ -71,7 +73,7 @@ public sealed class I2cEepromReadProfile
         if (addressPins >= 1 << PinAddressBits)
             throw new ArgumentOutOfRangeException(nameof(addressPins), "Address-pin value exceeds the selected EEPROM profile.");
         if (ControlByteAddressBits != 0) return checked((byte)memoryAddress);
-        long bank = memoryAddress / BankWindowBytes;
+        long bank = PageSelectStrategy is null ? memoryAddress / BankWindowBytes : 0;
         return checked((byte)(BaseAddress7Bit | (bank << BankAddressShift) | ((long)addressPins << PinAddressShift)));
     }
 
@@ -103,8 +105,16 @@ public sealed class I2cEepromReadProfile
             throw new ArgumentOutOfRangeException(nameof(address), "The requested EEPROM range must be nonempty and within the selected chip capacity.");
     }
 
+    internal Task SelectPageAsync(long memoryAddress, IProgrammerI2cDebugger bus, CancellationToken token)
+        => PageSelectStrategy is null ? Task.CompletedTask
+            : bus.WriteI2cAsync(checked((byte)(0x36 + memoryAddress / BankWindowBytes)), [0, 0], Speed, token);
+
     private void Validate()
     {
+        if (PageSelectStrategy is not null && (PageSelectStrategy != "spd-256" ||
+            CapacityBytes != 512 || BaseAddress7Bit != 0x50 || WordAddressBytes != 1 ||
+            WordAddressBits != 8 || BankAddressBits != 0 || PinAddressBits != 3 || ControlByteAddressBits != 0))
+            throw new NotSupportedException("SPD page selection requires two 256-byte windows and three device-address pins.");
         if (ControlByteAddressBits != 0)
         {
             if (ControlByteAddressBits != 7 || CapacityBytes != 128 || BaseAddress7Bit != 0 ||
@@ -117,7 +127,7 @@ public sealed class I2cEepromReadProfile
             throw new NotSupportedException("The EEPROM address widths exceed the supported bounded strategy.");
         long bankCount = 1L << BankAddressBits;
         long pinLimit = 1L << PinAddressBits;
-        if (CapacityBytes <= 0 || CapacityBytes != checked(BankWindowBytes * bankCount) ||
+        if (CapacityBytes <= 0 || CapacityBytes != checked(BankWindowBytes * bankCount * (PageSelectStrategy is null ? 1 : 2)) ||
             BaseAddress7Bit < 0x08 || BaseAddress7Bit > 0x77 ||
             (BaseAddress7Bit & ((1 << (BankAddressBits + PinAddressBits)) - 1)) != 0 ||
             BaseAddress7Bit + (bankCount - 1) * pinLimit + pinLimit - 1 > 0x77)
@@ -176,45 +186,50 @@ public static class I2cEepromReader
         long operationAddress = address;
         try
         {
-            while (completed < length)
+            return await I2cEepromPageSelection.ExecuteAsync(profile.PageSelectStrategy, bus, profile.Speed, async () =>
             {
-                token.ThrowIfCancellationRequested();
-                operationAddress = address + completed;
-                // Leave native response space for slave ACK bytes and USB framing.
-                int count = (int)Math.Min(profile.ByteReadWrite ? 1 : 256, Math.Min(length - completed,
-                    profile.BankWindowBytes - operationAddress % profile.BankWindowBytes));
-                byte[] data;
-                for (int attempt = 0; ; attempt++)
+                while (completed < length)
                 {
-                    try
+                    token.ThrowIfCancellationRequested();
+                    operationAddress = address + completed;
+                    // Leave native response space for slave ACK bytes and USB framing.
+                    int count = (int)Math.Min(profile.ByteReadWrite ? 1 : 256, Math.Min(length - completed,
+                        profile.BankWindowBytes - operationAddress % profile.BankWindowBytes));
+                    byte[] data;
+                    for (int attempt = 0; ; attempt++)
                     {
-                        token.ThrowIfCancellationRequested();
-                        // Resend the requested memory address for every transfer attempt.
-                        data = await bus.ReadI2cAsync(profile.GetDeviceAddress(operationAddress, addressPins),
-                            profile.BuildWordAddress(operationAddress), count, profile.Speed, token).ConfigureAwait(false);
-                        token.ThrowIfCancellationRequested();
-                        if (data is null || data.Length != count)
-                            throw new IOException($"EEPROM read returned {data?.Length ?? 0} bytes for a {count}-byte range.");
-                        byte[] comparison = await bus.ReadI2cAsync(profile.GetDeviceAddress(operationAddress, addressPins),
-                            profile.BuildWordAddress(operationAddress), count, profile.Speed, token).ConfigureAwait(false);
-                        token.ThrowIfCancellationRequested();
-                        if (comparison is null || comparison.Length != count)
-                            throw new IOException($"EEPROM read returned {comparison?.Length ?? 0} bytes for a {count}-byte range.");
-                        if (!data.AsSpan().SequenceEqual(comparison))
-                            throw new IOException($"EEPROM read returned inconsistent data at 0x{operationAddress:X8}.");
-                        break;
+                        try
+                        {
+                            token.ThrowIfCancellationRequested();
+                            // Resend the requested memory address for every transfer attempt.
+                            await profile.SelectPageAsync(operationAddress, bus, token).ConfigureAwait(false);
+                            data = await bus.ReadI2cAsync(profile.GetDeviceAddress(operationAddress, addressPins),
+                                profile.BuildWordAddress(operationAddress), count, profile.Speed, token).ConfigureAwait(false);
+                            token.ThrowIfCancellationRequested();
+                            if (data is null || data.Length != count)
+                                throw new IOException($"EEPROM read returned {data?.Length ?? 0} bytes for a {count}-byte range.");
+                            await profile.SelectPageAsync(operationAddress, bus, token).ConfigureAwait(false);
+                            byte[] comparison = await bus.ReadI2cAsync(profile.GetDeviceAddress(operationAddress, addressPins),
+                                profile.BuildWordAddress(operationAddress), count, profile.Speed, token).ConfigureAwait(false);
+                            token.ThrowIfCancellationRequested();
+                            if (comparison is null || comparison.Length != count)
+                                throw new IOException($"EEPROM read returned {comparison?.Length ?? 0} bytes for a {count}-byte range.");
+                            if (!data.AsSpan().SequenceEqual(comparison))
+                                throw new IOException($"EEPROM read returned inconsistent data at 0x{operationAddress:X8}.");
+                            break;
+                        }
+                        catch (IOException) when (attempt < ReadRetryCount)
+                        {
+                            await Task.Delay(ReadRetryDelayMs, token).ConfigureAwait(false);
+                        }
                     }
-                    catch (IOException) when (attempt < ReadRetryCount)
-                    {
-                        await Task.Delay(ReadRetryDelayMs, token).ConfigureAwait(false);
-                    }
+                    await destination.WriteAsync(data, token).ConfigureAwait(false);
+                    completed += count;
+                    progress?.Report(completed);
                 }
-                await destination.WriteAsync(data, token).ConfigureAwait(false);
-                completed += count;
-                progress?.Report(completed);
-            }
-            token.ThrowIfCancellationRequested();
-            return completed;
+                token.ThrowIfCancellationRequested();
+                return completed;
+            }).ConfigureAwait(false);
         }
         catch (OperationCanceledException error)
         {

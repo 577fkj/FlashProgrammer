@@ -13,7 +13,7 @@ def apply(chips):
     for chip in chips:
         bus, model = chip["bus"], chip["model"]
         features = {}
-        if bus == "I2C_EEPROM" and ("i2cRead" in chip or "profile" in chip):
+        if bus in ("I2C_EEPROM", "I2C_SPD") and ("i2cRead" in chip or "profile" in chip):
             features["i2c"] = dict(byteReadWrite=True,
                                    address=chip.get("i2cRead", {}).get("controlByteAddressBits", 0) == 0)
         if bus == "I2C_SPD" and model in ("AT34C04", "M34E02", "M34E04"):

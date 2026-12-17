@@ -17,7 +17,7 @@ internal static partial class CatalogValidator
                 Need(!i.GetProperty("address").GetBoolean(), path, "control-byte addressed EEPROMs have no configurable device address");
             if (i.GetProperty("byteReadWrite").GetBoolean() || i.GetProperty("address").GetBoolean())
             {
-                Need(bus == "I2C_EEPROM" && (chip.TryGetProperty("profile", out _) || chip.TryGetProperty("i2cRead", out _)), path, "I2C transfers require a validated address profile");
+                Need((bus is "I2C_EEPROM" or "I2C_SPD") && (chip.TryGetProperty("profile", out _) || chip.TryGetProperty("i2cRead", out _)), path, "I2C transfers require a validated address profile");
                 long page = N(chip.GetProperty("geometry"), "pageBytes", path, 1, 256);
                 Need((page & (page - 1)) == 0, path, "I2C page size must be a power of two");
             }

@@ -329,7 +329,7 @@ public partial class MainWindow
 
     private async Task<bool> ProgramEepromAsync()
     {
-        if (!CanStartProgrammerOperation("I2C EEPROM", requireDocument: true)) return false;
+        if (!CanStartProgrammerOperation(SelectedEepromBus, requireDocument: true)) return false;
         bool succeeded = false;
         ProgrammerConnection session = _programmers.Current!;
         ChipCatalog catalog = _catalog!;
