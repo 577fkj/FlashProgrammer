@@ -16,6 +16,7 @@ class KioxiaPhysicalModelReviewChecks(unittest.TestCase):
         cls.rows = {x['model']: x for x in load('datasheets/review.json')['chips']}
         cls.record = load('datasheets/kioxia-dec18v-review.json')
         cls.search = load('datasheets/manufacturer-source-searches-dec18v.json')
+        cls.further_search = load('datasheets/manufacturer-source-searches-dec18w.json')
         cls.documents = load('datasheets/document-review.json')
         cls.research = load('datasheets/research-status.json')
 
@@ -120,6 +121,17 @@ class KioxiaPhysicalModelReviewChecks(unittest.TestCase):
         self.assertIn('Unknown model', obstacle['result'])
         self.assertFalse(obstacle['researchResultsReceived'])
         self.assertFalse(self.record['hardwareTestPerformed'])
+
+    def test_further_physical_model_requests_are_recorded_without_application(self):
+        self.assertEqual(len(self.further_search['entries']), 3)
+        for entry in self.further_search['entries']:
+            model, = entry['models']
+            attempt = entry['attempt']
+            self.assertFalse(attempt['exactPdfObtained'])
+            self.assertFalse(attempt['appliedToCatalog'])
+            self.assertIn(attempt, self.rows[model]['sourceAttempts'])
+            self.assertEqual(self.rows[model]['status'], 'pending')
+            self.assertNotIn('modelVariantFields', self.rows[model])
 
 
 if __name__ == '__main__':
