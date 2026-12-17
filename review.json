@@ -335870,6 +335870,18 @@
             ],
             "manufacturer": [
               1
+            ],
+            "supplyTopology": [
+              3,
+              5,
+              6,
+              129,
+              130,
+              208,
+              225,
+              227,
+              231,
+              268
             ]
           },
           "versionPages": [
@@ -335895,10 +335907,12 @@
         "features.avr.eepromWriteDelayMs",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "selectionSettings"
+        "selectionSettings",
+        "digitalSupplyTopology"
       ],
       "remainingFields": [
-        "digital VCC programming voltage"
+        "Obtain manufacturer-specified external VCC programming supply limits. The regulator is nominally 3.3 V; this does not define an external supply range.",
+        "Clarify VFET programming voltage: p. 208 diagrams 4-25 V, while pp. 129/225 and the revision history on p. 268 specify a maximum operating voltage of 18 V."
       ],
       "verifiedValues": {
         "capacityBytes": 16384,
@@ -335913,12 +335927,34 @@
         "signature": "1E940D",
         "physicalFlashPageBytes": 128,
         "geometry.capacityBytes": 16384,
-        "geometry.pageBytes": 64
+        "geometry.pageBytes": 64,
+        "digitalSupplyTopology": {
+          "value": {
+            "supplyInputPin": "VFET",
+            "inputOperatingRangeMv": {
+              "min": 4000,
+              "max": 18000
+            },
+            "regulatorOutputPin": "VREG",
+            "regulatorOutputNominalMv": 3300,
+            "digitalSupplyPin": "VCC",
+            "digitalSupplyNormallyConnectedTo": "VREG",
+            "regulatorDecouplingMinimumUf": 1
+          },
+          "document": "datasheets/avr/ATmega16HVB-32HVB-8042E.pdf",
+          "pages": [
+            3,
+            5,
+            6,
+            129,
+            130
+          ]
+        }
       },
       "protocolFacts": {
         "catalogWriteUnitBytes": 64,
         "physicalFlashPageBytes": 128,
-        "voltageScope": "VFET is not digital VCC. Test conditions do not establish an unrestricted programming supply range.",
+        "voltageScope": "VFET powers the internal regulator. VREG supplies nominally 3.3 V to VCC; external programming supply limits remain unspecified.",
         "isp": {
           "enable": "AC53",
           "readSignature": "3000",
@@ -335950,6 +335986,31 @@
           "settleMs": 30,
           "eepromWriteDelayMs": 10,
           "fuseWriteDelayMs": 10
+        },
+        "powerSupply": {
+          "document": "datasheets/avr/ATmega16HVB-32HVB-8042E.pdf",
+          "pages": [
+            3,
+            129,
+            208,
+            225,
+            227,
+            231,
+            268
+          ],
+          "vfetOperatingRangeMv": {
+            "min": 4000,
+            "max": 18000
+          },
+          "vccNominalRegulatedMv": 3300,
+          "vccConnection": "VREG",
+          "regulatorOutputMinimumMvAtSpecifiedLoads": 3100,
+          "programmingDiagramVfetRangeMv": {
+            "min": 4000,
+            "max": 25000
+          },
+          "digitalExternalProgrammingSupplyRangeSpecified": false,
+          "programmingDiagramUpperVoltageApplicabilityResolved": false
         }
       },
       "controllerFeatureFacts": [
@@ -336069,6 +336130,18 @@
             ],
             "manufacturer": [
               1
+            ],
+            "supplyTopology": [
+              3,
+              5,
+              6,
+              129,
+              130,
+              208,
+              225,
+              227,
+              231,
+              268
             ]
           },
           "versionPages": [
@@ -336094,10 +336167,12 @@
         "features.avr.eepromWriteDelayMs",
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "selectionSettings"
+        "selectionSettings",
+        "digitalSupplyTopology"
       ],
       "remainingFields": [
-        "digital VCC programming voltage"
+        "Obtain manufacturer-specified external VCC programming supply limits. The regulator is nominally 3.3 V; this does not define an external supply range.",
+        "Clarify VFET programming voltage: p. 208 diagrams 4-25 V, while pp. 129/225 and the revision history on p. 268 specify a maximum operating voltage of 18 V."
       ],
       "verifiedValues": {
         "capacityBytes": 32768,
@@ -336112,12 +336187,34 @@
         "signature": "1E9510",
         "physicalFlashPageBytes": 128,
         "geometry.capacityBytes": 32768,
-        "geometry.pageBytes": 64
+        "geometry.pageBytes": 64,
+        "digitalSupplyTopology": {
+          "value": {
+            "supplyInputPin": "VFET",
+            "inputOperatingRangeMv": {
+              "min": 4000,
+              "max": 18000
+            },
+            "regulatorOutputPin": "VREG",
+            "regulatorOutputNominalMv": 3300,
+            "digitalSupplyPin": "VCC",
+            "digitalSupplyNormallyConnectedTo": "VREG",
+            "regulatorDecouplingMinimumUf": 1
+          },
+          "document": "datasheets/avr/ATmega16HVB-32HVB-8042E.pdf",
+          "pages": [
+            3,
+            5,
+            6,
+            129,
+            130
+          ]
+        }
       },
       "protocolFacts": {
         "catalogWriteUnitBytes": 64,
         "physicalFlashPageBytes": 128,
-        "voltageScope": "VFET is not digital VCC. Test conditions do not establish an unrestricted programming supply range.",
+        "voltageScope": "VFET powers the internal regulator. VREG supplies nominally 3.3 V to VCC; external programming supply limits remain unspecified.",
         "isp": {
           "enable": "AC53",
           "readSignature": "3000",
@@ -336149,6 +336246,31 @@
           "settleMs": 30,
           "eepromWriteDelayMs": 10,
           "fuseWriteDelayMs": 10
+        },
+        "powerSupply": {
+          "document": "datasheets/avr/ATmega16HVB-32HVB-8042E.pdf",
+          "pages": [
+            3,
+            129,
+            208,
+            225,
+            227,
+            231,
+            268
+          ],
+          "vfetOperatingRangeMv": {
+            "min": 4000,
+            "max": 18000
+          },
+          "vccNominalRegulatedMv": 3300,
+          "vccConnection": "VREG",
+          "regulatorOutputMinimumMvAtSpecifiedLoads": 3100,
+          "programmingDiagramVfetRangeMv": {
+            "min": 4000,
+            "max": 25000
+          },
+          "digitalExternalProgrammingSupplyRangeSpecified": false,
+          "programmingDiagramUpperVoltageApplicabilityResolved": false
         }
       },
       "controllerFeatureFacts": [
