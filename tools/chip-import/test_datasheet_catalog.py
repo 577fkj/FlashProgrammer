@@ -8275,6 +8275,131 @@ class DatasheetReviewChecks(unittest.TestCase):
             self.assertTrue((ROOT / image).is_file())
             self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
 
+    def test_fremont_exact_model_status_layout_and_otp_access(self):
+        for model in ("FT25H02", "FT25H04", "FT25L02", "FT25L04", "FT25H16"):
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                status = chip["statusRegisters"]
+                self.assertEqual((status["source"], status["model"], status["protocol"]),
+                                 ("Datasheet", model, "datasheet-only"))
+                self.assertEqual(status["writeCommands"], [])
+                self.assertTrue(all((r["readOnlyMask"], r["editableMask"], r["oneTimeMask"]) ==
+                                    ("FF", "00", "00") for r in status["registers"]))
+                self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+                self.assertEqual(record["status"], "fields-reviewed")
+                self.assertFalse(record["verification"]["programEraseExecutorConfigured"])
+                self.assertNotIn("profile", chip)
+                if model == "FT25H16":
+                    self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35"])
+                    self.assertEqual(status["registers"][0]["bits"],
+                                     ["WIP", "WEL", "BP0", "BP1", "BP2", "BP3", "BP4", "SRP"])
+                    self.assertEqual(status["registers"][1]["bits"],
+                                     ["", "QE", "LB (OTP)", "", "", "", "CMP", "SUS"])
+                    access = record["verifiedValues"]["statusRegisters.deviceAccess"]["value"]
+                    self.assertEqual((access["sr1ReadOnlyMask"], access["sr1NonvolatileWritableMask"],
+                                      access["sr2ReadOnlyOrReservedMask"],
+                                      access["sr2NonvolatileWritableMask"], access["sr2OtpMask"]),
+                                     ("03", "FC", "B9", "42", "04"))
+                else:
+                    self.assertEqual(status["registers"][0]["bits"],
+                                     ["WIP", "WEL", "BP0", "BP1", "BP2", "", "", "SRWD (OTP)"])
+                    access = record["verifiedValues"]["statusRegisters.deviceAccess"]["value"]
+                    self.assertEqual((access["readOnlyOrReservedMask"],
+                                      access["nonvolatileWritableMask"], access["otpMask"]),
+                                     ("63", "1C", "80"))
+                    self.assertTrue(access["srwdPermanentlyLocksStatusWrites"])
+                    self.assertFalse(access["hardwareWpPin"])
+                    self.assertFalse(access["hardwareHoldPin"])
+
+    def test_fremont_exact_identifiers_supplies_and_program_erase_limits(self):
+        cases = [("FT25H02", "0E4012", 3300, 2000, 300000, 5000000),
+                 ("FT25H04", "0E4013", 3300, 2000, 300000, 10000000),
+                 ("FT25L02", "0E6012", 1800, 2600, 360000, 5000000),
+                 ("FT25L04", "0E6013", 1800, 2600, 360000, 10000000),
+                 ("FT25H16", "0E4015", 3300, 2400, 300000, 25000000)]
+        for model, identifier, supply, pp, se, ce in cases:
+            with self.subTest(model=model):
+                chip, record = self.chips[model], self.reviews[model]
+                self.assertEqual(chip["idMatch"], [dict(value=identifier, mask="FFFFFF")])
+                self.assertEqual(chip["voltageMv"]["selected"], supply)
+                transaction = record["verifiedValues"]["readId.transaction"]["value"]
+                self.assertEqual(transaction, dict(opcode="9F", addressBytes=0, dummyBytes=0,
+                                                   responseBytes=3, responseHex=identifier))
+                facts = record["protocolFacts"]
+                self.assertEqual((facts["pageProgram"]["opcode"], facts["pageProgram"]["addressBytes"],
+                                  facts["pageProgram"]["maxDataBytes"], facts["pageProgram"]["maxTimeUs"]),
+                                 ("02", 3, 256, pp))
+                self.assertEqual(facts["erase"]["types"][0],
+                                 dict(opcode="20", sizeBytes=4096, maxTimeUs=se))
+                self.assertEqual(facts["erase"]["chipEraseMaxTimeUs"], ce)
+                self.assertEqual(facts["erase"]["chipEraseOpcodes"], ["60", "C7"])
+                self.assertEqual(record["selectionSettings"], dict(clockHz=468750, supplyMv=supply,
+                                                                  idMatch=chip["idMatch"]))
+
+    def test_fremont_small_density_protection_and_source_version_scope(self):
+        for model in ("FT25H02", "FT25H04", "FT25L02", "FT25L04"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                document, = record["documents"]
+                self.assertEqual(document["pageCount"], 32)
+                self.assertEqual(document["revisionHistory"]["date"], "2014-12-12")
+                facts = record["protocolFacts"]
+                self.assertFalse(facts["publication"]["version11HistoryEntryPresent"])
+                self.assertEqual(facts["publication"]["printedVersions"],
+                                 [dict(version="1.0", firstPdfPage=1, lastPdfPage=13),
+                                  dict(version="1.1", firstPdfPage=14, lastPdfPage=32)])
+                protection = facts["protection"]
+                self.assertTrue(protection["srwdPermanent"])
+                self.assertTrue(protection["statusWritesDisabledAfterSrwd"])
+                self.assertTrue(protection["chipEraseRequiresAllBpZero"])
+                self.assertEqual(len(protection["codeRanges"]), 4 if model.endswith("02") else 8)
+                self.assertEqual(protection["bp2HighCodesSpecified"], not model.endswith("02"))
+                current = facts["currentSpecification"]
+                self.assertEqual((current["featureActiveMaximumMa"], current["dcFastReadMaximumMa"],
+                                  current["dcReadMaximumMa"]), (10, 20, 18))
+                self.assertFalse(current["agreementResolved"])
+                self.assertTrue(any("Publication revision" in f for f in record["remainingFields"]))
+                self.assertTrue(any("Maximum active current" in f for f in record["remainingFields"]))
+
+    def test_fremont_low_voltage_timing_conditions_remain_unresolved(self):
+        for model in ("FT25L02", "FT25L04"):
+            with self.subTest(model=model):
+                record = self.reviews[model]
+                facts = record["protocolFacts"]
+                difference = facts["electricalSourceDifferences"]
+                self.assertEqual(difference["featureSupplyMv"], dict(min=1650, max=1950))
+                self.assertEqual(difference["acHeadingSupplyMv"], dict(min=2700, max=3600))
+                self.assertEqual((difference["featurePageProgramTypicalUs"],
+                                  difference["acPageProgramTypicalUs"]), (2000, 1800))
+                self.assertFalse(difference["acLimitsApplicableToSelectedSupplyEstablished"])
+                self.assertFalse(facts["operatingClockLimits"]["lowVoltageConditionsEstablished"])
+                self.assertFalse(facts["powerOn"]["writeInhibitRangeCompatibleWithOperatingSupply"])
+                self.assertNotIn("clockHz", record["reviewedFields"])
+                self.assertEqual(facts["pageProgram"]["maxTimeSupplyScope"],
+                                 "2.7-3.6 V printed AC condition")
+
+    def test_fremont_h16_conflicting_protection_and_security_commands(self):
+        record = self.reviews["FT25H16"]
+        self.assertEqual((record["documents"][0]["version"], record["documents"][0]["publicationDate"]),
+                         ("Preliminary 1.1", "2014-10-29"))
+        facts = record["protocolFacts"]
+        self.assertEqual(facts["statusWrite"]["acceptedDataBytes"], [1, 2])
+        self.assertEqual(facts["statusWrite"]["oneByteClearsFields"], ["CMP", "QE"])
+        protection = facts["protectionTables"]
+        self.assertEqual((protection["table10PrintedCmp"], protection["table11PrintedCmp"]), (1, 1))
+        self.assertFalse(protection["cmp0TablePresent"])
+        self.assertFalse(protection["agreementResolved"])
+        self.assertFalse(protection["chipEraseConditionByStatusDescription"]
+                         ["agreementWithProtectionTablesResolved"])
+        self.assertEqual(facts["continuousReadReset"]["opcodeByCommandTable"], "FF")
+        self.assertEqual(facts["continuousReadReset"]["opcodeByFigure28"], "06")
+        security = facts["security"]
+        self.assertEqual((security["eraseAddressBytesBySection26"],
+                          security["eraseAddressBytesByFigure31"]), (0, 3))
+        self.assertFalse(security["eraseAddressLengthAgreementResolved"])
+        self.assertFalse(security["eraseGranularityAgreementResolved"])
+        self.assertEqual(len(record["remainingFields"]), 4)
+
     def test_exact_exel_siemens_ucun_searches_do_not_promote_pending_entries(self):
         models = ["XL93C76", "XL93LC76", "XL93C86", "XL93LC86"]
         models += [prefix + suffix for prefix in ("SLA", "SLE")
