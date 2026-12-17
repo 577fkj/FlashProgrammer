@@ -8074,5 +8074,54 @@ class DatasheetReviewChecks(unittest.TestCase):
                                 for a in record["sourceAttempts"]))
 
 
+    def test_ace_a_series_candidates_preserve_unsuffixed_models(self):
+        for base, capacity in (("ACE93C56", 256), ("ACE93C66", 512)):
+            for bits in (8, 16):
+                with self.subTest(model=base, bits=bits):
+                    model = f"{base}@{bits}"
+                    chip, record = self.chips[model], self.reviews[model]
+                    document, = record["documents"]
+                    self.assertEqual((document["version"], document["pageCount"]), ("1.3", 16))
+                    candidate = record["candidateModelFacts"][base + "A"]
+                    facts = candidate["facts"]
+                    self.assertEqual((facts["capacityBytes"], facts["wordBits"]), (capacity, bits))
+                    self.assertEqual(facts["wordWriteBytes"], bits // 8)
+                    self.assertEqual(facts["organizationPin"], "GND" if bits == 8 else "VCC")
+                    self.assertFalse(facts["exactCatalogModelRelationEstablished"])
+                    self.assertFalse(facts["appliedToCatalog"])
+                    self.assertEqual(record["status"], "pending")
+                    self.assertFalse(record.get("verifiedValues"))
+                    self.assertEqual(chip["geometry"]["pageBytes"], 16)
+
+    def test_ace_a_series_instruction_and_time_disagreements(self):
+        for base in ("ACE93C56", "ACE93C66"):
+            for bits in (8, 16):
+                with self.subTest(model=base, bits=bits):
+                    facts = self.reviews[f"{base}@{bits}"]["candidateModelFacts"][base + "A"]["facts"]
+                    self.assertEqual((facts["writeOpcodeBitsByTable"], facts["writeOpcodeBitsByDiagram"]),
+                                     ("00", "01"))
+                    self.assertEqual((facts["eraseOpcodeBitsByTable"], facts["eraseOpcodeBitsByDiagram"]),
+                                     ("01", "11"))
+                    self.assertEqual((facts["ewdsOpcodeBitsByTable"], facts["ewdsOpcodeBitsByDiagram"]),
+                                     ("11", "00"))
+                    self.assertFalse(facts["writeAndEraseOpcodeAgreementResolved"])
+                    self.assertEqual(facts["writeCycleMaximumMsByFeatureList"], 5)
+                    self.assertEqual(facts["writeCycleMaximumMsByAcTableAt4500To5500Mv"], 10)
+                    self.assertFalse(facts["writeCycleMaximumResolved"])
+                    for image in facts["visualReviewImages"]:
+                        self.assertTrue((ROOT / image).is_file())
+                        self.assertLess((ROOT / image).stat().st_size, 1024 * 1024)
+
+    def test_giantec_f512_source_attempts_do_not_establish_fields(self):
+        record = self.reviews["GT25F512"]
+        self.assertEqual(record["status"], "pending")
+        self.assertFalse(record.get("verifiedValues"))
+        self.assertFalse(record["documents"])
+        self.assertTrue(any("eeworld" in a["url"] for a in record["sourceAttempts"]))
+        self.assertTrue(any(a["url"].endswith("/norxp/556") and a.get("httpStatus") == 200
+                            for a in record["sourceAttempts"]))
+        self.assertEqual(self.chips["GT25F512"]["statusRegisters"]["source"], "NeoProgrammer 2.2.0.10")
+
+
 if __name__ == "__main__":
     unittest.main()
