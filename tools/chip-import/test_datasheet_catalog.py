@@ -7469,7 +7469,8 @@ class DatasheetReviewChecks(unittest.TestCase):
                 ("MX25L3275E", "PM1830", "1.1", "2012-09-24", 87, ["05", "15", "2B"])):
             with self.subTest(model=model):
                 chip, record = self.chips[model], self.reviews[model]
-                document, = record["documents"]
+                document = next(doc for doc in record["documents"]
+                                if doc.get("publicationNumber") == number)
                 self.assertEqual((document["publicationNumber"], document["version"],
                                   document["publicationDate"], document["pageCount"]),
                                  (number, revision, date, count))

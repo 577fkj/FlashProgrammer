@@ -62,7 +62,10 @@ class At90s1200ReviewChecks(unittest.TestCase):
             with self.subTest(model=model):
                 record = next(x for x in records if x["model"] == model)
                 self.assertEqual(record["status"], "fields-reviewed")
-                self.assertEqual(record["remainingFields"], ["host clock during programming enable"])
+                self.assertEqual(record["remainingFields"], [
+                    "host clock during programming enable",
+                    "Manufacturer clarification of programming SCK phase at or above 12 MHz: page 183 specifies 3 CPU cycles and page 202 specifies 3.3 CPU cycles.",
+                ])
                 self.assertEqual(record["protocolFacts"]["isp"]["postEnableMinimumUs"], 1300)
                 self.assertEqual(record["protocolFacts"]["host"]["postEnableWaitMs"], 2)
 
