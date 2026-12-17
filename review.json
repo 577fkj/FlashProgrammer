@@ -10785,6 +10785,27 @@
           "date": "2026-12-17",
           "url": "https://www.mouser.com/datasheet/2/162/CAT25C65-324605.pdf",
           "result": "Direct request timed out after 45 seconds; no publication retrieved."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://bitsavers.computerhistory.org/components/catalystSemiconductor/_dataSheets/25C33.pdf",
+          "httpStatus": 403,
+          "result": "PDF not returned",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://bitsavers.org/components/catalystSemiconductor/_dataSheets/25C65.pdf",
+          "httpStatus": 403,
+          "result": "PDF not returned",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://bitsavers.org/components/catalystSemiconductor/_dataSheets/25C33.pdf",
+          "httpStatus": 403,
+          "result": "PDF not returned",
+          "appliedToCatalog": false
         }
       ]
     },
@@ -293687,6 +293708,26 @@
           "contentType": "text/html; charset=UTF-8",
           "bytes": 0,
           "result": "Manufacturer endpoint returned an empty response; no newer publication retrieved."
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.mouser.com/datasheet/3/70/1/Infineon_CY15E004Q_4_Kbit_512_8_Serial_SPI_Automotive_F_RAM_DataSheet_v04_00_EN.pdf",
+          "result": "HTTPSConnectionPool(host='www.mouser.com', port=443): Read timed out. (read timeout=45)",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://static.datasheets.com/doc/16587593-cypress-cy15e004q-sxe-ds.pdf",
+          "httpStatus": 403,
+          "result": "PDF not returned",
+          "appliedToCatalog": false
+        },
+        {
+          "date": "2026-12-17",
+          "url": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15e004q-4-kbit-512-8-serial-spi-automotive-f-ram-datasheet-en.pdf",
+          "httpStatus": 202,
+          "result": "PDF not returned",
+          "appliedToCatalog": false
         }
       ]
     },
@@ -591043,23 +591084,153 @@
             ],
             "voltage": [
               9
+            ],
+            "selectedSupplyValidation": [
+              5,
+              9
             ]
-          }
+          },
+          "publisher": "Winbond Electronics Corporation",
+          "publicationDate": "2002-02-05",
+          "manufacturerPageCount": 20,
+          "versionPages": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "model": "W29EE512",
+          "path": "datasheets/winbond/W29EE512.pdf",
+          "publisher": "Winbond Electronics Corporation",
+          "version": "Revision A5",
+          "publicationDate": "1998-03",
+          "pageCount": 21,
+          "manufacturerPageCount": 20,
+          "versionPages": [
+            1,
+            5,
+            9
+          ],
+          "pages": {
+            "operatingModes": [
+              5
+            ],
+            "dcCharacteristics": [
+              9
+            ]
+          },
+          "source": "Existing local manufacturer publication",
+          "url": "https://www.datasheetarchive.com/?q=w29ee512",
+          "urlType": "archive-search"
         }
       ],
       "reviewedFields": [
         "geometry.capacityBytes",
         "geometry.pageBytes",
-        "idMatch"
+        "idMatch",
+        "voltageMv.selected"
       ],
       "remainingFields": [
-        "W29C512A DC characteristics specify 5 V +/-5%, while its mode table says +/-10%; W29EE512 specifies 4.5-5.5 V. The combined selected voltage needs model-specific resolution.",
+        "W29C512A operating-range boundaries differ between the operating-mode table and DC characteristics.",
         "clockHz host policy"
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 65536,
         "geometry.pageBytes": 128,
-        "idMatch.value": "DA00C8"
+        "idMatch.value": "DA00C8",
+        "voltageMv.selected": {
+          "value": 5000,
+          "modelFacts": {
+            "W29C512A": {
+              "dcConditionSupplyMv": {
+                "min": 4750,
+                "max": 5250
+              },
+              "operatingModeSupplyMv": {
+                "min": 4500,
+                "max": 5500
+              },
+              "document": "datasheets/winbond/W29C512A.pdf",
+              "pages": [
+                5,
+                9
+              ],
+              "selectedSupplyMv": 5000,
+              "selectedWithinDcConditions": true,
+              "selectedWithinOperatingModeConditions": true
+            },
+            "W29EE512": {
+              "dcConditionSupplyMv": {
+                "min": 4500,
+                "max": 5500
+              },
+              "operatingModeSupplyMv": {
+                "min": 4500,
+                "max": 5500
+              },
+              "document": "datasheets/winbond/W29EE512.pdf",
+              "pages": [
+                5,
+                9
+              ],
+              "selectedSupplyMv": 5000,
+              "selectedWithinDcConditions": true,
+              "selectedWithinOperatingModeConditions": true
+            }
+          }
+        }
+      },
+      "selectionSettings": {
+        "selectedSupplyMv": 5000,
+        "selectedSupplyWithinBothModelConditions": true,
+        "clockHz": 0,
+        "clockIsDeviceMaximum": false,
+        "programEraseExecutorConfigured": false
+      },
+      "modelVariantFacts": {
+        "W29C512A": {
+          "dcConditionSupplyMv": {
+            "min": 4750,
+            "max": 5250
+          },
+          "operatingModeSupplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "document": "datasheets/winbond/W29C512A.pdf",
+          "pages": [
+            5,
+            9
+          ],
+          "selectedSupplyMv": 5000,
+          "selectedWithinDcConditions": true,
+          "selectedWithinOperatingModeConditions": true
+        },
+        "W29EE512": {
+          "dcConditionSupplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "operatingModeSupplyMv": {
+            "min": 4500,
+            "max": 5500
+          },
+          "document": "datasheets/winbond/W29EE512.pdf",
+          "pages": [
+            5,
+            9
+          ],
+          "selectedSupplyMv": 5000,
+          "selectedWithinDcConditions": true,
+          "selectedWithinOperatingModeConditions": true
+        }
+      },
+      "verification": {
+        "date": "2026-12-17",
+        "method": "Original manufacturer PDF text extraction",
+        "scope": "Selected supply against each physical model's DC and operating-mode conditions",
+        "hardwareTestPerformed": false
       }
     },
     {
