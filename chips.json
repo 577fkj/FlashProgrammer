@@ -134423,10 +134423,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "MX25V2039F",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -134435,30 +134435,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "BP3",
+              "BP4",
+              ""
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SCUR",
+            "readCommand": "2B",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "OTP_IND",
+              "LDSO",
+              "PSB",
+              "ESB",
+              "",
+              "P_FAIL",
+              "E_FAIL",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.macronix.com/Lists/Datasheet/Attachments/8710/MX25V2039F%2C%202.5V%2C%202Mb%2C%20v1.0.pdf",
+          "details": "Macronix MX25V2039F PM2514 Rev.1.0, December 07 2017, 66 pages. C22012 identification pp.19-21; five BP bits and all-protected default pp.10,25; security register pp.43-45; read/AC limits pp.29-34,56-57,61. Catalog register access is read-only."
+        }
+      ]
     },
     {
       "key": "spi-nor-mx25u2035f",
