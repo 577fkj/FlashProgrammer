@@ -12216,14 +12216,14 @@
         "pageBytes": 256
       },
       "voltageMv": {
-        "selected": 0
+        "selected": 3300
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "FM25Q16B",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -12236,26 +12236,46 @@
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      }
+        "writeCommands": [],
+        "protocol": "datasheet-only"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://dtsheet.com/doc/1409006/fm25q16b---fidelix",
+          "details": "Fidelix FM25Q16B preliminary Rev.01 (history 0.1), November 16 2011, 62 pages. Exact F83215 ID; status layout pp.13-15,21-22; AC limits pp.47-52. Host status writes remain disabled because SUS and other publication inconsistencies are unresolved."
+        }
+      ]
     },
     {
       "key": "spi-nor-fm25q32a",

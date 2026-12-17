@@ -8481,6 +8481,59 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertFalse(c_record["scope"]["catalogMatchIdentifiesPhysicalRevision"])
         self.assertTrue(any("9D1445" in f for f in c_record["remainingFields"]))
 
+    def test_fidelix_q16b_exact_manual_corrects_registers_and_supply(self):
+        chip, record = self.chips["FM25Q16B"], self.reviews["FM25Q16B"]
+        self.assertEqual((record["status"], record["documents"][0]["pageCount"]),
+                         ("fields-reviewed", 62))
+        self.assertEqual(record["documents"][0]["publicationDate"], "2011-11-16")
+        self.assertEqual(chip["voltageMv"]["selected"], 3300)
+        self.assertEqual(chip["idMatch"], [dict(value="F83215", mask="FFFFFF")])
+        status = chip["statusRegisters"]
+        self.assertEqual((status["source"], status["model"], status["protocol"]),
+                         ("Datasheet", "FM25Q16B", "datasheet-only"))
+        self.assertEqual([r["readCommand"] for r in status["registers"]], ["05", "35"])
+        self.assertEqual(status["registers"][0]["bits"],
+                         ["BUSY", "WEL", "BP0", "BP1", "BP2", "TB", "SEC", "SRP0"])
+        self.assertEqual(status["registers"][1]["bits"], ["SRP1", "QE", "", "", "", "", "", ""])
+        self.assertTrue(all((r["readOnlyMask"], r["editableMask"]) == ("FF", "00")
+                            for r in status["registers"]))
+        self.assertEqual(status["writeCommands"], [])
+        self.assertEqual(record["verifiedValues"]["statusRegisters.layout"], status)
+        self.assertNotIn("profile", chip)
+
+    def test_fidelix_q16b_status_timing_protection_and_security_transactions(self):
+        facts = self.reviews["FM25Q16B"]["protocolFacts"]
+        self.assertEqual((facts["read"]["maxClockHz"], facts["clockLimits"]["industrialFastMaxHz"]),
+                         (50000000, 85000000))
+        self.assertEqual(facts["clockLimits"]["commercialHighVoltageFastMaxHz"], 104000000)
+        self.assertEqual(facts["maxTimeUs"], dict(statusWrite=15000, byteProgram=150, pageProgram=5000,
+                         sectorErase=300000, blockErase32K=1000000, blockErase64K=1500000, chipErase=50000000))
+        self.assertEqual(facts["statusWrite"]["acceptedDataBytes"], [1, 2])
+        self.assertEqual(facts["statusWrite"]["oneByteClearsFields"], ["QE", "SRP1"])
+        self.assertEqual(len(facts["protection"]["codeRanges"]), 32)
+        self.assertEqual(facts["protection"]["codeRanges"][17],
+                         dict(code=17, start=0x1FF000, end=0x1FFFFF))
+        self.assertEqual(facts["protection"]["codeRanges"][25], dict(code=25, start=0, end=0xFFF))
+        security = facts["security"]
+        self.assertEqual((security["bytes"], security["readRegisterOpcode"], security["lockOpcode"]),
+                         (512, "2B", "2F"))
+        self.assertEqual((security["lockAddressBytes"], security["lockDataBytes"],
+                          security["lockWriteEnableRequired"]), (0, 0, False))
+        self.assertEqual(facts["quadProgram"]["38"]["laneWidths"], [1, 4, 4])
+        self.assertEqual(facts["quadProgram"]["32"]["laneWidths"], [1, 1, 4])
+
+    def test_fidelix_q16b_does_not_invent_a_suspend_status_bit(self):
+        chip, record = self.chips["FM25Q16B"], self.reviews["FM25Q16B"]
+        suspend = record["protocolFacts"]["suspendResume"]
+        self.assertFalse(suspend["susBitLocationEstablished"])
+        self.assertEqual((suspend["quadProgramOpcodeBySuspendProse"],
+                          suspend["quadProgramOpcodeByDedicatedSection"]), ("33", "38"))
+        self.assertFalse(any("SUS" in b for r in chip["statusRegisters"]["registers"] for b in r["bits"]))
+        self.assertFalse(record["protocolFacts"]["writeEnable"]["descriptionAgreementResolved"])
+        self.assertFalse(record["protocolFacts"]["statusWrite"]["secBitNumberEnumerationAgreementResolved"])
+        self.assertFalse(record["protocolFacts"]["erase"]["block64KTimingSymbolAgreementResolved"])
+        self.assertEqual(len(record["remainingFields"]), 5)
+
     def test_exact_exel_siemens_ucun_searches_do_not_promote_pending_entries(self):
         models = ["XL93C76", "XL93LC76", "XL93C86", "XL93LC86"]
         models += [prefix + suffix for prefix in ("SLA", "SLE")
