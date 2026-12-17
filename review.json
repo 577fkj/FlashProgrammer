@@ -100900,6 +100900,46 @@
           },
           "identityScope": "Supply and timing apply only to the listed ordering codes: BR25010N-10SU-1.8, BR25010-10TU-1.8.",
           "model": "BR25010"
+        },
+        {
+          "path": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "publisher": "ROHM Co., Ltd.",
+          "version": "Rev. A",
+          "pageCount": 6,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "voltage": [
+              1,
+              2
+            ],
+            "timing": [
+              2
+            ],
+            "pins": [
+              2
+            ],
+            "powerUp": [
+              3
+            ],
+            "package": [
+              4
+            ]
+          },
+          "versionPages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identityScope": "Only the -10SU-2.7 SOIC and -10TU-2.7 TSSOP ordering codes listed on printed page 1.",
+          "model": "BR25010",
+          "orderingCodes": [
+            "BR25010N-10SU-2.7",
+            "BR25010-10TU-2.7"
+          ]
         }
       ],
       "reviewedFields": [
@@ -100908,11 +100948,13 @@
         "voltageByOrderingOption",
         "maxClockHzBySupply",
         "manufacturer",
-        "maxWriteCycleMsBySupply"
+        "maxWriteCycleMsBySupply",
+        "timingByOrderingOption",
+        "powerUpByOrderingOption"
       ],
       "remainingFields": [
-        "The Rev. A short form lacks the page length, command/address frames and status/protection bit map. Obtain the full specification for the listed order codes; do not substitute BR25L/H or another process.",
-        "No order suffix, supply, host clock or timeout policy is selected."
+        "The Rev. A short publications do not specify page-write length, command/address frames or the status/protection bit map. Obtain the full specification for the exact -1.8 or -2.7 ordering code.",
+        "Ordering suffix, host supply, transfer clock and completion-time policy remain unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 128,
@@ -100924,6 +100966,14 @@
           },
           "BR25010-10TU-1.8": {
             "min": 1800,
+            "max": 5500
+          },
+          "BR25010N-10SU-2.7": {
+            "min": 2700,
+            "max": 5500
+          },
+          "BR25010-10TU-2.7": {
+            "min": 2700,
             "max": 5500
           }
         },
@@ -100961,8 +101011,149 @@
             "maxSupplyMv": 5500,
             "maxWriteCycleMs": 5
           }
-        ]
-      }
+        ],
+        "timingByOrderingOption": {
+          "BR25010N-10SU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "BR25010-10TU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ]
+        },
+        "powerUpByOrderingOption": {
+          "BR25010N-10SU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          },
+          "BR25010-10TU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          }
+        }
+      },
+      "orderingOptionFacts": [
+        {
+          "document": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "physicalModel": "BR25010",
+          "orderingCodes": [
+            "BR25010N-10SU-2.7",
+            "BR25010-10TU-2.7"
+          ],
+          "orderingPages": [
+            1
+          ],
+          "capacityBytes": 128,
+          "capacityPages": [
+            1
+          ],
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 5500
+          },
+          "operatingTemperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "voltagePages": [
+            1
+          ],
+          "timingBySupply": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "timingPages": [
+            2
+          ],
+          "csActiveLevel": 0,
+          "csHighDuringPowerOnAndOff": true,
+          "powerUpWritesDisabled": true,
+          "powerUpPages": [
+            3
+          ],
+          "powerCycleConditions": [
+            {
+              "riseTimeLessThanMs": 10,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 300
+            },
+            {
+              "riseTimeLessThanMs": 100,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 200
+            }
+          ],
+          "powerCyclePages": [
+            3
+          ],
+          "pinNamesByPin": {
+            "1": "CS#",
+            "2": "SO",
+            "3": "WP#",
+            "4": "GND",
+            "5": "SI",
+            "6": "SCK",
+            "7": "HOLD#",
+            "8": "VCC"
+          },
+          "pinPages": [
+            2
+          ],
+          "initialMemoryHex": "FF",
+          "enduranceMinCycles": 1000000,
+          "retentionYears": 100,
+          "reliabilityPages": [
+            1
+          ],
+          "pageWriteLengthSpecified": false,
+          "instructionFramesSpecified": false,
+          "statusProtectionLayoutSpecified": false,
+          "hostOrderingCodeSelected": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "httpStatus": 200,
+          "exactModelPublicationObtained": true,
+          "appliedToCatalog": true,
+          "result": "Manufacturer Rev. A short publication for -2.7 options obtained."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-br25020",
@@ -100994,6 +101185,46 @@
           },
           "identityScope": "Supply and timing apply only to the listed ordering codes: BR25020N-10SU-1.8, BR25020-10TU-1.8.",
           "model": "BR25020"
+        },
+        {
+          "path": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "publisher": "ROHM Co., Ltd.",
+          "version": "Rev. A",
+          "pageCount": 6,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "voltage": [
+              1,
+              2
+            ],
+            "timing": [
+              2
+            ],
+            "pins": [
+              2
+            ],
+            "powerUp": [
+              3
+            ],
+            "package": [
+              4
+            ]
+          },
+          "versionPages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identityScope": "Only the -10SU-2.7 SOIC and -10TU-2.7 TSSOP ordering codes listed on printed page 1.",
+          "model": "BR25020",
+          "orderingCodes": [
+            "BR25020N-10SU-2.7",
+            "BR25020-10TU-2.7"
+          ]
         }
       ],
       "reviewedFields": [
@@ -101002,11 +101233,13 @@
         "voltageByOrderingOption",
         "maxClockHzBySupply",
         "manufacturer",
-        "maxWriteCycleMsBySupply"
+        "maxWriteCycleMsBySupply",
+        "timingByOrderingOption",
+        "powerUpByOrderingOption"
       ],
       "remainingFields": [
-        "The Rev. A short form lacks the page length, command/address frames and status/protection bit map. Obtain the full specification for the listed order codes; do not substitute BR25L/H or another process.",
-        "No order suffix, supply, host clock or timeout policy is selected."
+        "The Rev. A short publications do not specify page-write length, command/address frames or the status/protection bit map. Obtain the full specification for the exact -1.8 or -2.7 ordering code.",
+        "Ordering suffix, host supply, transfer clock and completion-time policy remain unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 256,
@@ -101018,6 +101251,14 @@
           },
           "BR25020-10TU-1.8": {
             "min": 1800,
+            "max": 5500
+          },
+          "BR25020N-10SU-2.7": {
+            "min": 2700,
+            "max": 5500
+          },
+          "BR25020-10TU-2.7": {
+            "min": 2700,
             "max": 5500
           }
         },
@@ -101055,8 +101296,149 @@
             "maxSupplyMv": 5500,
             "maxWriteCycleMs": 5
           }
-        ]
-      }
+        ],
+        "timingByOrderingOption": {
+          "BR25020N-10SU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "BR25020-10TU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ]
+        },
+        "powerUpByOrderingOption": {
+          "BR25020N-10SU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          },
+          "BR25020-10TU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          }
+        }
+      },
+      "orderingOptionFacts": [
+        {
+          "document": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "physicalModel": "BR25020",
+          "orderingCodes": [
+            "BR25020N-10SU-2.7",
+            "BR25020-10TU-2.7"
+          ],
+          "orderingPages": [
+            1
+          ],
+          "capacityBytes": 256,
+          "capacityPages": [
+            1
+          ],
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 5500
+          },
+          "operatingTemperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "voltagePages": [
+            1
+          ],
+          "timingBySupply": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "timingPages": [
+            2
+          ],
+          "csActiveLevel": 0,
+          "csHighDuringPowerOnAndOff": true,
+          "powerUpWritesDisabled": true,
+          "powerUpPages": [
+            3
+          ],
+          "powerCycleConditions": [
+            {
+              "riseTimeLessThanMs": 10,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 300
+            },
+            {
+              "riseTimeLessThanMs": 100,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 200
+            }
+          ],
+          "powerCyclePages": [
+            3
+          ],
+          "pinNamesByPin": {
+            "1": "CS#",
+            "2": "SO",
+            "3": "WP#",
+            "4": "GND",
+            "5": "SI",
+            "6": "SCK",
+            "7": "HOLD#",
+            "8": "VCC"
+          },
+          "pinPages": [
+            2
+          ],
+          "initialMemoryHex": "FF",
+          "enduranceMinCycles": 1000000,
+          "retentionYears": 100,
+          "reliabilityPages": [
+            1
+          ],
+          "pageWriteLengthSpecified": false,
+          "instructionFramesSpecified": false,
+          "statusProtectionLayoutSpecified": false,
+          "hostOrderingCodeSelected": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "httpStatus": 200,
+          "exactModelPublicationObtained": true,
+          "appliedToCatalog": true,
+          "result": "Manufacturer Rev. A short publication for -2.7 options obtained."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-br25040",
@@ -101088,6 +101470,46 @@
           },
           "identityScope": "Supply and timing apply only to the listed ordering codes: BR25040N-10SU-1.8, BR25040-10TU-1.8.",
           "model": "BR25040"
+        },
+        {
+          "path": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "publisher": "ROHM Co., Ltd.",
+          "version": "Rev. A",
+          "pageCount": 6,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "voltage": [
+              1,
+              2
+            ],
+            "timing": [
+              2
+            ],
+            "pins": [
+              2
+            ],
+            "powerUp": [
+              3
+            ],
+            "package": [
+              4
+            ]
+          },
+          "versionPages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identityScope": "Only the -10SU-2.7 SOIC and -10TU-2.7 TSSOP ordering codes listed on printed page 1.",
+          "model": "BR25040",
+          "orderingCodes": [
+            "BR25040N-10SU-2.7",
+            "BR25040-10TU-2.7"
+          ]
         }
       ],
       "reviewedFields": [
@@ -101096,11 +101518,13 @@
         "voltageByOrderingOption",
         "maxClockHzBySupply",
         "manufacturer",
-        "maxWriteCycleMsBySupply"
+        "maxWriteCycleMsBySupply",
+        "timingByOrderingOption",
+        "powerUpByOrderingOption"
       ],
       "remainingFields": [
-        "The Rev. A short form lacks the page length, command/address frames and status/protection bit map. Obtain the full specification for the listed order codes; do not substitute BR25L/H or another process.",
-        "No order suffix, supply, host clock or timeout policy is selected."
+        "The Rev. A short publications do not specify page-write length, command/address frames or the status/protection bit map. Obtain the full specification for the exact -1.8 or -2.7 ordering code.",
+        "Ordering suffix, host supply, transfer clock and completion-time policy remain unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 512,
@@ -101112,6 +101536,14 @@
           },
           "BR25040-10TU-1.8": {
             "min": 1800,
+            "max": 5500
+          },
+          "BR25040N-10SU-2.7": {
+            "min": 2700,
+            "max": 5500
+          },
+          "BR25040-10TU-2.7": {
+            "min": 2700,
             "max": 5500
           }
         },
@@ -101149,8 +101581,149 @@
             "maxSupplyMv": 5500,
             "maxWriteCycleMs": 5
           }
-        ]
-      }
+        ],
+        "timingByOrderingOption": {
+          "BR25040N-10SU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "BR25040-10TU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ]
+        },
+        "powerUpByOrderingOption": {
+          "BR25040N-10SU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          },
+          "BR25040-10TU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          }
+        }
+      },
+      "orderingOptionFacts": [
+        {
+          "document": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "physicalModel": "BR25040",
+          "orderingCodes": [
+            "BR25040N-10SU-2.7",
+            "BR25040-10TU-2.7"
+          ],
+          "orderingPages": [
+            1
+          ],
+          "capacityBytes": 512,
+          "capacityPages": [
+            1
+          ],
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 5500
+          },
+          "operatingTemperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "voltagePages": [
+            1
+          ],
+          "timingBySupply": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "timingPages": [
+            2
+          ],
+          "csActiveLevel": 0,
+          "csHighDuringPowerOnAndOff": true,
+          "powerUpWritesDisabled": true,
+          "powerUpPages": [
+            3
+          ],
+          "powerCycleConditions": [
+            {
+              "riseTimeLessThanMs": 10,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 300
+            },
+            {
+              "riseTimeLessThanMs": 100,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 200
+            }
+          ],
+          "powerCyclePages": [
+            3
+          ],
+          "pinNamesByPin": {
+            "1": "CS#",
+            "2": "SO",
+            "3": "WP#",
+            "4": "GND",
+            "5": "SI",
+            "6": "SCK",
+            "7": "HOLD#",
+            "8": "VCC"
+          },
+          "pinPages": [
+            2
+          ],
+          "initialMemoryHex": "FF",
+          "enduranceMinCycles": 1000000,
+          "retentionYears": 100,
+          "reliabilityPages": [
+            1
+          ],
+          "pageWriteLengthSpecified": false,
+          "instructionFramesSpecified": false,
+          "statusProtectionLayoutSpecified": false,
+          "hostOrderingCodeSelected": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "httpStatus": 200,
+          "exactModelPublicationObtained": true,
+          "appliedToCatalog": true,
+          "result": "Manufacturer Rev. A short publication for -2.7 options obtained."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-br25080",
@@ -101182,6 +101755,46 @@
           },
           "identityScope": "Supply and timing apply only to the listed ordering codes: BR25080N-10SU-1.8, BR25080-10TU-1.8.",
           "model": "BR25080"
+        },
+        {
+          "path": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "publisher": "ROHM Co., Ltd.",
+          "version": "Rev. A",
+          "pageCount": 6,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "voltage": [
+              1,
+              2
+            ],
+            "timing": [
+              2
+            ],
+            "pins": [
+              2
+            ],
+            "powerUp": [
+              3
+            ],
+            "package": [
+              4
+            ]
+          },
+          "versionPages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identityScope": "Only the -10SU-2.7 SOIC and -10TU-2.7 TSSOP ordering codes listed on printed page 1.",
+          "model": "BR25080",
+          "orderingCodes": [
+            "BR25080N-10SU-2.7",
+            "BR25080-10TU-2.7"
+          ]
         }
       ],
       "reviewedFields": [
@@ -101190,11 +101803,13 @@
         "voltageByOrderingOption",
         "maxClockHzBySupply",
         "manufacturer",
-        "maxWriteCycleMsBySupply"
+        "maxWriteCycleMsBySupply",
+        "timingByOrderingOption",
+        "powerUpByOrderingOption"
       ],
       "remainingFields": [
-        "The Rev. A short form lacks the page length, command/address frames and status/protection bit map. Obtain the full specification for the listed order codes; do not substitute BR25L/H or another process.",
-        "No order suffix, supply, host clock or timeout policy is selected."
+        "The Rev. A short publications do not specify page-write length, command/address frames or the status/protection bit map. Obtain the full specification for the exact -1.8 or -2.7 ordering code.",
+        "Ordering suffix, host supply, transfer clock and completion-time policy remain unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 1024,
@@ -101206,6 +101821,14 @@
           },
           "BR25080-10TU-1.8": {
             "min": 1800,
+            "max": 5500
+          },
+          "BR25080N-10SU-2.7": {
+            "min": 2700,
+            "max": 5500
+          },
+          "BR25080-10TU-2.7": {
+            "min": 2700,
             "max": 5500
           }
         },
@@ -101243,8 +101866,149 @@
             "maxSupplyMv": 5500,
             "maxWriteCycleMs": 5
           }
-        ]
-      }
+        ],
+        "timingByOrderingOption": {
+          "BR25080N-10SU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "BR25080-10TU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ]
+        },
+        "powerUpByOrderingOption": {
+          "BR25080N-10SU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          },
+          "BR25080-10TU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          }
+        }
+      },
+      "orderingOptionFacts": [
+        {
+          "document": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "physicalModel": "BR25080",
+          "orderingCodes": [
+            "BR25080N-10SU-2.7",
+            "BR25080-10TU-2.7"
+          ],
+          "orderingPages": [
+            1
+          ],
+          "capacityBytes": 1024,
+          "capacityPages": [
+            1
+          ],
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 5500
+          },
+          "operatingTemperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "voltagePages": [
+            1
+          ],
+          "timingBySupply": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "timingPages": [
+            2
+          ],
+          "csActiveLevel": 0,
+          "csHighDuringPowerOnAndOff": true,
+          "powerUpWritesDisabled": true,
+          "powerUpPages": [
+            3
+          ],
+          "powerCycleConditions": [
+            {
+              "riseTimeLessThanMs": 10,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 300
+            },
+            {
+              "riseTimeLessThanMs": 100,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 200
+            }
+          ],
+          "powerCyclePages": [
+            3
+          ],
+          "pinNamesByPin": {
+            "1": "CS#",
+            "2": "SO",
+            "3": "WP#",
+            "4": "GND",
+            "5": "SI",
+            "6": "SCK",
+            "7": "HOLD#",
+            "8": "VCC"
+          },
+          "pinPages": [
+            2
+          ],
+          "initialMemoryHex": "FF",
+          "enduranceMinCycles": 1000000,
+          "retentionYears": 100,
+          "reliabilityPages": [
+            1
+          ],
+          "pageWriteLengthSpecified": false,
+          "instructionFramesSpecified": false,
+          "statusProtectionLayoutSpecified": false,
+          "hostOrderingCodeSelected": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "httpStatus": 200,
+          "exactModelPublicationObtained": true,
+          "appliedToCatalog": true,
+          "result": "Manufacturer Rev. A short publication for -2.7 options obtained."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-br25160",
@@ -101276,6 +102040,46 @@
           },
           "identityScope": "Supply and timing apply only to the listed ordering codes: BR25160N-10SU-1.8, BR25160-10TU-1.8.",
           "model": "BR25160"
+        },
+        {
+          "path": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "publisher": "ROHM Co., Ltd.",
+          "version": "Rev. A",
+          "pageCount": 6,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "voltage": [
+              1,
+              2
+            ],
+            "timing": [
+              2
+            ],
+            "pins": [
+              2
+            ],
+            "powerUp": [
+              3
+            ],
+            "package": [
+              4
+            ]
+          },
+          "versionPages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identityScope": "Only the -10SU-2.7 SOIC and -10TU-2.7 TSSOP ordering codes listed on printed page 1.",
+          "model": "BR25160",
+          "orderingCodes": [
+            "BR25160N-10SU-2.7",
+            "BR25160-10TU-2.7"
+          ]
         }
       ],
       "reviewedFields": [
@@ -101284,11 +102088,13 @@
         "voltageByOrderingOption",
         "maxClockHzBySupply",
         "manufacturer",
-        "maxWriteCycleMsBySupply"
+        "maxWriteCycleMsBySupply",
+        "timingByOrderingOption",
+        "powerUpByOrderingOption"
       ],
       "remainingFields": [
-        "The Rev. A short form lacks the page length, command/address frames and status/protection bit map. Obtain the full specification for the listed order codes; do not substitute BR25L/H or another process.",
-        "No order suffix, supply, host clock or timeout policy is selected."
+        "The Rev. A short publications do not specify page-write length, command/address frames or the status/protection bit map. Obtain the full specification for the exact -1.8 or -2.7 ordering code.",
+        "Ordering suffix, host supply, transfer clock and completion-time policy remain unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2048,
@@ -101300,6 +102106,14 @@
           },
           "BR25160-10TU-1.8": {
             "min": 1800,
+            "max": 5500
+          },
+          "BR25160N-10SU-2.7": {
+            "min": 2700,
+            "max": 5500
+          },
+          "BR25160-10TU-2.7": {
+            "min": 2700,
             "max": 5500
           }
         },
@@ -101337,8 +102151,149 @@
             "maxSupplyMv": 5500,
             "maxWriteCycleMs": 5
           }
-        ]
-      }
+        ],
+        "timingByOrderingOption": {
+          "BR25160N-10SU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "BR25160-10TU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ]
+        },
+        "powerUpByOrderingOption": {
+          "BR25160N-10SU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          },
+          "BR25160-10TU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          }
+        }
+      },
+      "orderingOptionFacts": [
+        {
+          "document": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "physicalModel": "BR25160",
+          "orderingCodes": [
+            "BR25160N-10SU-2.7",
+            "BR25160-10TU-2.7"
+          ],
+          "orderingPages": [
+            1
+          ],
+          "capacityBytes": 2048,
+          "capacityPages": [
+            1
+          ],
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 5500
+          },
+          "operatingTemperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "voltagePages": [
+            1
+          ],
+          "timingBySupply": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "timingPages": [
+            2
+          ],
+          "csActiveLevel": 0,
+          "csHighDuringPowerOnAndOff": true,
+          "powerUpWritesDisabled": true,
+          "powerUpPages": [
+            3
+          ],
+          "powerCycleConditions": [
+            {
+              "riseTimeLessThanMs": 10,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 300
+            },
+            {
+              "riseTimeLessThanMs": 100,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 200
+            }
+          ],
+          "powerCyclePages": [
+            3
+          ],
+          "pinNamesByPin": {
+            "1": "CS#",
+            "2": "SO",
+            "3": "WP#",
+            "4": "GND",
+            "5": "SI",
+            "6": "SCK",
+            "7": "HOLD#",
+            "8": "VCC"
+          },
+          "pinPages": [
+            2
+          ],
+          "initialMemoryHex": "FF",
+          "enduranceMinCycles": 1000000,
+          "retentionYears": 100,
+          "reliabilityPages": [
+            1
+          ],
+          "pageWriteLengthSpecified": false,
+          "instructionFramesSpecified": false,
+          "statusProtectionLayoutSpecified": false,
+          "hostOrderingCodeSelected": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "httpStatus": 200,
+          "exactModelPublicationObtained": true,
+          "appliedToCatalog": true,
+          "result": "Manufacturer Rev. A short publication for -2.7 options obtained."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-br25320",
@@ -101370,6 +102325,45 @@
           },
           "identityScope": "Supply and timing apply only to the listed ordering codes: BR25320N-10SU-1.8.",
           "model": "BR25320"
+        },
+        {
+          "path": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "publisher": "ROHM Co., Ltd.",
+          "version": "Rev. A",
+          "pageCount": 6,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "voltage": [
+              1,
+              2
+            ],
+            "timing": [
+              2
+            ],
+            "pins": [
+              2
+            ],
+            "powerUp": [
+              3
+            ],
+            "package": [
+              4
+            ]
+          },
+          "versionPages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identityScope": "Only the -10SU-2.7 SOIC and -10TU-2.7 TSSOP ordering codes listed on printed page 1.",
+          "model": "BR25320",
+          "orderingCodes": [
+            "BR25320N-10SU-2.7"
+          ]
         }
       ],
       "reviewedFields": [
@@ -101378,11 +102372,13 @@
         "voltageByOrderingOption",
         "maxClockHzBySupply",
         "manufacturer",
-        "maxWriteCycleMsBySupply"
+        "maxWriteCycleMsBySupply",
+        "timingByOrderingOption",
+        "powerUpByOrderingOption"
       ],
       "remainingFields": [
-        "The Rev. A short form lacks the page length, command/address frames and status/protection bit map. Obtain the full specification for the listed order codes; do not substitute BR25L/H or another process.",
-        "No order suffix, supply, host clock or timeout policy is selected."
+        "The Rev. A short publications do not specify page-write length, command/address frames or the status/protection bit map. Obtain the full specification for the exact -1.8 or -2.7 ordering code.",
+        "Ordering suffix, host supply, transfer clock and completion-time policy remain unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4096,
@@ -101390,6 +102386,10 @@
         "voltageByOrderingOption": {
           "BR25320N-10SU-1.8": {
             "min": 1800,
+            "max": 5500
+          },
+          "BR25320N-10SU-2.7": {
+            "min": 2700,
             "max": 5500
           }
         },
@@ -101427,8 +102427,130 @@
             "maxSupplyMv": 5500,
             "maxWriteCycleMs": 5
           }
-        ]
-      }
+        ],
+        "timingByOrderingOption": {
+          "BR25320N-10SU-2.7": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ]
+        },
+        "powerUpByOrderingOption": {
+          "BR25320N-10SU-2.7": {
+            "writesDisabled": true,
+            "csHighDuringPowerOnAndOff": true
+          }
+        }
+      },
+      "orderingOptionFacts": [
+        {
+          "document": "datasheets/rohm/BR25xxx-2.7-RevA.pdf",
+          "physicalModel": "BR25320",
+          "orderingCodes": [
+            "BR25320N-10SU-2.7"
+          ],
+          "orderingPages": [
+            1
+          ],
+          "capacityBytes": 4096,
+          "capacityPages": [
+            1
+          ],
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 5500
+          },
+          "operatingTemperatureC": {
+            "min": -40,
+            "max": 85
+          },
+          "voltagePages": [
+            1
+          ],
+          "timingBySupply": [
+            {
+              "minSupplyMv": 2700,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 2100000,
+              "maxWriteCycleMs": 10
+            },
+            {
+              "minSupplyMv": 4500,
+              "maxSupplyMv": 5500,
+              "maxClockHz": 3000000,
+              "maxWriteCycleMs": 5
+            }
+          ],
+          "timingPages": [
+            2
+          ],
+          "csActiveLevel": 0,
+          "csHighDuringPowerOnAndOff": true,
+          "powerUpWritesDisabled": true,
+          "powerUpPages": [
+            3
+          ],
+          "powerCycleConditions": [
+            {
+              "riseTimeLessThanMs": 10,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 300
+            },
+            {
+              "riseTimeLessThanMs": 100,
+              "offTimeGreaterThanMs": 10,
+              "offVoltageLessThanMv": 200
+            }
+          ],
+          "powerCyclePages": [
+            3
+          ],
+          "pinNamesByPin": {
+            "1": "CS#",
+            "2": "SO",
+            "3": "WP#",
+            "4": "GND",
+            "5": "SI",
+            "6": "SCK",
+            "7": "HOLD#",
+            "8": "VCC"
+          },
+          "pinPages": [
+            2
+          ],
+          "initialMemoryHex": "FF",
+          "enduranceMinCycles": 1000000,
+          "retentionYears": 100,
+          "reliabilityPages": [
+            1
+          ],
+          "pageWriteLengthSpecified": false,
+          "instructionFramesSpecified": false,
+          "statusProtectionLayoutSpecified": false,
+          "hostOrderingCodeSelected": false,
+          "programEraseExecutorConfigured": false,
+          "hardwareTestPerformed": false
+        }
+      ],
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/BR25-xx0-10xU-2.7.pdf",
+          "httpStatus": 200,
+          "exactModelPublicationObtained": true,
+          "appliedToCatalog": true,
+          "result": "Manufacturer Rev. A short publication for -2.7 options obtained."
+        }
+      ]
     },
     {
       "key": "spi-eeprom-br25h010",
