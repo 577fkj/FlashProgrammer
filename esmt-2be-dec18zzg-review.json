@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "entries": [
+    {
+      "key": "spi-nand-f50l2g41xa",
+      "model": "F50L2G41XA",
+      "status": "fields-reviewed",
+      "document": {
+        "path": "datasheets/esmt/F50L2G41XA-2BE-Rev1.1-2026.pdf",
+        "url": "https://www.esmt.com.tw/download/F50L2G41XA-2BE?open=1",
+        "model": "F50L2G41XA (2BE)",
+        "publisher": "Elite Semiconductor Microelectronics Technology Inc.",
+        "sourceType": "manufacturer",
+        "version": "Revision 1.1",
+        "publicationDate": "2026-09-10",
+        "coverPublicationDate": "September 2026",
+        "pageCount": 51,
+        "pageNumbering": "one-based PDF pages equal printed pages",
+        "versionPages": [
+          1,
+          50
+        ],
+        "pages": {
+          "ordering": [
+            1
+          ],
+          "geometry": [
+            1,
+            6
+          ],
+          "identification": [
+            20
+          ],
+          "features": [
+            30,
+            31,
+            32,
+            33,
+            37
+          ],
+          "ecc": [
+            38,
+            39
+          ],
+          "powerUp": [
+            41
+          ],
+          "operationTiming": [
+            46
+          ],
+          "revisionHistory": [
+            50
+          ]
+        }
+      },
+      "ordering": {
+        "productId": "F50L2G41XA-104RAG2BE",
+        "speedHz": 104000000,
+        "package": "8-contact LGA, 8x6mm",
+        "packageOption": "2BE",
+        "pages": [
+          1
+        ]
+      },
+      "familyFacts": {
+        "jedecId": "2C24",
+        "readIdCommand": "9F",
+        "readIdResponseBytes": 2,
+        "capacityBytes": 268435456,
+        "mainPageBytes": 2048,
+        "sparePageBytes": 128,
+        "pagesPerBlock": 64,
+        "planes": 2,
+        "blocksPerPlane": 1024,
+        "supplyMinMv": 2700,
+        "supplyMaxMv": 3600,
+        "pages": [
+          1,
+          6,
+          20
+        ],
+        "readIdDummyBytes": 1,
+        "readIdDummyHex": "00"
+      },
+      "featureRegisters": {
+        "getFeaturesCommand": "0F",
+        "setFeaturesCommand": "1F",
+        "addressBytes": 1,
+        "dataBytes": 1,
+        "A0": {
+          "access": "read/write",
+          "bitsLowFirst": [
+            "",
+            "WP#/HOLD# Disable",
+            "TB",
+            "BP0",
+            "BP1",
+            "BP2",
+            "BP3",
+            "BRWD"
+          ],
+          "bpAndTbAtPowerUp": "1",
+          "resetChangesBlockProtection": false,
+          "hardwareLockCondition": {
+            "BRWD": 1,
+            "WP#/HOLD# Disable": 0,
+            "WP#": 0
+          },
+          "hardwareLockedBits": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2
+          ],
+          "pages": [
+            31,
+            32,
+            33
+          ]
+        },
+        "B0": {
+          "access": "read/write",
+          "bitsLowFirst": [
+            "",
+            "CFG0",
+            "",
+            "",
+            "ECC_EN",
+            "LOT_EN",
+            "CFG1",
+            "CFG2"
+          ],
+          "pages": [
+            31
+          ]
+        },
+        "C0": {
+          "access": "read",
+          "bitsLowFirst": [
+            "OIP",
+            "WEL",
+            "E_Fail",
+            "P_Fail",
+            "ECCS0",
+            "ECCS1",
+            "ECCS2",
+            "CRBSY"
+          ],
+          "setFeaturesWritableMask": "00",
+          "welChangedOnlyByCommands": [
+            "06",
+            "04"
+          ],
+          "pages": [
+            31,
+            37
+          ]
+        }
+      },
+      "ecc": {
+        "strengthBits": 8,
+        "enableFeatureAddress": "B0",
+        "enableMask": "10",
+        "enabledAtPowerUp": true,
+        "resetChangesConfiguration": false,
+        "statusFeatureAddress": "C0",
+        "statusMask": "70",
+        "statusShift": 4,
+        "statusCodes": {
+          "000": "no errors",
+          "001": "1-3 bits corrected",
+          "010": "more than 8 bits uncorrectable",
+          "011": "4-6 bits corrected; refresh might be taken",
+          "101": "7-8 bits corrected; refresh required",
+          "others": "reserved"
+        },
+        "partialPageProgramLimit": 4,
+        "mainAndUserMetaDataIPartialProgramLimit": 1,
+        "pages": [
+          38,
+          39,
+          46
+        ]
+      },
+      "powerUp": {
+        "manualResetEarliestAfterVwiUs": 250,
+        "waitAfterManualResetMaxUs": 1250,
+        "automaticInitializationDefault": true,
+        "automaticInitializationWaitAfterVccMinUs": 1250,
+        "readyPollFeatureAddress": "C0",
+        "readyPollBusyMask": "01",
+        "csTracksSupply": true,
+        "pages": [
+          41
+        ]
+      },
+      "operationTiming": {
+        "blockErase128KiBMaxMs": 10,
+        "pageProgramMaxUs": 600,
+        "readEccDisabledMaxUs": 25,
+        "readEccEnabledMaxUs": 70,
+        "cacheCopyEccDisabledMaxUs": 5,
+        "cacheCopyEccEnabledMaxUs": 50,
+        "powerOnResetMaxUs": 1250,
+        "pages": [
+          46
+        ]
+      },
+      "writeInhibitVoltageReview": {
+        "literalMaximum": 2.5,
+        "literalUnit": "us",
+        "verifiedVoltageMv": null,
+        "resolved": false,
+        "2bePages": [
+          41,
+          46
+        ],
+        "2bPages": [
+          42,
+          47
+        ],
+        "description": "Both publications describe VWI as a voltage and print us for the value 2.5 in the operation table."
+      },
+      "related2bPublication": {
+        "document": "datasheets/esmt/F50L2G41XA.pdf",
+        "version": "Revision 1.8",
+        "pageCount": 52,
+        "packageOptions": [
+          "8-contact WSON, 8x6mm",
+          "24-ball BGA, 6x8mm"
+        ],
+        "orderingPages": [
+          1
+        ],
+        "writeInhibitVoltagePages": [
+          42,
+          47
+        ],
+        "sameFamilyId": "2C24"
+      },
+      "fieldDifferences": [
+        {
+          "field": "ordering package",
+          "2b": [
+            "8-contact WSON, 8x6mm",
+            "24-ball BGA, 6x8mm"
+          ],
+          "2be": "8-contact LGA, 8x6mm",
+          "documents": [
+            "datasheets/esmt/F50L2G41XA.pdf",
+            "datasheets/esmt/F50L2G41XA-2BE-Rev1.1-2026.pdf"
+          ],
+          "pages": [
+            1
+          ],
+          "catalogChangeRequired": false
+        },
+        {
+          "field": "write inhibit voltage unit",
+          "2b": "2.5 us",
+          "2be": "2.5 us",
+          "resolved": false,
+          "catalogVoltageAssigned": false,
+          "2bPages": [
+            42,
+            47
+          ],
+          "2bePages": [
+            41,
+            46
+          ]
+        }
+      ],
+      "remainingFields": [
+        "Confirm the write-inhibit voltage specification: PDF p. 47 gives VWI = 2.5 with unit us; p. 42 describes a voltage. Do not infer a voltage unit."
+      ],
+      "physicalOrderingNumberSelected": false,
+      "catalogSpecificationFieldsChanged": false,
+      "resolvesAllRemainingFields": false,
+      "programEraseExecutorConfigured": false,
+      "hardwareTestPerformed": false,
+      "visualChecks": [
+        {
+          "path": "datasheets/esmt/F50L2G41XA-2BE-Rev1.1-ID-small.png",
+          "pdfPage": 20,
+          "bytes": 46676,
+          "method": "cropped grayscale image, 834 by 638 pixels",
+          "observed": "9Fh followed by one all-zero dummy byte, then manufacturer and device bytes under the same CS# assertion."
+        }
+      ]
+    }
+  ],
+  "sourceAttempts": [
+    {
+      "model": "F50L2G41XA-2BE",
+      "url": "https://www.esmt.com.tw/download/F50L2G41XA-2BE?open=1",
+      "httpStatus": 200,
+      "pdfRetrieved": true,
+      "pageCount": 51,
+      "date": "2026-12-18",
+      "appliedToCatalog": false,
+      "publicationVersion": "Rev. 1.1",
+      "publicationDate": "2026-09-10",
+      "checkedPdfPages": [
+        1,
+        6,
+        20,
+        31,
+        32,
+        33,
+        37,
+        38,
+        39,
+        41,
+        46,
+        50
+      ]
+    },
+    {
+      "model": "F50L2G41XA-2B",
+      "url": "https://www.esmt.com.tw/download/F50L2G41XA-2B?open=1",
+      "httpStatus": 200,
+      "pdfRetrieved": true,
+      "pageCount": 52,
+      "date": "2026-12-18",
+      "appliedToCatalog": false,
+      "publicationVersion": "Rev. 1.8",
+      "publicationDate": "2026-09-08",
+      "checkedPdfPages": [
+        1,
+        42,
+        47,
+        51
+      ]
+    }
+  ],
+  "additionalSourceAttempt": {
+    "url": "https://www.eonssi.com/product/F50L2G41XA-2BE/F50L2G41XA%282BE%29.pdf",
+    "httpStatus": 500,
+    "pdfRetrieved": false
+  },
+  "newManufacturerDocumentsSaved": 1,
+  "catalogSpecificationFieldsChanged": false,
+  "hardwareTestPerformed": false,
+  "validation": {
+    "date": "2026-12-18",
+    "pythonTestsPassed": 702,
+    "newPublicationTestsPassed": 5,
+    "catalogGeneratedCasesPassed": 242,
+    "micronStatusModelsPassed": 25,
+    "micronStatusSnapshotsPassed": 6400,
+    "wpfBuildErrors": 0,
+    "wpfBuildWarnings": 0,
+    "gitDiffCheckPassed": true,
+    "hardwareTestPerformed": false
+  }
+}
