@@ -476060,6 +476060,113 @@
           ],
           "model": "GD25VQ64C",
           "identityScope": "Exact SPI NOR product list row. The table gives I/O frequencies, not host settings or command-specific limits."
+        },
+        {
+          "path": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "url": "https://uploadcdn.oneyac.com/attachments/files/brand_pdf/gigadevice/40/6D/GD25VQ64C.pdf",
+          "publisher": "GigaDevice Semiconductor (Beijing) Inc.",
+          "hostingOrganization": "Oneyac",
+          "sourceType": "manufacturer datasheet, distributor-hosted",
+          "model": "GD25VQ64C",
+          "version": "Rev.1.2",
+          "publicationDate": "2018-12-04",
+          "pageCount": 64,
+          "manufacturerPages": 63,
+          "distributorAppendixPages": [
+            64
+          ],
+          "versionPages": [
+            62
+          ],
+          "pageNumbering": "one-based PDF pages equal printed manufacturer pages 1-63",
+          "pages": {
+            "identity": [
+              1,
+              4,
+              5,
+              53,
+              54
+            ],
+            "geometry": [
+              4,
+              27,
+              28
+            ],
+            "identification": [
+              14,
+              15,
+              37
+            ],
+            "registerLayout": [
+              11,
+              12
+            ],
+            "statusRead": [
+              13,
+              17
+            ],
+            "statusWrite": [
+              13,
+              18
+            ],
+            "readArray": [
+              13,
+              19
+            ],
+            "pageProgram": [
+              13,
+              27,
+              28,
+              29,
+              30
+            ],
+            "erase": [
+              13,
+              31,
+              32
+            ],
+            "suspendResume": [
+              12,
+              38,
+              39
+            ],
+            "securityRegisters": [
+              15,
+              39,
+              40,
+              41
+            ],
+            "reset": [
+              14,
+              42,
+              51
+            ],
+            "voltage": [
+              4,
+              47,
+              49,
+              50
+            ],
+            "clock": [
+              50
+            ],
+            "timing": [
+              51
+            ],
+            "ordering": [
+              53,
+              54
+            ],
+            "spiModes": [
+              8
+            ],
+            "writeEnable": [
+              16
+            ],
+            "sfdpAddressWidth": [
+              44
+            ]
+          }
         }
       ],
       "reviewedFields": [
@@ -476069,11 +476176,27 @@
         "voltageMv.selected",
         "ioModes",
         "frequencyByModeMHz",
-        "organizationBytes"
+        "organizationBytes",
+        "idMatch",
+        "geometry.pageBytes",
+        "readId.transaction",
+        "spiModes",
+        "addressing",
+        "statusRegisters.layout",
+        "statusRegisters.hardwarePermissions",
+        "statusWrite.transaction",
+        "protocolFacts.pageProgram",
+        "protocolFacts.erase",
+        "protocolFacts.reset",
+        "programEraseTiming",
+        "clockHz.selectionValidation",
+        "hostStatusWrite",
+        "packageOptions"
       ],
       "remainingFields": [
-        "Exact device datasheet for JEDEC ID, page size, addressing, command set, timing and status registers",
-        "Host clock, timeout policy and actual package"
+        "Obtain clarification of security-register address width and first-register address selection: PDF p. 15 specifies A7:A0 byte addresses and 10h/20h/30h middle bytes; pp. 39-41 use A9:A0 and 000x for the first register. No security executor is configured.",
+        "Identify the physical ordering suffix and any special S-order status-lock mode before applying package-specific or special-order behavior.",
+        "The AC table explicitly limits 03h to 60 MHz and named dual/quad commands by supply/mode; a separate RDSR/WRSR clock maximum is not stated. Host memory-operation execution and timeout profiles remain unconfigured."
       ],
       "verifiedValues": {
         "bus": "SPI_NOR",
@@ -476095,8 +476218,399 @@
           4096,
           32768,
           65536
-        ]
-      }
+        ],
+        "idMatch": {
+          "value": [
+            {
+              "value": "C84217",
+              "mask": "FFFFFF"
+            }
+          ],
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            15
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            4,
+            27,
+            28
+          ]
+        },
+        "readId.transaction": {
+          "value": {
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseLength": 3,
+            "responseHex": "C84217",
+            "bitOrder": "MSB first",
+            "unavailableDuringProgramErase": true
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            14,
+            15,
+            37
+          ]
+        },
+        "spiModes": {
+          "value": [
+            0,
+            3
+          ],
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            8
+          ]
+        },
+        "addressing": {
+          "value": {
+            "addressBytes": 3,
+            "arrayReadOpcode": "03",
+            "arrayReadDummyBytes": 0,
+            "fastReadOpcode": "0B",
+            "fastReadDummyBytes": 1,
+            "readIncrement": "sequential"
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            13,
+            19,
+            44
+          ]
+        },
+        "statusRegisters.layout": {
+          "value": {
+            "source": "Datasheet",
+            "model": "GD25VQ64C",
+            "match": "model",
+            "regtype": 4,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "BP3",
+                  "BP4",
+                  "SRP0"
+                ],
+                "readOnlyMask": "83",
+                "editableMask": "7C",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "SR2",
+                "readCommand": "35",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "SRP1",
+                  "QE",
+                  "SUS2",
+                  "LB1",
+                  "LB2",
+                  "LB3",
+                  "CMP",
+                  "SUS1"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 2,
+                "name": "SR3",
+                "readCommand": "15",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "HPF",
+                  "DRV0",
+                  "DRV1",
+                  ""
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            11,
+            12,
+            13,
+            17,
+            18
+          ]
+        },
+        "statusRegisters.hardwarePermissions": {
+          "value": {
+            "hardwareReadOnlyMasks": [
+              "03",
+              "84",
+              "9F"
+            ],
+            "hardwareWritableMasks": [
+              "FC",
+              "7B",
+              "60"
+            ],
+            "oneTimeProgrammableMasks": [
+              "00",
+              "38",
+              "00"
+            ],
+            "nonvolatileProtectionBits": [
+              "BP0",
+              "BP1",
+              "BP2",
+              "BP3",
+              "BP4",
+              "SRP0",
+              "SRP1",
+              "QE",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP"
+            ],
+            "readOnlyIndicators": {
+              "WIP": [
+                0,
+                0
+              ],
+              "WEL": [
+                0,
+                1
+              ],
+              "SUS2": [
+                1,
+                2
+              ],
+              "SUS1": [
+                1,
+                7
+              ],
+              "HPF": [
+                2,
+                4
+              ]
+            },
+            "suspendMeaning": {
+              "SUS1": "erase suspended",
+              "SUS2": "program suspended"
+            },
+            "specialOrderStatusLockModes": "GD25VQ64CxxSx only, per PDF p. 12"
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            11,
+            12,
+            18
+          ]
+        },
+        "statusWrite.transaction": {
+          "value": {
+            "commands": [
+              {
+                "opcode": "01",
+                "register": "SR1",
+                "dataBytes": 1
+              },
+              {
+                "opcode": "31",
+                "register": "SR2",
+                "dataBytes": 1
+              },
+              {
+                "opcode": "11",
+                "register": "SR3",
+                "dataBytes": 1
+              }
+            ],
+            "writeEnableOpcode": "06",
+            "volatileEnableOpcode": "50",
+            "configuredCommand": "01",
+            "configuredDataBytes": 1,
+            "byteBoundaryRequired": true,
+            "busyRegister": "SR1",
+            "busyMask": "01",
+            "welMask": "02",
+            "writeEnableClearedAfterCompletion": true,
+            "volatileEnableDoesNotSetWel": true
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            13,
+            16,
+            17,
+            18
+          ]
+        },
+        "protocolFacts.pageProgram": {
+          "value": {
+            "opcode": "02",
+            "quadOpcode": "32",
+            "fastOpcode": "F2",
+            "addressBytes": 3,
+            "pageBytes": 256,
+            "minimumDataBytes": 1,
+            "last256BytesAccepted": true,
+            "wrapsWithinPage": true,
+            "writeEnableOpcode": "06",
+            "byteBoundaryRequired": true
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            13,
+            27,
+            28,
+            29,
+            30
+          ]
+        },
+        "protocolFacts.erase": {
+          "value": {
+            "opcodesByBytes": {
+              "4096": "20",
+              "32768": "52",
+              "65536": "D8"
+            },
+            "addressBytes": 3,
+            "chipEraseOpcodes": [
+              "60",
+              "C7"
+            ],
+            "chipEraseAddressBytes": 0,
+            "writeEnableOpcode": "06",
+            "protectedRegionNotErased": true
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            13,
+            31,
+            32
+          ]
+        },
+        "protocolFacts.reset": {
+          "value": {
+            "enableOpcode": "66",
+            "opcode": "99",
+            "interruptsActiveProgramErase": true,
+            "clearsVolatileSettings": true
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            14,
+            42
+          ]
+        },
+        "programEraseTiming": {
+          "value": {
+            "statusWriteMaxMs": 40,
+            "pageProgramMaxUs": 2400,
+            "sector4KiBEraseMaxMs": 300,
+            "block32KiBEraseMaxMs": 1600,
+            "block64KiBEraseMaxMs": 2000,
+            "chipEraseMaxMs": 60000,
+            "deepPowerDownEntryMaxUs": 20,
+            "deepPowerDownReleaseMaxUs": 20,
+            "suspendMaxUs": 20,
+            "resetFromReadProgramMaxUs": 20,
+            "resetFromEraseMaxMs": 12,
+            "condition": {
+              "temperatureMinC": -40,
+              "temperatureMaxC": 85,
+              "supplyMinMv": 2300,
+              "supplyMaxMv": 3600,
+              "loadPf": 30
+            }
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            50,
+            51
+          ]
+        },
+        "clockHz.selectionValidation": {
+          "value": {
+            "selected": 468750,
+            "read03MaximumHz": 60000000,
+            "validFor03Read": true,
+            "sourceScope": "The 60 MHz limit is specific to 03h; no separate status-command maximum is assigned by the AC table."
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            50
+          ]
+        },
+        "hostStatusWrite": {
+          "value": {
+            "clockHz": 468750,
+            "timeoutMs": 1000,
+            "timeoutSource": "catalog-status-v1 executor",
+            "manufacturerMaximumMs": 40,
+            "preservedRegisters": [
+              "SR2",
+              "SR3"
+            ],
+            "editableMask": "7C",
+            "programEraseExecutorConfigured": false
+          },
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            18,
+            51
+          ]
+        },
+        "packageOptions": {
+          "value": [
+            "SOP8 208mil",
+            "DIP8 300mil",
+            "SOP16 300mil",
+            "USON8 4x4mm",
+            "WSON8 6x5mm",
+            "WSON8 8x6mm",
+            "TFBGA24 6x4 ball array"
+          ],
+          "document": "datasheets/gigadevice/GD25VQ64C-Rev1.2-2018-12-04-oneyac.pdf",
+          "pages": [
+            4,
+            53,
+            54
+          ]
+        }
+      },
+      "sourceSearchRecords": [
+        "datasheets/gigadevice-vq64c-dec18zzw-review.json"
+      ]
     },
     {
       "key": "spi-nor-gd25wq64e",
