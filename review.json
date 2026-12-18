@@ -3209,6 +3209,973 @@
       }
     },
     {
+      "key": "spi-nor-w25q80bv-w25q80dv",
+      "model": "W25Q80BV/W25Q80DV",
+      "status": "reviewed",
+      "documents": [
+        {
+          "path": "datasheets/winbond/W25Q80BV.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q80BV.pdf",
+          "landingUrl": null,
+          "title": "W25Q80BV Publication Release Date: August 20, 2009 - 1 - Preliminary - Revision B 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
+          "version": "B",
+          "pageCount": 72,
+          "pages": {
+            "geometry": [
+              5
+            ],
+            "voltage": [
+              5,
+              58
+            ],
+            "id": [
+              17
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              23,
+              24
+            ],
+            "spiCommands": [
+              18,
+              19
+            ],
+            "pageProgram": [
+              39
+            ],
+            "erase": [
+              41,
+              42,
+              43,
+              44
+            ],
+            "timing": [
+              62,
+              63
+            ]
+          },
+          "model": "W25Q80BV",
+          "publisher": "Winbond Electronics Corporation",
+          "publicationDate": "2009-08-20",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "path": "datasheets/winbond/W25Q80DV.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
+          "landingUrl": "https://www.datasheetarchive.com/datasheet/W25Q80DVSNIG/Winbond-Electronics?term=W25Q80DV",
+          "title": "W25Q80DV Publication Release Date:July 21, 2015 - 1 - Preli mry-Revision G 3V 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
+          "version": "G",
+          "pageCount": 71,
+          "pages": {
+            "geometry": [
+              5
+            ],
+            "voltage": [
+              5,
+              55
+            ],
+            "id": [
+              18
+            ],
+            "statusRegisters": [
+              14,
+              15,
+              24,
+              25
+            ],
+            "spiCommands": [
+              19,
+              20
+            ],
+            "pageProgram": [
+              34
+            ],
+            "erase": [
+              36,
+              37,
+              38,
+              39
+            ],
+            "timing": [
+              59,
+              60
+            ]
+          },
+          "model": "W25Q80DV",
+          "publisher": "Winbond Electronics Corporation",
+          "publicationDate": "2015-07-21",
+          "versionPages": [
+            1
+          ]
+        },
+        {
+          "model": "W25Q80DV",
+          "path": "datasheets/winbond/W25Q80DV-industrial-later.pdf",
+          "url": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
+          "version": "J",
+          "publicationDate": "2021-05-13",
+          "pages": {
+            "geometry": [
+              5
+            ],
+            "voltage": [
+              54
+            ],
+            "id": [
+              17,
+              48
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              23,
+              24
+            ],
+            "spiCommands": [
+              18,
+              19,
+              20
+            ],
+            "timing": [
+              58,
+              59
+            ]
+          },
+          "pageCount": 69,
+          "publisher": "Winbond Electronics Corporation",
+          "versionPages": [
+            1
+          ]
+        }
+      ],
+      "reviewedFields": [
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "idMatch.value",
+        "statusRegisters.layoutByModel",
+        "statusRegisters.deviceAccessByModel",
+        "statusRegisters.writeFramingByModel",
+        "protocolFacts",
+        "algorithmMaximumTimes",
+        "clockHz",
+        "voltageMv.selected",
+        "hostStatusPermissions",
+        "protocolProfiles.nor-111-3byte.parameters",
+        "geometry.eraseTypes",
+        "timeoutsMs",
+        "timeoutBasis"
+      ],
+      "remainingFields": [],
+      "verifiedValues": {
+        "geometry.capacityBytes": 1048576,
+        "geometry.pageBytes": 256,
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600
+        },
+        "idMatch.value": "EF4014",
+        "clockHz": 468750,
+        "voltageMv.selected": {
+          "value": 2700,
+          "basis": "Operating supply range checked separately for each physical member"
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "W25Q80BV/W25Q80DV",
+          "match": "model",
+          "regtype": 2,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "BUSY",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "SEC",
+                "SRP0"
+              ],
+              "readOnlyMask": "E3",
+              "editableMask": "1C",
+              "oneTimeMask": "00"
+            },
+            {
+              "index": 1,
+              "name": "SR2",
+              "readCommand": "35",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "SRP1",
+                "QE",
+                "LB0 (BV)/Reserved (DV)",
+                "LB1 (OTP)",
+                "LB2 (OTP)",
+                "LB3 (OTP)",
+                "CMP",
+                "SUS"
+              ],
+              "readOnlyMask": "87",
+              "editableMask": "40",
+              "oneTimeMask": "38"
+            }
+          ],
+          "writeCommands": [
+            {
+              "command": "01",
+              "registers": [
+                0,
+                1
+              ]
+            }
+          ],
+          "protocol": "catalog-status-v1"
+        },
+        "protocolProfiles.nor-111-3byte.parameters": {
+          "value": {
+            "addressStrategy": "3-byte",
+            "readOpcode": "03",
+            "programOpcode": "02",
+            "writeEnableOpcode": "06",
+            "readStatusOpcode": "05",
+            "busyMask": "01",
+            "welMask": "02"
+          },
+          "sources": [
+            {
+              "document": "datasheets/winbond/W25Q80BV.pdf",
+              "pages": [
+                18,
+                19,
+                39,
+                41,
+                42,
+                43,
+                62,
+                63
+              ]
+            },
+            {
+              "document": "datasheets/winbond/W25Q80DV.pdf",
+              "pages": [
+                19,
+                20,
+                34,
+                36,
+                37,
+                38,
+                59,
+                60
+              ]
+            },
+            {
+              "document": "datasheets/winbond/W25Q80DV-industrial-later.pdf",
+              "pages": [
+                18,
+                19,
+                20,
+                58,
+                59
+              ]
+            }
+          ]
+        },
+        "geometry.eraseTypes": {
+          "value": [
+            {
+              "sizeBytes": 4096,
+              "opcode": "20",
+              "timeoutMs": 2000
+            },
+            {
+              "sizeBytes": 32768,
+              "opcode": "52",
+              "timeoutMs": 4000
+            },
+            {
+              "sizeBytes": 65536,
+              "opcode": "D8",
+              "timeoutMs": 8000
+            }
+          ],
+          "basis": "host-policy",
+          "sources": [
+            {
+              "document": "datasheets/winbond/W25Q80BV.pdf",
+              "pages": [
+                18,
+                19,
+                39,
+                41,
+                42,
+                43,
+                62,
+                63
+              ]
+            },
+            {
+              "document": "datasheets/winbond/W25Q80DV.pdf",
+              "pages": [
+                19,
+                20,
+                34,
+                36,
+                37,
+                38,
+                59,
+                60
+              ]
+            },
+            {
+              "document": "datasheets/winbond/W25Q80DV-industrial-later.pdf",
+              "pages": [
+                18,
+                19,
+                20,
+                58,
+                59
+              ]
+            }
+          ]
+        },
+        "timeoutsMs": {
+          "value": {
+            "transfer": 1000,
+            "program": 1000
+          },
+          "basis": "host-policy",
+          "sources": [
+            {
+              "document": "datasheets/winbond/W25Q80BV.pdf",
+              "pages": [
+                18,
+                19,
+                39,
+                41,
+                42,
+                43,
+                62,
+                63
+              ]
+            },
+            {
+              "document": "datasheets/winbond/W25Q80DV.pdf",
+              "pages": [
+                19,
+                20,
+                34,
+                36,
+                37,
+                38,
+                59,
+                60
+              ]
+            },
+            {
+              "document": "datasheets/winbond/W25Q80DV-industrial-later.pdf",
+              "pages": [
+                18,
+                19,
+                20,
+                58,
+                59
+              ]
+            }
+          ]
+        },
+        "timeoutBasis": "host-policy"
+      },
+      "modelVariantFields": {
+        "W25Q80BV": {
+          "geometry.capacityBytes": 1048576,
+          "geometry.pageBytes": 256,
+          "voltageMv.operatingRange": {
+            "min": 2700,
+            "max": 3600
+          },
+          "idMatch.value": "EF4014",
+          "readId.method": "9Fh, manufacturer followed by device ID",
+          "voltageMv.selectedValid": true
+        },
+        "W25Q80DV": {
+          "geometry.capacityBytes": 1048576,
+          "geometry.pageBytes": 256,
+          "voltageMv.operatingRange": {
+            "min": 2700,
+            "max": 3600
+          },
+          "idMatch.value": "EF4014",
+          "readId.method": "9Fh, manufacturer followed by device ID",
+          "voltageMv.selectedValid": true
+        }
+      },
+      "modelVariantFacts": {
+        "W25Q80BV": {
+          "documents": [
+            {
+              "path": "datasheets/winbond/W25Q80BV.pdf",
+              "url": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q80BV.pdf",
+              "landingUrl": null,
+              "title": "W25Q80BV Publication Release Date: August 20, 2009 - 1 - Preliminary - Revision B 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
+              "version": "B",
+              "pageCount": 72,
+              "pages": {
+                "geometry": [
+                  5
+                ],
+                "voltage": [
+                  5,
+                  58
+                ],
+                "id": [
+                  17
+                ],
+                "statusRegisters": [
+                  13,
+                  14,
+                  23,
+                  24
+                ],
+                "spiCommands": [
+                  18,
+                  19
+                ],
+                "pageProgram": [
+                  39
+                ],
+                "erase": [
+                  41,
+                  42,
+                  43,
+                  44
+                ],
+                "timing": [
+                  62,
+                  63
+                ]
+              },
+              "model": "W25Q80BV",
+              "publisher": "Winbond Electronics Corporation",
+              "publicationDate": "2009-08-20",
+              "versionPages": [
+                1
+              ]
+            }
+          ],
+          "geometry": {
+            "capacityBytes": 1048576,
+            "pageBytes": 256
+          },
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "idMatch": {
+            "value": "EF4014",
+            "mask": "FFFFFF",
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3
+          },
+          "status": {
+            "registerCount": 2,
+            "sr1Bits": [
+              "BUSY",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
+            ],
+            "sr2Bits": [
+              "SRP1",
+              "QE",
+              "LB0",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS"
+            ],
+            "sr1DeviceWritableMask": "FC",
+            "sr2DeviceWritableMask": "7F",
+            "sr2ReservedMask": "00",
+            "sr2OtpMask": "3C",
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readAddressBytes": 0,
+            "readDummyBytes": 0,
+            "firstResponseBytes": 1,
+            "continuousRead": true,
+            "readWhileBusy": true
+          },
+          "statusWrite": {
+            "command": "01",
+            "enableCommand": "06",
+            "dataBytesSupported": [
+              1,
+              2
+            ],
+            "hostDataBytes": 2,
+            "registerOrder": [
+              "SR1",
+              "SR2"
+            ],
+            "singleDataByteClears": [
+              "CMP",
+              "QE",
+              "SRP1"
+            ],
+            "byteBoundaryRequired": true,
+            "busyRegister": "SR1",
+            "busyMask": "01",
+            "welMask": "02",
+            "welClearedOnCompletion": true,
+            "volatileEnableCommand": "50"
+          },
+          "protection": {
+            "srp00": "WEL enables status writing",
+            "srp01": "WP low protects status; WP high permits writing after WREN",
+            "srp10": "status remains locked until a power cycle",
+            "srp11": "permanent status lock",
+            "permanentLockRequiresSpecialOrder": true,
+            "powerSupplyLockRequiresSpecialOrder": false
+          },
+          "commands": {
+            "readData": "03",
+            "readAddressBytes": 3,
+            "readDummyBytes": 0,
+            "pageProgram": "02",
+            "programAddressBytes": 3,
+            "programMinimumDataBytes": 1,
+            "programMaximumDataBytes": 256,
+            "pageWrap": true,
+            "writeEnable": "06",
+            "writeDisable": "04",
+            "eraseOpcodesByBytes": {
+              "4096": "20",
+              "32768": "52",
+              "65536": "D8"
+            },
+            "eraseAddressBytes": 3,
+            "chipErase": [
+              "C7",
+              "60"
+            ],
+            "chipEraseAddressBytes": 0,
+            "suspend": "75",
+            "resume": "7A"
+          },
+          "read03hMaximumClockHz": 50000000,
+          "algorithmMaximumTimes": {
+            "statusWriteMaxMs": 15,
+            "pageProgramMaxMs": 3,
+            "sector4KiBEraseMaxMs": 200,
+            "block32KiBEraseMaxMs": 800,
+            "block64KiBEraseMaxMs": 1000,
+            "chipEraseMaxMs": 6000
+          }
+        },
+        "W25Q80DV": {
+          "documents": [
+            {
+              "path": "datasheets/winbond/W25Q80DV.pdf",
+              "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
+              "landingUrl": "https://www.datasheetarchive.com/datasheet/W25Q80DVSNIG/Winbond-Electronics?term=W25Q80DV",
+              "title": "W25Q80DV Publication Release Date:July 21, 2015 - 1 - Preli mry-Revision G 3V 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
+              "version": "G",
+              "pageCount": 71,
+              "pages": {
+                "geometry": [
+                  5
+                ],
+                "voltage": [
+                  5,
+                  55
+                ],
+                "id": [
+                  18
+                ],
+                "statusRegisters": [
+                  14,
+                  15,
+                  24,
+                  25
+                ],
+                "spiCommands": [
+                  19,
+                  20
+                ],
+                "pageProgram": [
+                  34
+                ],
+                "erase": [
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "timing": [
+                  59,
+                  60
+                ]
+              },
+              "model": "W25Q80DV",
+              "publisher": "Winbond Electronics Corporation",
+              "publicationDate": "2015-07-21",
+              "versionPages": [
+                1
+              ]
+            },
+            {
+              "model": "W25Q80DV",
+              "path": "datasheets/winbond/W25Q80DV-industrial-later.pdf",
+              "url": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
+              "version": "J",
+              "publicationDate": "2021-05-13",
+              "pages": {
+                "geometry": [
+                  5
+                ],
+                "voltage": [
+                  54
+                ],
+                "id": [
+                  17,
+                  48
+                ],
+                "statusRegisters": [
+                  13,
+                  14,
+                  23,
+                  24
+                ],
+                "spiCommands": [
+                  18,
+                  19,
+                  20
+                ],
+                "timing": [
+                  58,
+                  59
+                ]
+              },
+              "pageCount": 69,
+              "publisher": "Winbond Electronics Corporation",
+              "versionPages": [
+                1
+              ]
+            }
+          ],
+          "geometry": {
+            "capacityBytes": 1048576,
+            "pageBytes": 256
+          },
+          "operatingSupplyMv": {
+            "min": 2700,
+            "max": 3600
+          },
+          "idMatch": {
+            "value": "EF4014",
+            "mask": "FFFFFF",
+            "opcode": "9F",
+            "addressBytes": 0,
+            "dummyBytes": 0,
+            "responseBytes": 3
+          },
+          "status": {
+            "registerCount": 2,
+            "sr1Bits": [
+              "BUSY",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
+            ],
+            "sr2Bits": [
+              "SRP1",
+              "QE",
+              "Reserved",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS"
+            ],
+            "sr1DeviceWritableMask": "FC",
+            "sr2DeviceWritableMask": "7B",
+            "sr2ReservedMask": "04",
+            "sr2OtpMask": "38",
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "readAddressBytes": 0,
+            "readDummyBytes": 0,
+            "firstResponseBytes": 1,
+            "continuousRead": true,
+            "readWhileBusy": true
+          },
+          "statusWrite": {
+            "command": "01",
+            "enableCommand": "06",
+            "dataBytesSupported": [
+              1,
+              2
+            ],
+            "hostDataBytes": 2,
+            "registerOrder": [
+              "SR1",
+              "SR2"
+            ],
+            "singleDataByteClears": [
+              "CMP",
+              "QE",
+              "SRP1"
+            ],
+            "byteBoundaryRequired": true,
+            "busyRegister": "SR1",
+            "busyMask": "01",
+            "welMask": "02",
+            "welClearedOnCompletion": true,
+            "volatileEnableCommand": "50"
+          },
+          "protection": {
+            "srp00": "WEL enables status writing",
+            "srp01": "WP low protects status; WP high permits writing after WREN",
+            "srp10": "status remains locked until a power cycle",
+            "srp11": "permanent status lock",
+            "permanentLockRequiresSpecialOrder": true,
+            "powerSupplyLockRequiresSpecialOrder": false
+          },
+          "commands": {
+            "readData": "03",
+            "readAddressBytes": 3,
+            "readDummyBytes": 0,
+            "pageProgram": "02",
+            "programAddressBytes": 3,
+            "programMinimumDataBytes": 1,
+            "programMaximumDataBytes": 256,
+            "pageWrap": true,
+            "writeEnable": "06",
+            "writeDisable": "04",
+            "eraseOpcodesByBytes": {
+              "4096": "20",
+              "32768": "52",
+              "65536": "D8"
+            },
+            "eraseAddressBytes": 3,
+            "chipErase": [
+              "C7",
+              "60"
+            ],
+            "chipEraseAddressBytes": 0,
+            "suspend": "75",
+            "resume": "7A"
+          },
+          "read03hMaximumClockHz": 50000000,
+          "algorithmMaximumTimes": {
+            "statusWriteMaxMs": 15,
+            "pageProgramMaxMs": 3,
+            "sector4KiBEraseMaxMs": 300,
+            "block32KiBEraseMaxMs": 800,
+            "block64KiBEraseMaxMs": 1000,
+            "chipEraseMaxMs": 6000
+          },
+          "laterMaximumTimes": {
+            "version": "J",
+            "page": 59,
+            "temperatureConditionsC": [
+              85,
+              105
+            ],
+            "statusWriteMaxMs": [
+              15,
+              20
+            ],
+            "pageProgramMaxMs": [
+              3,
+              4
+            ],
+            "sector4KiBEraseMaxMs": [
+              300,
+              500
+            ],
+            "block32KiBEraseMaxMs": [
+              800,
+              1500
+            ],
+            "block64KiBEraseMaxMsAsPrinted": [
+              1000,
+              200
+            ],
+            "chipEraseMaxMs": [
+              6000,
+              8000
+            ]
+          }
+        }
+      },
+      "selectionSettings": {
+        "clockHz": 468750,
+        "supplyMv": 2700,
+        "idMatch": [
+          {
+            "value": "EF4014",
+            "mask": "FFFFFF"
+          }
+        ],
+        "programEraseExecutorConfigured": true,
+        "statusWriteConfigured": true,
+        "statusWriteTimeoutMs": 1000,
+        "profile": "nor-111-3byte",
+        "timeoutsMs": {
+          "transfer": 1000,
+          "program": 1000
+        },
+        "eraseTypes": [
+          {
+            "sizeBytes": 4096,
+            "opcode": "20",
+            "timeoutMs": 2000
+          },
+          {
+            "sizeBytes": 32768,
+            "opcode": "52",
+            "timeoutMs": 4000
+          },
+          {
+            "sizeBytes": 65536,
+            "opcode": "D8",
+            "timeoutMs": 8000
+          }
+        ],
+        "timeoutBasis": "host-policy",
+        "spiMode": 0,
+        "spiClockIndex": 7
+      },
+      "protocolFacts": {
+        "maxClockHz": 50000000,
+        "maxTimeUs": {
+          "program": 4000
+        },
+        "erase": [
+          {
+            "sizeBytes": 4096,
+            "opcode": "20",
+            "maxTimeMs": 500
+          },
+          {
+            "sizeBytes": 32768,
+            "opcode": "52",
+            "maxTimeMs": 1500
+          },
+          {
+            "sizeBytes": 65536,
+            "opcode": "D8",
+            "maxTimeMs": 1000
+          }
+        ],
+        "addressBytes": 3,
+        "readOpcode": "03",
+        "readDummyBytes": 0,
+        "pageProgramOpcode": "02",
+        "writeEnableOpcode": "06",
+        "readStatusOpcode": "05",
+        "busyMask": "01",
+        "welMask": "02",
+        "pageProgramMaximumBytes": 256,
+        "programWrapsWithinPage": true,
+        "spiModes": [
+          0,
+          3
+        ],
+        "clockPolicy": "CH347 standard SPI clock index 7, mode 0, MSB first.",
+        "timingScope": "Bounds cover the inspected BV revision B, DV revision G and the larger printed DV revision J temperature-column limits. Device limits and host timeout budgets are separate.",
+        "readIdCommand": "9F",
+        "readIdDummyBytes": 0,
+        "read03hClockHzFullRange": 50000000
+      },
+      "hostPolicyReview": "datasheets/w25q80-host-dec18zp-review.json",
+      "fieldChanges": [
+        {
+          "field": "profile",
+          "previous": null,
+          "value": "nor-111-3byte"
+        },
+        {
+          "field": "geometry",
+          "previous": {
+            "capacityBytes": 1048576,
+            "pageBytes": 256
+          },
+          "value": {
+            "capacityBytes": 1048576,
+            "pageBytes": 256,
+            "eraseTypes": [
+              {
+                "sizeBytes": 4096,
+                "opcode": "20",
+                "timeoutMs": 2000
+              },
+              {
+                "sizeBytes": 32768,
+                "opcode": "52",
+                "timeoutMs": 4000
+              },
+              {
+                "sizeBytes": 65536,
+                "opcode": "D8",
+                "timeoutMs": 8000
+              }
+            ]
+          }
+        },
+        {
+          "field": "voltageMv",
+          "previous": {
+            "selected": 2700
+          },
+          "value": {
+            "selected": 2700,
+            "min": 2700,
+            "max": 3600
+          }
+        },
+        {
+          "field": "timeoutBasis",
+          "previous": null,
+          "value": "host-policy"
+        },
+        {
+          "field": "timeoutsMs",
+          "previous": null,
+          "value": {
+            "transfer": 1000,
+            "program": 1000
+          }
+        }
+      ]
+    },
+    {
       "key": "spi-nor-at25dn256",
       "model": "AT25DN256",
       "status": "reviewed",
@@ -630088,691 +631055,6 @@
             "mask": "FFFFFF"
           }
         ]
-      }
-    },
-    {
-      "key": "spi-nor-w25q80bv-w25q80dv",
-      "model": "W25Q80BV/W25Q80DV",
-      "status": "fields-reviewed",
-      "documents": [
-        {
-          "path": "datasheets/winbond/W25Q80BV.pdf",
-          "url": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q80BV.pdf",
-          "landingUrl": null,
-          "title": "W25Q80BV Publication Release Date: August 20, 2009 - 1 - Preliminary - Revision B 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
-          "version": "B",
-          "pageCount": 72,
-          "pages": {
-            "geometry": [
-              5
-            ],
-            "voltage": [
-              5,
-              58
-            ],
-            "id": [
-              17
-            ],
-            "statusRegisters": [
-              13,
-              14,
-              23,
-              24
-            ],
-            "spiCommands": [
-              18,
-              19
-            ],
-            "pageProgram": [
-              39
-            ],
-            "erase": [
-              41,
-              42,
-              43,
-              44
-            ],
-            "timing": [
-              62,
-              63
-            ]
-          },
-          "model": "W25Q80BV",
-          "publisher": "Winbond Electronics Corporation",
-          "publicationDate": "2009-08-20",
-          "versionPages": [
-            1
-          ]
-        },
-        {
-          "path": "datasheets/winbond/W25Q80DV.pdf",
-          "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
-          "landingUrl": "https://www.datasheetarchive.com/datasheet/W25Q80DVSNIG/Winbond-Electronics?term=W25Q80DV",
-          "title": "W25Q80DV Publication Release Date:July 21, 2015 - 1 - Preli mry-Revision G 3V 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
-          "version": "G",
-          "pageCount": 71,
-          "pages": {
-            "geometry": [
-              5
-            ],
-            "voltage": [
-              5,
-              55
-            ],
-            "id": [
-              18
-            ],
-            "statusRegisters": [
-              14,
-              15,
-              24,
-              25
-            ],
-            "spiCommands": [
-              19,
-              20
-            ],
-            "pageProgram": [
-              34
-            ],
-            "erase": [
-              36,
-              37,
-              38,
-              39
-            ],
-            "timing": [
-              59,
-              60
-            ]
-          },
-          "model": "W25Q80DV",
-          "publisher": "Winbond Electronics Corporation",
-          "publicationDate": "2015-07-21",
-          "versionPages": [
-            1
-          ]
-        },
-        {
-          "model": "W25Q80DV",
-          "path": "datasheets/winbond/W25Q80DV-industrial-later.pdf",
-          "url": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
-          "version": "J",
-          "publicationDate": "2021-05-13",
-          "pages": {
-            "geometry": [
-              5
-            ],
-            "voltage": [
-              54
-            ],
-            "id": [
-              17,
-              48
-            ],
-            "statusRegisters": [
-              13,
-              14,
-              23,
-              24
-            ],
-            "spiCommands": [
-              18,
-              19,
-              20
-            ],
-            "timing": [
-              58,
-              59
-            ]
-          },
-          "pageCount": 69,
-          "publisher": "Winbond Electronics Corporation",
-          "versionPages": [
-            1
-          ]
-        }
-      ],
-      "reviewedFields": [
-        "geometry.capacityBytes",
-        "geometry.pageBytes",
-        "voltageMv.operatingRange",
-        "idMatch.value",
-        "statusRegisters.layoutByModel",
-        "statusRegisters.deviceAccessByModel",
-        "statusRegisters.writeFramingByModel",
-        "protocolFacts",
-        "algorithmMaximumTimes",
-        "clockHz",
-        "voltageMv.selected",
-        "hostStatusPermissions"
-      ],
-      "remainingFields": [
-        "host operating transfer profile and program/erase timeout policy"
-      ],
-      "verifiedValues": {
-        "geometry.capacityBytes": 1048576,
-        "geometry.pageBytes": 256,
-        "voltageMv.operatingRange": {
-          "min": 2700,
-          "max": 3600
-        },
-        "idMatch.value": "EF4014",
-        "clockHz": 468750,
-        "voltageMv.selected": {
-          "value": 2700,
-          "basis": "Operating supply range checked separately for each physical member"
-        },
-        "statusRegisters.layout": {
-          "source": "Datasheet",
-          "model": "W25Q80BV/W25Q80DV",
-          "match": "model",
-          "regtype": 2,
-          "registers": [
-            {
-              "index": 0,
-              "name": "SR1",
-              "readCommand": "05",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "BUSY",
-                "WEL",
-                "BP0",
-                "BP1",
-                "BP2",
-                "TB",
-                "SEC",
-                "SRP0"
-              ],
-              "readOnlyMask": "E3",
-              "editableMask": "1C",
-              "oneTimeMask": "00"
-            },
-            {
-              "index": 1,
-              "name": "SR2",
-              "readCommand": "35",
-              "readLength": 1,
-              "readByteIndex": 0,
-              "bits": [
-                "SRP1",
-                "QE",
-                "LB0 (BV)/Reserved (DV)",
-                "LB1 (OTP)",
-                "LB2 (OTP)",
-                "LB3 (OTP)",
-                "CMP",
-                "SUS"
-              ],
-              "readOnlyMask": "87",
-              "editableMask": "40",
-              "oneTimeMask": "38"
-            }
-          ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0,
-                1
-              ]
-            }
-          ],
-          "protocol": "catalog-status-v1"
-        }
-      },
-      "modelVariantFields": {
-        "W25Q80BV": {
-          "geometry.capacityBytes": 1048576,
-          "geometry.pageBytes": 256,
-          "voltageMv.operatingRange": {
-            "min": 2700,
-            "max": 3600
-          },
-          "idMatch.value": "EF4014",
-          "readId.method": "9Fh, manufacturer followed by device ID",
-          "voltageMv.selectedValid": true
-        },
-        "W25Q80DV": {
-          "geometry.capacityBytes": 1048576,
-          "geometry.pageBytes": 256,
-          "voltageMv.operatingRange": {
-            "min": 2700,
-            "max": 3600
-          },
-          "idMatch.value": "EF4014",
-          "readId.method": "9Fh, manufacturer followed by device ID",
-          "voltageMv.selectedValid": true
-        }
-      },
-      "modelVariantFacts": {
-        "W25Q80BV": {
-          "documents": [
-            {
-              "path": "datasheets/winbond/W25Q80BV.pdf",
-              "url": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q80BV.pdf",
-              "landingUrl": null,
-              "title": "W25Q80BV Publication Release Date: August 20, 2009 - 1 - Preliminary - Revision B 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
-              "version": "B",
-              "pageCount": 72,
-              "pages": {
-                "geometry": [
-                  5
-                ],
-                "voltage": [
-                  5,
-                  58
-                ],
-                "id": [
-                  17
-                ],
-                "statusRegisters": [
-                  13,
-                  14,
-                  23,
-                  24
-                ],
-                "spiCommands": [
-                  18,
-                  19
-                ],
-                "pageProgram": [
-                  39
-                ],
-                "erase": [
-                  41,
-                  42,
-                  43,
-                  44
-                ],
-                "timing": [
-                  62,
-                  63
-                ]
-              },
-              "model": "W25Q80BV",
-              "publisher": "Winbond Electronics Corporation",
-              "publicationDate": "2009-08-20",
-              "versionPages": [
-                1
-              ]
-            }
-          ],
-          "geometry": {
-            "capacityBytes": 1048576,
-            "pageBytes": 256
-          },
-          "operatingSupplyMv": {
-            "min": 2700,
-            "max": 3600
-          },
-          "idMatch": {
-            "value": "EF4014",
-            "mask": "FFFFFF",
-            "opcode": "9F",
-            "addressBytes": 0,
-            "dummyBytes": 0,
-            "responseBytes": 3
-          },
-          "status": {
-            "registerCount": 2,
-            "sr1Bits": [
-              "BUSY",
-              "WEL",
-              "BP0",
-              "BP1",
-              "BP2",
-              "TB",
-              "SEC",
-              "SRP0"
-            ],
-            "sr2Bits": [
-              "SRP1",
-              "QE",
-              "LB0",
-              "LB1",
-              "LB2",
-              "LB3",
-              "CMP",
-              "SUS"
-            ],
-            "sr1DeviceWritableMask": "FC",
-            "sr2DeviceWritableMask": "7F",
-            "sr2ReservedMask": "00",
-            "sr2OtpMask": "3C",
-            "readCommands": [
-              "05",
-              "35"
-            ],
-            "readAddressBytes": 0,
-            "readDummyBytes": 0,
-            "firstResponseBytes": 1,
-            "continuousRead": true,
-            "readWhileBusy": true
-          },
-          "statusWrite": {
-            "command": "01",
-            "enableCommand": "06",
-            "dataBytesSupported": [
-              1,
-              2
-            ],
-            "hostDataBytes": 2,
-            "registerOrder": [
-              "SR1",
-              "SR2"
-            ],
-            "singleDataByteClears": [
-              "CMP",
-              "QE",
-              "SRP1"
-            ],
-            "byteBoundaryRequired": true,
-            "busyRegister": "SR1",
-            "busyMask": "01",
-            "welMask": "02",
-            "welClearedOnCompletion": true,
-            "volatileEnableCommand": "50"
-          },
-          "protection": {
-            "srp00": "WEL enables status writing",
-            "srp01": "WP low protects status; WP high permits writing after WREN",
-            "srp10": "status remains locked until a power cycle",
-            "srp11": "permanent status lock",
-            "permanentLockRequiresSpecialOrder": true,
-            "powerSupplyLockRequiresSpecialOrder": false
-          },
-          "commands": {
-            "readData": "03",
-            "readAddressBytes": 3,
-            "readDummyBytes": 0,
-            "pageProgram": "02",
-            "programAddressBytes": 3,
-            "programMinimumDataBytes": 1,
-            "programMaximumDataBytes": 256,
-            "pageWrap": true,
-            "writeEnable": "06",
-            "writeDisable": "04",
-            "eraseOpcodesByBytes": {
-              "4096": "20",
-              "32768": "52",
-              "65536": "D8"
-            },
-            "eraseAddressBytes": 3,
-            "chipErase": [
-              "C7",
-              "60"
-            ],
-            "chipEraseAddressBytes": 0,
-            "suspend": "75",
-            "resume": "7A"
-          },
-          "read03hMaximumClockHz": 50000000,
-          "algorithmMaximumTimes": {
-            "statusWriteMaxMs": 15,
-            "pageProgramMaxMs": 3,
-            "sector4KiBEraseMaxMs": 200,
-            "block32KiBEraseMaxMs": 800,
-            "block64KiBEraseMaxMs": 1000,
-            "chipEraseMaxMs": 6000
-          }
-        },
-        "W25Q80DV": {
-          "documents": [
-            {
-              "path": "datasheets/winbond/W25Q80DV.pdf",
-              "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
-              "landingUrl": "https://www.datasheetarchive.com/datasheet/W25Q80DVSNIG/Winbond-Electronics?term=W25Q80DV",
-              "title": "W25Q80DV Publication Release Date:July 21, 2015 - 1 - Preli mry-Revision G 3V 8M-BIT SERIAL FLASH MEMORY WITH DUAL AND QUAD SPI",
-              "version": "G",
-              "pageCount": 71,
-              "pages": {
-                "geometry": [
-                  5
-                ],
-                "voltage": [
-                  5,
-                  55
-                ],
-                "id": [
-                  18
-                ],
-                "statusRegisters": [
-                  14,
-                  15,
-                  24,
-                  25
-                ],
-                "spiCommands": [
-                  19,
-                  20
-                ],
-                "pageProgram": [
-                  34
-                ],
-                "erase": [
-                  36,
-                  37,
-                  38,
-                  39
-                ],
-                "timing": [
-                  59,
-                  60
-                ]
-              },
-              "model": "W25Q80DV",
-              "publisher": "Winbond Electronics Corporation",
-              "publicationDate": "2015-07-21",
-              "versionPages": [
-                1
-              ]
-            },
-            {
-              "model": "W25Q80DV",
-              "path": "datasheets/winbond/W25Q80DV-industrial-later.pdf",
-              "url": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
-              "version": "J",
-              "publicationDate": "2021-05-13",
-              "pages": {
-                "geometry": [
-                  5
-                ],
-                "voltage": [
-                  54
-                ],
-                "id": [
-                  17,
-                  48
-                ],
-                "statusRegisters": [
-                  13,
-                  14,
-                  23,
-                  24
-                ],
-                "spiCommands": [
-                  18,
-                  19,
-                  20
-                ],
-                "timing": [
-                  58,
-                  59
-                ]
-              },
-              "pageCount": 69,
-              "publisher": "Winbond Electronics Corporation",
-              "versionPages": [
-                1
-              ]
-            }
-          ],
-          "geometry": {
-            "capacityBytes": 1048576,
-            "pageBytes": 256
-          },
-          "operatingSupplyMv": {
-            "min": 2700,
-            "max": 3600
-          },
-          "idMatch": {
-            "value": "EF4014",
-            "mask": "FFFFFF",
-            "opcode": "9F",
-            "addressBytes": 0,
-            "dummyBytes": 0,
-            "responseBytes": 3
-          },
-          "status": {
-            "registerCount": 2,
-            "sr1Bits": [
-              "BUSY",
-              "WEL",
-              "BP0",
-              "BP1",
-              "BP2",
-              "TB",
-              "SEC",
-              "SRP0"
-            ],
-            "sr2Bits": [
-              "SRP1",
-              "QE",
-              "Reserved",
-              "LB1",
-              "LB2",
-              "LB3",
-              "CMP",
-              "SUS"
-            ],
-            "sr1DeviceWritableMask": "FC",
-            "sr2DeviceWritableMask": "7B",
-            "sr2ReservedMask": "04",
-            "sr2OtpMask": "38",
-            "readCommands": [
-              "05",
-              "35"
-            ],
-            "readAddressBytes": 0,
-            "readDummyBytes": 0,
-            "firstResponseBytes": 1,
-            "continuousRead": true,
-            "readWhileBusy": true
-          },
-          "statusWrite": {
-            "command": "01",
-            "enableCommand": "06",
-            "dataBytesSupported": [
-              1,
-              2
-            ],
-            "hostDataBytes": 2,
-            "registerOrder": [
-              "SR1",
-              "SR2"
-            ],
-            "singleDataByteClears": [
-              "CMP",
-              "QE",
-              "SRP1"
-            ],
-            "byteBoundaryRequired": true,
-            "busyRegister": "SR1",
-            "busyMask": "01",
-            "welMask": "02",
-            "welClearedOnCompletion": true,
-            "volatileEnableCommand": "50"
-          },
-          "protection": {
-            "srp00": "WEL enables status writing",
-            "srp01": "WP low protects status; WP high permits writing after WREN",
-            "srp10": "status remains locked until a power cycle",
-            "srp11": "permanent status lock",
-            "permanentLockRequiresSpecialOrder": true,
-            "powerSupplyLockRequiresSpecialOrder": false
-          },
-          "commands": {
-            "readData": "03",
-            "readAddressBytes": 3,
-            "readDummyBytes": 0,
-            "pageProgram": "02",
-            "programAddressBytes": 3,
-            "programMinimumDataBytes": 1,
-            "programMaximumDataBytes": 256,
-            "pageWrap": true,
-            "writeEnable": "06",
-            "writeDisable": "04",
-            "eraseOpcodesByBytes": {
-              "4096": "20",
-              "32768": "52",
-              "65536": "D8"
-            },
-            "eraseAddressBytes": 3,
-            "chipErase": [
-              "C7",
-              "60"
-            ],
-            "chipEraseAddressBytes": 0,
-            "suspend": "75",
-            "resume": "7A"
-          },
-          "read03hMaximumClockHz": 50000000,
-          "algorithmMaximumTimes": {
-            "statusWriteMaxMs": 15,
-            "pageProgramMaxMs": 3,
-            "sector4KiBEraseMaxMs": 300,
-            "block32KiBEraseMaxMs": 800,
-            "block64KiBEraseMaxMs": 1000,
-            "chipEraseMaxMs": 6000
-          },
-          "laterMaximumTimes": {
-            "version": "J",
-            "page": 59,
-            "temperatureConditionsC": [
-              85,
-              105
-            ],
-            "statusWriteMaxMs": [
-              15,
-              20
-            ],
-            "pageProgramMaxMs": [
-              3,
-              4
-            ],
-            "sector4KiBEraseMaxMs": [
-              300,
-              500
-            ],
-            "block32KiBEraseMaxMs": [
-              800,
-              1500
-            ],
-            "block64KiBEraseMaxMsAsPrinted": [
-              1000,
-              200
-            ],
-            "chipEraseMaxMs": [
-              6000,
-              8000
-            ]
-          }
-        }
-      },
-      "selectionSettings": {
-        "clockHz": 468750,
-        "supplyMv": 2700,
-        "idMatch": [
-          {
-            "value": "EF4014",
-            "mask": "FFFFFF"
-          }
-        ],
-        "programEraseExecutorConfigured": false,
-        "statusWriteConfigured": true,
-        "statusWriteTimeoutMs": 1000
       }
     },
     {
