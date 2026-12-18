@@ -93552,8 +93552,44 @@
             ],
             "statusRegisters": [
               21
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              65
+            ],
+            "orderingScope": [
+              89
             ]
-          }
+          },
+          "model": "N25Q256A13",
+          "identityScope": "The specification is scoped to N25Q256A13. Full package, temperature and security options remain part of the ordering number."
+        },
+        {
+          "path": "datasheets/micron/N25Q256A-RevU-2015.pdf",
+          "url": "https://datasheet4u.com/pdf/947327/N25Q256A.pdf",
+          "version": "Micron Rev. U, January 2015",
+          "versionMarker": "Rev. U 01/15",
+          "pageCount": 92,
+          "pages": [
+            1,
+            21,
+            26,
+            27,
+            29,
+            38,
+            64,
+            83,
+            84,
+            88,
+            90
+          ],
+          "model": "N25Q256A"
         }
       ],
       "reviewedFields": [
@@ -93561,12 +93597,21 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "flagStatusRegister",
+        "catalogStatusAccess",
+        "orderingIdentityScope",
+        "orderingVoltageCode",
+        "timingLimitsRevU",
+        "statusBitAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured.",
+        "The flag-table read-command wording in Rev. T and Rev. U remains unclarified by an exact resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -93595,21 +93640,186 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "assessment": "Catalog read transactions and execution permissions; manufacturer bit access is recorded separately."
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            1
           ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            65
+          ]
+        },
+        "orderingIdentityScope": {
+          "value": "N25Q256A13",
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            89
+          ]
+        },
+        "orderingVoltageCode": {
+          "value": {
+            "code": "3",
+            "minMv": 2700,
+            "maxMv": 3600
+          },
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            89
+          ]
+        },
+        "timingLimitsRevU": {
+          "value": {
+            "maxRead03Hz": 54000000,
+            "maxOtherStrHz": 108000000,
+            "writeStatusMaxMs": 8,
+            "writeNvConfigurationMaxMs": 3000,
+            "pageProgramMaxMs": 5,
+            "subsector4KiBEraseMaxMs": 800,
+            "sector64KiBEraseMaxMs": 3000,
+            "chipEraseMaxMs": 480000
+          },
+          "document": "datasheets/micron/N25Q256A-RevU-2015.pdf",
+          "pages": [
+            83,
+            84
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            21
+          ],
+          "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
         }
-      }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            65
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q256A13"
+      ],
+      "verification": {
+        "record": "datasheets/micron-dec18zw-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "model": "N25Q256A13",
+          "url": "https://datasheet4u.com/pdf/947327/N25Q256A.pdf",
+          "pdfRetrieved": true,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://datasheet4u.com/pdf/947327/N25Q256A.pdf",
+          "contentType": "application/pdf",
+          "bytes": 1192334,
+          "pageCount": 92,
+          "result": "Original Micron publication retrieved and text extracted."
+        }
+      ]
     },
     {
       "key": "spi-nor-n25q512a83",
@@ -93638,8 +93848,23 @@
             ],
             "statusRegisters": [
               20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              69
+            ],
+            "orderingScope": [
+              91
             ]
-          }
+          },
+          "model": "N25Q512A83",
+          "identityScope": "The specification is scoped to N25Q512A83. Full package, temperature and security options remain part of the ordering number."
         }
       ],
       "reviewedFields": [
@@ -93647,12 +93872,19 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "flagStatusRegister",
+        "catalogStatusAccess",
+        "orderingIdentityScope",
+        "orderingVoltageCode",
+        "statusBitAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -93681,20 +93913,153 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "assessment": "Catalog read transactions and execution permissions; manufacturer bit access is recorded separately."
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            1
           ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            69
+          ]
+        },
+        "orderingIdentityScope": {
+          "value": "N25Q512A83",
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            91
+          ]
+        },
+        "orderingVoltageCode": {
+          "value": {
+            "code": "3",
+            "minMv": 2700,
+            "maxMv": 3600
+          },
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            91
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            20
+          ],
+          "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            69
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q512A83"
+      ],
+      "verification": {
+        "record": "datasheets/micron-dec18zw-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -93734,8 +94099,25 @@
             ],
             "statusRegisters": [
               23
+            ],
+            "flagStatusRegister": [
+              25
+            ],
+            "registerCommands": [
+              38
+            ],
+            "stateTable": [
+              73
+            ],
+            "orderingScope": [
+              2
+            ],
+            "readClock": [
+              84
             ]
-          }
+          },
+          "model": "MT25QL128ABA",
+          "identityScope": "The specification is scoped to MT25QL128ABA. Full package, temperature and security options remain part of the ordering number."
         }
       ],
       "reviewedFields": [
@@ -93743,12 +94125,19 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "flagStatusRegister",
+        "catalogStatusAccess",
+        "orderingIdentityScope",
+        "clockHz",
+        "statusBitAccess"
       ],
       "remainingFields": [
-        "Family alias is represented by the explicit revision named on the attached document",
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply remains unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -93777,21 +94166,165 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "assessment": "Catalog read transactions and execution permissions; manufacturer bit access is recorded separately."
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            1
           ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            25,
+            38
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            73
+          ]
+        },
+        "orderingIdentityScope": {
+          "value": "MT25QL128ABA",
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            2
+          ]
+        },
+        "clockHz": {
+          "value": 468750,
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            84
+          ],
+          "assessment": "Selected STR clock is below the 54-MHz 03h and 133-MHz other-command limits."
+        },
+        "statusBitAccess": {
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            23
+          ],
+          "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
         }
-      }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            25,
+            38
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/MT25QL128AB.pdf",
+          "pages": [
+            73
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "MT25QL128ABA"
+      ],
+      "verification": {
+        "record": "datasheets/micron-dec18zw-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "model": "MT25QL128AB",
+          "url": "https://www.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql128aba8e14-1sit",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://www.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql128aba8e14-1sit",
+          "contentType": "text/html;charset=utf-8",
+          "bytes": 273724,
+          "title": "MT25QL128ABA8E14-1SIT Serial NOR Flash Memory part detail",
+          "modelTextPresent": true,
+          "result": "Official exact-ordering-part page and title retrieved; the response contains no manufacturer PDF."
+        }
+      ]
     },
     {
       "key": "spi-nor-mt25ql256a",
@@ -93820,8 +94353,22 @@
             ],
             "statusRegisters": [
               23
+            ],
+            "flagStatusRegister": [
+              25
+            ],
+            "registerCommands": [
+              40
+            ],
+            "stateTable": [
+              78
+            ],
+            "orderingScope": [
+              2
             ]
-          }
+          },
+          "model": "MT25QL256ABA",
+          "identityScope": "The specification is scoped to MT25QL256ABA. Full package, temperature and security options remain part of the ordering number."
         }
       ],
       "reviewedFields": [
@@ -93829,12 +94376,18 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "flagStatusRegister",
+        "catalogStatusAccess",
+        "orderingIdentityScope",
+        "statusBitAccess"
       ],
       "remainingFields": [
-        "Family alias is represented by the explicit revision named on the attached document",
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -93863,20 +94416,140 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "assessment": "Catalog read transactions and execution permissions; manufacturer bit access is recorded separately."
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            1
           ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            25,
+            40
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            78
+          ]
+        },
+        "orderingIdentityScope": {
+          "value": "MT25QL256ABA",
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            2
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            23
+          ],
+          "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            25,
+            40
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/MT25QL256A.pdf",
+          "pages": [
+            78
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "MT25QL256ABA"
+      ],
+      "verification": {
+        "record": "datasheets/micron-dec18zw-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -93906,8 +94579,22 @@
             ],
             "statusRegisters": [
               20
+            ],
+            "flagStatusRegister": [
+              22
+            ],
+            "registerCommands": [
+              38
+            ],
+            "stateTable": [
+              77
+            ],
+            "orderingScope": [
+              2
             ]
-          }
+          },
+          "model": "MT25QL512ABB",
+          "identityScope": "The specification is scoped to MT25QL512ABB. Full package, temperature and security options remain part of the ordering number."
         }
       ],
       "reviewedFields": [
@@ -93915,12 +94602,18 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "flagStatusRegister",
+        "catalogStatusAccess",
+        "orderingIdentityScope",
+        "statusBitAccess"
       ],
       "remainingFields": [
-        "Family alias is represented by the explicit revision named on the attached document",
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -93949,20 +94642,140 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "assessment": "Catalog read transactions and execution permissions; manufacturer bit access is recorded separately."
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            1
           ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            22,
+            38
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            77
+          ]
+        },
+        "orderingIdentityScope": {
+          "value": "MT25QL512ABB",
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            2
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            20
+          ],
+          "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            22,
+            38
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/MT25QL512A.pdf",
+          "pages": [
+            77
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "MT25QL512ABB"
+      ],
+      "verification": {
+        "record": "datasheets/micron-dec18zw-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -93992,8 +94805,68 @@
             ],
             "statusRegisters": [
               15
+            ],
+            "flagStatusRegister": [
+              17
+            ],
+            "registerCommands": [
+              35
+            ],
+            "stateTable": [
+              75
+            ],
+            "orderingScope": [
+              2
+            ],
+            "featureOptions": [
+              1
+            ],
+            "ordering": [
+              2
             ]
-          }
+          },
+          "model": "MT25QL02GCBA",
+          "identityScope": "The specification is scoped to MT25QL02GCBA. Full package, temperature and security options remain part of the ordering number."
+        },
+        {
+          "path": "datasheets/micron/MT25QL02GCBB-RevG-2019-Arrow.pdf",
+          "url": "https://assets.sourcengine.com/datasheets/0208f223-d075-42a3-a991-ad54ce2f61c7.pdf",
+          "version": "Micron Rev. G, May 2019",
+          "versionMarker": "Rev. G 05/19",
+          "pageCount": 92,
+          "pages": [
+            1,
+            2,
+            16,
+            18,
+            30,
+            33,
+            51,
+            55,
+            72
+          ],
+          "model": "MT25QL02GCBB",
+          "identityScope": "MT25QL02GCBB. Its die-revision-specific limits are not applied to MT25QL02GCBA."
+        },
+        {
+          "path": "datasheets/micron/MT25QL02GCBB-RevG-2019-DataSheet4U.pdf",
+          "url": "https://datasheet4u.com/pdf/1617333/MT25QL02GCBB.pdf",
+          "version": "Micron Rev. G, May 2019",
+          "versionMarker": "Rev. G 05/19",
+          "pageCount": 92,
+          "pages": [
+            1,
+            2,
+            16,
+            18,
+            30,
+            33,
+            51,
+            55,
+            72
+          ],
+          "model": "MT25QL02GCBB",
+          "identityScope": "Independent archive of the BB-revision publication; no BA-revision equivalence stated."
         }
       ],
       "reviewedFields": [
@@ -94001,12 +94874,20 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "flagStatusRegister",
+        "catalogStatusAccess",
+        "orderingIdentityScope",
+        "referenceBbRevisionFacts",
+        "statusBitAccess"
       ],
       "remainingFields": [
-        "Family alias is represented by the explicit revision named on the attached document",
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured.",
+        "Rev. B's first-page density and die-count options require an exact BA-revision clarification; BB-revision timing is not transferred to BA."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 268435456,
@@ -94035,21 +94916,240 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "assessment": "Catalog read transactions and execution permissions; manufacturer bit access is recorded separately."
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            1
           ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            17,
+            35
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            75
+          ]
+        },
+        "orderingIdentityScope": {
+          "value": "MT25QL02GCBA",
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            2
+          ]
+        },
+        "referenceBbRevisionFacts": {
+          "model": "MT25QL02GCBB",
+          "dieCount": 4,
+          "dieCapacityBytes": 67108864,
+          "capacityBytes": 268435456,
+          "id": "20BA22",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "maxStrClockHz": 133000000,
+          "maxDtrClockHz": 90000000,
+          "establishesBaTiming": false,
+          "document": "datasheets/micron/MT25QL02GCBB-RevG-2019-Arrow.pdf",
+          "pages": [
+            1,
+            2,
+            30
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            15
+          ],
+          "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
         }
-      }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            17,
+            35
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/MT25QL02GC.pdf",
+          "pages": [
+            75
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "MT25QL02GCBA",
+        "MT25QL02GCBB"
+      ],
+      "verification": {
+        "record": "datasheets/micron-dec18zw-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "date": "2026-12-18",
+          "model": "MT25QL02GC",
+          "url": "https://kz.ic-components.com/files/4a/MT25QL02GCBB8E12-0SIT%20TR.pdf",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "finalUrl": "https://kz.ic-components.com/files/4a/MT25QL02GCBB8E12-0SIT%20TR.pdf",
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 150,
+          "result": "Request returned HTTP 403 without a PDF."
+        },
+        {
+          "date": "2026-12-18",
+          "model": "MT25QL02GC",
+          "url": "https://my.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcba8e12-0sit",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://my.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcba8e12-0sit",
+          "contentType": "text/html;charset=utf-8",
+          "bytes": 267993,
+          "title": "MT25QL02GCBA8E12-0SIT Serial NOR Flash Memory part detail | Micron Technology Inc.",
+          "modelTextPresent": true,
+          "result": "Official exact-ordering-part page and title retrieved; the response contains no manufacturer PDF."
+        },
+        {
+          "date": "2026-12-18",
+          "model": "MT25QL02GC",
+          "url": "https://in.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcbb8e12-0aut",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://in.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcbb8e12-0aut",
+          "contentType": "text/html;charset=utf-8",
+          "bytes": 267972,
+          "title": "MT25QL02GCBB8E12-0AUT Serial NOR Flash Memory part detail | Micron Technology Inc.",
+          "modelTextPresent": true,
+          "result": "Official exact-ordering-part page and title retrieved; the response contains no manufacturer PDF."
+        },
+        {
+          "date": "2026-12-18",
+          "model": "MT25QL02GC",
+          "url": "https://assets.sourcengine.com/datasheets/0208f223-d075-42a3-a991-ad54ce2f61c7.pdf",
+          "pdfRetrieved": true,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://assets.sourcengine.com/datasheets/0208f223-d075-42a3-a991-ad54ce2f61c7.pdf",
+          "contentType": "application/pdf",
+          "bytes": 1737972,
+          "pageCount": 92,
+          "result": "Original Micron publication retrieved and text extracted."
+        },
+        {
+          "date": "2026-12-18",
+          "model": "MT25QL02GC",
+          "url": "https://www.mouser.com/datasheet/2/671/mict_s_a0008511417_1-2290893.pdf",
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://www.mouser.com/datasheet/2/671/mict_s_a0008511417_1-2290893.pdf",
+          "contentType": "text/html",
+          "bytes": 13897,
+          "result": "The response did not contain a PDF."
+        },
+        {
+          "date": "2026-12-18",
+          "model": "MT25QL02GC",
+          "url": "https://datasheet4u.com/pdf/1617333/MT25QL02GCBB.pdf",
+          "pdfRetrieved": true,
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://datasheet4u.com/pdf/1617333/MT25QL02GCBB.pdf",
+          "contentType": "application/pdf",
+          "bytes": 1127935,
+          "pageCount": 92,
+          "result": "Original Micron publication retrieved and text extracted."
+        }
+      ]
     },
     {
       "key": "spi-nor-n25q00aa13g",

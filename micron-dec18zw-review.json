@@ -1,0 +1,1204 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "entries": [
+    {
+      "key": "spi-nor-n25q256a13",
+      "model": "N25Q256A13",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/st-micron/N25Q256A13.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495045.pdf?h=f075e58ffbe62af68cd011a14b2d6bc2%3Ac0bf960442a774918b3b69abd723ec6c161fc55ba0580f5d2e973a1dd139fc84c3564f689d9b%3A7b9be037bdef2a7b59ffb917d67b776f",
+          "landingUrl": "https://www.datasheetarchive.com/datasheet/N25Q256A13E1240E/Micron-Technology?term=N25Q256A13",
+          "title": "Micron Serial NOR Flash Memory 3V, Multiple I/O, 4KB Sector Erase N25Q256A Features • SPI-compatible serial bus interface • Double transfer rate (DTR) mode • 2.7–3.6V single supply voltage • 108 MHz (MAX) clock frequency supported for all protocols in single transfer rate (STR) mode • 54 MHz (MAX) clock frequency supported for all protocols in DTR mode • Dual/quad I/O instruction provides increased throughput up to 54 MB/s • Supported protocols – Extended SPI, dual I/O, and quad I/O – DTR mode supported on all • Execute-in-place (XIP) mode for all three protocols – Configurable via volatile or nonvolatile registers – Enables memory to work in XIP mode directly af- ter power-on • PROGRAM/ERASE SUSPEND operations • Continuous read of entire memory via a single com- mand – Fast read – Quad or dual output fast read – Quad or dual I/O fast read • Flexible to fit application – Configurable number of dummy cycles – Output buffer configurable • Software reset • 3-byte and 4-byte addressability mode supported • 64-byte, user-lockable, one-time programmable (OTP) dedicated area • An additional reset pin is available on the following devices – N25Q256A83ESF40x, N25Q256A83E1240x, N25Q256A83ESFA0F • Erase capability – Subsector erase 4KB uniform granularity blocks – Sector erase 64KB uniform granularity blocks – Full-chip erase • Write protection – Software write protection applicable to every 64KB sector via volatile lock bit – Hardware write protection: protected area size defined by five nonvolatile bits (BP0, BP1, BP2, BP3, and TB) – Additional smart protections, available upon re- quest • Electronic signature – JEDEC-standard 2-byte signature (BA19h) – Unique ID of 17 read-only bytes including: addi- tional extended device ID (EDID) to identify de- vice factory options; customized factory data • Minimum 100,000 ERASE cycles per sector • More than 20 years data retention • Packages JEDEC standard, all RoHS compliant – V-PDFN-8/8mm x 6mm (also known as SON, DFPN, MLP, MLF) – SOP2-16/300mils (also known as SO16W, SO16- Wide, SOIC-16) – T-PBGA-24b05/6mm x 8mm (also known as TBGA24) 3V, 256Mb: Multiple I/O Serial Flash Memory Features PDF: 09005aef84566603 n25q_256mb_65nm.pdf - Rev. T 03/14 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2011 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
+          "pageCount": 94,
+          "version": [
+            "T"
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              12
+            ],
+            "voltage": [
+              1
+            ],
+            "id": [
+              38
+            ],
+            "statusRegisters": [
+              21
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              65
+            ],
+            "orderingScope": [
+              89
+            ]
+          },
+          "model": "N25Q256A13",
+          "identityScope": "The specification is scoped to N25Q256A13. Full package, temperature and security options remain part of the ordering number."
+        },
+        {
+          "path": "datasheets/micron/N25Q256A-RevU-2015.pdf",
+          "url": "https://datasheet4u.com/pdf/947327/N25Q256A.pdf",
+          "version": "Micron Rev. U, January 2015",
+          "versionMarker": "Rev. U 01/15",
+          "pageCount": 92,
+          "pages": [
+            1,
+            21,
+            26,
+            27,
+            29,
+            38,
+            64,
+            83,
+            84,
+            88,
+            90
+          ],
+          "model": "N25Q256A"
+        }
+      ],
+      "referenceModels": [
+        "N25Q256A13"
+      ],
+      "flagStatusRegister": {
+        "readCommand": "70",
+        "clearCommand": "50",
+        "readBytes": 1,
+        "bitsLowFirst": [
+          "ADDRESS_4BYTE",
+          "PROTECTION_ERROR",
+          "PROGRAM_SUSPEND",
+          "VPP_ERROR",
+          "PROGRAM_ERROR",
+          "ERASE_ERROR",
+          "ERASE_SUSPEND",
+          "READY"
+        ],
+        "readyMask": "80",
+        "readyValue": "80",
+        "suspendMask": "44",
+        "executorConfigured": false,
+        "document": "datasheets/st-micron/N25Q256A13.pdf",
+        "pages": [
+          26,
+          27,
+          29
+        ]
+      },
+      "statusWriteExecutionReview": {
+        "canReadStatus": true,
+        "canWriteStatus": false,
+        "flagStatusExecutorConfigured": false,
+        "stateTableRejectsWrsrDuringSuspend": true,
+        "document": "datasheets/st-micron/N25Q256A13.pdf",
+        "pages": [
+          65
+        ],
+        "currentStatusReadCommands": [
+          "05"
+        ],
+        "requiredFlagStatusReadCommand": "70",
+        "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+      },
+      "selectionSettings": {
+        "supplyMv": 0,
+        "clockHz": 0,
+        "idMatch": [
+          {
+            "value": "20BA19",
+            "mask": "FFFFFF"
+          }
+        ],
+        "geometry": {
+          "capacityBytes": 33554432,
+          "pageBytes": 256
+        }
+      },
+      "catalogFieldDifferences": {
+        "statusRegisters.writeCommands": {
+          "catalog": []
+        },
+        "statusRegisters.registers[0].editableMask": {
+          "catalog": "00"
+        },
+        "statusRegisters.registers[0].readOnlyMask": {
+          "catalog": "FF"
+        }
+      },
+      "hardwareTestPerformed": false,
+      "orderingVoltageCode": {
+        "code": "3",
+        "minMv": 2700,
+        "maxMv": 3600
+      },
+      "sourceDifferences": [
+        {
+          "field": "flag status read-command terminology",
+          "resolved": false,
+          "observations": [
+            {
+              "document": "datasheets/st-micron/N25Q256A13.pdf",
+              "pages": [
+                27
+              ],
+              "tableNoteCommand": "READ STATUS REGISTER"
+            },
+            {
+              "document": "datasheets/st-micron/N25Q256A13.pdf",
+              "pages": [
+                29
+              ],
+              "commandTable": {
+                "READ STATUS REGISTER": "05",
+                "READ FLAG STATUS REGISTER": "70"
+              }
+            },
+            {
+              "document": "datasheets/micron/N25Q256A-RevU-2015.pdf",
+              "pages": [
+                27,
+                29
+              ],
+              "tableNoteCommand": "READ STATUS REGISTER",
+              "readFlagStatusCommand": "70"
+            }
+          ],
+          "assessment": "The command-table names and the flag-table note retain different terminology in Rev. T and Rev. U."
+        }
+      ],
+      "timingLimitsRevU": {
+        "maxRead03Hz": 54000000,
+        "maxOtherStrHz": 108000000,
+        "writeStatusMaxMs": 8,
+        "writeNvConfigurationMaxMs": 3000,
+        "pageProgramMaxMs": 5,
+        "subsector4KiBEraseMaxMs": 800,
+        "sector64KiBEraseMaxMs": 3000,
+        "chipEraseMaxMs": 480000
+      },
+      "remainingFields": [
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured.",
+        "The flag-table read-command wording in Rev. T and Rev. U remains unclarified by an exact resolving manufacturer publication."
+      ],
+      "statusBitAccess": {
+        "manufacturerWritableBits": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "manufacturerReadOnlyBits": [
+          0,
+          1
+        ],
+        "catalogEditableBits": [],
+        "document": "datasheets/st-micron/N25Q256A13.pdf",
+        "pages": [
+          21
+        ],
+        "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+      }
+    },
+    {
+      "key": "spi-nor-n25q512a83",
+      "model": "N25Q512A83",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/st-micron/N25Q512A83.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495097.pdf?h=c7a9a3da54b8982f87715e89c47dbf82%3A4eee82855828e7a11697a231066283a545de557587dc5ef4d806d240a7b6fcf5aa5547771880%3A2703ec050ad4638eb9736441c6ccb1a9",
+          "landingUrl": "https://www.datasheetarchive.com/datasheet/N25Q512A83G1240E/Micron-Technology?term=N25Q512A83",
+          "title": "Micron Serial NOR Flash Memory 3V, Multiple I/O, 4KB Sector Erase N25Q512A Features • Stacked device (two 256Mb die) • SPI-compatible serial bus interface • Double transfer rate (DTR) mode • 2.7–3.6V single supply voltage • 108 MHz (MAX) clock frequency supported for all protocols in single transfer rate (STR) mode • 54 MHz (MAX) clock frequency supported for all protocols in DTR mode • Dual/quad I/O instruction provides increased throughput up to 54 MB/s • Supported protocols – Extended SPI, dual I/O, and quad I/O – DTR mode supported on all • Execute-in-place (XIP) mode for all three protocols – Configurable via volatile or nonvolatile registers – Enables memory to work in XIP mode directly af- ter power-on • PROGRAM/ERASE SUSPEND operations • Available protocols – Available READ operations – Quad or dual output fast read – Quad or dual I/O fast read • Flexible to fit application – Configurable number of dummy cycles – Output buffer configurable • Software reset • Additional reset pin for selected part numbers 1 • 3-byte and 4-byte addressability mode supported • 64-byte, user-lockable, one-time programmable (OTP) dedicated area • Erase capability – Subsector erase 4KB uniform granularity blocks – Sector erase 64KB uniform granularity blocks – Single die erase • Write protection – Software write protection applicable to every 64KB sector via volatile lock bit – Hardware write protection: protected area size defined by five nonvolatile bits (BP0, BP1, BP2, BP3, and TB) – Additional smart protections, available upon re- quest • Electronic signature – JEDEC-standard 2-byte signature (BA20h) – Unique ID code (UID): 17 read-only bytes, including: Two additional extended device ID bytes to identify device factory options; and cus- tomized factory data (14 bytes) • Minimum 100,000 ERASE cycles per sector • More than 20 years data retention • Packages – JEDEC-standard, all RoHS-compliant – V-PDFN-8/8mm x 6mm (also known as SON, DFPN, MLP, MLF) – SOP2-16/300mils (also known as SO16W, SO16- Wide, SOIC-16) – T-PBGA-24b05/6mm x 8mm (also known as TBGA24) Note: 1. Part numbers: N25Q512A83G1240X, N25Q512A83GSF40X, and N25Q512A83GSFA0F 512Mb, Multiple I/O Serial Flash Memory Features PDF: 09005aef84752721 n25q_512mb_1ce_3V_65nm.pdf - Rev. R 03/14 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2011 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
+          "pageCount": 95,
+          "version": [
+            "R"
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              12
+            ],
+            "voltage": [
+              1
+            ],
+            "id": [
+              40
+            ],
+            "statusRegisters": [
+              20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              69
+            ],
+            "orderingScope": [
+              91
+            ]
+          },
+          "model": "N25Q512A83",
+          "identityScope": "The specification is scoped to N25Q512A83. Full package, temperature and security options remain part of the ordering number."
+        }
+      ],
+      "referenceModels": [
+        "N25Q512A83"
+      ],
+      "flagStatusRegister": {
+        "readCommand": "70",
+        "clearCommand": "50",
+        "readBytes": 1,
+        "bitsLowFirst": [
+          "ADDRESS_4BYTE",
+          "PROTECTION_ERROR",
+          "PROGRAM_SUSPEND",
+          "VPP_ERROR",
+          "PROGRAM_ERROR",
+          "ERASE_ERROR",
+          "ERASE_SUSPEND",
+          "READY"
+        ],
+        "readyMask": "80",
+        "readyValue": "80",
+        "suspendMask": "44",
+        "executorConfigured": false,
+        "document": "datasheets/st-micron/N25Q512A83.pdf",
+        "pages": [
+          26,
+          27,
+          29
+        ]
+      },
+      "statusWriteExecutionReview": {
+        "canReadStatus": true,
+        "canWriteStatus": false,
+        "flagStatusExecutorConfigured": false,
+        "stateTableRejectsWrsrDuringSuspend": true,
+        "document": "datasheets/st-micron/N25Q512A83.pdf",
+        "pages": [
+          69
+        ],
+        "currentStatusReadCommands": [
+          "05"
+        ],
+        "requiredFlagStatusReadCommand": "70",
+        "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+      },
+      "selectionSettings": {
+        "supplyMv": 0,
+        "clockHz": 0,
+        "idMatch": [
+          {
+            "value": "20BA20",
+            "mask": "FFFFFF"
+          }
+        ],
+        "geometry": {
+          "capacityBytes": 67108864,
+          "pageBytes": 256
+        }
+      },
+      "catalogFieldDifferences": {
+        "statusRegisters.writeCommands": {
+          "catalog": []
+        },
+        "statusRegisters.registers[0].editableMask": {
+          "catalog": "00"
+        },
+        "statusRegisters.registers[0].readOnlyMask": {
+          "catalog": "FF"
+        }
+      },
+      "hardwareTestPerformed": false,
+      "orderingVoltageCode": {
+        "code": "3",
+        "minMv": 2700,
+        "maxMv": 3600
+      },
+      "sourceDifferences": [],
+      "remainingFields": [
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
+      ],
+      "statusBitAccess": {
+        "manufacturerWritableBits": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "manufacturerReadOnlyBits": [
+          0,
+          1
+        ],
+        "catalogEditableBits": [],
+        "document": "datasheets/st-micron/N25Q512A83.pdf",
+        "pages": [
+          20
+        ],
+        "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+      }
+    },
+    {
+      "key": "spi-nor-mt25ql128ab",
+      "model": "MT25QL128AB",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/st-micron/MT25QL128AB.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS42/DSANUWW0045431.pdf?h=75611aa0356a653d94be97b6c0248662%3A5b279b2b96e37c53f5f8456d96f028546e2592a581c6beeb3d58363cd416226070980f2d136ed76718861f%3Ae23a9f6d6174057320b9e97a7aa5dd8a",
+          "landingUrl": "https://www.datasheetarchive.com/datasheet/MT25QL128ABA1ESE-0SIT/Micron-Technology?term=MT25QL128AB",
+          "title": "Micron Serial NOR Flash Memory 3V, Multiple I/O, 4KB, 32KB, 64KB, Sector Erase MT25QL128ABA Features • SPI-compatible serial bus interface • Single and double transfer rate (STR/DTR) • Clock frequency – 133 MHz (MAX) for all protocols in STR – 90 MHz (MAX) for all protocols in DTR • Dual/quad I/O commands for increased through- put up to 90 MB/s • Supported protocols in both STR and DTR – Extended I/O protocol – Dual I/O protocol – Quad I/O protocol • Execute-in-place (XIP) • PROGRAM/ERASE SUSPEND operations • Volatile and nonvolatile configuration settings • Software reset • Additional reset pin for selected part numbers • Dedicated 64-byte OTP area outside main memory – Readable and user-lockable – Permanent lock with PROGRAM OTP command • Erase capability – Bulk erase – Sector erase 64KB uniform granularity – Subsector erase 4KB, 32KB granularity • Security and write protection – Volatile and nonvolatile locking and software write protection for each 64KB sector – Nonvolatile configuration locking – Password protection – Hardware write protection: nonvolatile bits (BP[3:0] and TB) define protected area size – Program/erase protection during power-up – CRC detects accidental changes to raw data • Electronic signature – JEDEC-standard 3-byte signature (BA18h) – Extended device ID: two additional bytes identify device factory options • JESD47H-compliant – Minimum 100,000 ERASE cycles per sector – Data retention: 20 years (TYP) Options Marking • Voltage – 2.7–3.6V L • Density – 128Mb 128 • Device stacking – Monolithic A • Device generation B • Die revision A • Pin configuration – RESET# and HOLD# 8 • Sector Size – 64KB E • Packages – JEDEC-standard, RoHS- compliant – 16-pin SOP2, 300 mils body width (SO16W) SF – 8-pin SOP2, 208 mils body width (SO8W) SE – 24-ball T-PBGA, 05/6mm x 8mm (TBGA24) 12 – 24-ball T-PBGA 05/6mm x 8mm (4 x 6 array) 14 – W-PDFN-8 8mm x 6mm (MLP8 8mm x 6mm) W9 – W-PDFN-8 6mm x 5mm (MLP8 6mm x 5mm) W7 • Standard security 0 • Special options – Standard S – Automotive A • Operating temperature range – From –40°C to +85°C IT – From –40°C to +105°C AT 128Mb, 3V Multiple I/O Serial Flash Memory Features CCMTD-1725822587-10223 mt25q_qlhs_L_128_ABA_xxT.pdf - Rev. J 05/18 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2014 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
+          "pageCount": 92,
+          "version": [
+            "J"
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              9
+            ],
+            "voltage": [
+              1
+            ],
+            "id": [
+              35
+            ],
+            "statusRegisters": [
+              23
+            ],
+            "flagStatusRegister": [
+              25
+            ],
+            "registerCommands": [
+              38
+            ],
+            "stateTable": [
+              73
+            ],
+            "orderingScope": [
+              2
+            ],
+            "readClock": [
+              84
+            ]
+          },
+          "model": "MT25QL128ABA",
+          "identityScope": "The specification is scoped to MT25QL128ABA. Full package, temperature and security options remain part of the ordering number."
+        }
+      ],
+      "referenceModels": [
+        "MT25QL128ABA"
+      ],
+      "flagStatusRegister": {
+        "readCommand": "70",
+        "clearCommand": "50",
+        "readBytes": 1,
+        "bitsLowFirst": [
+          "",
+          "PROTECTION_ERROR",
+          "PROGRAM_SUSPEND",
+          "",
+          "PROGRAM_ERROR",
+          "ERASE_ERROR",
+          "ERASE_SUSPEND",
+          "READY"
+        ],
+        "readyMask": "80",
+        "readyValue": "80",
+        "suspendMask": "44",
+        "executorConfigured": false,
+        "document": "datasheets/st-micron/MT25QL128AB.pdf",
+        "pages": [
+          25,
+          38
+        ]
+      },
+      "statusWriteExecutionReview": {
+        "canReadStatus": true,
+        "canWriteStatus": false,
+        "flagStatusExecutorConfigured": false,
+        "stateTableRejectsWrsrDuringSuspend": true,
+        "document": "datasheets/st-micron/MT25QL128AB.pdf",
+        "pages": [
+          73
+        ],
+        "currentStatusReadCommands": [
+          "05"
+        ],
+        "requiredFlagStatusReadCommand": "70",
+        "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+      },
+      "selectionSettings": {
+        "supplyMv": 0,
+        "clockHz": 468750,
+        "idMatch": [
+          {
+            "value": "20BA18",
+            "mask": "FFFFFF"
+          }
+        ],
+        "geometry": {
+          "capacityBytes": 16777216,
+          "pageBytes": 256
+        }
+      },
+      "catalogFieldDifferences": {
+        "statusRegisters.writeCommands": {
+          "catalog": []
+        },
+        "statusRegisters.registers[0].editableMask": {
+          "catalog": "00"
+        },
+        "statusRegisters.registers[0].readOnlyMask": {
+          "catalog": "FF"
+        }
+      },
+      "hardwareTestPerformed": false,
+      "sourceDifferences": [],
+      "remainingFields": [
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply remains unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
+      ],
+      "selectedClockReview": {
+        "clockHz": 468750,
+        "maxRead03Hz": 54000000,
+        "maxOtherStrHz": 133000000,
+        "document": "datasheets/st-micron/MT25QL128AB.pdf",
+        "pages": [
+          84
+        ]
+      },
+      "statusBitAccess": {
+        "manufacturerWritableBits": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "manufacturerReadOnlyBits": [
+          0,
+          1
+        ],
+        "catalogEditableBits": [],
+        "document": "datasheets/st-micron/MT25QL128AB.pdf",
+        "pages": [
+          23
+        ],
+        "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+      }
+    },
+    {
+      "key": "spi-nor-mt25ql256a",
+      "model": "MT25QL256A",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/st-micron/MT25QL256A.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS42/DSANUWW0045433.pdf?h=e8d298d7ba043080011fc4ffea03afdd%3A682062e8f57e1990e4e89da3e3b070b5da2c8faca24697df6c1a481a382006d4a2a853493f8599b4e44ef3%3Aec2d2183d601ef1f952b056ccededdf2",
+          "landingUrl": "https://www.datasheetarchive.com/datasheet/MT25QL256ABA1EW7-0SIT/Micron-Technology?term=MT25QL256A",
+          "title": "Micron Serial NOR Flash Memory 3V, Multiple I/O, 4KB, 32KB, 64KB, Sector Erase MT25QL256ABA Features • SPI-compatible serial bus interface • Single and double transfer rate (STR/DTR) • Clock frequency – 133 MHz (MAX) for all protocols in STR – 90 MHz (MAX) for all protocols in DTR • Dual/quad I/O commands for increased through- put up to 90 MB/s • Supported protocols: Extended, Dual and Quad I/O both STR and DTR • Execute-in-place (XIP) • PROGRAM/ERASE SUSPEND operations • Volatile and nonvolatile configuration settings • Software reset • Additional reset pin for selected part numbers • 3-byte and 4-byte address modes – enable memory access beyond 128Mb • Dedicated 64-byte OTP area outside main memory – Readable and user-lockable – Permanent lock with PROGRAM OTP command • Erase capability – Bulk erase – Sector erase 64KB uniform granularity – Subsector erase 4KB, 32KB granularity • Erase performance: 400KB/sec (64KB sector) • Erase performance: 80KB/sec (4KB sub-sector) • Program performance: 2MB/sec • Security and write protection – Volatile and nonvolatile locking and software write protection for each 64KB sector – Nonvolatile configuration locking – Password protection – Hardware write protection: nonvolatile bits (BP[3:0] and TB) define protected area size – Program/erase protection during power-up – CRC detects accidental changes to raw data • Electronic signature – JEDEC-standard 3-byte signature (BA19h) – Extended device ID: two additional bytes identify device factory options • JESD47H-compliant – Minimum 100,000 ERASE cycles per sector – Data retention: 20 years (TYP) Options Marking • Voltage – 2.7–3.6V L • Density – 256Mb 256 • Device stacking – Monolithic A • Device generation B • Die revision A • Pin configuration – RESET# and HOLD# 8 • Sector size – 64KB E • Packages – JEDEC-standard, RoHS- compliant – 24-ball T-PBGA 05/6mm × 8mm (5 × 5 array) 12 – 24-ball T-PBGA 05/6mm × 8mm (4 × 6 array) 14 – 16-pin SOP2, 300 mils (SO16W, SO16-Wide, SOIC-16) SF – W-PDFN-8 6mm × 5mm (MLP8 6mm × 5mm) W7 – W-PDFN-8 8mm × 6mm (MLP8 8mm × 6mm) W9 • Security features – Standard security 0 • Special options – Standard S – Automotive A • Operating temperature range – From –40°C to +85°C IT – From –40°C to +105°C AT – From –40°C to +125°C UT 256Mb, 3V Multiple I/O Serial Flash Memory Features CCMTD-1725822587-3368 mt25q-qljs-L256-ABA-xxT.pdf - Rev. K 07/18 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2014 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
+          "pageCount": 97,
+          "version": [
+            "K"
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              9
+            ],
+            "voltage": [
+              1
+            ],
+            "id": [
+              37
+            ],
+            "statusRegisters": [
+              23
+            ],
+            "flagStatusRegister": [
+              25
+            ],
+            "registerCommands": [
+              40
+            ],
+            "stateTable": [
+              78
+            ],
+            "orderingScope": [
+              2
+            ]
+          },
+          "model": "MT25QL256ABA",
+          "identityScope": "The specification is scoped to MT25QL256ABA. Full package, temperature and security options remain part of the ordering number."
+        }
+      ],
+      "referenceModels": [
+        "MT25QL256ABA"
+      ],
+      "flagStatusRegister": {
+        "readCommand": "70",
+        "clearCommand": "50",
+        "readBytes": 1,
+        "bitsLowFirst": [
+          "ADDRESS_4BYTE",
+          "PROTECTION_ERROR",
+          "PROGRAM_SUSPEND",
+          "",
+          "PROGRAM_ERROR",
+          "ERASE_ERROR",
+          "ERASE_SUSPEND",
+          "READY"
+        ],
+        "readyMask": "80",
+        "readyValue": "80",
+        "suspendMask": "44",
+        "executorConfigured": false,
+        "document": "datasheets/st-micron/MT25QL256A.pdf",
+        "pages": [
+          25,
+          40
+        ]
+      },
+      "statusWriteExecutionReview": {
+        "canReadStatus": true,
+        "canWriteStatus": false,
+        "flagStatusExecutorConfigured": false,
+        "stateTableRejectsWrsrDuringSuspend": true,
+        "document": "datasheets/st-micron/MT25QL256A.pdf",
+        "pages": [
+          78
+        ],
+        "currentStatusReadCommands": [
+          "05"
+        ],
+        "requiredFlagStatusReadCommand": "70",
+        "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+      },
+      "selectionSettings": {
+        "supplyMv": 0,
+        "clockHz": 0,
+        "idMatch": [
+          {
+            "value": "20BA19",
+            "mask": "FFFFFF"
+          }
+        ],
+        "geometry": {
+          "capacityBytes": 33554432,
+          "pageBytes": 256
+        }
+      },
+      "catalogFieldDifferences": {
+        "statusRegisters.writeCommands": {
+          "catalog": []
+        },
+        "statusRegisters.registers[0].editableMask": {
+          "catalog": "00"
+        },
+        "statusRegisters.registers[0].readOnlyMask": {
+          "catalog": "FF"
+        }
+      },
+      "hardwareTestPerformed": false,
+      "sourceDifferences": [],
+      "remainingFields": [
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
+      ],
+      "statusBitAccess": {
+        "manufacturerWritableBits": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "manufacturerReadOnlyBits": [
+          0,
+          1
+        ],
+        "catalogEditableBits": [],
+        "document": "datasheets/st-micron/MT25QL256A.pdf",
+        "pages": [
+          23
+        ],
+        "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+      }
+    },
+    {
+      "key": "spi-nor-mt25ql512a",
+      "model": "MT25QL512A",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/st-micron/MT25QL512A.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS42/DSANUWW0045437.pdf?h=ca4b96c3f39d674bc9cd6f2251c23212%3A693f6f0dfe93ede20eded52e06d4572b32b051f62478769994a5dcbfb35d76edd5e952c7de4f0454f8eb70%3A8f01b382a0cfe0ebe9c7f8061ad6964b",
+          "landingUrl": "https://www.datasheetarchive.com/datasheet/MT25QL512ABB1EW9-0SIT/Micron-Technology?term=MT25QL512A",
+          "title": "Micron Serial NOR Flash Memory 3V, Multiple I/O, 4KB, 32KB, 64KB, Sector Erase MT25QL512ABB Features • SPI-compatible serial bus interface • Single and double transfer rate (STR/DTR) • Clock frequency – 133 MHz (MAX) for all protocols in STR – 90 MHz (MAX) for all protocols in DTR • Dual/quad I/O commands for increased through- put up to 90 MB/s • Supported protocols in both STR and DTR – Extended I/O protocol – Dual I/O protocol – Quad I/O protocol • Execute-in-place (XIP) • PROGRAM/ERASE SUSPEND operations • Volatile and nonvolatile configuration settings • Software reset • Reset pin available • 3-byte and 4-byte address modes – enable memory access beyond 128Mb • Dedicated 64-byte OTP area outside main memory – Readable and user-lockable – Permanent lock with PROGRAM OTP command • Erase capability – Bulk erase – Sector erase 64KB uniform granularity – Subsector erase 4KB, 32KB granularity • Security and write protection – Volatile and nonvolatile locking and software write protection for each 64KB sector – Nonvolatile configuration locking – Password protection – Hardware write protection: nonvolatile bits (BP[3:0] and TB) define protected area size – Program/erase protection during power-up – CRC detects accidental changes to raw data • Electronic signature – JEDEC-standard 3-byte signature (BA20h) – Extended device ID: two additional bytes identify device factory options • JESD47H-compliant – Minimum 100,000 ERASE cycles per sector – Data retention: 20 years (TYP) Options Marking • Voltage – 2.7–3.6V L • Density – 512Mb 512 • Device stacking – Monolithic A • Device generation B • Die revision B • Pin configuration – HOLD# 1 – RESET# and HOLD# 8 • Sector Size – 64KB E • Packages – JEDEC-standard, RoHS- compliant – 24-ball T-PBGA 05/6mm × 8mm (TBGA24) 12 – 16-pin SOP2, 300 mil (SO16W, SO16-Wide, SOIC-16) SF – W-PDFN-8 8mm × 6mm (MLP8 8mm × 6mm) W9 • Security features – Standard security 0 • Special options – Standard S – Automotive A • Operating temperature range – From –40°C to +85°C IT – From –40°C to +105°C AT – From –40°C to +125°C UT 512Mb, 3V Multiple I/O Serial Flash Memory Features 09005aef864f8d51 MT25Q_QLKT_L_512_ABB_0.pdf - Rev. F 1/18 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2013 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
+          "pageCount": 97,
+          "version": [
+            "F"
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              10
+            ],
+            "voltage": [
+              1
+            ],
+            "id": [
+              35
+            ],
+            "statusRegisters": [
+              20
+            ],
+            "flagStatusRegister": [
+              22
+            ],
+            "registerCommands": [
+              38
+            ],
+            "stateTable": [
+              77
+            ],
+            "orderingScope": [
+              2
+            ]
+          },
+          "model": "MT25QL512ABB",
+          "identityScope": "The specification is scoped to MT25QL512ABB. Full package, temperature and security options remain part of the ordering number."
+        }
+      ],
+      "referenceModels": [
+        "MT25QL512ABB"
+      ],
+      "flagStatusRegister": {
+        "readCommand": "70",
+        "clearCommand": "50",
+        "readBytes": 1,
+        "bitsLowFirst": [
+          "ADDRESS_4BYTE",
+          "PROTECTION_ERROR",
+          "PROGRAM_SUSPEND",
+          "",
+          "PROGRAM_ERROR",
+          "ERASE_ERROR",
+          "ERASE_SUSPEND",
+          "READY"
+        ],
+        "readyMask": "80",
+        "readyValue": "80",
+        "suspendMask": "44",
+        "executorConfigured": false,
+        "document": "datasheets/st-micron/MT25QL512A.pdf",
+        "pages": [
+          22,
+          38
+        ]
+      },
+      "statusWriteExecutionReview": {
+        "canReadStatus": true,
+        "canWriteStatus": false,
+        "flagStatusExecutorConfigured": false,
+        "stateTableRejectsWrsrDuringSuspend": true,
+        "document": "datasheets/st-micron/MT25QL512A.pdf",
+        "pages": [
+          77
+        ],
+        "currentStatusReadCommands": [
+          "05"
+        ],
+        "requiredFlagStatusReadCommand": "70",
+        "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+      },
+      "selectionSettings": {
+        "supplyMv": 0,
+        "clockHz": 0,
+        "idMatch": [
+          {
+            "value": "20BA20",
+            "mask": "FFFFFF"
+          }
+        ],
+        "geometry": {
+          "capacityBytes": 67108864,
+          "pageBytes": 256
+        }
+      },
+      "catalogFieldDifferences": {
+        "statusRegisters.writeCommands": {
+          "catalog": []
+        },
+        "statusRegisters.registers[0].editableMask": {
+          "catalog": "00"
+        },
+        "statusRegisters.registers[0].readOnlyMask": {
+          "catalog": "FF"
+        }
+      },
+      "hardwareTestPerformed": false,
+      "sourceDifferences": [],
+      "remainingFields": [
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
+      ],
+      "statusBitAccess": {
+        "manufacturerWritableBits": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "manufacturerReadOnlyBits": [
+          0,
+          1
+        ],
+        "catalogEditableBits": [],
+        "document": "datasheets/st-micron/MT25QL512A.pdf",
+        "pages": [
+          20
+        ],
+        "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+      }
+    },
+    {
+      "key": "spi-nor-mt25ql02gc",
+      "model": "MT25QL02GC",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/st-micron/MT25QL02GC.pdf",
+          "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-31/603864.pdf?h=74db0cc5301c56dd121eaf84c07dbcc9%3Aa536c5ce3f800433159eaf4da641b9dfd3aebb9100395a0bcdc0410990925c52fa26e17dc561b506af32%3Aa1fd28bf48929f52af686221c954e38c",
+          "landingUrl": "https://www.datasheetarchive.com/datasheet/MT25QL02GCBA8E12-0SI/Micron-Technology?term=MT25QL02GC",
+          "title": "Micron Serial NOR Flash Memory 3V, Multiple I/O, 4KB, 32KB, 64KB Sector Erase MT25QL02GC Features • SPI-compatible serial bus interface • Single and double transfer rate (STR/DTR) • Clock frequency – 133 MHz (MAX) for all protocols in STR – 66 MHz (MAX) for all protocols in DTR • Dual/quad I/O commands for increased through- put up to 65 MB/s • Supported protocols in both STR and DTR – Extended I/O protocol – Dual I/O protocol – Quad I/O protocol • Execute-in-place (XIP) • PROGRAM/ERASE SUSPEND operations • Volatile and nonvolatile configuration settings • Software reset • Additional reset pin for selected part numbers • 3-byte and 4-byte address modes – enable memory access beyond 128Mb • Dedicated 64-byte OTP area outside main memory – Readable and user-lockable – Permanent lock with PROGRAM OTP command • Erase capability – Sector erase 64KB uniform granularity – Subsector erase 4KB, 32KB granularity • Security and write protection – Volatile and nonvolatile locking and software write protection for each 64KB sector – Nonvolatile configuration locking – Password protection – Hardware write protection: nonvolatile bits (BP[3:0] and TB) define protected area size – Program/erase protection during power-up – CRC detects accidental changes to raw data • Electronic signature – JEDEC-standard 3-byte signature (BA20h) – Extended device ID: two additional bytes identify device factory options • JESD47H-compliant – Minimum 100,000 ERASE cycles per sector – Data retention: 20 years (TYP) Options Marking • Voltage – 2.7–3.6V L • Density – 1Gb 01G • Device stacking – Monolithic A • Lithography – 45nm B • Die revision A • Pin configuration – RESET and HOLD# 8 • Production status – Engineering samples ES • Operating temperature range – From –40°C to +85°C IT – From –40°C to +105°C AT • Special options – Standard S – Automotive A • Standard security 0 • Packages – JEDEC-standard, RoHS- compliant – 24-ball T-PBGA 05/6mm x 8mm (TBGA24) 12 • Sector Size – 64KB E 2Gb, 3V Multiple I/O Serial Flash Memory Features PDF: 09005aef8579b8b8 qlks_2gb_3V_45nm.pdf - Rev. B 07/14 EN 1 Micron Technology, Inc. reserves the right to change products or specifications without notice. © 2012 Micron Technology, Inc. All rights reserved. Products and specifications discussed herein are subject to change by Micron without notice.",
+          "pageCount": 90,
+          "version": [
+            "B"
+          ],
+          "pages": {
+            "geometry": [
+              1,
+              8
+            ],
+            "voltage": [
+              1
+            ],
+            "id": [
+              28
+            ],
+            "statusRegisters": [
+              15
+            ],
+            "flagStatusRegister": [
+              17
+            ],
+            "registerCommands": [
+              35
+            ],
+            "stateTable": [
+              75
+            ],
+            "orderingScope": [
+              2
+            ],
+            "featureOptions": [
+              1
+            ],
+            "ordering": [
+              2
+            ]
+          },
+          "model": "MT25QL02GCBA",
+          "identityScope": "The specification is scoped to MT25QL02GCBA. Full package, temperature and security options remain part of the ordering number."
+        },
+        {
+          "path": "datasheets/micron/MT25QL02GCBB-RevG-2019-Arrow.pdf",
+          "url": "https://assets.sourcengine.com/datasheets/0208f223-d075-42a3-a991-ad54ce2f61c7.pdf",
+          "version": "Micron Rev. G, May 2019",
+          "versionMarker": "Rev. G 05/19",
+          "pageCount": 92,
+          "pages": [
+            1,
+            2,
+            16,
+            18,
+            30,
+            33,
+            51,
+            55,
+            72
+          ],
+          "model": "MT25QL02GCBB",
+          "identityScope": "MT25QL02GCBB. Its die-revision-specific limits are not applied to MT25QL02GCBA."
+        },
+        {
+          "path": "datasheets/micron/MT25QL02GCBB-RevG-2019-DataSheet4U.pdf",
+          "url": "https://datasheet4u.com/pdf/1617333/MT25QL02GCBB.pdf",
+          "version": "Micron Rev. G, May 2019",
+          "versionMarker": "Rev. G 05/19",
+          "pageCount": 92,
+          "pages": [
+            1,
+            2,
+            16,
+            18,
+            30,
+            33,
+            51,
+            55,
+            72
+          ],
+          "model": "MT25QL02GCBB",
+          "identityScope": "Independent archive of the BB-revision publication; no BA-revision equivalence stated."
+        }
+      ],
+      "referenceModels": [
+        "MT25QL02GCBA",
+        "MT25QL02GCBB"
+      ],
+      "flagStatusRegister": {
+        "readCommand": "70",
+        "clearCommand": "50",
+        "readBytes": 1,
+        "bitsLowFirst": [
+          "ADDRESS_4BYTE",
+          "PROTECTION_ERROR",
+          "PROGRAM_SUSPEND",
+          "",
+          "PROGRAM_ERROR",
+          "ERASE_ERROR",
+          "ERASE_SUSPEND",
+          "READY"
+        ],
+        "readyMask": "80",
+        "readyValue": "80",
+        "suspendMask": "44",
+        "executorConfigured": false,
+        "document": "datasheets/st-micron/MT25QL02GC.pdf",
+        "pages": [
+          17,
+          35
+        ]
+      },
+      "statusWriteExecutionReview": {
+        "canReadStatus": true,
+        "canWriteStatus": false,
+        "flagStatusExecutorConfigured": false,
+        "stateTableRejectsWrsrDuringSuspend": true,
+        "document": "datasheets/st-micron/MT25QL02GC.pdf",
+        "pages": [
+          75
+        ],
+        "currentStatusReadCommands": [
+          "05"
+        ],
+        "requiredFlagStatusReadCommand": "70",
+        "assessment": "Status reads use the catalog transaction. Status writes require a flag-status-aware executor that checks suspension, errors, readiness and the applicable die state."
+      },
+      "selectionSettings": {
+        "supplyMv": 0,
+        "clockHz": 0,
+        "idMatch": [
+          {
+            "value": "20BA22",
+            "mask": "FFFFFF"
+          }
+        ],
+        "geometry": {
+          "capacityBytes": 268435456,
+          "pageBytes": 256
+        }
+      },
+      "catalogFieldDifferences": {
+        "statusRegisters.writeCommands": {
+          "catalog": []
+        },
+        "statusRegisters.registers[0].editableMask": {
+          "catalog": "00"
+        },
+        "statusRegisters.registers[0].readOnlyMask": {
+          "catalog": "FF"
+        }
+      },
+      "hardwareTestPerformed": false,
+      "sourceDifferences": [
+        {
+          "field": "Rev. B first-page density and stacking options",
+          "resolvedForBaRevision": false,
+          "olderFeatureOptions": {
+            "densityMb": 1024,
+            "stack": "A",
+            "dieCount": 1
+          },
+          "olderDocument": "datasheets/st-micron/MT25QL02GC.pdf",
+          "olderPages": [
+            1,
+            2,
+            28
+          ],
+          "newDocument": "datasheets/micron/MT25QL02GCBB-RevG-2019-Arrow.pdf",
+          "newPages": [
+            1,
+            2,
+            30
+          ],
+          "assessment": "Rev. B's feature options show 1Gb and one die, while its title, density code 02G and capacity byte 22h identify 2Gb. Rev. G explicitly specifies the BB revision with four stacked die; it does not establish BA-revision timing."
+        }
+      ],
+      "bbRevisionFacts": {
+        "model": "MT25QL02GCBB",
+        "dieCount": 4,
+        "dieCapacityBytes": 67108864,
+        "capacityBytes": 268435456,
+        "id": "20BA22",
+        "voltageMinMv": 2700,
+        "voltageMaxMv": 3600,
+        "maxStrClockHz": 133000000,
+        "maxDtrClockHz": 90000000,
+        "establishesBaTiming": false,
+        "document": "datasheets/micron/MT25QL02GCBB-RevG-2019-Arrow.pdf",
+        "pages": [
+          1,
+          2,
+          30
+        ]
+      },
+      "remainingFields": [
+        "Full physical ordering number and die revision remain unselected for the catalog family label.",
+        "Host supply and transfer clock remain unselected.",
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured.",
+        "Rev. B's first-page density and die-count options require an exact BA-revision clarification; BB-revision timing is not transferred to BA."
+      ],
+      "statusBitAccess": {
+        "manufacturerWritableBits": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "manufacturerReadOnlyBits": [
+          0,
+          1
+        ],
+        "catalogEditableBits": [],
+        "document": "datasheets/st-micron/MT25QL02GC.pdf",
+        "pages": [
+          15
+        ],
+        "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+      }
+    }
+  ],
+  "newDocuments": [
+    {
+      "path": "datasheets/micron/N25Q256A-RevU-2015.pdf",
+      "url": "https://datasheet4u.com/pdf/947327/N25Q256A.pdf",
+      "version": "Micron Rev. U, January 2015",
+      "versionMarker": "Rev. U 01/15",
+      "pageCount": 92,
+      "pages": [
+        1,
+        21,
+        26,
+        27,
+        29,
+        38,
+        64,
+        83,
+        84,
+        88,
+        90
+      ],
+      "model": "N25Q256A"
+    },
+    {
+      "path": "datasheets/micron/MT25QL02GCBB-RevG-2019-Arrow.pdf",
+      "url": "https://assets.sourcengine.com/datasheets/0208f223-d075-42a3-a991-ad54ce2f61c7.pdf",
+      "version": "Micron Rev. G, May 2019",
+      "versionMarker": "Rev. G 05/19",
+      "pageCount": 92,
+      "pages": [
+        1,
+        2,
+        16,
+        18,
+        30,
+        33,
+        51,
+        55,
+        72
+      ],
+      "model": "MT25QL02GCBB",
+      "identityScope": "MT25QL02GCBB. Its die-revision-specific limits are not applied to MT25QL02GCBA."
+    },
+    {
+      "path": "datasheets/micron/MT25QL02GCBB-RevG-2019-DataSheet4U.pdf",
+      "url": "https://datasheet4u.com/pdf/1617333/MT25QL02GCBB.pdf",
+      "version": "Micron Rev. G, May 2019",
+      "versionMarker": "Rev. G 05/19",
+      "pageCount": 92,
+      "pages": [
+        1,
+        2,
+        16,
+        18,
+        30,
+        33,
+        51,
+        55,
+        72
+      ],
+      "model": "MT25QL02GCBB",
+      "identityScope": "Independent archive of the BB-revision publication; no BA-revision equivalence stated."
+    }
+  ],
+  "sourceAttempts": [
+    {
+      "date": "2026-12-18",
+      "model": "N25Q256A13",
+      "url": "https://datasheet4u.com/pdf/947327/N25Q256A.pdf",
+      "pdfRetrieved": true,
+      "appliedToCatalog": false,
+      "httpStatus": 200,
+      "finalUrl": "https://datasheet4u.com/pdf/947327/N25Q256A.pdf",
+      "contentType": "application/pdf",
+      "bytes": 1192334,
+      "pageCount": 92,
+      "result": "Original Micron publication retrieved and text extracted."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MT25QL02GC",
+      "url": "https://kz.ic-components.com/files/4a/MT25QL02GCBB8E12-0SIT%20TR.pdf",
+      "pdfRetrieved": false,
+      "appliedToCatalog": false,
+      "httpStatus": 403,
+      "finalUrl": "https://kz.ic-components.com/files/4a/MT25QL02GCBB8E12-0SIT%20TR.pdf",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 150,
+      "result": "Request returned HTTP 403 without a PDF."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MT25QL02GC",
+      "url": "https://my.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcba8e12-0sit",
+      "pdfRetrieved": false,
+      "appliedToCatalog": false,
+      "httpStatus": 200,
+      "finalUrl": "https://my.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcba8e12-0sit",
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 267993,
+      "title": "MT25QL02GCBA8E12-0SIT Serial NOR Flash Memory part detail | Micron Technology Inc.",
+      "modelTextPresent": true,
+      "result": "Official exact-ordering-part page and title retrieved; the response contains no manufacturer PDF."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MT25QL02GC",
+      "url": "https://in.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcbb8e12-0aut",
+      "pdfRetrieved": false,
+      "appliedToCatalog": false,
+      "httpStatus": 200,
+      "finalUrl": "https://in.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql02gcbb8e12-0aut",
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 267972,
+      "title": "MT25QL02GCBB8E12-0AUT Serial NOR Flash Memory part detail | Micron Technology Inc.",
+      "modelTextPresent": true,
+      "result": "Official exact-ordering-part page and title retrieved; the response contains no manufacturer PDF."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MT25QL128AB",
+      "url": "https://www.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql128aba8e14-1sit",
+      "pdfRetrieved": false,
+      "appliedToCatalog": false,
+      "httpStatus": 200,
+      "finalUrl": "https://www.micron.com/products/storage/nor-flash/serial-nor/part-catalog/part-detail/mt25ql128aba8e14-1sit",
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 273724,
+      "title": "MT25QL128ABA8E14-1SIT Serial NOR Flash Memory part detail",
+      "modelTextPresent": true,
+      "result": "Official exact-ordering-part page and title retrieved; the response contains no manufacturer PDF."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MT25QL02GC",
+      "url": "https://assets.sourcengine.com/datasheets/0208f223-d075-42a3-a991-ad54ce2f61c7.pdf",
+      "pdfRetrieved": true,
+      "appliedToCatalog": false,
+      "httpStatus": 200,
+      "finalUrl": "https://assets.sourcengine.com/datasheets/0208f223-d075-42a3-a991-ad54ce2f61c7.pdf",
+      "contentType": "application/pdf",
+      "bytes": 1737972,
+      "pageCount": 92,
+      "result": "Original Micron publication retrieved and text extracted."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MT25QL02GC",
+      "url": "https://www.mouser.com/datasheet/2/671/mict_s_a0008511417_1-2290893.pdf",
+      "pdfRetrieved": false,
+      "appliedToCatalog": false,
+      "httpStatus": 200,
+      "finalUrl": "https://www.mouser.com/datasheet/2/671/mict_s_a0008511417_1-2290893.pdf",
+      "contentType": "text/html",
+      "bytes": 13897,
+      "result": "The response did not contain a PDF."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MT25QL02GC",
+      "url": "https://datasheet4u.com/pdf/1617333/MT25QL02GCBB.pdf",
+      "pdfRetrieved": true,
+      "appliedToCatalog": false,
+      "httpStatus": 200,
+      "finalUrl": "https://datasheet4u.com/pdf/1617333/MT25QL02GCBB.pdf",
+      "contentType": "application/pdf",
+      "bytes": 1127935,
+      "pageCount": 92,
+      "result": "Original Micron publication retrieved and text extracted."
+    }
+  ],
+  "hardwareTestPerformed": false,
+  "statusExecutionChecks": {
+    "modelsTested": 6,
+    "readSnapshotsTested": 1536,
+    "statusWriteConfigured": false,
+    "flagStatusExecutorConfigured": false
+  }
+}
