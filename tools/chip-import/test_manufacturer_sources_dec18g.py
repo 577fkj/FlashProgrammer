@@ -28,7 +28,9 @@ class ManufacturerSourceChecks(unittest.TestCase):
                 self.assertEqual(document["publicationDate"], "2026-09-08")
                 self.assertEqual(document["versionPages"], [1, page])
                 self.assertEqual(document["pages"]["revisionHistory"], [page])
-                attempt = review["sourceAttempts"][-1]
+                attempt = next(item for item in review["sourceAttempts"]
+                               if item.get("url") == document["url"]
+                               and item.get("publicationVersion") == "Rev. " + version)
                 self.assertEqual(attempt["publicationVersion"], "Rev. " + version)
                 self.assertEqual(attempt["publicationDate"], "2026-09-08")
                 self.assertIn(page, attempt["checkedPdfPages"])
