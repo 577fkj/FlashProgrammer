@@ -100551,7 +100551,7 @@
       "bus": "SPI_NOR",
       "idMatch": [
         {
-          "value": "5E5013",
+          "value": "5E6013",
           "mask": "FFFFFF"
         }
       ],
@@ -100564,10 +100564,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
-        "regtype": 2,
+        "source": "Datasheet",
+        "model": "ZB25LQ40",
+        "match": "model",
+        "regtype": 3,
         "registers": [
           {
             "index": 0,
@@ -100585,8 +100585,8 @@
               "SEC",
               "SRP0"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           },
           {
@@ -100598,29 +100598,48 @@
             "bits": [
               "SRP1",
               "QE",
-              "",
+              "LB0",
               "LB1",
               "LB2",
               "LB3",
               "CMP",
               "SUS"
             ],
-            "readOnlyMask": "87",
-            "editableMask": "40",
-            "oneTimeMask": "38"
-          }
-        ],
-        "writeCommands": [
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
           {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
+            "index": 2,
+            "name": "SR3",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "",
+              "",
+              "",
+              "",
+              "LPM",
+              "DRV0",
+              "DRV1",
+              "HRSW"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
           }
         ],
+        "writeCommands": [],
         "protocol": "catalog-status-v1"
-      }
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.onwaytech.com/static/upload/file/20231214/1702537568590005.pdf",
+          "details": "Zbit ZB25LQ40 preliminary datasheet; revision list through D, November 20, 2017. PDF pp. 4, 33, 52, 60: exact model, capacity, 5E6013 identification and 1.65-1.95V supply; pp. 21-23, 31, 35: three read-only catalog status reads. Status writes and memory-operation profiles are unconfigured. Field references and unresolved specifications are in datasheets/zbit-lq40-dec18zzh-review.json."
+        }
+      ]
     },
     {
       "key": "spi-nor-zb25lq80",

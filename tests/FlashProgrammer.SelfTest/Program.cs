@@ -50,6 +50,11 @@ try
         await MicronStatusChecks.RunAsync();
         return 0;
     }
+    if (args is ["--zbit-status"])
+    {
+        await ZbitStatusChecks.RunAsync();
+        return 0;
+    }
     if (args is ["--lease-child", var key]) return await LeaseProcessChecks.RunChildAsync(key);
     if (args is ["--hardware-session", var directory, var seconds])
         return await HardwareSessionChecks.RunAsync(directory, int.Parse(seconds, System.Globalization.CultureInfo.InvariantCulture));
