@@ -220810,11 +220810,109 @@
     {
       "key": "spi-nor-by25q40al",
       "model": "BY25Q40AL",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/byte/BY25Q40AL-Rev1.9-2023.pdf",
+          "url": "https://www.byte-semi.com/download/SPI_NOR_Flash/BY25Q40AL.pdf",
+          "model": "BY25Q40AL",
+          "publisher": "BYTe Semiconductor",
+          "documentNumber": "BYTe/QA-DT-073",
+          "version": "Rev. 1.9",
+          "technicalDevelopmentRevision": "1.2",
+          "lastRevisionDate": "2023-07-19",
+          "versionPages": [
+            1,
+            72
+          ],
+          "pageCount": 72,
+          "pageNumbering": "one-based PDF pages equal printed pages",
+          "pages": {
+            "identity": [
+              1,
+              17,
+              19,
+              40
+            ],
+            "geometry": [
+              2,
+              5,
+              9,
+              19,
+              42
+            ],
+            "voltage": [
+              2,
+              5,
+              58
+            ],
+            "statusRegisters": [
+              13,
+              14,
+              19,
+              23,
+              25,
+              50
+            ],
+            "statusWrite": [
+              21,
+              25
+            ],
+            "protection": [
+              13,
+              15,
+              16
+            ],
+            "timing": [
+              2,
+              58,
+              62,
+              63
+            ],
+            "ordering": [
+              70,
+              71
+            ],
+            "revisionHistory": [
+              72
+            ],
+            "commandSet": [
+              17,
+              19,
+              20,
+              36,
+              37,
+              40,
+              42,
+              45,
+              46,
+              47,
+              48,
+              49
+            ]
+          }
+        }
+      ],
+      "reviewedFields": [
+        "model",
+        "bus",
+        "idMatch.value",
+        "readId.transaction",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "voltageMv.operatingRange",
+        "voltageMv.selected",
+        "clockHz.selected",
+        "statusRegisters.readTransactions",
+        "statusRegisters.catalogReadOnlyAccess",
+        "statusRegisters.unambiguousBits"
+      ],
       "remainingFields": [
-        "Original manual for the exact BY25Q40AL designation and revision. Legacy ID 686013 remains unverified. Do not infer supply, programming, status permissions or protection geometry from nearby suffixes."
+        "S10/S15 suspend names conflict between pages 13-14 and page 50; raw printed bit indices are used pending manufacturer clarification.",
+        "The normal and fast read limits in the operating-range conditions differ from the feature list and AC table; manufacturer clarification remains required.",
+        "The CMP=1 protection table prints '0 and 5' for the 000000h-05FFFFh row; complete protection encoding remains unverified.",
+        "Catalog manufacturer naming has not been reconciled with the BYTe Semiconductor publisher name; no legal-entity relationship is inferred.",
+        "The physical ordering number, device revision, package pin connections and memory-operation execution profiles remain unverified."
       ],
       "sourceAttempts": [
         {
@@ -220832,8 +220930,163 @@
         {
           "url": "https://datasheet4u.com/share_search.php?sWord=BY25Q40AL",
           "result": "No matching datasheet."
+        },
+        {
+          "url": "https://www.byte-semi.com/download/SPI_NOR_Flash/BY25Q40AL.pdf",
+          "httpStatus": 200,
+          "pdfRetrieved": true,
+          "finalUrl": "https://www.byte-semi.com/download/SPI_NOR_Flash/BY25Q40AL.pdf",
+          "pageCount": 72,
+          "file": "BY25Q40AL-byte.pdf",
+          "date": "2026-12-18"
+        },
+        {
+          "url": "https://datasheet4u.com/pdf/1567938/BY25Q40AL.pdf",
+          "httpStatus": 404,
+          "pdfRetrieved": false,
+          "finalUrl": "https://datasheet4u.com/pdf/1567938/BY25Q40AL.pdf",
+          "date": "2026-12-18"
         }
-      ]
+      ],
+      "verifiedValues": {
+        "model": "BY25Q40AL",
+        "bus": "SPI_NOR",
+        "idMatch.value": "686013",
+        "geometry.capacityBytes": 524288,
+        "geometry.pageBytes": 256,
+        "voltageMv.operatingRange": {
+          "min": 1650,
+          "max": 2000
+        },
+        "voltageMv.selected": {
+          "value": 1800,
+          "pages": [
+            5,
+            58
+          ]
+        },
+        "clockHz.selected": 468750,
+        "statusRegisters.readTransactions": [
+          "05",
+          "35"
+        ]
+      },
+      "protocolFacts": {
+        "record": "datasheets/boya-q40al-dec18zzj-review.json",
+        "identity": {
+          "publisher": "BYTe Semiconductor",
+          "manufacturerByte": "68",
+          "jedecId": "686013",
+          "readIdCommand": "9F",
+          "readIdAddressBytes": 0,
+          "readIdDummyBytes": 0,
+          "readIdResponseBytes": 3,
+          "capacityBytes": 524288,
+          "pageBytes": 256,
+          "addressRange": [
+            "000000",
+            "07FFFF"
+          ],
+          "voltageRangeMv": {
+            "min": 1650,
+            "max": 2000
+          },
+          "pages": [
+            2,
+            5,
+            9,
+            17,
+            19,
+            40,
+            42,
+            58
+          ]
+        },
+        "statusWriteDescription": {
+          "command": "01",
+          "nonvolatileEnableCommand": "06",
+          "volatileEnableCommand": "50",
+          "dataBytesAccepted": [
+            1,
+            2
+          ],
+          "oneByteWriteClears": [
+            "CMP",
+            "QE",
+            "SRP1"
+          ],
+          "readOnlyBits": [
+            "S15",
+            "S10",
+            "WEL",
+            "WIP"
+          ],
+          "otpBits": [
+            "LB1",
+            "LB2",
+            "LB3"
+          ],
+          "pages": [
+            14,
+            19,
+            21,
+            25
+          ]
+        },
+        "timingAsPrinted": {
+          "writeStatusMaxMs": 12,
+          "pageProgramMaxMs": 3,
+          "pageEraseMaxMs": 12,
+          "sector4KiBEraseMaxMs": 12,
+          "block32KiBEraseMaxMs": 12,
+          "block64KiBEraseMaxMs": 12,
+          "chipEraseMaxMs": 12,
+          "read03AcMaxHz": 33000000,
+          "otherListedReadsAcMaxHz": 85000000,
+          "pages": [
+            62,
+            63
+          ]
+        },
+        "memoryCommands": {
+          "read": "03",
+          "fastRead": "0B",
+          "pageProgram": "02",
+          "dualPageProgram": "A2",
+          "quadPageProgram": "32",
+          "pageErase": [
+            "81",
+            "DB"
+          ],
+          "sectorErase": "20",
+          "block32KiBErase": "52",
+          "block64KiBErase": "D8",
+          "chipErase": [
+            "C7",
+            "60"
+          ],
+          "addressBytes": 3,
+          "pages": [
+            19,
+            42,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      },
+      "sourceSearchRecords": [
+        "datasheets/boya-q40al-dec18zzj-review.json"
+      ],
+      "verification": {
+        "date": "2026-12-18",
+        "method": "Manufacturer PDF text, exact model and per-field pages",
+        "statusReadsConfigured": true,
+        "statusWritesConfigured": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-by25q80al",
