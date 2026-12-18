@@ -1,0 +1,1105 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "entries": [
+    {
+      "key": "parallel-mbm29f004bc",
+      "model": "MBM29F004BC",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "id": "datasheet_MBM29F004BC",
+          "path": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+          "url": "https://archive.org/download/datasheet_MBM29F004BC/MBM29F004BC.pdf",
+          "version": "Fujitsu DS05-20876-3E, Spansion cover dated September 2003",
+          "pageCount": 54,
+          "pages": {
+            "identity": [
+              1,
+              2
+            ],
+            "identification": [
+              10,
+              13,
+              15
+            ],
+            "commands": [
+              9,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "sectors": [
+              11,
+              12
+            ],
+            "operatingSupplyAndTemperature": [
+              22
+            ],
+            "readTiming": [
+              25
+            ],
+            "writeTiming": [
+              26
+            ],
+            "algorithmPerformance": [
+              27
+            ],
+            "ordering": [
+              49,
+              50
+            ]
+          }
+        },
+        {
+          "path": "datasheets/fujitsu/MBM29F004TC-004BC-DS05-20876-3E.pdf",
+          "url": "https://datasheet4u.com/pdf/592529/MBM29F004BC.pdf",
+          "version": "Fujitsu DS05-20876-3E",
+          "pageCount": 53,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "identification": [
+              9,
+              12,
+              14
+            ],
+            "commands": [
+              8,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "sectors": [
+              10,
+              11
+            ],
+            "operatingSupplyAndTemperature": [
+              21
+            ],
+            "readTiming": [
+              24
+            ],
+            "writeTiming": [
+              25
+            ],
+            "algorithmPerformance": [
+              26
+            ],
+            "ordering": [
+              48,
+              49
+            ]
+          },
+          "identityScope": "MBM29F004TC/004BC-70/-90. Original Fujitsu specification without the added Spansion cover."
+        }
+      ],
+      "verifiedValues": {
+        "idMatch": {
+          "value": [
+            {
+              "value": "04007B",
+              "mask": "FFFFFF"
+            }
+          ],
+          "pages": [
+            10,
+            13,
+            15
+          ],
+          "assessment": "Catalog representation pads the two documented identification bytes with 00 between them."
+        },
+        "manufacturer": {
+          "value": "Fujitsu",
+          "pages": [
+            1,
+            2,
+            49
+          ],
+          "assessment": "Original Fujitsu specification; the September 2003 Spansion cover retains MBM ordering part numbers."
+        },
+        "clockHz": {
+          "value": 0,
+          "pages": [
+            25,
+            26
+          ],
+          "assessment": "Asynchronous parallel interface; clockHz does not select a serial clock."
+        },
+        "orderingPartNumbers": {
+          "value": [
+            "MBM29F004BC-70PFTN",
+            "MBM29F004BC-70PFTR",
+            "MBM29F004BC-70PD",
+            "MBM29F004BC-90PFTN",
+            "MBM29F004BC-90PFTR",
+            "MBM29F004BC-90PD"
+          ],
+          "pages": [
+            49,
+            50
+          ]
+        },
+        "sectorBytesInAddressOrder": {
+          "value": [
+            16384,
+            8192,
+            8192,
+            32768,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536
+          ],
+          "pages": [
+            11,
+            12
+          ]
+        },
+        "readWriteTiming": {
+          "value": {
+            "readCycleMinNsBySpeedGrade": {
+              "-70": 70,
+              "-90": 90
+            },
+            "writeCycleMinNsBySpeedGrade": {
+              "-70": 70,
+              "-90": 90
+            },
+            "writePulseMinNsBySpeedGrade": {
+              "-70": 35,
+              "-90": 45
+            },
+            "dataSetupMinNsBySpeedGrade": {
+              "-70": 30,
+              "-90": 45
+            },
+            "addressHoldMinNs": 45,
+            "powerUpVccSetupMinUs": 50
+          },
+          "pages": [
+            25,
+            26
+          ]
+        },
+        "algorithmPerformance": {
+          "value": {
+            "byteProgramTypicalUs": 8,
+            "byteProgramMaxUs": 150,
+            "sectorEraseMaxMsExcludingPreprogram": 8000,
+            "chipProgramMaxMs": 10000,
+            "chipEraseMaxMs": null
+          },
+          "pages": [
+            26,
+            27
+          ]
+        }
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 19,
+        "byteProgramBytes": 1,
+        "identificationBytes": [
+          "04",
+          "7B"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "sectorProtectionAddress": "02",
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "autoselectEntryCommandConfirmed": false,
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "sectorEraseConfirm": "30",
+        "resetSequence": [
+          "F0"
+        ],
+        "eraseSuspendCommand": "B0",
+        "eraseResumeCommand": "30",
+        "eraseSuspendMaxUs": 15,
+        "sectorEraseWindowUs": 50,
+        "pollingDataBit": 7,
+        "pollingToggleBit": 6,
+        "exceededTimeLimitBit": 5,
+        "sectorEraseTimerBit": 3,
+        "sectorToggleBit": 2,
+        "readCycleMinNsBySpeedGrade": {
+          "-70": 70,
+          "-90": 90
+        },
+        "writeCycleMinNsBySpeedGrade": {
+          "-70": 70,
+          "-90": 90
+        },
+        "writePulseMinNsBySpeedGrade": {
+          "-70": 35,
+          "-90": 45
+        },
+        "dataSetupMinNsBySpeedGrade": {
+          "-70": 30,
+          "-90": 45
+        },
+        "addressHoldMinNs": 45,
+        "powerUpVccSetupMinUs": 50,
+        "ambientTemperatureCBySpeedGrade": {
+          "-70": {
+            "min": -20,
+            "max": 70
+          },
+          "-90": {
+            "min": -40,
+            "max": 85
+          }
+        },
+        "byteProgramTypicalUs": 8,
+        "byteProgramMaxUs": 150,
+        "sectorEraseTypicalMsExcludingPreprogram": 1000,
+        "sectorEraseMaxMsExcludingPreprogram": 8000,
+        "chipProgramTypicalMs": 4200,
+        "chipProgramMaxMs": 10000,
+        "chipEraseMaxMs": null,
+        "orderingPartNumbers": [
+          "MBM29F004BC-70PFTN",
+          "MBM29F004BC-70PFTR",
+          "MBM29F004BC-70PD",
+          "MBM29F004BC-90PFTN",
+          "MBM29F004BC-90PFTR",
+          "MBM29F004BC-90PD"
+        ],
+        "packageTypes": {
+          "PFTN": "32-pin TSOP normal bend",
+          "PFTR": "32-pin TSOP reverse bend",
+          "PD": "32-pin QFJ (PLCC)"
+        },
+        "sourcesByField": {
+          "identification": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              10,
+              13,
+              15
+            ]
+          },
+          "commandsAndPolling": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              9,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          "sectors": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "speedGradeConditions": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              22,
+              25,
+              26
+            ]
+          },
+          "performance": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              26,
+              27
+            ]
+          },
+          "ordering": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              49,
+              50
+            ]
+          }
+        },
+        "sectorBytesInAddressOrder": [
+          16384,
+          8192,
+          8192,
+          32768,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "sectorAddressRanges": [
+          {
+            "sector": "SA0",
+            "firstByte": 0,
+            "lastByte": 16383
+          },
+          {
+            "sector": "SA1",
+            "firstByte": 16384,
+            "lastByte": 24575
+          },
+          {
+            "sector": "SA2",
+            "firstByte": 24576,
+            "lastByte": 32767
+          },
+          {
+            "sector": "SA3",
+            "firstByte": 32768,
+            "lastByte": 65535
+          },
+          {
+            "sector": "SA4",
+            "firstByte": 65536,
+            "lastByte": 131071
+          },
+          {
+            "sector": "SA5",
+            "firstByte": 131072,
+            "lastByte": 196607
+          },
+          {
+            "sector": "SA6",
+            "firstByte": 196608,
+            "lastByte": 262143
+          },
+          {
+            "sector": "SA7",
+            "firstByte": 262144,
+            "lastByte": 327679
+          },
+          {
+            "sector": "SA8",
+            "firstByte": 327680,
+            "lastByte": 393215
+          },
+          {
+            "sector": "SA9",
+            "firstByte": 393216,
+            "lastByte": 458751
+          },
+          {
+            "sector": "SA10",
+            "firstByte": 458752,
+            "lastByte": 524287
+          }
+        ]
+      },
+      "sourceDifferences": [
+        {
+          "field": "manufacturer autoselect entry command",
+          "resolved": false,
+          "observations": [
+            {
+              "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+              "pages": [
+                9
+              ],
+              "manufacturerThirdWrite": {
+                "address": "555",
+                "data": "F0"
+              },
+              "deviceThirdWrite": {
+                "address": "555",
+                "data": "90"
+              }
+            },
+            {
+              "document": "datasheets/fujitsu/MBM29F004TC-004BC-DS05-20876-3E.pdf",
+              "pages": [
+                8
+              ],
+              "manufacturerThirdWrite": {
+                "address": "555",
+                "data": "F0"
+              },
+              "deviceThirdWrite": {
+                "address": "555",
+                "data": "90"
+              }
+            },
+            {
+              "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+              "pages": [
+                13,
+                15
+              ],
+              "description": "Manufacturer and device bytes are retrieved in autoselect mode at XX00h and XX01h; F0h is also defined as Read/Reset on p. 9."
+            }
+          ],
+          "assessment": "The two sources retain the same command-table distinction. The entry command for a combined identification transaction remains unconfirmed."
+        },
+        {
+          "field": "MBM29F004BC Table 6 A13 column",
+          "resolved": false,
+          "a13AsPrinted": {
+            "SA8": "0",
+            "SA9": "1"
+          },
+          "addressRangesAsPrinted": {
+            "SA8": "50000h-5FFFFh",
+            "SA9": "60000h-6FFFFh"
+          },
+          "sectorBytesAsPrinted": {
+            "SA8": 65536,
+            "SA9": 65536
+          },
+          "observations": [
+            {
+              "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+              "pages": [
+                11,
+                12
+              ]
+            },
+            {
+              "document": "datasheets/fujitsu/MBM29F004TC-004BC-DS05-20876-3E.pdf",
+              "pages": [
+                10,
+                11
+              ]
+            }
+          ],
+          "assessment": "The A13 column fixes a bit within each printed 64-KiB range. Address ranges and sector sizes are recorded separately; the A13 values are not used to construct an executable sector selector."
+        }
+      ],
+      "remainingFields": [
+        "Manufacturer autoselect entry command: Table 3 prints F0h for the manufacturer row and 90h for the device row; no resolving manufacturer revision obtained.",
+        "Table 6 A13 values for SA8/SA9 conflict with the printed 64-KiB address ranges; no resolving manufacturer revision obtained.",
+        "Parallel executor remains unconfigured; chip-erase maximum time including preprogramming is not specified."
+      ],
+      "catalogFunctionalFieldsChanged": false,
+      "catalogSourceMetadataUpdated": true
+    },
+    {
+      "key": "parallel-mbm29f004tc",
+      "model": "MBM29F004TC",
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "id": "datasheet_MBM29F004BC",
+          "path": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+          "url": "https://archive.org/download/datasheet_MBM29F004BC/MBM29F004BC.pdf",
+          "version": "Fujitsu DS05-20876-3E, Spansion cover dated September 2003",
+          "pageCount": 54,
+          "pages": {
+            "identity": [
+              1,
+              2
+            ],
+            "identification": [
+              10,
+              13,
+              15
+            ],
+            "commands": [
+              9,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "sectors": [
+              11,
+              12
+            ],
+            "operatingSupplyAndTemperature": [
+              22
+            ],
+            "readTiming": [
+              25
+            ],
+            "writeTiming": [
+              26
+            ],
+            "algorithmPerformance": [
+              27
+            ],
+            "ordering": [
+              49,
+              50
+            ]
+          }
+        },
+        {
+          "path": "datasheets/fujitsu/MBM29F004TC-004BC-DS05-20876-3E.pdf",
+          "url": "https://datasheet4u.com/pdf/592529/MBM29F004BC.pdf",
+          "version": "Fujitsu DS05-20876-3E",
+          "pageCount": 53,
+          "pages": {
+            "identity": [
+              1
+            ],
+            "identification": [
+              9,
+              12,
+              14
+            ],
+            "commands": [
+              8,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "sectors": [
+              10,
+              11
+            ],
+            "operatingSupplyAndTemperature": [
+              21
+            ],
+            "readTiming": [
+              24
+            ],
+            "writeTiming": [
+              25
+            ],
+            "algorithmPerformance": [
+              26
+            ],
+            "ordering": [
+              48,
+              49
+            ]
+          },
+          "identityScope": "MBM29F004TC/004BC-70/-90. Original Fujitsu specification without the added Spansion cover."
+        }
+      ],
+      "verifiedValues": {
+        "idMatch": {
+          "value": [
+            {
+              "value": "040077",
+              "mask": "FFFFFF"
+            }
+          ],
+          "pages": [
+            10,
+            13,
+            15
+          ],
+          "assessment": "Catalog representation pads the two documented identification bytes with 00 between them."
+        },
+        "manufacturer": {
+          "value": "Fujitsu",
+          "pages": [
+            1,
+            2,
+            49
+          ],
+          "assessment": "Original Fujitsu specification; the September 2003 Spansion cover retains MBM ordering part numbers."
+        },
+        "clockHz": {
+          "value": 0,
+          "pages": [
+            25,
+            26
+          ],
+          "assessment": "Asynchronous parallel interface; clockHz does not select a serial clock."
+        },
+        "orderingPartNumbers": {
+          "value": [
+            "MBM29F004TC-70PFTN",
+            "MBM29F004TC-70PFTR",
+            "MBM29F004TC-70PD",
+            "MBM29F004TC-90PFTN",
+            "MBM29F004TC-90PFTR",
+            "MBM29F004TC-90PD"
+          ],
+          "pages": [
+            49,
+            50
+          ]
+        },
+        "sectorBytesInAddressOrder": {
+          "value": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            32768,
+            8192,
+            8192,
+            16384
+          ],
+          "pages": [
+            11,
+            12
+          ]
+        },
+        "readWriteTiming": {
+          "value": {
+            "readCycleMinNsBySpeedGrade": {
+              "-70": 70,
+              "-90": 90
+            },
+            "writeCycleMinNsBySpeedGrade": {
+              "-70": 70,
+              "-90": 90
+            },
+            "writePulseMinNsBySpeedGrade": {
+              "-70": 35,
+              "-90": 45
+            },
+            "dataSetupMinNsBySpeedGrade": {
+              "-70": 30,
+              "-90": 45
+            },
+            "addressHoldMinNs": 45,
+            "powerUpVccSetupMinUs": 50
+          },
+          "pages": [
+            25,
+            26
+          ]
+        },
+        "algorithmPerformance": {
+          "value": {
+            "byteProgramTypicalUs": 8,
+            "byteProgramMaxUs": 150,
+            "sectorEraseMaxMsExcludingPreprogram": 8000,
+            "chipProgramMaxMs": 10000,
+            "chipEraseMaxMs": null
+          },
+          "pages": [
+            26,
+            27
+          ]
+        }
+      },
+      "protocolFacts": {
+        "interface": "asynchronous parallel",
+        "dataBits": 8,
+        "addressBits": 19,
+        "byteProgramBytes": 1,
+        "identificationBytes": [
+          "04",
+          "77"
+        ],
+        "catalogIdPadding": "00 between the manufacturer and device bytes",
+        "manufacturerAddress": "00",
+        "deviceAddress": "01",
+        "sectorProtectionAddress": "02",
+        "unlockAddresses": [
+          "555",
+          "2AA"
+        ],
+        "unlockData": [
+          "AA",
+          "55"
+        ],
+        "autoselectEntryCommandConfirmed": false,
+        "programCommand": "A0",
+        "eraseSetup": "80",
+        "chipEraseConfirm": "10",
+        "sectorEraseConfirm": "30",
+        "resetSequence": [
+          "F0"
+        ],
+        "eraseSuspendCommand": "B0",
+        "eraseResumeCommand": "30",
+        "eraseSuspendMaxUs": 15,
+        "sectorEraseWindowUs": 50,
+        "pollingDataBit": 7,
+        "pollingToggleBit": 6,
+        "exceededTimeLimitBit": 5,
+        "sectorEraseTimerBit": 3,
+        "sectorToggleBit": 2,
+        "readCycleMinNsBySpeedGrade": {
+          "-70": 70,
+          "-90": 90
+        },
+        "writeCycleMinNsBySpeedGrade": {
+          "-70": 70,
+          "-90": 90
+        },
+        "writePulseMinNsBySpeedGrade": {
+          "-70": 35,
+          "-90": 45
+        },
+        "dataSetupMinNsBySpeedGrade": {
+          "-70": 30,
+          "-90": 45
+        },
+        "addressHoldMinNs": 45,
+        "powerUpVccSetupMinUs": 50,
+        "ambientTemperatureCBySpeedGrade": {
+          "-70": {
+            "min": -20,
+            "max": 70
+          },
+          "-90": {
+            "min": -40,
+            "max": 85
+          }
+        },
+        "byteProgramTypicalUs": 8,
+        "byteProgramMaxUs": 150,
+        "sectorEraseTypicalMsExcludingPreprogram": 1000,
+        "sectorEraseMaxMsExcludingPreprogram": 8000,
+        "chipProgramTypicalMs": 4200,
+        "chipProgramMaxMs": 10000,
+        "chipEraseMaxMs": null,
+        "orderingPartNumbers": [
+          "MBM29F004TC-70PFTN",
+          "MBM29F004TC-70PFTR",
+          "MBM29F004TC-70PD",
+          "MBM29F004TC-90PFTN",
+          "MBM29F004TC-90PFTR",
+          "MBM29F004TC-90PD"
+        ],
+        "packageTypes": {
+          "PFTN": "32-pin TSOP normal bend",
+          "PFTR": "32-pin TSOP reverse bend",
+          "PD": "32-pin QFJ (PLCC)"
+        },
+        "sourcesByField": {
+          "identification": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              10,
+              13,
+              15
+            ]
+          },
+          "commandsAndPolling": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              9,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          "sectors": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "speedGradeConditions": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              22,
+              25,
+              26
+            ]
+          },
+          "performance": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              26,
+              27
+            ]
+          },
+          "ordering": {
+            "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+            "pages": [
+              49,
+              50
+            ]
+          }
+        },
+        "sectorBytesInAddressOrder": [
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          32768,
+          8192,
+          8192,
+          16384
+        ],
+        "sectorAddressRanges": [
+          {
+            "sector": "SA0",
+            "firstByte": 0,
+            "lastByte": 65535
+          },
+          {
+            "sector": "SA1",
+            "firstByte": 65536,
+            "lastByte": 131071
+          },
+          {
+            "sector": "SA2",
+            "firstByte": 131072,
+            "lastByte": 196607
+          },
+          {
+            "sector": "SA3",
+            "firstByte": 196608,
+            "lastByte": 262143
+          },
+          {
+            "sector": "SA4",
+            "firstByte": 262144,
+            "lastByte": 327679
+          },
+          {
+            "sector": "SA5",
+            "firstByte": 327680,
+            "lastByte": 393215
+          },
+          {
+            "sector": "SA6",
+            "firstByte": 393216,
+            "lastByte": 458751
+          },
+          {
+            "sector": "SA7",
+            "firstByte": 458752,
+            "lastByte": 491519
+          },
+          {
+            "sector": "SA8",
+            "firstByte": 491520,
+            "lastByte": 499711
+          },
+          {
+            "sector": "SA9",
+            "firstByte": 499712,
+            "lastByte": 507903
+          },
+          {
+            "sector": "SA10",
+            "firstByte": 507904,
+            "lastByte": 524287
+          }
+        ]
+      },
+      "sourceDifferences": [
+        {
+          "field": "manufacturer autoselect entry command",
+          "resolved": false,
+          "observations": [
+            {
+              "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+              "pages": [
+                9
+              ],
+              "manufacturerThirdWrite": {
+                "address": "555",
+                "data": "F0"
+              },
+              "deviceThirdWrite": {
+                "address": "555",
+                "data": "90"
+              }
+            },
+            {
+              "document": "datasheets/fujitsu/MBM29F004TC-004BC-DS05-20876-3E.pdf",
+              "pages": [
+                8
+              ],
+              "manufacturerThirdWrite": {
+                "address": "555",
+                "data": "F0"
+              },
+              "deviceThirdWrite": {
+                "address": "555",
+                "data": "90"
+              }
+            },
+            {
+              "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+              "pages": [
+                13,
+                15
+              ],
+              "description": "Manufacturer and device bytes are retrieved in autoselect mode at XX00h and XX01h; F0h is also defined as Read/Reset on p. 9."
+            }
+          ],
+          "assessment": "The two sources retain the same command-table distinction. The entry command for a combined identification transaction remains unconfirmed."
+        }
+      ],
+      "remainingFields": [
+        "Manufacturer autoselect entry command: Table 3 prints F0h for the manufacturer row and 90h for the device row; no resolving manufacturer revision obtained.",
+        "Parallel executor remains unconfigured; chip-erase maximum time including preprogramming is not specified."
+      ],
+      "catalogFunctionalFieldsChanged": false,
+      "catalogSourceMetadataUpdated": true
+    }
+  ],
+  "documents": [
+    {
+      "id": "datasheet_MBM29F004BC",
+      "path": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+      "url": "https://archive.org/download/datasheet_MBM29F004BC/MBM29F004BC.pdf",
+      "version": "Fujitsu DS05-20876-3E, Spansion cover dated September 2003",
+      "pageCount": 54,
+      "pages": {
+        "identity": [
+          1,
+          2
+        ],
+        "identification": [
+          10,
+          13,
+          15
+        ],
+        "commands": [
+          9,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "sectors": [
+          11,
+          12
+        ],
+        "operatingSupplyAndTemperature": [
+          22
+        ],
+        "readTiming": [
+          25
+        ],
+        "writeTiming": [
+          26
+        ],
+        "algorithmPerformance": [
+          27
+        ],
+        "ordering": [
+          49,
+          50
+        ]
+      }
+    },
+    {
+      "path": "datasheets/fujitsu/MBM29F004TC-004BC-DS05-20876-3E.pdf",
+      "url": "https://datasheet4u.com/pdf/592529/MBM29F004BC.pdf",
+      "version": "Fujitsu DS05-20876-3E",
+      "pageCount": 53,
+      "pages": {
+        "identity": [
+          1
+        ],
+        "identification": [
+          9,
+          12,
+          14
+        ],
+        "commands": [
+          8,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "sectors": [
+          10,
+          11
+        ],
+        "operatingSupplyAndTemperature": [
+          21
+        ],
+        "readTiming": [
+          24
+        ],
+        "writeTiming": [
+          25
+        ],
+        "algorithmPerformance": [
+          26
+        ],
+        "ordering": [
+          48,
+          49
+        ]
+      },
+      "identityScope": "MBM29F004TC/004BC-70/-90. Original Fujitsu specification without the added Spansion cover."
+    }
+  ],
+  "images": [
+    {
+      "path": "datasheets/fujitsu/MBM29F004-DS05-20876-3E-p009-command-table.png",
+      "bytes": 73336,
+      "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+      "pdfPage": 9,
+      "assessment": "Cropped table visually inspected after text extraction."
+    },
+    {
+      "path": "datasheets/fujitsu/MBM29F004-DS05-20876-3E-p011-sector-table.png",
+      "bytes": 82282,
+      "document": "datasheets/eeprom-fram/datasheet_MBM29F004BC.pdf",
+      "pdfPage": 11,
+      "assessment": "Cropped table visually inspected after text extraction."
+    }
+  ],
+  "sourceAttempts": [
+    {
+      "date": "2026-12-18",
+      "model": "MBM29F004BC",
+      "url": "https://datasheet4u.com/pdf/592529/MBM29F004BC.pdf",
+      "appliedToCatalog": false,
+      "pdfRetrieved": true,
+      "httpStatus": 200,
+      "finalUrl": "https://datasheet4u.com/pdf/592529/MBM29F004BC.pdf",
+      "contentType": "application/pdf",
+      "bytes": 501136,
+      "pageCount": 53,
+      "result": "Original-manufacturer publication retrieved from an independent archive."
+    },
+    {
+      "date": "2026-12-18",
+      "model": "MBM29F004TC",
+      "url": "https://ia601409.us.archive.org/27/items/datasheet_MBM29F004TC/MBM29F004TC.pdf",
+      "appliedToCatalog": false,
+      "pdfRetrieved": false,
+      "errorType": "ConnectTimeout",
+      "result": "Request did not return a manufacturer publication."
+    }
+  ],
+  "hardwareTestPerformed": false,
+  "catalogFunctionalFieldsChanged": false
+}
