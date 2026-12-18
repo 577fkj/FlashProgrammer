@@ -27,6 +27,11 @@ try
         await AvrLegacyRegisterChecks.RunAsync();
         return 0;
     }
+    if (args is ["--gigadevice-unresolved-status"])
+    {
+        await GigaDeviceUnresolvedStatusChecks.RunAsync();
+        return 0;
+    }
     if (args is ["--atmel-pending-status"])
     {
         await AtmelPendingStatusChecks.RunAsync();
