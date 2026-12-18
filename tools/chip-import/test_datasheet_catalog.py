@@ -617,7 +617,14 @@ class DatasheetReviewChecks(unittest.TestCase):
         for chip, record in zip(self.catalog["chips"], self.review["chips"]):
             for doc in record["documents"]:
                 if doc["path"].startswith("datasheets/fudan/FMSH-SPI-"):
-                    self.assertIn(chip["manufacturer"], ("FM", "FMSH"))
+                    self.assertIn(chip["manufacturer"], ("FM", "FMSH", "Fudan"))
+                    if chip["manufacturer"] == "Fudan":
+                        self.assertTrue(any(
+                            item.get("model") == chip["model"]
+                            and item.get("publisher") == "Shanghai Fudan Microelectronics Group Co., Ltd."
+                            and item.get("url", "").startswith("https://eng.fmsh.com/nvm/")
+                            for item in record["documents"]
+                        ))
                     self.assertEqual(doc["model"], chip["model"])
                     self.assertEqual(doc["sourceType"], "manufacturer web table excerpt")
                     if len(record["documents"]) == 1:
