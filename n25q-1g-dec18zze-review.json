@@ -1,0 +1,914 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "entries": [
+    {
+      "key": "spi-nor-n25q00a-1g",
+      "model": "N25Q00A..1G",
+      "status": "fields-reviewed",
+      "document": "datasheets/micron/N25Q00AA-1V8-RevM-2014.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-31/603873.pdf?h=c6a2abb884163aeb8cf2f69645547bdb%3Ab0bf1b1f3625719ac88e0470a3dd4c2f5cefcaf4f2a0b2adb6c7498bd7e793883baf8704ca8c%3Af0ae1be7068c2ac4d41155d83a74aba1",
+      "version": "Rev. M 05/14 EN",
+      "pageCount": 90,
+      "orderingPage": 87,
+      "pages": {
+        "identity": [
+          1,
+          38,
+          87
+        ],
+        "geometry": [
+          1,
+          12,
+          29
+        ],
+        "voltage": [
+          1,
+          80,
+          87
+        ],
+        "statusRegisters": [
+          20,
+          29,
+          31
+        ],
+        "flagStatusRegister": [
+          26,
+          27,
+          29,
+          30,
+          31
+        ],
+        "stateTable": [
+          64,
+          65
+        ],
+        "nonVolatile": [
+          21,
+          22
+        ],
+        "volatile": [
+          22
+        ],
+        "enhancedVolatile": [
+          25,
+          26
+        ],
+        "extendedAddress": [
+          24,
+          25,
+          33,
+          35
+        ],
+        "commands": [
+          29,
+          30
+        ],
+        "byteOrder": [
+          32,
+          34
+        ],
+        "addressMode": [
+          24,
+          25,
+          69,
+          87
+        ],
+        "xip": [
+          70
+        ],
+        "timing": [
+          83,
+          84
+        ],
+        "ordering": [
+          87
+        ]
+      },
+      "manufacturerIdentity": {
+        "family": "N25Q00AA",
+        "id": "20BB21",
+        "capacityBytes": 134217728,
+        "pageBytes": 256,
+        "sectorBytes": 65536,
+        "subsectorBytes": 4096,
+        "dieCount": 4,
+        "dieCapacityBytes": 33554432,
+        "voltageCode": "1",
+        "voltageMinMv": 1700,
+        "voltageMaxMv": 2000,
+        "blockStructureCode": "G",
+        "completeOrderingNumberSelected": false
+      },
+      "flagStatusRegister": {
+        "readCommand": "70",
+        "clearCommand": "50",
+        "readBytes": 1,
+        "bitsLowFirst": [
+          "ADDRESS_4BYTE",
+          "PROTECTION_ERROR",
+          "PROGRAM_SUSPEND",
+          "VPP_ERROR",
+          "PROGRAM_ERROR",
+          "ERASE_ERROR",
+          "ERASE_SUSPEND",
+          "READY"
+        ],
+        "readyMask": "80",
+        "readyValue": "80",
+        "suspendMask": "44",
+        "errorMask": "3A",
+        "dieReadyPollsForWrsrNvcrPowerUp": 4,
+        "chipSelectToggleBetweenDieReadyPolls": true,
+        "executorConfigured": false
+      },
+      "catalogStatusAccess": {
+        "canReadStatus": true,
+        "canWriteStatus": false,
+        "stateTableRejectsWrsrDuringSuspend": true,
+        "manufacturerReadOnlyBits": [
+          0,
+          1
+        ],
+        "manufacturerWritableBits": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "catalogEditableBits": [],
+        "flagStatusExecutorConfigured": false
+      },
+      "configurationRegisters": {
+        "nonVolatile": {
+          "bytes": 2,
+          "readCommand": "B5",
+          "writeCommand": "B1",
+          "factoryValueHex": "FFFF",
+          "byteOrder": "least-significant byte first",
+          "dummyCyclesBits": [
+            15,
+            14,
+            13,
+            12
+          ],
+          "defaultDummyCyclesEncodings": [
+            "0000",
+            "1111"
+          ],
+          "xipPowerOnBits": [
+            11,
+            10,
+            9
+          ],
+          "xipPowerOnByEncoding": {
+            "000": "fast read",
+            "001": "dual output fast read",
+            "010": "dual I/O fast read",
+            "011": "quad output fast read",
+            "100": "quad I/O fast read",
+            "101": "reserved",
+            "110": "reserved",
+            "111": "disabled"
+          },
+          "xipPowerOnDefaultEncoding": "111",
+          "driverStrengthBits": [
+            8,
+            7,
+            6
+          ],
+          "driverOhmsByEncoding": {
+            "000": null,
+            "001": 90,
+            "010": 60,
+            "011": 45,
+            "100": null,
+            "101": 20,
+            "110": 15,
+            "111": 30
+          },
+          "driverDefaultEncoding": "111",
+          "resetHoldBit": 4,
+          "resetHoldEnabledValue": 1,
+          "resetHoldDefaultValue": 1,
+          "resetHoldRequiresOrderingOption": true,
+          "quadProtocolBit": 3,
+          "dualProtocolBit": 2,
+          "protocolEnabledValue": 0,
+          "protocolDefaultValue": 1,
+          "bothIoProtocolBitsZeroSelects": "quad",
+          "reservedBits": [
+            5
+          ],
+          "unresolvedBits": [],
+          "writeEnableRequired": true,
+          "addressBytesBit": 0,
+          "addressBytesByValue": {
+            "0": 4,
+            "1": 3
+          },
+          "addressBytesDefaultValue": 1,
+          "segmentSelectBit": 1,
+          "segmentSelectByValue": {
+            "0": "upper 128Mb",
+            "1": "lower 128Mb"
+          },
+          "segmentSelectDefaultValue": 1
+        },
+        "volatile": {
+          "bytes": 1,
+          "readCommand": "85",
+          "writeCommand": "81",
+          "dummyCyclesBits": [
+            7,
+            6,
+            5,
+            4
+          ],
+          "defaultDummyCyclesEncodings": [
+            "0000",
+            "1111"
+          ],
+          "xipBit": 3,
+          "xipEnabledValue": 0,
+          "xipExitResetsBitTo": 1,
+          "xipRequiresConfirmationBit": true,
+          "basicXipFeatureDigitsIgnoringBit": [
+            2,
+            4
+          ],
+          "reservedBits": [
+            2
+          ],
+          "reservedFixedValue": 0,
+          "wrapBits": [
+            1,
+            0
+          ],
+          "wrapBytesByValue": {
+            "00": 16,
+            "01": 32,
+            "10": 64,
+            "11": 0
+          },
+          "wrapDefaultEncoding": "11",
+          "readRepeatsSameByte": true,
+          "writeEnableRequired": true
+        },
+        "enhancedVolatile": {
+          "bytes": 1,
+          "readCommand": "65",
+          "writeCommand": "61",
+          "quadProtocolBit": 7,
+          "dualProtocolBit": 6,
+          "protocolEnabledValue": 0,
+          "protocolDefaultValue": 1,
+          "bothIoProtocolBitsZeroSelects": "quad",
+          "reservedBits": [
+            5
+          ],
+          "reservedFixedValue": 0,
+          "resetHoldBit": 4,
+          "resetHoldEnabledValue": 1,
+          "resetHoldDefaultValue": 1,
+          "resetHoldRequiresOrderingOption": true,
+          "vppAccelerationBit": 3,
+          "vppAccelerationEnabledValue": 0,
+          "vppAccelerationDefaultValue": 1,
+          "vppAccelerationScope": [
+            "QUAD INPUT FAST PROGRAM",
+            "QUAD INPUT EXTENDED FAST PROGRAM"
+          ],
+          "driverStrengthBits": [
+            2,
+            1,
+            0
+          ],
+          "driverOhmsByEncoding": {
+            "000": null,
+            "001": 90,
+            "010": 60,
+            "011": 45,
+            "100": null,
+            "101": 20,
+            "110": 15,
+            "111": 30
+          },
+          "driverDefaultEncoding": "111",
+          "readRepeatsSameByte": true,
+          "writeEnableRequired": true
+        },
+        "extendedAddress": {
+          "bytes": 1,
+          "readCommand": "C8",
+          "writeCommand": "C5",
+          "segmentMask": "07",
+          "segmentBytes": 16777216,
+          "reservedMask": "F8",
+          "reservedBitsValue": 0,
+          "defaultDeterminedByNvcrBit": 1,
+          "ignoredIn4ByteMode": true,
+          "readRepeatsSameByte": true,
+          "commandTableDataBytesAsPrinted": 0,
+          "writeEnableRule": "required"
+        }
+      },
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": false,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "selected 256Mb die",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": null
+      },
+      "standardTimingLimits": {
+        "maxRead03Hz": 54000000,
+        "maxOtherStrHz": 108000000,
+        "writeStatusMaxMs": 8,
+        "writeNvConfigurationMaxMs": 3000,
+        "pageProgram256BytesMaxMs": 5,
+        "subsector4KiBEraseMaxMs": 800,
+        "sector64KiBEraseMaxMs": 3000,
+        "dieEraseMaxMs": 480000
+      },
+      "sourceDifferences": [
+        {
+          "field": "flag-status clear-command wording",
+          "document": "datasheets/micron/N25Q00AA-1V8-RevM-2014.pdf",
+          "pages": [
+            27,
+            29
+          ],
+          "observations": [
+            "The flag table names CLEAR FLAG STATUS REGISTER and CLEAR STATUS REGISTER in separate notes.",
+            "The command set specifies only 50h CLEAR FLAG STATUS REGISTER."
+          ],
+          "resolved": false
+        },
+        {
+          "field": "EAR response length",
+          "document": "datasheets/micron/N25Q00AA-1V8-RevM-2014.pdf",
+          "pages": [
+            29,
+            33
+          ],
+          "observations": [
+            "The command-set table lists zero data bytes for C8h.",
+            "The operation description specifies repeated output of the register byte."
+          ],
+          "resolved": false
+        }
+      ],
+      "remainingFields": [
+        "The complete physical ordering number, feature digit and die revision remain unselected.",
+        "Host support for the selected 1700mV supply and memory-transfer clock remains unverified.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Extended identification handling and physical-device operation remain unverified.",
+        "The flag-status clear-command wording requires a resolving manufacturer publication.",
+        "The EAR response length wording requires a resolving manufacturer publication."
+      ],
+      "configurationWritesConfigured": false,
+      "hardwareTestPerformed": false,
+      "catalogDifferences": [
+        {
+          "field": "manufacturer",
+          "catalog": "Micron/Numonyx/ST",
+          "verified": "MICRON"
+        },
+        {
+          "field": "statusRegisters",
+          "catalog": null,
+          "verified": {
+            "source": "Datasheet",
+            "model": "N25Q00A..1G",
+            "match": "model",
+            "regtype": 1,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "WIP",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "TB",
+                  "BP3",
+                  "SRWD"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "catalog-status-v1"
+          }
+        }
+      ]
+    }
+  ],
+  "relatedAddressReviews": [
+    {
+      "key": "spi-nor-n25q256a11",
+      "model": "N25Q256A11",
+      "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1504483.pdf?h=eeb91d5d600973c930991e3bd5b7effa%3A593ff60ac2bc8a0a0bacf92695b777b811bedff5c5640cbcc293f4a4775fdeeae0f8c0e07948%3A7617867445f78087ec6a8a6632de3c51",
+      "version": "Rev. M 03/14 EN",
+      "orderingPage": 89,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required except additional RESET# pin ordering options",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": true,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "entire 256Mb device",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": 1
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q256-1e",
+      "model": "N25Q256..1E",
+      "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1504483.pdf?h=eeb91d5d600973c930991e3bd5b7effa%3A593ff60ac2bc8a0a0bacf92695b777b811bedff5c5640cbcc293f4a4775fdeeae0f8c0e07948%3A7617867445f78087ec6a8a6632de3c51",
+      "version": "Rev. M 03/14 EN",
+      "orderingPage": 89,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required except additional RESET# pin ordering options",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": true,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "entire 256Mb device",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": null
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q256a13",
+      "model": "N25Q256A13",
+      "document": "datasheets/st-micron/N25Q256A13.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495045.pdf?h=f075e58ffbe62af68cd011a14b2d6bc2%3Ac0bf960442a774918b3b69abd723ec6c161fc55ba0580f5d2e973a1dd139fc84c3564f689d9b%3A7b9be037bdef2a7b59ffb917d67b776f",
+      "version": "Rev. T 03/14 EN",
+      "orderingPage": 89,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required except additional RESET# pin ordering options",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": true,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "entire 256Mb device",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": 1
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q256-3e",
+      "model": "N25Q256..3E",
+      "document": "datasheets/st-micron/N25Q256A13.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495045.pdf?h=f075e58ffbe62af68cd011a14b2d6bc2%3Ac0bf960442a774918b3b69abd723ec6c161fc55ba0580f5d2e973a1dd139fc84c3564f689d9b%3A7b9be037bdef2a7b59ffb917d67b776f",
+      "version": "Rev. T 03/14 EN",
+      "orderingPage": 89,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required except additional RESET# pin ordering options",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": true,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "entire 256Mb device",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": null
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q512a83",
+      "model": "N25Q512A83",
+      "document": "datasheets/st-micron/N25Q512A83.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495097.pdf?h=c7a9a3da54b8982f87715e89c47dbf82%3A4eee82855828e7a11697a231066283a545de557587dc5ef4d806d240a7b6fcf5aa5547771880%3A2703ec050ad4638eb9736441c6ccb1a9",
+      "version": "Rev. R 03/14 EN",
+      "orderingPage": 91,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required except additional RESET# pin ordering options",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": false,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "selected 256Mb die",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": 8
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q512-3g",
+      "model": "N25Q512..3G",
+      "document": "datasheets/st-micron/N25Q512A83.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495097.pdf?h=c7a9a3da54b8982f87715e89c47dbf82%3A4eee82855828e7a11697a231066283a545de557587dc5ef4d806d240a7b6fcf5aa5547771880%3A2703ec050ad4638eb9736441c6ccb1a9",
+      "version": "Rev. R 03/14 EN",
+      "orderingPage": 91,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required except additional RESET# pin ordering options",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": false,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "selected 256Mb die",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": null
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q512-1g",
+      "model": "N25Q512..1G",
+      "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+      "source": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q512Ax1G.pdf",
+      "version": "Rev. L 03/14 EN",
+      "orderingPage": 91,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required except additional RESET# pin ordering options",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": false,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "selected 256Mb die",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": null
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q00aa13g",
+      "model": "N25Q00AA13G",
+      "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495139.pdf?h=392938f29c168649f3cb6eb250e4f034%3Adec1b658fc1a2807ad69b84e4b9e0fad3414125c74cab35515dcb8b693a1573d93eb9a209d5f%3A59f846aba7cc040b901cbf35dc7ce09c",
+      "version": "Rev. M 03/14 EN",
+      "orderingPage": 86,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": false,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "selected 256Mb die",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": 1
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    },
+    {
+      "key": "spi-nor-n25q00a-3g",
+      "model": "N25Q00A..3G",
+      "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+      "source": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1495139.pdf?h=392938f29c168649f3cb6eb250e4f034%3Adec1b658fc1a2807ad69b84e4b9e0fad3414125c74cab35515dcb8b693a1573d93eb9a209d5f%3A59f846aba7cc040b901cbf35dc7ce09c",
+      "version": "Rev. M 03/14 EN",
+      "orderingPage": 86,
+      "addressMode": {
+        "addressBytes": [
+          3,
+          4
+        ],
+        "factoryDefaultAddressBytes": 3,
+        "enter4ByteCommand": "B7",
+        "exit4ByteCommand": "E9",
+        "writeEnableRule": "required",
+        "effect": "immediate",
+        "writeEnableLatchClearedAfterModeCommand": true,
+        "exitReturnsTo3ByteMode": true,
+        "continuousReadBoundaryBytes": 33554432,
+        "continuousReadCrossesDies": false,
+        "continuousReadCoversWholeDevice": false,
+        "hostAddressOperationsConfigured": false,
+        "readBoundaryScope": "selected 256Mb die",
+        "earUnchangedWhenReadCrosses128MbBoundary": true,
+        "continuousReadRequiresSequentialWrapEncoding": "11",
+        "factoryDefaultAddressBytesAppliesToFeatureDigits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "enterExit4ByteCommandsApplyToFeatureDigits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "orderingFeature7": {
+          "powerUpAddressBytes": 4,
+          "enterExit4ByteSupported": false
+        },
+        "catalogFeatureDigit": null
+      },
+      "status": "fields-reviewed",
+      "hardwareTestPerformed": false
+    }
+  ],
+  "sourceAttempts": [
+    {
+      "name": "1g-detail",
+      "url": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-31/603873.pdf?h=c6a2abb884163aeb8cf2f69645547bdb%3Ab0bf1b1f3625719ac88e0470a3dd4c2f5cefcaf4f2a0b2adb6c7498bd7e793883baf8704ca8c%3Af0ae1be7068c2ac4d41155d83a74aba1",
+      "httpStatus": 200,
+      "pdfRetrieved": true,
+      "pageCount": 90
+    },
+    {
+      "name": "32mb-detail",
+      "url": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheets-DGA23/1502857.pdf?h=578c35effc5c69727363eee6e30707c7%3A460e1050735f8cff7845b5233038fa88e538ebb82e4e63e343bd84278f7f8b7ece3dbb5774b1%3Adaea0c362912049860f7ba6f5080ba78",
+      "httpStatus": 200,
+      "pdfRetrieved": true,
+      "pageCount": 82
+    }
+  ],
+  "configurationWritesConfigured": false,
+  "hardwareTestPerformed": false,
+  "validation": {
+    "date": "2026-12-18",
+    "pythonTestsPassed": 691,
+    "catalogGeneratedCasesPassed": 242,
+    "micronStatusModelsPassed": 25,
+    "micronStatusSnapshotsPassed": 6400,
+    "wpfBuildErrors": 0,
+    "wpfBuildWarnings": 0,
+    "gitDiffCheckPassed": true,
+    "hardwareTestPerformed": false
+  }
+}
