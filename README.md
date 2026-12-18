@@ -2,6 +2,24 @@
 
 Windows x64 / .NET 10 WPF programmer application, developed in the `CH347Tools` folder from [`CH347上位机开发文档.md`](../CH347EVT/docs/CH347上位机开发文档.md). The current application provides file editing, a device-independent chip catalog, interchangeable programmer adapters, explicit CH347 SPI NOR identification/read/verification/blank checks, live HEX reads, NOR and I2C EEPROM programming/verification, explicit NAND main-area/fixed-logical plans with bound bad-block maps, SPI EEPROM and x16 Microwire operations, and SPI/I2C/GPIO/JTAG debugging. Reviewed profiles are distinguished from hardware-tested profiles; limited CH347F/Q32 hardware results are recorded in [implementation status](docs/implementation-status.md).
 
+## Clone and datasheets
+
+Clone only `main` to omit the datasheet archive:
+
+```powershell
+git clone --single-branch --branch main '<repository-url>' CH347Tools
+Set-Location CH347Tools
+```
+
+Datasheets and review records are maintained on the `datasheets` branch. A clone without `--single-branch` also downloads that branch. For catalog review, fetch it and create a worktree at the existing document paths:
+
+```powershell
+git fetch origin datasheets:datasheets
+git worktree add datasheets datasheets
+```
+
+Commit catalog and tool changes on `main`. Commit document and review-record changes from the `datasheets/` worktree with `git -C datasheets add ...` and `git -C datasheets commit`. Building and running the application do not require the datasheet worktree.
+
 ## Build and offline checks
 
 Requires Windows x64 and the .NET 10 SDK (pinned in `global.json`). Running the built application requires the .NET 10 Windows Desktop runtime. Boards, drivers and vendor DLLs are not needed for offline file editing or default checks.

@@ -5,7 +5,9 @@
 - Winbond **W25N01GVxxIG/IT, Rev L, 2018-05-09**, sections 7.1–7.3,
   8.2.5–8.2.13 and 10.2:
   <https://cdn.sparkfun.com/assets/5/a/c/1/3/W25N01GVZEIGIT_datasheet.pdf>.
-  The factory marker layout follows [Winbond Rev R, 2023-07-03](../datasheets/serial-memory/W25N01GVZEIG-RevR.pdf),
+  The factory marker layout follows Winbond Rev R, 2023-07-03,
+  `serial-memory/W25N01GVZEIG-RevR.pdf` on the `datasheets` branch
+  (see [datasheet setup](../README.md#clone-and-datasheets)),
   PDF pp. 12, 34 and 64, which supersedes the Rev L description.
 - §8.2.8: `A5 00` reads twenty four-byte links, each BE16 LBA then BE16 PBA.
   LBA bit 15 is enable, bit 14 invalid. Available links output `00 00 00 00`.
