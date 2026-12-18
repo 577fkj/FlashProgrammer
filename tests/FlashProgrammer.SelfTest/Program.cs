@@ -34,6 +34,11 @@ try
         Console.WriteLine("WINBOND STATUS CHECKS PASSED");
         return 0;
     }
+    if (args is ["--xtx-status"])
+    {
+        await XtxStatusChecks.RunAsync();
+        return 0;
+    }
     if (args is ["--gigadevice-vq-status"])
     {
         await GigaDeviceVqStatusChecks.RunAsync();

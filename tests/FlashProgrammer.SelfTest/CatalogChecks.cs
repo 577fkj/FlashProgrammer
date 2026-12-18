@@ -533,7 +533,7 @@ public static class CatalogChecks
         Console.WriteLine($"Catalog checks passed ({checks} generated cases; no hardware access).");
     }
 
-    private static ChipCatalog Load(string path)
+    internal static ChipCatalog Load(string path)
     {
         using JsonDocument document = JsonDocument.Parse(File.ReadAllBytes(path));
         try
