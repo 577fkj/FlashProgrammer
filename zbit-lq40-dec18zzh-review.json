@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "entries": [
+    {
+      "key": "spi-nor-zb25lq40",
+      "model": "ZB25LQ40",
+      "status": "fields-reviewed",
+      "document": {
+        "path": "datasheets/zbit/ZB25LQ40-RevisionListD-2017.pdf",
+        "url": "https://www.onwaytech.com/static/upload/file/20231214/1702537568590005.pdf",
+        "model": "ZB25LQ40",
+        "publisher": "Zbit Semiconductor, Inc.",
+        "version": "Revision list through D",
+        "lastRevisionDate": "2017-11-20",
+        "versionPages": [
+          68
+        ],
+        "pageCount": 68,
+        "publicationStatus": "Preliminary Datasheet",
+        "pageNumbering": "one-based PDF pages equal printed pages",
+        "pages": {
+          "identity": [
+            1,
+            4,
+            33,
+            52
+          ],
+          "geometry": [
+            4,
+            11
+          ],
+          "voltage": [
+            4,
+            60
+          ],
+          "statusRegisters": [
+            21,
+            22,
+            23,
+            31,
+            35
+          ],
+          "statusWrite": [
+            31,
+            36,
+            37
+          ],
+          "commandSet": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "timing": [
+            60,
+            62
+          ],
+          "ordering": [
+            6
+          ],
+          "revisionHistory": [
+            68
+          ]
+        }
+      },
+      "identity": {
+        "manufacturer": "Zbit Semiconductor, Inc.",
+        "jedecId": "5E6013",
+        "readIdCommand": "9F",
+        "readIdAddressBytes": 0,
+        "readIdDummyBytes": 0,
+        "readIdResponseBytes": 3,
+        "capacityBytes": 524288,
+        "pageBytes": 256,
+        "voltageRangeMv": {
+          "min": 1650,
+          "max": 1950
+        },
+        "pages": [
+          1,
+          4,
+          33,
+          52,
+          60
+        ]
+      },
+      "legacyIds": {
+        "AB": {
+          "dummyBytes": 3,
+          "deviceByte": "15"
+        },
+        "90": {
+          "addressHex": "000000",
+          "manufacturerByte": "5E",
+          "deviceByte": "12"
+        },
+        "pages": [
+          33
+        ]
+      },
+      "manufacturerStatusDefinition": {
+        "bitsLowFirst": [
+          [
+            "BUSY",
+            "WEL",
+            "BP0",
+            "BP1",
+            "BP2",
+            "TB",
+            "SEC",
+            "SRP0"
+          ],
+          [
+            "SRP1",
+            "QE",
+            "LB0",
+            "LB1",
+            "LB2",
+            "LB3",
+            "CMP",
+            "SUS"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "LPM",
+            "DRV0",
+            "DRV1",
+            "HRSW"
+          ]
+        ],
+        "readCommands": [
+          "05",
+          "35",
+          "15"
+        ],
+        "sr3AlternateReadCommandAsPrinted": "33",
+        "lb0FactoryProgrammed": true,
+        "lb0ReadValueDontCare": true,
+        "pages": [
+          21,
+          22,
+          23,
+          31,
+          35
+        ]
+      },
+      "statusWriteDescription": {
+        "command": "01",
+        "nonvolatileEnableCommand": "06",
+        "volatileEnableCommand": "50",
+        "dataBytesAcceptedAsPrinted": [
+          1,
+          2,
+          3
+        ],
+        "lowByteWriteAffectsHighByte": [
+          "CMP",
+          "QE",
+          "SRP1"
+        ],
+        "highByteEffectValuesDefined": false,
+        "volatileWriteDoesNotSetWel": true,
+        "volatileWritePreserves": [
+          "SRP1",
+          "LB3",
+          "LB2",
+          "LB1",
+          "LB0"
+        ],
+        "pages": [
+          31,
+          36,
+          37
+        ]
+      },
+      "timing": {
+        "writeStatusMaxMs": 15,
+        "pageProgramMaxMs": 1,
+        "sector4KiBEraseMaxMs": 150,
+        "block32KiBEraseMaxMs": 1000,
+        "block64KiBEraseMaxMs": 2000,
+        "chipEraseMaxMs": 10000,
+        "read03AcMaxHz": 60000000,
+        "otherCommandsMaxHz": 104000000,
+        "pages": [
+          62
+        ]
+      },
+      "memoryCommands": {
+        "read": "03",
+        "fastRead": "0B",
+        "pageProgram": "02",
+        "quadPageProgram": "32",
+        "writeEnable": "06",
+        "sectorErase": "20",
+        "block32KiBErase": "52",
+        "block64KiBErase": "D8",
+        "chipErase": [
+          "C7",
+          "60"
+        ],
+        "addressBytes": 3,
+        "pages": [
+          31,
+          32
+        ]
+      },
+      "sourceDifferences": [
+        {
+          "field": "03h maximum clock",
+          "valuesHz": [
+            65000000,
+            60000000
+          ],
+          "pages": [
+            60,
+            62
+          ],
+          "resolved": false
+        },
+        {
+          "field": "one-byte WRSR high-byte effects",
+          "pages": [
+            31,
+            36,
+            37
+          ],
+          "resolved": false,
+          "description": "One-byte writes are accepted and CMP/QE/SRP1 change; the resulting values are unspecified."
+        }
+      ],
+      "catalogDifferences": [
+        {
+          "field": "idMatch.value",
+          "catalog": "5E5013",
+          "verified": "5E6013",
+          "pages": [
+            33,
+            52
+          ]
+        },
+        {
+          "field": "statusRegisters",
+          "catalog": {
+            "source": "NeoProgrammer 2.2.0.10",
+            "model": "default",
+            "match": "manufacturer-default",
+            "regtype": 2,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "TB",
+                  "SEC",
+                  "SRP0"
+                ],
+                "readOnlyMask": "E3",
+                "editableMask": "1C",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "SR2",
+                "readCommand": "35",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "SRP1",
+                  "QE",
+                  "",
+                  "LB1",
+                  "LB2",
+                  "LB3",
+                  "CMP",
+                  "SUS"
+                ],
+                "readOnlyMask": "87",
+                "editableMask": "40",
+                "oneTimeMask": "38"
+              }
+            ],
+            "writeCommands": [
+              {
+                "command": "01",
+                "registers": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "protocol": "catalog-status-v1"
+          },
+          "verified": {
+            "source": "Datasheet",
+            "model": "ZB25LQ40",
+            "match": "model",
+            "regtype": 3,
+            "registers": [
+              {
+                "index": 0,
+                "name": "SR1",
+                "readCommand": "05",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "BUSY",
+                  "WEL",
+                  "BP0",
+                  "BP1",
+                  "BP2",
+                  "TB",
+                  "SEC",
+                  "SRP0"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 1,
+                "name": "SR2",
+                "readCommand": "35",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "SRP1",
+                  "QE",
+                  "LB0",
+                  "LB1",
+                  "LB2",
+                  "LB3",
+                  "CMP",
+                  "SUS"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              },
+              {
+                "index": 2,
+                "name": "SR3",
+                "readCommand": "15",
+                "readLength": 1,
+                "readByteIndex": 0,
+                "bits": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "LPM",
+                  "DRV0",
+                  "DRV1",
+                  "HRSW"
+                ],
+                "readOnlyMask": "FF",
+                "editableMask": "00",
+                "oneTimeMask": "00"
+              }
+            ],
+            "writeCommands": [],
+            "protocol": "catalog-status-v1"
+          },
+          "pages": [
+            21,
+            22,
+            23,
+            31,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "selectedSettings": {
+        "voltageMv": 1800,
+        "clockHz": 468750,
+        "clockWithinBothDocumentedReadLimits": true
+      },
+      "remainingFields": [
+        "The one-byte 01h description says CMP, QE and SRP1 change but does not define the resulting values; status writes remain disabled.",
+        "The 03h maximum frequency is 65MHz in the recommended operating table and 60MHz in the AC table; manufacturer clarification remains required.",
+        "The complete physical ordering number, device revision and board pin functions remain unselected.",
+        "Memory-operation execution profiles and physical-device operation remain unverified."
+      ],
+      "statusReadsConfigured": true,
+      "statusWritesConfigured": false,
+      "programEraseExecutorConfigured": false,
+      "hardwareTestPerformed": false
+    }
+  ],
+  "sourceAttempts": [
+    {
+      "url": "https://www.onwaytech.com/static/upload/file/20231214/1702537568590005.pdf",
+      "httpStatus": 200,
+      "pdfRetrieved": true,
+      "pageCount": 68
+    },
+    {
+      "url": "https://www.onwaytech.com/uploadFile/productSpec/zbit/ZB25LQ40.pdf",
+      "httpStatus": 404,
+      "pdfRetrieved": false
+    }
+  ],
+  "newManufacturerDocumentsSaved": 1,
+  "hardwareTestPerformed": false,
+  "validation": {
+    "date": "2026-12-18",
+    "pythonTestsPassed": 707,
+    "catalogGeneratedCasesPassed": 242,
+    "zbitThreeRegisterSnapshotsPassed": 256,
+    "zbitIdentityMismatchCheckPassed": true,
+    "zbitWriteRejectionCheckPassed": true,
+    "micronStatusModelsPassed": 25,
+    "micronStatusSnapshotsPassed": 6400,
+    "wpfBuildErrors": 0,
+    "wpfBuildWarnings": 0,
+    "gitDiffCheckPassed": true,
+    "hardwareTestPerformed": false
+  }
+}
