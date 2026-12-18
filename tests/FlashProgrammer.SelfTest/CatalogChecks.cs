@@ -20,7 +20,7 @@ public static class CatalogChecks
         Require(FuseMask("ATtiny13", "low") == 0x7F && FuseMask("ATmega16HVB", "low") == 0xDC &&
             FuseMask("ATmega128RFR2", "ext") == 0x07 && FuseMask("AT90S4433", "lock") == 0,
             "AVR ISP preserves protected oscillator, SPI enable, reserved and lock bits");
-        Require(catalog.Chips.Count == 18 && catalog.ProfileCount == 5, "catalog contains eighteen reviewed records and five implemented protocols");
+        Require(catalog.Chips.Count == 19 && catalog.ProfileCount == 5, "catalog contains nineteen reviewed protocol selections and five implemented protocols");
         Require(!new SpiNandBlockMarker(0, 0xFF, 0xFF, 0xFF, 0).IsBad &&
             new SpiNandBlockMarker(0, 0xFF, 0xFF, 0, 0).IsBad, "W25N01GV Rev R also checks the second spare marker");
         try
@@ -509,7 +509,7 @@ public static class CatalogChecks
                 c["chips"]!.AsArray().Add(alias);
             });
             Require(overlapping.Match(norProfile, response).Count == 2, "all shared-ID candidates must survive, never first-match");
-            Require(catalog.Chips.Count == 18 && catalog.Match(norProfile, response).Count == 1, "reload must not mutate an existing snapshot");
+            Require(catalog.Chips.Count == 19 && catalog.Match(norProfile, response).Count == 1, "reload must not mutate an existing snapshot");
 
             byte[] partialMask = Enumerable.Repeat((byte)255, response.Length).ToArray();
             byte[] maskedValue = response.ToArray(), changedResponse = response.ToArray();

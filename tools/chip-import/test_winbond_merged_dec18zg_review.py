@@ -83,14 +83,20 @@ class WinbondMergedReviewChecks(unittest.TestCase):
         for merged in self.record["mergedRecords"]:
             model = merged["model"]
             chip, review = self.chips[model], self.reviews[model]
-            self.assertEqual(review["status"], "fields-reviewed")
-            self.assertTrue(review["remainingFields"])
-            self.assertNotIn("profile", chip)
-            self.assertFalse(review["selectionSettings"]["programEraseExecutorConfigured"])
+            if model == "W25Q80BV/W25Q80DV":
+                self.assertEqual(review["status"], "reviewed")
+                self.assertEqual(review["remainingFields"], [])
+                self.assertEqual(chip["profile"], "nor-111-3byte")
+                self.assertTrue(review["selectionSettings"]["programEraseExecutorConfigured"])
+            else:
+                self.assertEqual(review["status"], "fields-reviewed")
+                self.assertTrue(review["remainingFields"])
+                self.assertNotIn("profile", chip)
+                self.assertFalse(review["selectionSettings"]["programEraseExecutorConfigured"])
             self.assertEqual(review["modelVariantFacts"], {m: self.facts[m] for m in model.split("/")})
             for physical in model.split("/"):
                 facts = self.facts[physical]
-                self.assertEqual(chip["geometry"], facts["geometry"])
+                self.assertEqual({k: chip["geometry"][k] for k in facts["geometry"]}, facts["geometry"])
                 self.assertLessEqual(chip["clockHz"], facts["read03hMaximumClockHz"])
                 supply = facts["operatingSupplyMv"]
                 self.assertLessEqual(supply["min"], chip["voltageMv"]["selected"])

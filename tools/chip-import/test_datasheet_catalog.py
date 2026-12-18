@@ -1407,7 +1407,9 @@ class DatasheetReviewChecks(unittest.TestCase):
                 status = chip["statusRegisters"]
                 layout = values["statusRegisters.layout"]
                 self.assertEqual(layout["writeCommands"], status["writeCommands"])
-                self.assertEqual(layout["registers"], [
+                self.assertEqual([
+                    {key: reg[key] for key in ("index", "name", "readCommand", "bits")}
+                    for reg in layout["registers"]], [
                     {key: reg[key] for key in ("index", "name", "readCommand", "bits")}
                     for reg in status["registers"]])
         for model in ("W25Q128JV", "W25Q128JV-IQ", "W25Q256JV", "W25Q256JV_Q"):

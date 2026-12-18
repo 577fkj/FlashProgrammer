@@ -2334,6 +2334,126 @@
       }
     },
     {
+      "key": "spi-nor-w25q80bv-w25q80dv",
+      "manufacturer": "Winbond",
+      "model": "W25Q80BV/W25Q80DV",
+      "bus": "SPI_NOR",
+      "idMatch": [
+        {
+          "value": "EF4014",
+          "mask": "FFFFFF"
+        }
+      ],
+      "geometry": {
+        "capacityBytes": 1048576,
+        "pageBytes": 256,
+        "eraseTypes": [
+          {
+            "sizeBytes": 4096,
+            "opcode": "20",
+            "timeoutMs": 2000
+          },
+          {
+            "sizeBytes": 32768,
+            "opcode": "52",
+            "timeoutMs": 4000
+          },
+          {
+            "sizeBytes": 65536,
+            "opcode": "D8",
+            "timeoutMs": 8000
+          }
+        ]
+      },
+      "voltageMv": {
+        "selected": 2700,
+        "min": 2700,
+        "max": 3600
+      },
+      "clockHz": 468750,
+      "statusRegisters": {
+        "source": "Datasheet",
+        "model": "W25Q80BV/W25Q80DV",
+        "match": "model",
+        "regtype": 2,
+        "registers": [
+          {
+            "index": 0,
+            "name": "SR1",
+            "readCommand": "05",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "BUSY",
+              "WEL",
+              "BP0",
+              "BP1",
+              "BP2",
+              "TB",
+              "SEC",
+              "SRP0"
+            ],
+            "readOnlyMask": "E3",
+            "editableMask": "1C",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "LB0 (BV)/Reserved (DV)",
+              "LB1 (OTP)",
+              "LB2 (OTP)",
+              "LB3 (OTP)",
+              "CMP",
+              "SUS"
+            ],
+            "readOnlyMask": "87",
+            "editableMask": "40",
+            "oneTimeMask": "38"
+          }
+        ],
+        "writeCommands": [
+          {
+            "command": "01",
+            "registers": [
+              0,
+              1
+            ]
+          }
+        ],
+        "protocol": "catalog-status-v1"
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q80BV.pdf",
+          "details": "Winbond W25Q80BV, Revision B, 2009-08-20. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 58], \"id\": [17], \"statusRegisters\": [13, 14, 23, 24], \"spiCommands\": [18, 19], \"pageProgram\": [39], \"erase\": [41, 42, 43, 44], \"timing\": [62, 63]}. Operating supply 2700-3600 mV."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
+          "details": "Winbond W25Q80DV, Revision G, 2015-07-21. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 55], \"id\": [18], \"statusRegisters\": [14, 15, 24, 25], \"spiCommands\": [19, 20], \"pageProgram\": [34], \"erase\": [36, 37, 38, 39], \"timing\": [59, 60]}. Operating supply 2700-3600 mV."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
+          "details": "Winbond W25Q80DV, Revision J, 2021-05-13. PDF pages by field: {\"geometry\": [5], \"voltage\": [54], \"id\": [17, 48], \"statusRegisters\": [13, 14, 23, 24], \"spiCommands\": [18, 19, 20], \"timing\": [58, 59]}."
+        }
+      ],
+      "profile": "nor-111-3byte",
+      "timeoutBasis": "host-policy",
+      "timeoutsMs": {
+        "transfer": 1000,
+        "program": 1000
+      }
+    },
+    {
       "key": "spi-nor-at25dn256",
       "manufacturer": "ADESTO",
       "model": "AT25DN256",
@@ -172639,101 +172759,6 @@
           "kind": "datasheet",
           "location": "https://www.datasheetarchive.com/pdf/download/distributors/Datasheet-2022-9/9095a27632d8178edf0750356d1932f0.pdf?h=e6228479c677ea67d4f404c367c81b53%3A50710e11ae90317022384925bf269fd2928591cc3b3f84d07cbacdbc9b20494d0c18ba1728%3A25c1041334bdad80840711484d12215c",
           "details": "W25Q64JW_DTR Publication Release Date: November 04, 2019 -Revision B 1.8V 64M-BIT SERIAL FLASH MEMORY WITH DUAL/QUAD SPI & QPI & DTR. PDF pages by field: {\"geometry\": [6], \"voltage\": [6], \"id\": [27], \"statusRegisters\": [18, 21, 22], \"statusVerification\": [18, 21, 22, 38], \"spiCommands\": [28, 29], \"acLimits\": [97]}. Operating supply 1700-1950 mV."
-        }
-      ]
-    },
-    {
-      "key": "spi-nor-w25q80bv-w25q80dv",
-      "manufacturer": "Winbond",
-      "model": "W25Q80BV/W25Q80DV",
-      "bus": "SPI_NOR",
-      "idMatch": [
-        {
-          "value": "EF4014",
-          "mask": "FFFFFF"
-        }
-      ],
-      "geometry": {
-        "capacityBytes": 1048576,
-        "pageBytes": 256
-      },
-      "voltageMv": {
-        "selected": 2700
-      },
-      "clockHz": 468750,
-      "statusRegisters": {
-        "source": "Datasheet",
-        "model": "W25Q80BV/W25Q80DV",
-        "match": "model",
-        "regtype": 2,
-        "registers": [
-          {
-            "index": 0,
-            "name": "SR1",
-            "readCommand": "05",
-            "readLength": 1,
-            "readByteIndex": 0,
-            "bits": [
-              "BUSY",
-              "WEL",
-              "BP0",
-              "BP1",
-              "BP2",
-              "TB",
-              "SEC",
-              "SRP0"
-            ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
-            "oneTimeMask": "00"
-          },
-          {
-            "index": 1,
-            "name": "SR2",
-            "readCommand": "35",
-            "readLength": 1,
-            "readByteIndex": 0,
-            "bits": [
-              "SRP1",
-              "QE",
-              "LB0 (BV)/Reserved (DV)",
-              "LB1 (OTP)",
-              "LB2 (OTP)",
-              "LB3 (OTP)",
-              "CMP",
-              "SUS"
-            ],
-            "readOnlyMask": "87",
-            "editableMask": "40",
-            "oneTimeMask": "38"
-          }
-        ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          }
-        ],
-        "protocol": "catalog-status-v1"
-      },
-      "source": [
-        {
-          "kind": "datasheet",
-          "location": "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q80BV.pdf",
-          "details": "Winbond W25Q80BV, Revision B, 2009-08-20. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 58], \"id\": [17], \"statusRegisters\": [13, 14, 23, 24], \"spiCommands\": [18, 19], \"pageProgram\": [39], \"erase\": [41, 42, 43, 44], \"timing\": [62, 63]}. Operating supply 2700-3600 mV."
-        },
-        {
-          "kind": "datasheet",
-          "location": "https://www.datasheetarchive.com/pdf/download/distributors/DKDS-37/730407.pdf?h=6a67e8c791bc7d3374aac7fec4d59a4b%3A4312be07eb689f73579aae14ecb9d90041488c32423b6616639a588ca6eeb9072cd0a8e8c5%3Ab12a6a9349d0dd971e84ea28e06ecbf5",
-          "details": "Winbond W25Q80DV, Revision G, 2015-07-21. PDF pages by field: {\"geometry\": [5], \"voltage\": [5, 55], \"id\": [18], \"statusRegisters\": [14, 15, 24, 25], \"spiCommands\": [19, 20], \"pageProgram\": [34], \"erase\": [36, 37, 38, 39], \"timing\": [59, 60]}. Operating supply 2700-3600 mV."
-        },
-        {
-          "kind": "datasheet",
-          "location": "https://doc.platan.ru/pdf/datasheets/winbond/W25Q80DV.pdf",
-          "details": "Winbond W25Q80DV, Revision J, 2021-05-13. PDF pages by field: {\"geometry\": [5], \"voltage\": [54], \"id\": [17, 48], \"statusRegisters\": [13, 14, 23, 24], \"spiCommands\": [18, 19, 20], \"timing\": [58, 59]}."
         }
       ]
     },

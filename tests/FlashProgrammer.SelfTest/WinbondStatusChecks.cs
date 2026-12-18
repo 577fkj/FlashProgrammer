@@ -100,6 +100,7 @@ internal static class WinbondStatusChecks
             throw new InvalidOperationException("Accepted a datasheet-only merged status definition.");
         }
         catch (NotSupportedException) { }
+        await W25Q80ProgramChecks.RunAsync(catalog);
         Console.WriteLine($"PASS: six Winbond selections, {snapshots} preserved SR2 snapshots, paired writes, permissions and idle-state checks");
     }
 
