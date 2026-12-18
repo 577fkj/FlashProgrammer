@@ -5517,7 +5517,7 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual(record["status"], "fields-reviewed")
         self.assertEqual(chip["voltageMv"]["selected"], 0)
         self.assertEqual(chip["geometry"]["pageBytes"], 256)
-        self.assertEqual(chip["statusRegisters"]["protocol"], "datasheet-only")
+        self.assertEqual(chip["statusRegisters"]["protocol"], "catalog-status-v1")
         self.assertEqual(chip["statusRegisters"]["writeCommands"], [])
         self.assertEqual(chip["statusRegisters"]["registers"][0]["bits"],
                          ["WIP", "WEL", "BP0", "BP1", "BP2", "TB", "BP3", "SRWD"])
