@@ -71584,7 +71584,7 @@
     },
     {
       "key": "spi-nor-fm25w08",
-      "manufacturer": "FM",
+      "manufacturer": "Fudan",
       "model": "FM25W08",
       "bus": "SPI_NOR",
       "idMatch": [
@@ -71602,10 +71602,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
-        "regtype": 3,
+        "source": "Datasheet",
+        "model": "FM25W08",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -71614,17 +71614,17 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
               "BP2",
               "TB",
-              "RFU",
+              "SEC",
               "SRP0"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           },
           {
@@ -71636,55 +71636,28 @@
             "bits": [
               "SRP1",
               "QE",
-              "S10",
-              "S11",
+              "LB",
+              "DRV0",
               "S12",
-              "S13",
+              "ERR",
               "S14",
-              "S15"
-            ],
-            "readOnlyMask": "FF",
-            "editableMask": "00",
-            "oneTimeMask": "00"
-          },
-          {
-            "index": 2,
-            "name": "SR3",
-            "readCommand": "15",
-            "readLength": 1,
-            "readByteIndex": 0,
-            "bits": [
-              "S16",
-              "S17",
-              "S18",
-              "S19",
-              "S20",
-              "S21",
-              "S22",
-              "S23"
+              "SUS"
             ],
             "readOnlyMask": "FF",
             "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          },
-          {
-            "command": "11",
-            "registers": [
-              2
-            ]
-          }
-        ],
+        "writeCommands": [],
         "protocol": "catalog-status-v1"
-      }
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://eng.fmsh.com/nvm/FM25W08_ds_eng.pdf",
+          "details": "Shanghai Fudan Microelectronics Group FM25W08 Ver. 1.3, September 2023. PDF pp. 2-3, 16-17, 52-53, 65, 70: manufacturer, exact A12814 ID, capacity, page size and supply. PDF pp. 10-13, 17, 22-25: two read-only status transactions; S12/S14 retain printed indices pending clarification. Per-field references are in datasheets/fudan-w08-dec18zzl-review.json."
+        }
+      ]
     },
     {
       "key": "spi-nor-fm25w16",
