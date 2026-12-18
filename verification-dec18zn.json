@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "checks": [
+    {
+      "name": "python",
+      "command": "python -m unittest discover -s tools/chip-import -p test_*.py",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": "dotnet run --project tests/FlashProgrammer.SelfTest -- --catalog",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "dotnet build src/FlashProgrammer.App/FlashProgrammer.App.csproj --no-restore",
+      "exitCode": 0
+    },
+    {
+      "name": "validator",
+      "command": "dotnet run --project artifacts/datasheet-audit/validation -- chips.json",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "hardwareTestPerformed": false,
+  "pythonTestCount": 619,
+  "catalogTestCaseCount": 242,
+  "catalogEntryCount": 3185,
+  "protocolProfileCount": 5,
+  "buildErrorCount": 0,
+  "buildWarningCount": 0,
+  "newManufacturerDocumentsSaved": 3,
+  "manufacturerProductIndexCount": 112,
+  "pendingTargetModels": [
+    "EN25F64",
+    "EN25F128",
+    "EN25D10",
+    "EN25D20",
+    "EN25D40",
+    "EN25Q80",
+    "EN25SX128"
+  ],
+  "catalogFieldsChanged": false,
+  "reviewStatusCounts": {
+    "reviewed": 1813,
+    "fields-reviewed": 842,
+    "pending": 530
+  }
+}
