@@ -306473,6 +306473,17 @@
           "result": "The returned generic product page did not contain the queried ordering code or an exact-model PDF.",
           "appliedToCatalog": false
         }
+      ],
+      "sourceSearchRecords": [
+        "datasheets/xtx-manufacturer-notes-dec18zzc-review.json"
+      ],
+      "researchObstacles": [
+        {
+          "date": "2026-12-18",
+          "record": "datasheets/xtx/manufacturer-product-index-dec18zzc.json",
+          "description": "No exact-model ordering-code match in either inspected current XTX product API response. An exact historical manufacturer datasheet is still required.",
+          "resolved": false
+        }
       ]
     },
     {
@@ -306501,6 +306512,17 @@
           "httpStatus": 200,
           "result": "The returned generic product page did not contain the queried ordering code or an exact-model PDF.",
           "appliedToCatalog": false
+        }
+      ],
+      "sourceSearchRecords": [
+        "datasheets/xtx-manufacturer-notes-dec18zzc-review.json"
+      ],
+      "researchObstacles": [
+        {
+          "date": "2026-12-18",
+          "record": "datasheets/xtx/manufacturer-product-index-dec18zzc.json",
+          "description": "No exact-model ordering-code match in either inspected current XTX product API response. An exact historical manufacturer datasheet is still required.",
+          "resolved": false
         }
       ]
     },
@@ -307070,6 +307092,44 @@
             1
           ],
           "identityScope": "Exact base device XT25F16B; package and temperature options remain ordering-dependent."
+        },
+        {
+          "path": "datasheets/xtx/AN10068-XT25F16B-to-XT25F16F-S-Rev1.0-2023-11-22.pdf",
+          "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=382841657286504448&dataId=102656",
+          "publisher": "XTX Technology Inc.",
+          "sourceType": "manufacturer application note",
+          "version": "Rev.1.0",
+          "publicationDate": "2023-11-22",
+          "pageCount": 9,
+          "versionPages": [
+            1,
+            9
+          ],
+          "pageNumbering": "one-based PDF pages equal printed pages",
+          "pages": {
+            "identity": [
+              1,
+              9
+            ],
+            "geometryAndSupply": [
+              3
+            ],
+            "commands": [
+              4,
+              5
+            ],
+            "statusRegisters": [
+              6
+            ],
+            "timing": [
+              7
+            ],
+            "packageOptions": [
+              8
+            ]
+          },
+          "model": "XT25F16B",
+          "identityScope": "Only the named B-device column is applied; target F-device specifications are separate."
         }
       ],
       "reviewedFields": [
@@ -307083,10 +307143,15 @@
         "readId.transaction",
         "statusRegisters.layout",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "manufacturerNote.operatingConditions",
+        "manufacturerNote.statusRegisters",
+        "manufacturerNote.operationMaxMs"
       ],
       "remainingFields": [
-        "The 90h unique-ID transaction is referred to XTX FAE on PDF p. 31; its complete framing is not specified."
+        "The 90h unique-ID transaction is referred to XTX FAE on PDF p. 31; its complete framing is not specified.",
+        "Clarify the operating-supply minimum: XT25F16B Rev.1.9 specifies 2.3 V; AN10068, 2023-11-22, specifies 2.7 V for its B-device column. The selected 3.3 V supply satisfies both.",
+        "The catalog-status-v1 executor has a 1000 ms timeout, while the manufacturer specifies a 3000 ms status-write maximum. All status writes remain disabled until a model-specific timing profile is configured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
@@ -307171,6 +307236,78 @@
           "responseBytes": 3,
           "responseHex": "0B4015",
           "maxClockHz": 80000000
+        },
+        "manufacturerNote.operatingConditions": {
+          "value": {
+            "capacityBytes": 2097152,
+            "pageBytes": 256,
+            "supplyMinMv": 2700,
+            "supplyMaxMv": 3600,
+            "temperatureMinC": -40,
+            "temperatureMaxC": 85,
+            "normalRead03MaxHz": 80000000,
+            "fastRead0BMaxHz": 120000000,
+            "supplyScope": "AN10068 B-device column; the older Rev.1.9 datasheet states 2.3 V minimum."
+          },
+          "document": "datasheets/xtx/AN10068-XT25F16B-to-XT25F16F-S-Rev1.0-2023-11-22.pdf",
+          "pages": [
+            3
+          ]
+        },
+        "manufacturerNote.statusRegisters": {
+          "value": {
+            "count": 2,
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "bitsLowFirst": [
+              [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP"
+              ],
+              [
+                "",
+                "QE",
+                "LB",
+                "",
+                "",
+                "",
+                "CMP",
+                ""
+              ]
+            ],
+            "thirdRegisterAbsent": true,
+            "statusWriteOpcode": "01",
+            "uniqueIdOpcode": "90",
+            "uniqueIdFramingEstablished": false
+          },
+          "document": "datasheets/xtx/AN10068-XT25F16B-to-XT25F16F-S-Rev1.0-2023-11-22.pdf",
+          "pages": [
+            4,
+            6
+          ]
+        },
+        "manufacturerNote.operationMaxMs": {
+          "value": {
+            "statusWrite": 3000,
+            "pageProgram": 0.7,
+            "sector4KiBErase": 4000,
+            "block32KiBErase": 3000,
+            "block64KiBErase": 4000,
+            "chipErase": 20000,
+            "conditionTemperatureMaxC": 85
+          },
+          "document": "datasheets/xtx/AN10068-XT25F16B-to-XT25F16F-S-Rev1.0-2023-11-22.pdf",
+          "pages": [
+            7
+          ]
         }
       },
       "protocolFacts": {
@@ -307345,7 +307482,8 @@
           "clockWithinNormalReadLimit": true,
           "supplyWithinOperatingRange": true,
           "programEraseExecutorConfigured": false,
-          "hardwareTestPerformed": false
+          "hardwareTestPerformed": false,
+          "statusWritesEnabled": false
         },
         "executionScope": "Catalog selection and existing status protocol only; no array-programming or array-erasure profile is selected.",
         "oneByte01Clears": [
@@ -307362,7 +307500,14 @@
             "mask": "FFFFFF"
           }
         ]
-      }
+      },
+      "catalogAccessPolicy": {
+        "statusWrites": "disabled",
+        "reason": "Model-specific timing or an exact-base-device status-write definition remains unresolved."
+      },
+      "sourceSearchRecords": [
+        "datasheets/xtx-manufacturer-notes-dec18zzc-review.json"
+      ]
     },
     {
       "key": "spi-nor-xt25f32b",
@@ -307385,7 +307530,10 @@
           "identityScope": "The 65 nm XT25FxxB family note explicitly includes the 32 Mbit member. The XT25F128B UID address exception does not apply.",
           "versionPages": [
             1
-          ]
+          ],
+          "manufacturerUrl": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1057321&dataId=102607",
+          "publisher": "XTX Technology Inc.",
+          "publicationDate": "2022-10-20"
         },
         {
           "path": "datasheets/xtx/XT25F32B-S-to-XT25F32F.pdf",
@@ -307409,11 +307557,14 @@
         "geometry.capacityBytes",
         "sfdpByteAtOffset4",
         "uidRead",
-        "securityRegisters"
+        "securityRegisters",
+        "manufacturerNote.uniqueIdTransaction",
+        "manufacturerNote.sfdpProcessMarker"
       ],
       "remainingFields": [
         "Exact base device datasheet for supply, page size, identification, timing, commands and status layout",
-        "XTX XT25F32B-S comparison pp. 3, 5 lists 9F = 0B4016; matching ID does not establish equivalence to XT25F32B."
+        "XTX XT25F32B-S comparison pp. 3, 5 lists 9F = 0B4016; matching ID does not establish equivalence to XT25F32B.",
+        "AN10061 establishes the listed B-device UID transaction only. Its generic OTP-lock table does not establish a complete exact-base-device status-write definition or a B-S suffix relationship. Imported status writes remain disabled."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -307428,6 +307579,36 @@
           "count": 4,
           "bytesPerRegister": 256,
           "eraseScope": "all four together"
+        },
+        "manufacturerNote.uniqueIdTransaction": {
+          "value": {
+            "opcode": "5A",
+            "addressBytes": 3,
+            "addressHex": "000194",
+            "dummyBytes": 1,
+            "responseBytes": 16,
+            "scope": "AN10061, 65 nm B-device column for the explicitly named density.",
+            "executorConfigured": false
+          },
+          "document": "datasheets/xtx/XT25FxxB-to-XT25FxxF.pdf",
+          "pages": [
+            2,
+            3
+          ]
+        },
+        "manufacturerNote.sfdpProcessMarker": {
+          "value": {
+            "addressHex": "000004",
+            "byteValueHex": "00",
+            "processNm": 65,
+            "identificationShouldPrecedeMarkerRead": true,
+            "markerDoesNotEstablishOrderingSuffixEquivalence": true
+          },
+          "document": "datasheets/xtx/XT25FxxB-to-XT25FxxF.pdf",
+          "pages": [
+            2,
+            3
+          ]
         }
       },
       "candidateModelFacts": {
@@ -307449,7 +307630,14 @@
           ],
           "appliedToCatalog": false
         }
-      }
+      },
+      "catalogAccessPolicy": {
+        "statusWrites": "disabled",
+        "reason": "Model-specific timing or an exact-base-device status-write definition remains unresolved."
+      },
+      "sourceSearchRecords": [
+        "datasheets/xtx-manufacturer-notes-dec18zzc-review.json"
+      ]
     },
     {
       "key": "spi-nor-xt25f64b",
@@ -307472,7 +307660,10 @@
           "identityScope": "The 65 nm XT25FxxB family note explicitly includes the 64 Mbit member. The XT25F128B UID address exception does not apply.",
           "versionPages": [
             1
-          ]
+          ],
+          "manufacturerUrl": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1057321&dataId=102607",
+          "publisher": "XTX Technology Inc.",
+          "publicationDate": "2022-10-20"
         },
         {
           "path": "datasheets/xtx/XT25F64B-S-to-XT25F64F.pdf",
@@ -307496,11 +307687,14 @@
         "geometry.capacityBytes",
         "sfdpByteAtOffset4",
         "uidRead",
-        "securityRegisters"
+        "securityRegisters",
+        "manufacturerNote.uniqueIdTransaction",
+        "manufacturerNote.sfdpProcessMarker"
       ],
       "remainingFields": [
         "Exact base device datasheet for supply, page size, identification, timing, commands and status layout",
-        "XTX XT25F64B-S comparison pp. 3, 5 lists 9F = 0B4017; matching ID does not establish equivalence to XT25F64B."
+        "XTX XT25F64B-S comparison pp. 3, 5 lists 9F = 0B4017; matching ID does not establish equivalence to XT25F64B.",
+        "AN10061 establishes the listed B-device UID transaction only. Its generic OTP-lock table does not establish a complete exact-base-device status-write definition or a B-S suffix relationship. Imported status writes remain disabled."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -307515,6 +307709,36 @@
           "count": 4,
           "bytesPerRegister": 256,
           "eraseScope": "all four together"
+        },
+        "manufacturerNote.uniqueIdTransaction": {
+          "value": {
+            "opcode": "5A",
+            "addressBytes": 3,
+            "addressHex": "000194",
+            "dummyBytes": 1,
+            "responseBytes": 16,
+            "scope": "AN10061, 65 nm B-device column for the explicitly named density.",
+            "executorConfigured": false
+          },
+          "document": "datasheets/xtx/XT25FxxB-to-XT25FxxF.pdf",
+          "pages": [
+            2,
+            3
+          ]
+        },
+        "manufacturerNote.sfdpProcessMarker": {
+          "value": {
+            "addressHex": "000004",
+            "byteValueHex": "00",
+            "processNm": 65,
+            "identificationShouldPrecedeMarkerRead": true,
+            "markerDoesNotEstablishOrderingSuffixEquivalence": true
+          },
+          "document": "datasheets/xtx/XT25FxxB-to-XT25FxxF.pdf",
+          "pages": [
+            2,
+            3
+          ]
         }
       },
       "candidateModelFacts": {
@@ -307536,7 +307760,14 @@
           ],
           "appliedToCatalog": false
         }
-      }
+      },
+      "catalogAccessPolicy": {
+        "statusWrites": "disabled",
+        "reason": "Model-specific timing or an exact-base-device status-write definition remains unresolved."
+      },
+      "sourceSearchRecords": [
+        "datasheets/xtx-manufacturer-notes-dec18zzc-review.json"
+      ]
     },
     {
       "key": "spi-nor-xt25f128b",
@@ -307613,7 +307844,80 @@
           "versionPages": [
             1
           ],
-          "identityScope": "Exact base device XT25F128B; package and temperature options remain ordering-dependent."
+          "identityScope": "Exact base device XT25F128B; package and temperature options remain ordering-dependent.",
+          "publicationDateScope": "Printed cover date; the revision-history date remains under review.",
+          "revisionHistoryDate": "2020-03-30"
+        },
+        {
+          "path": "datasheets/xtx/XT25FxxB-to-XT25FxxF.pdf",
+          "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1057321&dataId=102607",
+          "publisher": "XTX Technology Inc.",
+          "sourceType": "manufacturer application note",
+          "version": "Rev.1.0",
+          "publicationDate": "2022-10-20",
+          "pageCount": 4,
+          "versionPages": [
+            1,
+            4
+          ],
+          "pageNumbering": "one-based PDF pages equal printed pages",
+          "pages": {
+            "identity": [
+              1,
+              2,
+              4
+            ],
+            "sfdp": [
+              2,
+              3
+            ],
+            "uniqueId": [
+              3
+            ],
+            "securityRegisters": [
+              3,
+              4
+            ]
+          },
+          "identityScope": "The note explicitly covers 65 nm XT25F32B/64B/128B; it does not establish B-S suffix equivalence."
+        },
+        {
+          "path": "datasheets/xtx/XT25F128B-to-XT25F128F-Rev1.0-2022-04-21.pdf",
+          "url": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1048270&dataId=102607",
+          "publisher": "XTX Technology Inc.",
+          "sourceType": "manufacturer application note",
+          "version": "Rev.1.0",
+          "publicationDate": "2022-04-21",
+          "pageCount": 9,
+          "versionPages": [
+            1,
+            9
+          ],
+          "pageNumbering": "one-based PDF pages equal printed pages",
+          "pages": {
+            "identity": [
+              1,
+              9
+            ],
+            "geometryAndSupply": [
+              3
+            ],
+            "commands": [
+              4,
+              5
+            ],
+            "statusRegisters": [
+              6
+            ],
+            "timing": [
+              7
+            ],
+            "packageOptions": [
+              8
+            ]
+          },
+          "model": "XT25F128B",
+          "identityScope": "Only the named B-device column is applied; target F-device specifications are separate."
         }
       ],
       "reviewedFields": [
@@ -307627,10 +307931,17 @@
         "readId.transaction",
         "statusRegisters.layout",
         "protocolFacts",
-        "selectionSettings"
+        "selectionSettings",
+        "manufacturerNote.uniqueIdTransaction",
+        "manufacturerNote.sfdpProcessMarker",
+        "manufacturerNote.statusRegisters",
+        "manufacturerNote.operationMaxMs",
+        "manufacturerNote.operatingConditions"
       ],
       "remainingFields": [
-        "PDF p. 16 describes both individual LB0/LB1 security-page locks and an all-four-pages lock when any LB bit is set; the exact lock scope requires manufacturer clarification."
+        "PDF p. 16 describes both individual LB0/LB1 security-page locks and an all-four-pages lock when any LB bit is set; the exact lock scope requires manufacturer clarification.",
+        "AN10061 p. 4 assigns one S10 LB bit to the whole B-device OTP area and reserves S11/S12; the exact XT25F128B migration note p. 6 and Rev.1.2 datasheet assign S10=LB0, S11=LB1 and S12=WPS. Density-specific OTP lock semantics still require manufacturer clarification.",
+        "Clarify the Rev.1.2 publication date: the XT25F128B datasheet cover, PDF p. 1, prints Mar/20/2020; its Rev.1.2 revision-history row on PDF p. 75 prints Mar-30-2020."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -307706,6 +308017,103 @@
           "responseBytes": 3,
           "responseHex": "0B4018",
           "maxClockHz": 60000000
+        },
+        "manufacturerNote.uniqueIdTransaction": {
+          "value": {
+            "opcode": "5A",
+            "addressBytes": 3,
+            "addressHex": "000094",
+            "dummyBytes": 1,
+            "responseBytes": 16,
+            "scope": "AN10061, 65 nm B-device column for the explicitly named density.",
+            "executorConfigured": false
+          },
+          "document": "datasheets/xtx/XT25FxxB-to-XT25FxxF.pdf",
+          "pages": [
+            2,
+            3
+          ]
+        },
+        "manufacturerNote.sfdpProcessMarker": {
+          "value": {
+            "addressHex": "000004",
+            "byteValueHex": "00",
+            "processNm": 65,
+            "identificationShouldPrecedeMarkerRead": true,
+            "markerDoesNotEstablishOrderingSuffixEquivalence": true
+          },
+          "document": "datasheets/xtx/XT25FxxB-to-XT25FxxF.pdf",
+          "pages": [
+            2,
+            3
+          ]
+        },
+        "manufacturerNote.statusRegisters": {
+          "value": {
+            "count": 2,
+            "readCommands": [
+              "05",
+              "35"
+            ],
+            "bitsLowFirst": [
+              [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "BP3",
+                "BP4",
+                "SRP0"
+              ],
+              [
+                "SRP1",
+                "QE",
+                "LB0",
+                "LB1",
+                "WPS",
+                "",
+                "CMP",
+                ""
+              ]
+            ],
+            "thirdRegisterAbsent": true,
+            "statusWriteOpcode": "01"
+          },
+          "document": "datasheets/xtx/XT25F128B-to-XT25F128F-Rev1.0-2022-04-21.pdf",
+          "pages": [
+            4,
+            6
+          ]
+        },
+        "manufacturerNote.operationMaxMs": {
+          "value": {
+            "statusWrite": 800,
+            "pageProgram": 0.75,
+            "sector4KiBErase": 800,
+            "block32KiBErase": 1200,
+            "block64KiBErase": 1600,
+            "chipErase": 120000
+          },
+          "document": "datasheets/xtx/XT25F128B-to-XT25F128F-Rev1.0-2022-04-21.pdf",
+          "pages": [
+            7
+          ]
+        },
+        "manufacturerNote.operatingConditions": {
+          "value": {
+            "capacityBytes": 16777216,
+            "pageBytes": 256,
+            "supplyMinMv": 2700,
+            "supplyMaxMv": 3600,
+            "fastReadMaxHz": 108000000,
+            "securityRegisters": 4,
+            "securityRegisterBytes": 256
+          },
+          "document": "datasheets/xtx/XT25F128B-to-XT25F128F-Rev1.0-2022-04-21.pdf",
+          "pages": [
+            3
+          ]
         }
       },
       "protocolFacts": {
@@ -307910,7 +308318,10 @@
             "mask": "FFFFFF"
           }
         ]
-      }
+      },
+      "sourceSearchRecords": [
+        "datasheets/xtx-manufacturer-notes-dec18zzc-review.json"
+      ]
     },
     {
       "key": "spi-nor-xt25w02e",
@@ -486720,6 +487131,17 @@
           "appliedToCatalog": false,
           "returnedPartNames": [],
           "result": "Exact-model search returned zero manufacturer-publication results."
+        }
+      ],
+      "sourceSearchRecords": [
+        "datasheets/xtx-manufacturer-notes-dec18zzc-review.json"
+      ],
+      "researchObstacles": [
+        {
+          "date": "2026-12-18",
+          "record": "datasheets/xtx/manufacturer-product-index-dec18zzc.json",
+          "description": "No exact-model ordering-code match in either inspected current XTX product API response. An exact historical manufacturer datasheet is still required.",
+          "resolved": false
         }
       ]
     },
