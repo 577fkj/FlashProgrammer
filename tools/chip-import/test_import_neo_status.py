@@ -60,6 +60,18 @@ class NeoStatusTests(unittest.TestCase):
         self.assertEqual(definition(chip, self.tree), original["statusRegisters"])
         self.assertEqual(chip, original)
 
+    def test_preserves_read_only_catalog_review_definition(self):
+        chip = self.chip("ATMEL", "1F4400", model="AT25DF041")
+        status = definition(chip, self.tree)
+        status["source"] = "Catalog review"
+        status["writeCommands"] = []
+        for register in status["registers"]:
+            register.update(readOnlyMask="FF", editableMask="00", oneTimeMask="00")
+        chip["statusRegisters"] = status
+        original = deepcopy(chip)
+        self.assertEqual(definition(chip, self.tree), original["statusRegisters"])
+        self.assertEqual(chip, original)
+
     def test_catalog_entries(self):
         root = Path(__file__).resolve().parents[2]
         chips = json.loads((root / "chips.json").read_text(encoding="utf-8"))["chips"]

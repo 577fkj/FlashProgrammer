@@ -27,6 +27,11 @@ try
         await AvrLegacyRegisterChecks.RunAsync();
         return 0;
     }
+    if (args is ["--atmel-pending-status"])
+    {
+        await AtmelPendingStatusChecks.RunAsync();
+        return 0;
+    }
     if (args is ["--macronix-status"])
     {
         await MacronixStatusChecks.RunAsync();
