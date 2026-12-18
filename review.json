@@ -93350,6 +93350,28 @@
             "standardTiming": [
               70,
               71
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              23,
+              24
+            ],
+            "commands": [
+              26,
+              27
+            ],
+            "byteOrder": [
+              28,
+              30
+            ],
+            "xip": [
+              57
             ]
           },
           "model": "N25Q032A",
@@ -93389,13 +93411,15 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
-        "Host supply remains unselected."
+        "Host supply remains unselected.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -93540,6 +93564,185 @@
             70,
             71
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1,
+                0
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            30,
+            57
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 4194304,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            26,
+            27
+          ]
         }
       },
       "protocolFacts": {
@@ -93615,7 +93818,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -93663,6 +93868,28 @@
             "standardTiming": [
               71,
               72
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              24,
+              25
+            ],
+            "commands": [
+              27,
+              28
+            ],
+            "byteOrder": [
+              29,
+              31
+            ],
+            "xip": [
+              58
             ]
           },
           "model": "N25Q064A",
@@ -93703,13 +93930,15 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
-        "Host supply remains unselected."
+        "Host supply remains unselected.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -93852,6 +94081,185 @@
             71,
             72
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1,
+                0
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            58
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 8388608,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            27,
+            28
+          ]
         }
       },
       "protocolFacts": {
@@ -93926,7 +94334,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -93969,6 +94379,36 @@
             ],
             "orderingScope": [
               89
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              26
+            ],
+            "commands": [
+              29,
+              30,
+              31
+            ],
+            "byteOrder": [
+              32,
+              34
+            ],
+            "xip": [
+              71
+            ],
+            "extendedAddress": [
+              25,
+              33,
+              35
+            ],
+            "addressMode": [
+              70
             ]
           },
           "model": "N25Q256A13",
@@ -94009,13 +94449,17 @@
         "orderingIdentityScope",
         "orderingVoltageCode",
         "timingLimitsRevU",
-        "statusBitAccess"
+        "statusBitAccess",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "Full physical ordering number and die revision remain unselected for the catalog family label.",
         "Host supply and transfer clock remain unselected.",
         "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured.",
-        "The flag-table read-command wording in Rev. T and Rev. U remains unclarified by an exact resolving manufacturer publication."
+        "The flag-table read-command wording in Rev. T and Rev. U remains unclarified by an exact resolving manufacturer publication.",
+        "The individual dual/quad protocol-selection note requires a resolving manufacturer publication.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -94152,6 +94596,223 @@
             21
           ],
           "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "01",
+              "segmentBytes": 16777216,
+              "reservedMask": "FE",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required except additional RESET# pin ordering options"
+            }
+          },
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            22,
+            23,
+            25,
+            26,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            71
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required except additional RESET# pin ordering options",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": true,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "entire 256Mb device",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            70
+          ]
         }
       },
       "protocolFacts": {
@@ -94207,7 +94868,9 @@
         "date": "2026-12-18",
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       },
       "sourceAttempts": [
         {
@@ -94265,6 +94928,38 @@
             ],
             "orderingScope": [
               91
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              29,
+              30,
+              31
+            ],
+            "byteOrder": [
+              33,
+              35
+            ],
+            "xip": [
+              74
+            ],
+            "extendedAddress": [
+              24,
+              25,
+              34,
+              36
+            ],
+            "addressMode": [
+              73
             ]
           },
           "model": "N25Q512A83",
@@ -94283,12 +94978,15 @@
         "catalogStatusAccess",
         "orderingIdentityScope",
         "orderingVoltageCode",
-        "statusBitAccess"
+        "statusBitAccess",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "Full physical ordering number and die revision remain unselected for the catalog family label.",
         "Host supply and transfer clock remain unselected.",
-        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware write, program/erase and timeout execution profiles remain unconfigured.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -94408,6 +95106,224 @@
             20
           ],
           "condition": "Manufacturer nonvolatile status fields are distinct from the read-only catalog execution policy."
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "03",
+              "segmentBytes": 16777216,
+              "reservedMask": "FC",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required except additional RESET# pin ordering options"
+            }
+          },
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            21,
+            22,
+            24,
+            25,
+            26,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            74
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required except additional RESET# pin ordering options",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": false,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "selected 256Mb die",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            73
+          ]
         }
       },
       "protocolFacts": {
@@ -94463,7 +95379,9 @@
         "date": "2026-12-18",
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
-        "hardwareTestPerformed": false
+        "hardwareTestPerformed": false,
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -95600,6 +96518,37 @@
             "standardTiming": [
               82,
               83
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              29,
+              30
+            ],
+            "byteOrder": [
+              32,
+              34
+            ],
+            "xip": [
+              70
+            ],
+            "extendedAddress": [
+              24,
+              25,
+              33,
+              35
+            ],
+            "addressMode": [
+              69
             ]
           },
           "model": "N25Q00AA",
@@ -95654,15 +96603,18 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
         "Host supply remains unselected.",
         "Host clock remains unselected.",
-        "The flag-table clear-command wording requires a resolving manufacturer publication."
+        "The flag-table clear-command wording requires a resolving manufacturer publication.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
@@ -95806,6 +96758,223 @@
             82,
             83
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "07",
+              "segmentBytes": 16777216,
+              "reservedMask": "F8",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required"
+            }
+          },
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            21,
+            22,
+            24,
+            25,
+            26,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            70
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": false,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "selected 256Mb die",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            69
+          ]
         }
       },
       "protocolFacts": {
@@ -95882,7 +97051,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -246850,6 +248021,28 @@
             "standardTiming": [
               73,
               74
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              28,
+              29
+            ],
+            "byteOrder": [
+              30,
+              32
+            ],
+            "xip": [
+              60
             ]
           },
           "model": "N25Q128A",
@@ -246869,12 +248062,15 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The overlapping NVCR bit 0 assignments require a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -247017,6 +248213,186 @@
             73,
             74
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1
+              ],
+              "unresolvedBits": [
+                0
+              ],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            32,
+            60
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 16777216,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            28,
+            29
+          ]
         }
       },
       "referenceModels": [
@@ -247092,7 +248468,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -247175,6 +248553,28 @@
             "standardTiming": [
               72,
               73
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              24,
+              25
+            ],
+            "commands": [
+              27,
+              28
+            ],
+            "byteOrder": [
+              29,
+              31
+            ],
+            "xip": [
+              59
             ]
           },
           "model": "N25Q064A",
@@ -247195,12 +248595,14 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -247343,6 +248745,185 @@
             72,
             73
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1,
+                0
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            59
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 8388608,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            27,
+            28
+          ]
         }
       },
       "referenceModels": [
@@ -247418,7 +248999,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -247467,6 +249050,28 @@
             "standardTiming": [
               73,
               74
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              28,
+              29
+            ],
+            "byteOrder": [
+              30,
+              32
+            ],
+            "xip": [
+              60
             ]
           },
           "model": "N25Q128A",
@@ -247486,12 +249091,15 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The overlapping NVCR bit 0 assignments require a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -247634,6 +249242,186 @@
             73,
             74
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1
+              ],
+              "unresolvedBits": [
+                0
+              ],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            32,
+            60
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 16777216,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            28,
+            29
+          ]
         }
       },
       "referenceModels": [
@@ -247709,7 +249497,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -470785,7 +472575,45 @@
               54
             ],
             "flagStatusRegister": [
-              27
+              27,
+              29,
+              32
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              26
+            ],
+            "commands": [
+              29,
+              30,
+              31
+            ],
+            "byteOrder": [
+              32,
+              34
+            ],
+            "xip": [
+              71
+            ],
+            "extendedAddress": [
+              25,
+              33,
+              35
+            ],
+            "addressMode": [
+              70
+            ],
+            "statusRegisters": [
+              21,
+              29,
+              32,
+              65
             ]
           }
         }
@@ -470796,12 +472624,19 @@
         "operatingVoltageRangeMv",
         "identification",
         "statusRegister",
-        "programming"
+        "programming",
+        "flagStatusRegister",
+        "catalogStatusAccess",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
-        "voltageMv.selected remains unknown because the catalog 3300 mV setting is outside the documented range",
-        "host clock, transfer and timeout policy",
-        "extended identification response handling and hardware operation"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Host supply and memory-transfer clock remain unselected.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Extended identification handling and physical-device operation remain unverified.",
+        "The flag-table read-command wording requires a resolving manufacturer publication.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": {
@@ -470882,17 +472717,6 @@
               "BP3",
               "SRWD"
             ],
-            "catalogBitsLowToHigh": [
-              "BUSY",
-              "WEL",
-              "BP0",
-              "BP1",
-              "BP2",
-              "BP3",
-              "TB",
-              "SRP0"
-            ],
-            "catalogBP3TBPositionDiffers": true,
             "source": {
               "document": "N25Q256A11",
               "pdfPages": [
@@ -470929,7 +472753,312 @@
           "pages": [
             54
           ]
+        },
+        "flagStatusRegister": {
+          "value": {
+            "readCommand": "70",
+            "clearCommand": "50",
+            "readBytes": 1,
+            "bitsLowFirst": [
+              "ADDRESS_4BYTE",
+              "PROTECTION_ERROR",
+              "PROGRAM_SUSPEND",
+              "VPP_ERROR",
+              "PROGRAM_ERROR",
+              "ERASE_ERROR",
+              "ERASE_SUSPEND",
+              "READY"
+            ],
+            "readyMask": "80",
+            "readyValue": "80",
+            "suspendMask": "44",
+            "errorMask": "3A",
+            "executorConfigured": false
+          },
+          "document": "N25Q256A11",
+          "pages": [
+            27,
+            29,
+            32
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": {
+            "canReadStatus": true,
+            "canWriteStatus": false,
+            "stateTableRejectsWrsrDuringSuspend": true,
+            "currentStatusReadCommands": [
+              "05"
+            ],
+            "flagStatusExecutorConfigured": false
+          },
+          "document": "N25Q256A11",
+          "pages": [
+            21,
+            29,
+            32,
+            65
+          ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "01",
+              "segmentBytes": 16777216,
+              "reservedMask": "FE",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required except additional RESET# pin ordering options"
+            }
+          },
+          "document": "N25Q256A11",
+          "pages": [
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            65,
+            71
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required except additional RESET# pin ordering options",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": true,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "entire 256Mb device",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "N25Q256A11",
+          "pages": [
+            70
+          ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "errorMask": "3A",
+          "executorConfigured": false
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "flagStatusExecutorConfigured": false
+        }
+      },
+      "verification": {
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -569458,6 +571587,37 @@
             "standardTiming": [
               82,
               83
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              29,
+              30
+            ],
+            "byteOrder": [
+              32,
+              34
+            ],
+            "xip": [
+              70
+            ],
+            "extendedAddress": [
+              24,
+              25,
+              33,
+              35
+            ],
+            "addressMode": [
+              69
             ]
           },
           "model": "N25Q00AA",
@@ -569512,14 +571672,17 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
         "Host clock remains unselected.",
-        "The flag-table clear-command wording requires a resolving manufacturer publication."
+        "The flag-table clear-command wording requires a resolving manufacturer publication.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
@@ -569664,6 +571827,223 @@
             82,
             83
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "07",
+              "segmentBytes": 16777216,
+              "reservedMask": "F8",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required"
+            }
+          },
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            21,
+            22,
+            24,
+            25,
+            26,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            70
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": false,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "selected 256Mb die",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            69
+          ]
         }
       },
       "protocolFacts": {
@@ -569740,7 +572120,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -569787,6 +572169,28 @@
             "standardTiming": [
               71,
               72
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              23,
+              24
+            ],
+            "commands": [
+              26,
+              27
+            ],
+            "byteOrder": [
+              28,
+              30
+            ],
+            "xip": [
+              58
             ]
           },
           "model": "N25Q032A",
@@ -569806,12 +572210,14 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -569956,6 +572362,185 @@
             71,
             72
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1,
+                0
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            30,
+            58
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 4194304,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            26,
+            27
+          ]
         }
       },
       "protocolFacts": {
@@ -570031,7 +572616,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -570080,6 +572667,28 @@
             "standardTiming": [
               70,
               71
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              23,
+              24
+            ],
+            "commands": [
+              26,
+              27
+            ],
+            "byteOrder": [
+              28,
+              30
+            ],
+            "xip": [
+              57
             ]
           },
           "model": "N25Q032A",
@@ -570099,12 +572708,14 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -570248,6 +572859,185 @@
             70,
             71
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1,
+                0
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            30,
+            57
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 4194304,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            26,
+            27
+          ]
         }
       },
       "referenceModels": [
@@ -570323,7 +573113,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -570370,6 +573162,28 @@
             "standardTiming": [
               72,
               73
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              24,
+              25
+            ],
+            "commands": [
+              27,
+              28
+            ],
+            "byteOrder": [
+              29,
+              31
+            ],
+            "xip": [
+              59
             ]
           },
           "geometryNote": "Page 13 prints 37,768 pages. The stated 8,388,608 bytes, 128 sectors of 64 KiB and 256 bytes per page give 32,768 pages.",
@@ -570390,12 +573204,14 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -570539,6 +573355,185 @@
             72,
             73
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1,
+                0
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            59
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 8388608,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            27,
+            28
+          ]
         }
       },
       "protocolFacts": {
@@ -570614,7 +573609,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -570662,6 +573659,28 @@
             "standardTiming": [
               71,
               72
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              24,
+              25
+            ],
+            "commands": [
+              27,
+              28
+            ],
+            "byteOrder": [
+              29,
+              31
+            ],
+            "xip": [
+              58
             ]
           },
           "model": "N25Q064A",
@@ -570682,12 +573701,14 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -570829,6 +573850,185 @@
             71,
             72
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1,
+                0
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            58
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 8388608,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            27,
+            28
+          ]
         }
       },
       "referenceModels": [
@@ -570903,7 +574103,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -570952,6 +574154,28 @@
             "standardTiming": [
               73,
               74
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              28,
+              29
+            ],
+            "byteOrder": [
+              30,
+              32
+            ],
+            "xip": [
+              60
             ]
           },
           "model": "N25Q128A",
@@ -570971,12 +574195,15 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
-        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The overlapping NVCR bit 0 assignments require a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -571119,6 +574346,186 @@
             73,
             74
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1
+              ],
+              "unresolvedBits": [
+                0
+              ],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            32,
+            60
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 16777216,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            28,
+            29
+          ]
         }
       },
       "referenceModels": [
@@ -571194,7 +574601,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -571268,6 +574677,28 @@
             "enhancedTiming": [
               71,
               72
+            ],
+            "nonVolatile": [
+              23,
+              24
+            ],
+            "volatile": [
+              24
+            ],
+            "enhancedVolatile": [
+              26,
+              27
+            ],
+            "commands": [
+              29,
+              30
+            ],
+            "byteOrder": [
+              31,
+              33
+            ],
+            "xip": [
+              58
             ]
           },
           "identityScope": "Micron N25Q128A family, voltage option 3, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
@@ -571286,13 +574717,16 @@
         "idMatch.value",
         "voltageMv.operatingRange",
         "standardTimingLimits",
-        "enhancedTimingLimits"
+        "enhancedTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
-        "Enhanced timing requires the full N25Q128A13Exx4xx ordering scope and a manufacturing week code of 36/2014 or later."
+        "Enhanced timing requires the full N25Q128A13Exx4xx ordering scope and a manufacturing week code of 36/2014 or later.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The overlapping NVCR bit 0 assignments require a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "manufacturer": {
@@ -571479,6 +574913,186 @@
             71,
             72
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5,
+                1
+              ],
+              "unresolvedBits": [
+                0
+              ],
+              "writeEnableRequired": true
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            }
+          },
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            23,
+            24,
+            26,
+            27,
+            29,
+            30,
+            31,
+            33,
+            58
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3
+            ],
+            "continuousReadBoundaryBytes": 16777216,
+            "hostAddressOperationsConfigured": false,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            29,
+            30
+          ]
         }
       },
       "protocolFacts": {
@@ -571555,7 +575169,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       },
       "sourceAttempts": [
         {
@@ -571651,6 +575267,36 @@
             "standardTiming": [
               84,
               85
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              26
+            ],
+            "commands": [
+              29,
+              30,
+              31
+            ],
+            "byteOrder": [
+              32,
+              34
+            ],
+            "xip": [
+              71
+            ],
+            "extendedAddress": [
+              25,
+              33,
+              35
+            ],
+            "addressMode": [
+              70
             ]
           },
           "model": "N25Q256A",
@@ -571670,14 +575316,17 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
         "Host clock remains unselected.",
-        "The flag-table read-command wording requires a resolving manufacturer publication."
+        "The flag-table read-command wording requires a resolving manufacturer publication.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -571820,6 +575469,223 @@
             84,
             85
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "01",
+              "segmentBytes": 16777216,
+              "reservedMask": "FE",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required except additional RESET# pin ordering options"
+            }
+          },
+          "document": "N25Q256A11",
+          "pages": [
+            22,
+            23,
+            25,
+            26,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            71
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required except additional RESET# pin ordering options",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": true,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "entire 256Mb device",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "N25Q256A11",
+          "pages": [
+            70
+          ]
         }
       },
       "referenceModels": [
@@ -571895,7 +575761,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -571942,6 +575810,36 @@
             "standardTiming": [
               84,
               85
+            ],
+            "nonVolatile": [
+              22,
+              23
+            ],
+            "volatile": [
+              23
+            ],
+            "enhancedVolatile": [
+              26
+            ],
+            "commands": [
+              29,
+              30,
+              31
+            ],
+            "byteOrder": [
+              32,
+              34
+            ],
+            "xip": [
+              71
+            ],
+            "extendedAddress": [
+              25,
+              33,
+              35
+            ],
+            "addressMode": [
+              70
             ]
           },
           "model": "N25Q256A",
@@ -571961,14 +575859,18 @@
         "flagStatusRegister",
         "manufacturerIdentity",
         "catalogStatusAccess",
-        "standardTimingLimits"
+        "standardTimingLimits",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
         "Host clock remains unselected.",
-        "The flag-table read-command wording requires a resolving manufacturer publication."
+        "The flag-table read-command wording requires a resolving manufacturer publication.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The individual dual/quad protocol-selection note requires a resolving manufacturer publication.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -572112,6 +576014,223 @@
             84,
             85
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "01",
+              "segmentBytes": 16777216,
+              "reservedMask": "FE",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required except additional RESET# pin ordering options"
+            }
+          },
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            22,
+            23,
+            25,
+            26,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            71
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required except additional RESET# pin ordering options",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": true,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "entire 256Mb device",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            70
+          ]
         }
       },
       "protocolFacts": {
@@ -572187,7 +576306,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
@@ -572234,6 +576355,38 @@
             "standardTiming": [
               86,
               87
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              29,
+              30,
+              31
+            ],
+            "byteOrder": [
+              33,
+              35
+            ],
+            "xip": [
+              73
+            ],
+            "extendedAddress": [
+              24,
+              25,
+              34,
+              36
+            ],
+            "addressMode": [
+              72
             ]
           },
           "identityScope": "Micron N25Q512A family, voltage option 1, uniform block structure G. Feature set, package, temperature and security options require the complete ordering number."
@@ -572252,15 +576405,18 @@
         "idMatch.value",
         "voltageMv.operatingRange",
         "standardTimingLimits",
-        "bulkEraseScope"
+        "bulkEraseScope",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
         "Host clock remains unselected.",
         "The flag-table clear-command wording requires a resolving manufacturer publication.",
-        "Bulk erase requires the additional RESET# pin option and the full physical ordering number."
+        "Bulk erase requires the additional RESET# pin option and the full physical ordering number.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "manufacturer": {
@@ -572440,6 +576596,224 @@
           "pages": [
             87
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "03",
+              "segmentBytes": 16777216,
+              "reservedMask": "FC",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required except additional RESET# pin ordering options"
+            }
+          },
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            21,
+            22,
+            24,
+            25,
+            26,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            73
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required except additional RESET# pin ordering options",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": false,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "selected 256Mb die",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            72
+          ]
         }
       },
       "protocolFacts": {
@@ -572517,7 +576891,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       },
       "sourceAttempts": [
         {
@@ -572587,6 +576963,38 @@
             "standardTiming": [
               86,
               87
+            ],
+            "nonVolatile": [
+              21,
+              22
+            ],
+            "volatile": [
+              22
+            ],
+            "enhancedVolatile": [
+              25,
+              26
+            ],
+            "commands": [
+              29,
+              30,
+              31
+            ],
+            "byteOrder": [
+              33,
+              35
+            ],
+            "xip": [
+              74
+            ],
+            "extendedAddress": [
+              24,
+              25,
+              34,
+              36
+            ],
+            "addressMode": [
+              73
             ]
           },
           "model": "N25Q512A",
@@ -572607,15 +577015,18 @@
         "manufacturerIdentity",
         "catalogStatusAccess",
         "standardTimingLimits",
-        "bulkEraseScope"
+        "bulkEraseScope",
+        "configurationRegisters.documentedFields",
+        "addressMode"
       ],
       "remainingFields": [
         "The full physical ordering number, feature options and die revision remain to be identified.",
-        "Configuration-register layouts, address-mode rules and further operation-specific timing conditions require model-specific review.",
         "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
         "Host clock remains unselected.",
         "The flag-table clear-command wording requires a resolving manufacturer publication.",
-        "Bulk erase requires one of the three complete ordering patterns explicitly named in the Rev. R timing table."
+        "Bulk erase requires one of the three complete ordering patterns explicitly named in the Rev. R timing table.",
+        "Further operation-specific timing conditions and an executable memory-operation profile remain to be reviewed.",
+        "The EAR response length wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -572775,6 +577186,224 @@
             "N25Q512A83G1240x",
             "N25Q512A83GSFA0F"
           ]
+        },
+        "configurationRegisters": {
+          "value": {
+            "nonVolatile": {
+              "bytes": 2,
+              "readCommand": "B5",
+              "writeCommand": "B1",
+              "factoryValueHex": "FFFF",
+              "byteOrder": "least-significant byte first",
+              "dummyCyclesBits": [
+                15,
+                14,
+                13,
+                12
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipPowerOnBits": [
+                11,
+                10,
+                9
+              ],
+              "xipPowerOnByEncoding": {
+                "000": "fast read",
+                "001": "dual output fast read",
+                "010": "dual I/O fast read",
+                "011": "quad output fast read",
+                "100": "quad I/O fast read",
+                "101": "reserved",
+                "110": "reserved",
+                "111": "disabled"
+              },
+              "xipPowerOnDefaultEncoding": "111",
+              "driverStrengthBits": [
+                8,
+                7,
+                6
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "quadProtocolBit": 3,
+              "dualProtocolBit": 2,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "unresolvedBits": [],
+              "writeEnableRequired": true,
+              "addressBytesBit": 0,
+              "addressBytesByValue": {
+                "0": 4,
+                "1": 3
+              },
+              "addressBytesDefaultValue": 1,
+              "segmentSelectBit": 1,
+              "segmentSelectByValue": {
+                "0": "upper 128Mb",
+                "1": "lower 128Mb"
+              },
+              "segmentSelectDefaultValue": 1
+            },
+            "volatile": {
+              "bytes": 1,
+              "readCommand": "85",
+              "writeCommand": "81",
+              "dummyCyclesBits": [
+                7,
+                6,
+                5,
+                4
+              ],
+              "defaultDummyCyclesEncodings": [
+                "0000",
+                "1111"
+              ],
+              "xipBit": 3,
+              "xipEnabledValue": 0,
+              "xipExitResetsBitTo": 1,
+              "xipRequiresConfirmationBit": true,
+              "basicXipFeatureDigitsIgnoringBit": [
+                2,
+                4
+              ],
+              "reservedBits": [
+                2
+              ],
+              "reservedFixedValue": 0,
+              "wrapBits": [
+                1,
+                0
+              ],
+              "wrapBytesByValue": {
+                "00": 16,
+                "01": 32,
+                "10": 64,
+                "11": 0
+              },
+              "wrapDefaultEncoding": "11",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "enhancedVolatile": {
+              "bytes": 1,
+              "readCommand": "65",
+              "writeCommand": "61",
+              "quadProtocolBit": 7,
+              "dualProtocolBit": 6,
+              "protocolEnabledValue": 0,
+              "protocolDefaultValue": 1,
+              "bothIoProtocolBitsZeroSelects": "quad",
+              "reservedBits": [
+                5
+              ],
+              "reservedFixedValue": 0,
+              "resetHoldBit": 4,
+              "resetHoldEnabledValue": 1,
+              "resetHoldDefaultValue": 1,
+              "resetHoldRequiresOrderingOption": true,
+              "vppAccelerationBit": 3,
+              "vppAccelerationEnabledValue": 0,
+              "vppAccelerationDefaultValue": 1,
+              "vppAccelerationScope": [
+                "QUAD INPUT FAST PROGRAM",
+                "QUAD INPUT EXTENDED FAST PROGRAM"
+              ],
+              "driverStrengthBits": [
+                2,
+                1,
+                0
+              ],
+              "driverOhmsByEncoding": {
+                "000": null,
+                "001": 90,
+                "010": 60,
+                "011": 45,
+                "100": null,
+                "101": 20,
+                "110": 15,
+                "111": 30
+              },
+              "driverDefaultEncoding": "111",
+              "readRepeatsSameByte": true,
+              "writeEnableRequired": true
+            },
+            "extendedAddress": {
+              "bytes": 1,
+              "readCommand": "C8",
+              "writeCommand": "C5",
+              "segmentMask": "03",
+              "segmentBytes": 16777216,
+              "reservedMask": "FC",
+              "reservedBitsValue": 0,
+              "defaultDeterminedByNvcrBit": 1,
+              "ignoredIn4ByteMode": true,
+              "readRepeatsSameByte": true,
+              "commandTableDataBytesAsPrinted": 0,
+              "writeEnableRule": "required except additional RESET# pin ordering options"
+            }
+          },
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            21,
+            22,
+            24,
+            25,
+            26,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            74
+          ]
+        },
+        "addressMode": {
+          "value": {
+            "addressBytes": [
+              3,
+              4
+            ],
+            "factoryDefaultAddressBytes": 3,
+            "enter4ByteCommand": "B7",
+            "exit4ByteCommand": "E9",
+            "writeEnableRule": "required except additional RESET# pin ordering options",
+            "effect": "immediate",
+            "writeEnableLatchClearedAfterModeCommand": true,
+            "exitReturnsTo3ByteMode": true,
+            "continuousReadBoundaryBytes": 33554432,
+            "continuousReadCrossesDies": false,
+            "continuousReadCoversWholeDevice": false,
+            "hostAddressOperationsConfigured": false,
+            "readBoundaryScope": "selected 256Mb die",
+            "earUnchangedWhenReadCrosses128MbBoundary": true,
+            "continuousReadRequiresSequentialWrapEncoding": "11"
+          },
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            73
+          ]
         }
       },
       "protocolFacts": {
@@ -572851,7 +577480,9 @@
         "flagStatusExecutorConfigured": false,
         "statusWriteEnabled": false,
         "hardwareTestPerformed": false,
-        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json"
+        "timingReviewRecord": "datasheets/n25q-timing-dec18zza-review.json",
+        "configurationReviewRecord": "datasheets/n25q-config-dec18zzd-review.json",
+        "configurationWritesConfigured": false
       }
     },
     {
