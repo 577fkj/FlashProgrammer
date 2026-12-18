@@ -27,6 +27,11 @@ try
         await AvrLegacyRegisterChecks.RunAsync();
         return 0;
     }
+    if (args is ["--xtx-review-status"])
+    {
+        await XtxReviewStatusChecks.RunAsync();
+        return 0;
+    }
     if (args is ["--pending-serial-status"])
     {
         await PendingSerialStatusChecks.RunAsync();

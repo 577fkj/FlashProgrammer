@@ -96941,9 +96941,9 @@
               "BP4",
               "SRP"
             ],
-            "editableMask": "1C",
+            "editableMask": "00",
             "oneTimeMask": "00",
-            "readOnlyMask": "E3"
+            "readOnlyMask": "FF"
           },
           {
             "index": 1,
@@ -96966,15 +96966,7 @@
             "readOnlyMask": "FF"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          }
-        ],
+        "writeCommands": [],
         "source": "Datasheet",
         "model": "XT25F16B",
         "match": "model",
@@ -96986,6 +96978,11 @@
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1556553/XT25F16B.pdf",
           "details": "XTX XT25F16B Rev. 1.9, 2020-04-08. PDF identification pages [1, 16, 31, 32, 43, 49]; status pages [12, 13, 14, 18, 19]; AC pages [37, 40, 41]. 9Fh returns 0B4015 with no address or dummy byte. Clock and selected supply are catalog host settings. No array-programming or array-erasure executor is configured."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=382841657286504448&dataId=102656",
+          "details": "XTX AN10068 Rev.1.0, 2023-11-22, B-device column. PDF pp. 3-7 confirm the two status registers and a 3000 ms status-write maximum. Status access is read-only under the current 1000 ms catalog executor."
         }
       ]
     },
@@ -97009,7 +97006,7 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
+        "source": "Catalog review",
         "model": "default",
         "match": "manufacturer-default",
         "regtype": 1,
@@ -97030,19 +97027,12 @@
               "(BP4)",
               "SRP(0)"
             ],
-            "readOnlyMask": "E3",
-            "editableMask": "1C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
+        "writeCommands": [],
         "protocol": "catalog-status-v1"
       },
       "source": [
@@ -97055,6 +97045,11 @@
           "kind": "datasheet",
           "location": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1055741&dataId=102421",
           "details": "XTX XT25F32B-S comparison pp. 3, 5 lists 9F = 0B4016; matching ID does not establish equivalence to XT25F32B."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1057321&dataId=102607",
+          "details": "XTX AN10061 Rev.1.0, 2022-10-20, PDF pp. 2-3 explicitly cover the 65 nm XT25F32B device. UID uses 5Ah, three address bytes at 000194h, one dummy byte and sixteen response bytes. The generic OTP-lock description on p. 4 remains separate from the exact-device status layout."
         }
       ]
     },
@@ -97078,7 +97073,7 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
+        "source": "Catalog review",
         "model": "XT25F64B",
         "match": "id",
         "regtype": 2,
@@ -97099,8 +97094,8 @@
               "BP4",
               "SRP0"
             ],
-            "readOnlyMask": "83",
-            "editableMask": "7C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           },
           {
@@ -97119,20 +97114,12 @@
               "CMP",
               ""
             ],
-            "readOnlyMask": "BB",
-            "editableMask": "40",
-            "oneTimeMask": "04"
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          }
-        ],
+        "writeCommands": [],
         "protocol": "catalog-status-v1"
       },
       "source": [
@@ -97145,6 +97132,11 @@
           "kind": "datasheet",
           "location": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1048127&dataId=102370",
           "details": "XTX XT25F64B-S comparison pp. 3, 5 lists 9F = 0B4017; matching ID does not establish equivalence to XT25F64B."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1057321&dataId=102607",
+          "details": "XTX AN10061 Rev.1.0, 2022-10-20, PDF pp. 2-3 explicitly cover the 65 nm XT25F64B device. UID uses 5Ah, three address bytes at 000194h, one dummy byte and sixteen response bytes. The generic OTP-lock description on p. 4 remains separate from the exact-device status layout."
         }
       ]
     },
@@ -97222,6 +97214,16 @@
           "kind": "datasheet",
           "location": "https://datasheet4u.com/pdf/1556428/XT25F128B.pdf",
           "details": "XTX XT25F128B Rev. 1.2, 2020-03-20. PDF identification pages [1, 20, 46, 75]; status pages [15, 16, 17, 23, 24]; AC pages [63, 66, 67]. 9Fh returns 0B4018 with no address or dummy byte. Clock and selected supply are catalog host settings. No array-programming or array-erasure executor is configured."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1048270&dataId=102607",
+          "details": "XTX Migration From XT25F128B to XT25F128F Rev.1.0, 2022-04-21, PDF pp. 3-8. The B-device column confirms two status registers with LB0/LB1/WPS and an 800 ms status-write maximum. OTP lock interpretation remains under review."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://xmis-plus-api.xtxtech.com/xmis-plus/openDataApi/websiteDownload?fileId=1057321&dataId=102607",
+          "details": "XTX AN10061 Rev.1.0, 2022-10-20, PDF pp. 2-3 explicitly cover the 65 nm XT25F128B device. UID uses 5Ah, three address bytes at 000094h, one dummy byte and sixteen response bytes. The generic OTP-lock description on p. 4 remains separate from the exact-device status layout."
         }
       ]
     },
