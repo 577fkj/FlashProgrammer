@@ -68361,10 +68361,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "default",
-        "regtype": 1,
+        "source": "Datasheet",
+        "model": "BY25Q40AL",
+        "match": "model",
+        "regtype": 2,
         "registers": [
           {
             "index": 0,
@@ -68373,30 +68373,50 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
-              "S4",
-              "S5",
-              "S6",
-              "S7"
+              "BP2",
+              "BP3",
+              "BP4",
+              "SRP0"
             ],
-            "readOnlyMask": "F3",
-            "editableMask": "0C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 1,
+            "name": "SR2",
+            "readCommand": "35",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "SRP1",
+              "QE",
+              "S10",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "S15"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0
-            ]
-          }
-        ],
+        "writeCommands": [],
         "protocol": "catalog-status-v1"
-      }
+      },
+      "source": [
+        {
+          "kind": "datasheet",
+          "location": "https://www.byte-semi.com/download/SPI_NOR_Flash/BY25Q40AL.pdf",
+          "details": "BYTe Semiconductor BY25Q40AL, BYTe/QA-DT-073 Rev. 1.9, July 19, 2023. PDF pp. 2, 5, 9, 17, 19, 40, 42, 58: exact model, 686013 ID, capacity, page size and supply. PDF pp. 13-14, 19, 23, 25, 50: two read-only status transactions; S10/S15 retain raw indices pending clarification. Per-field references are in datasheets/boya-q40al-dec18zzj-review.json."
+        }
+      ]
     },
     {
       "key": "spi-nor-by25q80al",
