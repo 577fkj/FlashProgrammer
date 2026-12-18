@@ -17,6 +17,24 @@ internal static class XtxStatusChecks
         Check(profile.Registers.Select(x => x.ReadOpcode).SequenceEqual(new byte[] { 5, 0x35, 0x15 }) &&
             profile.Registers.Select(x => x.EditableMask).SequenceEqual(new byte[] { 0x1C, 0, 0 }),
             "three status reads and restricted protection permissions");
+        ChipEntry[] splitSuspendSelections = catalog.SelectableChips.Where(x =>
+            x.StatusRegisters is { Protocol: "catalog-status-v1" } definition &&
+            definition.Registers.Any(r => r.Bits.Any(name => name is "SUS1" or "SUS2"))).ToArray();
+        foreach (ChipEntry selection in splitSuspendSelections)
+        {
+            if (selection.Model == "XT25Q64D")
+            {
+                await ExpectAsync<NotSupportedException>(() =>
+                {
+                    _ = NorStatusProfile.FromCatalog(catalog, selection);
+                    return Task.CompletedTask;
+                });
+                continue;
+            }
+            NorStatusProfile status = NorStatusProfile.FromCatalog(catalog, selection);
+            Check(status.EditorProtocol.Idle2Mask == (selection.Model == "GD25B512" ? 0x42 : 0x84),
+                selection.Model + " follows its catalog-defined suspend-bit positions");
+        }
         int snapshots = 0;
         foreach (byte upper in new byte[] { 0, 0x20, 0x40, 0x60 })
         foreach (byte sr2 in new byte[] { 0, 2, 8, 0x10, 0x18, 0x40, 0x42, 0x5A })
@@ -80,7 +98,7 @@ internal static class XtxStatusChecks
         await ExpectAsync<OperationCanceledException>(() =>
             NorStatusRegisters.WriteAsync(profile, initial, initial with { Sr1 = 4 }, true, cancelledBus, cancelled.Token));
         Check(cancelledBus.Transfers == 0, "cancellation precedes all transfers");
-        Console.WriteLine($"PASS: XT25Q16D status commands, {snapshots} preserved snapshots, both suspend flags and write restrictions");
+        Console.WriteLine($"PASS: XT25Q16D status commands, {snapshots} preserved snapshots, {splitSuspendSelections.Length} split-suspend selections and write restrictions");
     }
 
     private static void Check(bool condition, string message)
