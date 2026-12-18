@@ -93333,10 +93333,23 @@
             ],
             "ordering": [
               79
+            ],
+            "flagStatusRegister": [
+              24,
+              25
+            ],
+            "registerCommands": [
+              26
+            ],
+            "stateTable": [
+              53
+            ],
+            "orderingScope": [
+              79
             ]
           },
           "model": "N25Q032A",
-          "identityScope": "The catalog density and 20BA16 ID select the 3V variant. No exact package or feature-set code is inferred."
+          "identityScope": "Micron N25Q032A family, voltage option 3, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         },
         {
           "path": "datasheets/st-micron/N25Q032A.pdf",
@@ -93365,13 +93378,19 @@
         "voltageMv.operatingRange",
         "idMatch.value",
         "readId.command",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "selected supply voltage",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host supply remains unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -93384,6 +93403,10 @@
         "idMatch.value": "20BA16",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q032A",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -93400,18 +93423,157 @@
                 "TB",
                 "",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "manufacturerReservedBits": [
+            6
+          ],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            20
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            24,
+            25,
+            26
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q032A",
+          "id": "20BA16",
+          "capacityBytes": 4194304,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            1,
+            34,
+            79
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            53
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            24,
+            25,
+            26
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            53
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q032A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -93443,10 +93605,22 @@
             ],
             "ordering": [
               80
+            ],
+            "flagStatusRegister": [
+              25
+            ],
+            "registerCommands": [
+              27
+            ],
+            "stateTable": [
+              53
+            ],
+            "orderingScope": [
+              80
             ]
           },
           "model": "N25Q064A",
-          "identityScope": "The catalog density and 20BA17 ID select the 3V variant. No exact package or feature-set code is inferred.",
+          "identityScope": "Micron N25Q064A family, voltage option 3, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number.",
           "geometryNote": "Page 13 prints 37,768 pages. The stated 8,388,608 bytes, 128 sectors of 64 KiB and 256 bytes per page give 32,768 pages."
         },
         {
@@ -93476,13 +93650,19 @@
         "voltageMv.operatingRange",
         "idMatch.value",
         "readId.command",
-        "statusRegisters.layout"
+        "statusRegisters.layout",
+        "manufacturer",
+        "bus",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "selected supply voltage",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host supply remains unselected."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -93495,6 +93675,10 @@
         "idMatch.value": "20BA17",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q064A",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -93511,18 +93695,154 @@
                 "TB",
                 "BP3",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            25,
+            27
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q064A",
+          "id": "20BA17",
+          "capacityBytes": 8388608,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            1,
+            35,
+            80
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            53
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            25,
+            27
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            53
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q064A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -95178,6 +95498,57 @@
             ],
             "statusRegisters": [
               20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              64,
+              65
+            ],
+            "orderingScope": [
+              86
+            ]
+          },
+          "model": "N25Q00AA",
+          "identityScope": "Micron N25Q00AA family, voltage option 3, uniform block structure G. Feature set, package, temperature and security options require the complete ordering number."
+        },
+        {
+          "path": "datasheets/micron/N25Q00AA-3V-RevM-2014-DataSheet4U.pdf",
+          "url": "https://datasheet4u.com/pdf/808742/N25Q00AA.pdf",
+          "version": "Micron N25Q00AA 3V Rev. M, March 2014",
+          "versionMarker": "Rev. M 03/14",
+          "pageCount": 89,
+          "model": "N25Q00AA",
+          "identityScope": "3V N25Q00AA family. This publication does not establish the 1.8V catalog option.",
+          "pages": {
+            "geometry": [
+              1,
+              11
+            ],
+            "statusRegisters": [
+              20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "identification": [
+              38
+            ],
+            "stateTable": [
+              64,
+              65
+            ],
+            "ordering": [
+              86
             ]
           }
         }
@@ -95187,12 +95558,22 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "voltageMv.selected is unspecified; no voltage selection is proposed",
-        "clockHz host policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host supply remains unselected.",
+        "Host clock remains unselected.",
+        "The flag-table clear-command wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
@@ -95204,6 +95585,10 @@
         "idMatch.value": "20BA21",
         "readId.method": "9Fh manufacturer and device identification",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q00AA13G",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -95221,20 +95606,157 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "C3",
-              "editableMask": "3C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            20
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q00AA",
+          "id": "20BA21",
+          "capacityBytes": 134217728,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "G",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            1,
+            38,
+            86
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            64,
+            65
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            64,
+            65
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q00AA"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -246129,13 +246651,32 @@
         "The obtained PDF covers only the 1.8V variant; existing 3V JEDEC ID and status layout remain unverified",
         "Exact voltage option is unspecified; model-specific ranges are recorded separately",
         "statusRegisters pending exact-revision layout review",
-        "clockHz host policy"
+        "clockHz host policy",
+        "The exact voltage-specific manufacturer status layout remains unconfirmed; no status transaction definition is configured in the catalog."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 2097152,
         "geometry.pageBytes": 256,
         "documentVariant.idMatch.value": "20BB15"
-      }
+      },
+      "catalogStatusExecutionReview": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "manufacturerStatusLayoutVerified": false,
+        "catalogStatusExecutionAvailable": false,
+        "statusWriteEnabled": false
+      },
+      "sourceAttempts": [
+        {
+          "model": "N25Q016",
+          "url": "https://www.micron.com/products/storage/nor-flash/serial-nor-flash/part-catalog/n25q016a13ef640f",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://www.micron.com/products/storage/nor-flash/serial-nor-flash/part-catalog/n25q016a13ef640f",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        }
+      ]
     },
     {
       "key": "spi-nor-n25q0128a",
@@ -246166,10 +246707,23 @@
             ],
             "ordering": [
               80
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              28
+            ],
+            "stateTable": [
+              55
+            ],
+            "orderingScope": [
+              80
             ]
           },
           "model": "N25Q128A",
-          "identityScope": "The catalog density and 20BB18 ID select the 1.8V variant. No exact package or feature-set code is inferred."
+          "identityScope": "Micron N25Q128A family, voltage option 1, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -246179,12 +246733,17 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "manufacturer",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -246196,6 +246755,10 @@
         "idMatch.value": "20BB18",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q0128A",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -246212,23 +246775,157 @@
                 "TB",
                 "BP3",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1
           ]
         },
-        "bus": "SPI_NOR"
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            26,
+            27,
+            28
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q128A",
+          "id": "20BB18",
+          "capacityBytes": 16777216,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1,
+            36,
+            80
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            55
+          ]
+        }
       },
       "referenceModels": [
         "N25Q128A"
-      ]
+      ],
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            26,
+            27,
+            28
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            55
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-n25w032a11",
@@ -246293,10 +246990,23 @@
             ],
             "ordering": [
               80
+            ],
+            "flagStatusRegister": [
+              25,
+              26
+            ],
+            "registerCommands": [
+              27
+            ],
+            "stateTable": [
+              54
+            ],
+            "orderingScope": [
+              80
             ]
           },
           "model": "N25Q064A",
-          "identityScope": "The catalog density and 20BB17 ID select the 1.8V variant. No exact package or feature-set code is inferred.",
+          "identityScope": "Micron N25Q064A family, voltage option 1, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number.",
           "geometryNote": "Page 13 prints 37,768 pages. The stated 8,388,608 bytes, 128 sectors of 64 KiB and 256 bytes per page give 32,768 pages."
         }
       ],
@@ -246307,12 +247017,17 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "manufacturer",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -246324,6 +247039,10 @@
         "idMatch.value": "20BB17",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q0U64A",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -246340,23 +247059,157 @@
                 "TB",
                 "BP3",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            1
           ]
         },
-        "bus": "SPI_NOR"
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            25,
+            26,
+            27
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q064A",
+          "id": "20BB17",
+          "capacityBytes": 8388608,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            1,
+            35,
+            80
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            54
+          ]
+        }
       },
       "referenceModels": [
         "N25Q064A"
-      ]
+      ],
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            25,
+            26,
+            27
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            54
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-n25q0u128a",
@@ -246387,10 +247240,23 @@
             ],
             "ordering": [
               80
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              28
+            ],
+            "stateTable": [
+              55
+            ],
+            "orderingScope": [
+              80
             ]
           },
           "model": "N25Q128A",
-          "identityScope": "The catalog density and 20BB18 ID select the 1.8V variant. No exact package or feature-set code is inferred."
+          "identityScope": "Micron N25Q128A family, voltage option 1, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -246400,12 +247266,17 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "manufacturer",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -246417,6 +247288,10 @@
         "idMatch.value": "20BB18",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q0U128A",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -246433,23 +247308,157 @@
                 "TB",
                 "BP3",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1
           ]
         },
-        "bus": "SPI_NOR"
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            26,
+            27,
+            28
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q128A",
+          "id": "20BB18",
+          "capacityBytes": 16777216,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1,
+            36,
+            80
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            55
+          ]
+        }
       },
       "referenceModels": [
         "N25Q128A"
-      ]
+      ],
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            26,
+            27,
+            28
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            55
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-mt25qu256ab",
@@ -566984,7 +567993,159 @@
       "documents": [],
       "reviewedFields": [],
       "remainingFields": [
-        "Exact product/voltage-suffix datasheet not yet verified"
+        "Exact product/voltage-suffix datasheet not yet verified",
+        "The exact voltage-specific manufacturer status layout remains unconfirmed; no status transaction definition is configured in the catalog."
+      ],
+      "catalogStatusExecutionReview": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "manufacturerStatusLayoutVerified": false,
+        "catalogStatusExecutionAvailable": false,
+        "statusWriteEnabled": false
+      },
+      "sourceAttempts": [
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://datasheet.live/file/1199922/N25Q00AA",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 429,
+          "finalUrl": "https://datasheet.live/file/1199922/N25Q00AA",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://www.datasheetarchive.com/?q=micron+n25q00aa",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://www.datasheetarchive.com/?q=micron+n25q00aa",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://www.digikey.com/en/products/detail/micron-technology-inc/N25Q00AA11G1240E/6135330",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "finalUrl": "https://www.digikey.com/en/products/detail/micron-technology-inc/N25Q00AA11G1240E/6135330",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AAx1G.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 404,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AAx1G.pdf",
+          "pdfRetrieved": false,
+          "result": "The request did not retrieve a manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AA11G.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 404,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AA11G.pdf",
+          "pdfRetrieved": false,
+          "result": "The request did not retrieve a manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AA.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 404,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AA.pdf",
+          "pdfRetrieved": false,
+          "result": "The request did not retrieve a manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://datasheet4u.com/share_search.php?sWord=N25Q00AA",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://datasheet4u.com/share_search.php?sWord=N25Q00AA",
+          "pdfRetrieved": false,
+          "result": "The response did not retrieve an exact voltage-specific manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://www.datasheetarchive.com/?q=n25q00aa11g",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 200,
+          "finalUrl": "https://www.datasheetarchive.com/?q=n25q00aa11g",
+          "pdfRetrieved": false,
+          "result": "The response did not retrieve an exact voltage-specific manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://datasheet.live/file/1199922/N25Q00AA.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 429,
+          "finalUrl": "https://datasheet.live/file/1199922/N25Q00AA.pdf",
+          "pdfRetrieved": false,
+          "result": "The response did not retrieve an exact voltage-specific manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AAx1x.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 404,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q00AAx1x.pdf",
+          "pdfRetrieved": false,
+          "result": "The response did not retrieve an exact voltage-specific manufacturer PDF."
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://datasheet4u.com/pdf/808742/N25Q00AA.pdf",
+          "date": "2026-12-18",
+          "httpStatus": 200,
+          "pdfRetrieved": true,
+          "appliedToCatalog": false,
+          "pageCount": 89,
+          "result": "The retrieved original publication covers 3V N25Q00AA. The 1.8V variant remains unconfirmed.",
+          "documentScope": "3V",
+          "savedDocument": "datasheets/micron/N25Q00AA-3V-RevM-2014-DataSheet4U.pdf",
+          "usedForModels": [
+            "N25Q00AA13G",
+            "N25Q00A..3G"
+          ]
+        },
+        {
+          "model": "N25Q00A..1G",
+          "url": "https://www.datasheetarchive.com/?q=N25Q00AA",
+          "httpStatus": 200,
+          "pdfRetrieved": false,
+          "appliedToCatalog": false,
+          "result": "Original-publication links identified in the archive search.",
+          "date": "2026-12-18"
+        },
+        {
+          "model": "N25Q00A..1G",
+          "referenceOrderingPart": "N25Q00AA11G1240E",
+          "url": "https://analytics.supplyframe.com/trackingservlet/track/?r=Yo7v_2QdLesHyHuyyCIjhtqGcJSr53QnScwW483J8qTycr1kmD3vsKe12S1rPlMmPbagBWsrdx9WK7HwklUo79wUD_-yIzuRcwSbqKyJt9POPfKDS9k0tRa7CRl0HiAGLzAMkgbdmuH8OvCBoDcxPQazd9RWVzU7BfEiZV5aLWW7Z15QFoUk46spdOuK1UCFitSSKzwKxqiU6kJi8wolRy3YTJ5VcYsAT55mFvykczDeXF3w4xlgexWvIOjrtstm9K0dqsb5WTYdo138n0LvsV56I7DBspNPCsMutOqdCUTw0zJ10QVp2heDGtdEiQuX-I9_mEMRldSwdEFmZIFpHD5FKOFzic8UuZ1riZmIY5Z9z8dTNvJTsDjJfyluKEkHOPQQyzeOKcrjMlQQ_1Mx517LCwRYPKtLMQ-PY_XGHE4Gvnk-oJgTHVjVZjCLPX78YnHeJ4QYE9F7O2x_s-Fqx_K80xN-a9ao8cLG6PMhT_1n6_BiWKajducrWVXt3dLxTdHk4fx9AGMiPRYQOl9pbDwqQVrjSluwsaHtcOxJhvKqKXOW9IX_Lo8x_fYzSruDNgfIKwKSqZeWq785Yg7wapk2GWgsvQ-4OdsSBNdegiSbbCCU0_NyZEzCjD2pUHMP",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "pdfRetrieved": false,
+          "result": "ConnectionError"
+        },
+        {
+          "model": "N25Q00A..1G",
+          "referenceOrderingPart": "N25Q00AA11GSF40G",
+          "url": "https://analytics.supplyframe.com/trackingservlet/track/?r=Yo7v_2QdLesHyHuyyCIjhvdlPU4oI8zbNVLxFIILm-bycr1kmD3vsKe12S1rPlMmPbagBWsrdx9WK7HwklUo79wUD_-yIzuRcwSbqKyJt9POPfKDS9k0tRa7CRl0HiAGLzAMkgbdmuH8OvCBoDcxPQazd9RWVzU7BfEiZV5aLWW7Z15QFoUk46spdOuK1UCFhfon2N26MRyFM60BQHaOXS3YTJ5VcYsAT55mFvykczDeXF3w4xlgexWvIOjrtstm9K0dqsb5WTYdo138n0LvsV56I7DBspNPCsMutOqdCUTw0zJ10QVp2heDGtdEiQuX-I9_mEMRldSwdEFmZIFpHD5FKOFzic8UuZ1riZmIY5Z9z8dTNvJTsDjJfyluKEkHOPQQyzeOKcrjMlQQ_1Mx517LCwRYPKtLMQ-PY_XGHE4Gvnk-oJgTHVjVZjCLPX78YnHeJ4QYE9F7O2x_s-Fqx_K80xN-a9ao8cLG6PMhT_1n6_BiWKajducrWVXt3dLxTdHk4fx9AGMiPRYQOl9pbDwqQVrjSluwsaHtcOxJhvJRoDrfOfmeBF8K1-xL_Q0FNgfIKwKSqZeWq785Yg7wapk2GWgsvQ-4OdsSBNdegiSbbCCU0_NyZEzCjD2pUHMP",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "pdfRetrieved": false,
+          "result": "ConnectionError"
+        }
       ]
     },
     {
@@ -567014,6 +568175,57 @@
             ],
             "statusRegisters": [
               20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              64,
+              65
+            ],
+            "orderingScope": [
+              86
+            ]
+          },
+          "model": "N25Q00AA",
+          "identityScope": "Micron N25Q00AA family, voltage option 3, uniform block structure G. Feature set, package, temperature and security options require the complete ordering number."
+        },
+        {
+          "path": "datasheets/micron/N25Q00AA-3V-RevM-2014-DataSheet4U.pdf",
+          "url": "https://datasheet4u.com/pdf/808742/N25Q00AA.pdf",
+          "version": "Micron N25Q00AA 3V Rev. M, March 2014",
+          "versionMarker": "Rev. M 03/14",
+          "pageCount": 89,
+          "model": "N25Q00AA",
+          "identityScope": "3V N25Q00AA family. This publication does not establish the 1.8V catalog option.",
+          "pages": {
+            "geometry": [
+              1,
+              11
+            ],
+            "statusRegisters": [
+              20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "identification": [
+              38
+            ],
+            "stateTable": [
+              64,
+              65
+            ],
+            "ordering": [
+              86
             ]
           }
         }
@@ -567023,11 +568235,21 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "clockHz host policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host clock remains unselected.",
+        "The flag-table clear-command wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 134217728,
@@ -567040,6 +568262,10 @@
         "idMatch.value": "20BA21",
         "readId.method": "9Fh manufacturer and device identification",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q00A..3G",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567057,20 +568283,157 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            20
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q00AA",
+          "id": "20BA21",
+          "capacityBytes": 134217728,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "G",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            1,
+            38,
+            86
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            64,
+            65
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q00AA13G.pdf",
+          "pages": [
+            64,
+            65
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q00AA"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -567100,8 +568463,23 @@
             ],
             "statusRegisters": [
               20
+            ],
+            "flagStatusRegister": [
+              24,
+              25
+            ],
+            "registerCommands": [
+              26
+            ],
+            "stateTable": [
+              53
+            ],
+            "orderingScope": [
+              79
             ]
-          }
+          },
+          "model": "N25Q032A",
+          "identityScope": "Micron N25Q032A family, voltage option 1, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -567109,11 +568487,19 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "clockHz host policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -567126,6 +568512,10 @@
         "idMatch.value": "20BB16",
         "readId.method": "9Fh manufacturer and device identification",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q032..1E",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567143,20 +568533,156 @@
                 "",
                 "SRWD"
               ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "manufacturerReservedBits": [
+            6
+          ],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            20
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            24,
+            25,
+            26
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q032A",
+          "id": "20BB16",
+          "capacityBytes": 4194304,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            1,
+            34,
+            79
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            53
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            24,
+            25,
+            26
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q032A.pdf",
+          "pages": [
+            53
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q032A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -567188,10 +568714,23 @@
             ],
             "ordering": [
               79
+            ],
+            "flagStatusRegister": [
+              24,
+              25
+            ],
+            "registerCommands": [
+              26
+            ],
+            "stateTable": [
+              53
+            ],
+            "orderingScope": [
+              79
             ]
           },
           "model": "N25Q032A",
-          "identityScope": "The catalog density and 20BA16 ID select the 3V variant. No exact package or feature-set code is inferred."
+          "identityScope": "Micron N25Q032A family, voltage option 3, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -567201,12 +568740,17 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "manufacturer",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 4194304,
@@ -567218,6 +568762,10 @@
         "idMatch.value": "20BA16",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q032..3E",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567234,23 +568782,158 @@
                 "TB",
                 "",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            1
           ]
         },
-        "bus": "SPI_NOR"
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "manufacturerReservedBits": [
+            6
+          ],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            20
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            24,
+            25,
+            26
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q032A",
+          "id": "20BA16",
+          "capacityBytes": 4194304,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            1,
+            34,
+            79
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            53
+          ]
+        }
       },
       "referenceModels": [
         "N25Q032A"
-      ]
+      ],
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            24,
+            25,
+            26
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q032A-804739.pdf",
+          "pages": [
+            53
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-n25q064-1e",
@@ -567279,9 +568962,24 @@
             ],
             "statusRegisters": [
               21
+            ],
+            "flagStatusRegister": [
+              25,
+              26
+            ],
+            "registerCommands": [
+              27
+            ],
+            "stateTable": [
+              54
+            ],
+            "orderingScope": [
+              80
             ]
           },
-          "geometryNote": "Page 13 prints 37,768 pages. The stated 8,388,608 bytes, 128 sectors of 64 KiB and 256 bytes per page give 32,768 pages."
+          "geometryNote": "Page 13 prints 37,768 pages. The stated 8,388,608 bytes, 128 sectors of 64 KiB and 256 bytes per page give 32,768 pages.",
+          "model": "N25Q064A",
+          "identityScope": "Micron N25Q064A family, voltage option 1, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -567289,11 +568987,19 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "clockHz host policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -567306,6 +569012,10 @@
         "idMatch.value": "20BB17",
         "readId.method": "9Fh manufacturer and device identification",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q064..1E",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567323,20 +569033,155 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            25,
+            26,
+            27
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q064A",
+          "id": "20BB17",
+          "capacityBytes": 8388608,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            1,
+            35,
+            80
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            54
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            25,
+            26,
+            27
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q064A.pdf",
+          "pages": [
+            54
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q064A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
@@ -567368,10 +569213,22 @@
             ],
             "ordering": [
               80
+            ],
+            "flagStatusRegister": [
+              25
+            ],
+            "registerCommands": [
+              27
+            ],
+            "stateTable": [
+              53
+            ],
+            "orderingScope": [
+              80
             ]
           },
           "model": "N25Q064A",
-          "identityScope": "The catalog density and 20BA17 ID select the 3V variant. No exact package or feature-set code is inferred.",
+          "identityScope": "Micron N25Q064A family, voltage option 3, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number.",
           "geometryNote": "Page 13 prints 37,768 pages. The stated 8,388,608 bytes, 128 sectors of 64 KiB and 256 bytes per page give 32,768 pages."
         }
       ],
@@ -567382,12 +569239,17 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "manufacturer",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 8388608,
@@ -567399,6 +569261,10 @@
         "idMatch.value": "20BA17",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q064..3E",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567415,23 +569281,155 @@
                 "TB",
                 "BP3",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            1
           ]
         },
-        "bus": "SPI_NOR"
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            25,
+            27
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q064A",
+          "id": "20BA17",
+          "capacityBytes": 8388608,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            1,
+            35,
+            80
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            53
+          ]
+        }
       },
       "referenceModels": [
         "N25Q064A"
-      ]
+      ],
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            25,
+            27
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q064A-3V-RevN.pdf",
+          "pages": [
+            53
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-n25q128-1e",
@@ -567462,10 +569460,23 @@
             ],
             "ordering": [
               80
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              28
+            ],
+            "stateTable": [
+              55
+            ],
+            "orderingScope": [
+              80
             ]
           },
           "model": "N25Q128A",
-          "identityScope": "The catalog density and 20BB18 ID select the 1.8V variant. No exact package or feature-set code is inferred."
+          "identityScope": "Micron N25Q128A family, voltage option 1, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -567475,12 +569486,17 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "manufacturer",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 16777216,
@@ -567492,6 +569508,10 @@
         "idMatch.value": "20BB18",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q128..1E",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567508,28 +569528,162 @@
                 "TB",
                 "BP3",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1
           ]
         },
-        "bus": "SPI_NOR"
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            26,
+            27,
+            28
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q128A",
+          "id": "20BB18",
+          "capacityBytes": 16777216,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            1,
+            36,
+            80
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            55
+          ]
+        }
       },
       "referenceModels": [
         "N25Q128A"
-      ]
+      ],
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            26,
+            27,
+            28
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q128A-848764.pdf",
+          "pages": [
+            55
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-n25q128-3e",
       "model": "N25Q128..3E",
-      "status": "pending",
+      "status": "fields-reviewed",
       "documents": [
         {
           "path": "datasheets/st-micron/N25Q128-3V-BT-683085.pdf",
@@ -567552,12 +569706,318 @@
           },
           "model": "N25Q128",
           "identityScope": "The 20BA18 ID also occurs on top/bottom boot parts. The ordering table covers B and T, not uniform E."
+        },
+        {
+          "path": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q128A.pdf",
+          "version": "Micron N25Q128A 3V Rev. T, February 2018",
+          "versionMarker": "Rev. T 02/18",
+          "pageCount": 83,
+          "model": "N25Q128A",
+          "pages": {
+            "geometry": [
+              1,
+              13
+            ],
+            "statusRegisters": [
+              22
+            ],
+            "flagStatusRegister": [
+              27,
+              28
+            ],
+            "registerCommands": [
+              29
+            ],
+            "identification": [
+              37
+            ],
+            "stateTable": [
+              54,
+              55
+            ],
+            "ordering": [
+              79
+            ],
+            "timing": [
+              70,
+              71,
+              72
+            ]
+          },
+          "identityScope": "Micron N25Q128A family, voltage option 3, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
-      "reviewedFields": [],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "idMatch.value",
+        "voltageMv.operatingRange"
+      ],
       "remainingFields": [
-        "The 20BA18 ID also occurs on top/bottom boot parts. The ordering table covers B and T, not uniform E.",
-        "catalog identity and device-specific fields"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Enhanced timing requires the full N25Q128A13Exx4xx ordering scope and a manufacturing week code of 36/2014 or later."
+      ],
+      "verifiedValues": {
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q128..3E",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "BP3",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [
+            7
+          ],
+          "catalogEditableBits": [],
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            22
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            27,
+            28,
+            29
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q128A",
+          "id": "20BA18",
+          "capacityBytes": 16777216,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            1,
+            37,
+            79
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            54,
+            55
+          ]
+        },
+        "geometry.capacityBytes": {
+          "value": 16777216,
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            1,
+            13
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            1,
+            13
+          ]
+        },
+        "idMatch.value": {
+          "value": "20BA18",
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            37
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 2700,
+          "max": 3600,
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            1,
+            79
+          ]
+        }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            27,
+            28,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/micron/N25Q128A-3V-RevT-2018.pdf",
+          "pages": [
+            54,
+            55
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q128A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "model": "N25Q128..3E",
+          "url": "https://www.ic-components.de/files/e7/N25Q128A13E1240E.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "finalUrl": "https://www.ic-components.de/files/e7/N25Q128A13E1240E.pdf",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        },
+        {
+          "model": "N25Q128..3E",
+          "url": "https://www.ic-components.pl/files/aa/N25Q128A13ESE40F.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "finalUrl": "https://www.ic-components.pl/files/aa/N25Q128A13ESE40F.pdf",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        },
+        {
+          "model": "N25Q128..3E",
+          "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/1020/n25q_5F00_128mb_5F00_3v_5F00_65nm.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "finalUrl": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/1020/n25q_5F00_128mb_5F00_3v_5F00_65nm.pdf",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        },
+        {
+          "model": "N25Q128..3E",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q128A.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": true,
+          "httpStatus": 200,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q128A.pdf",
+          "pdfRetrieved": true,
+          "pageCount": 83,
+          "result": "Original Micron voltage-specific publication retrieved and reviewed."
+        }
       ]
     },
     {
@@ -567593,10 +570053,23 @@
             ],
             "ordering": [
               89
+            ],
+            "flagStatusRegister": [
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              64,
+              65
+            ],
+            "orderingScope": [
+              89
             ]
           },
           "model": "N25Q256A",
-          "identityScope": "The catalog density and 20BB19 ID select the 1.8V variant. No exact package or feature-set code is inferred."
+          "identityScope": "Micron N25Q256A family, voltage option 1, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -567606,12 +570079,19 @@
         "idMatch.value",
         "readId.command",
         "statusRegisters.layout",
-        "bus"
+        "bus",
+        "manufacturer",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "ordering code, flag status and configuration registers",
-        "address mode and program/erase timing",
-        "host clock and timeout policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host clock remains unselected.",
+        "The flag-table read-command wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -567623,6 +570103,10 @@
         "idMatch.value": "20BB19",
         "readId.command": "9F",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q256..1E",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567639,23 +570123,157 @@
                 "TB",
                 "BP3",
                 "SRWD"
-              ]
+              ],
+              "editableMask": "00",
+              "oneTimeMask": "00",
+              "readOnlyMask": "FF"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            1
           ]
         },
-        "bus": "SPI_NOR"
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            27,
+            29
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q256A",
+          "id": "20BB19",
+          "capacityBytes": 33554432,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            1,
+            38,
+            89
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            64,
+            65
+          ]
+        }
       },
       "referenceModels": [
         "N25Q256A"
-      ]
+      ],
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q256A11-online.pdf",
+          "pages": [
+            64,
+            65
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      }
     },
     {
       "key": "spi-nor-n25q256-3e",
@@ -567684,8 +570302,23 @@
             ],
             "statusRegisters": [
               21
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              65
+            ],
+            "orderingScope": [
+              89
             ]
-          }
+          },
+          "model": "N25Q256A",
+          "identityScope": "Micron N25Q256A family, voltage option 3, uniform block structure E. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -567693,11 +570326,21 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "clockHz host policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host clock remains unselected.",
+        "The flag-table read-command wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -567710,6 +570353,10 @@
         "idMatch.value": "20BA19",
         "readId.method": "9Fh manufacturer and device identification",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q256..3E",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567727,30 +570374,453 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            21
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q256A",
+          "id": "20BA19",
+          "capacityBytes": 33554432,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "E",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            1,
+            38,
+            89
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            65
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q256A13.pdf",
+          "pages": [
+            65
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q256A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
       "key": "spi-nor-n25q512-1g",
       "model": "N25Q512..1G",
-      "status": "pending",
-      "documents": [],
-      "reviewedFields": [],
+      "status": "fields-reviewed",
+      "documents": [
+        {
+          "path": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q512Ax1G.pdf",
+          "version": "Micron N25Q512A 1.8V Rev. L, March 2014",
+          "versionMarker": "Rev. L 03/14",
+          "pageCount": 94,
+          "model": "N25Q512A",
+          "pages": {
+            "geometry": [
+              1,
+              12
+            ],
+            "statusRegisters": [
+              20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "identification": [
+              40
+            ],
+            "stateTable": [
+              67,
+              68
+            ],
+            "ordering": [
+              91
+            ],
+            "timing": [
+              86,
+              87
+            ]
+          },
+          "identityScope": "Micron N25Q512A family, voltage option 1, uniform block structure G. Feature set, package, temperature and security options require the complete ordering number."
+        }
+      ],
+      "reviewedFields": [
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess",
+        "geometry.capacityBytes",
+        "geometry.pageBytes",
+        "idMatch.value",
+        "voltageMv.operatingRange"
+      ],
       "remainingFields": [
-        "Exact product/voltage-suffix datasheet not yet verified"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host clock remains unselected.",
+        "The flag-table clear-command wording requires a resolving manufacturer publication."
+      ],
+      "verifiedValues": {
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q512..1G",
+          "match": "model",
+          "regtype": 1,
+          "registers": [
+            {
+              "index": 0,
+              "name": "SR1",
+              "readCommand": "05",
+              "readLength": 1,
+              "readByteIndex": 0,
+              "bits": [
+                "WIP",
+                "WEL",
+                "BP0",
+                "BP1",
+                "BP2",
+                "TB",
+                "BP3",
+                "SRWD"
+              ],
+              "readOnlyMask": "FF",
+              "editableMask": "00",
+              "oneTimeMask": "00"
+            }
+          ],
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            20
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q512A",
+          "id": "20BB20",
+          "capacityBytes": 67108864,
+          "pageBytes": 256,
+          "voltageCode": "1",
+          "voltageMinMv": 1700,
+          "voltageMaxMv": 2000,
+          "blockStructureCode": "G",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            1,
+            40,
+            91
+          ],
+          "dieCount": 2,
+          "dieCapacityBytes": 33554432
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            67,
+            68
+          ]
+        },
+        "geometry.capacityBytes": {
+          "value": 67108864,
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            1,
+            12
+          ]
+        },
+        "geometry.pageBytes": {
+          "value": 256,
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            1,
+            12
+          ]
+        },
+        "idMatch.value": {
+          "value": "20BB20",
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            40
+          ]
+        },
+        "voltageMv.operatingRange": {
+          "min": 1700,
+          "max": 2000,
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            1,
+            91
+          ]
+        }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/micron/N25Q512A-1V8-RevL-2014.pdf",
+          "pages": [
+            67,
+            68
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q512A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
+      },
+      "sourceAttempts": [
+        {
+          "model": "N25Q512..1G",
+          "url": "https://www.farnell.com/datasheets/1716392.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": false,
+          "httpStatus": 403,
+          "finalUrl": "https://www.farnell.com/datasheets/1716392.pdf",
+          "pdfRetrieved": false,
+          "result": "The response did not contain a manufacturer PDF."
+        },
+        {
+          "model": "N25Q512..1G",
+          "url": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q512Ax1G.pdf",
+          "date": "2026-12-18",
+          "appliedToCatalog": true,
+          "httpStatus": 200,
+          "finalUrl": "https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/N25Q512Ax1G.pdf",
+          "pdfRetrieved": true,
+          "pageCount": 94,
+          "result": "Original Micron voltage-specific publication retrieved and reviewed."
+        }
       ]
     },
     {
@@ -567780,8 +570850,23 @@
             ],
             "statusRegisters": [
               20
+            ],
+            "flagStatusRegister": [
+              26,
+              27
+            ],
+            "registerCommands": [
+              29
+            ],
+            "stateTable": [
+              69
+            ],
+            "orderingScope": [
+              91
             ]
-          }
+          },
+          "model": "N25Q512A",
+          "identityScope": "Micron N25Q512A family, voltage option 3, uniform block structure G. Feature set, package, temperature and security options require the complete ordering number."
         }
       ],
       "reviewedFields": [
@@ -567789,11 +570874,21 @@
         "geometry.pageBytes",
         "idMatch",
         "voltageOperatingRangeMv",
-        "statusRegisters"
+        "statusRegisters",
+        "manufacturer",
+        "bus",
+        "statusRegisters.layout",
+        "statusBitAccess",
+        "flagStatusRegister",
+        "manufacturerIdentity",
+        "catalogStatusAccess"
       ],
       "remainingFields": [
-        "Voltage option explicitly established by the document title and ordering code",
-        "clockHz host policy"
+        "The full physical ordering number, feature options and die revision remain to be identified.",
+        "Configuration-register layouts, address-mode details and program/erase timing require further model-specific review.",
+        "Flag-status-aware status-write, program/erase and timeout execution profiles remain unconfigured.",
+        "Host clock remains unselected.",
+        "The flag-table clear-command wording requires a resolving manufacturer publication."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 67108864,
@@ -567806,6 +570901,10 @@
         "idMatch.value": "20BA20",
         "readId.method": "9Fh manufacturer and device identification",
         "statusRegisters.layout": {
+          "source": "Datasheet",
+          "model": "N25Q512..3G",
+          "match": "model",
+          "regtype": 1,
           "registers": [
             {
               "index": 0,
@@ -567823,20 +570922,155 @@
                 "BP3",
                 "SRWD"
               ],
-              "readOnlyMask": "F3",
-              "editableMask": "0C",
+              "readOnlyMask": "FF",
+              "editableMask": "00",
               "oneTimeMask": "00"
             }
           ],
-          "writeCommands": [
-            {
-              "command": "01",
-              "registers": [
-                0
-              ]
-            }
+          "writeCommands": [],
+          "protocol": "catalog-status-v1"
+        },
+        "manufacturer": {
+          "value": "MICRON",
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "bus": {
+          "value": "SPI_NOR",
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "statusBitAccess": {
+          "manufacturerReadOnlyBits": [
+            0,
+            1
+          ],
+          "manufacturerWritableBits": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "manufacturerReservedBits": [],
+          "manufacturerOneTimeBits": [],
+          "catalogEditableBits": [],
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            20
+          ]
+        },
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "manufacturerIdentity": {
+          "family": "N25Q512A",
+          "id": "20BA20",
+          "capacityBytes": 67108864,
+          "pageBytes": 256,
+          "voltageCode": "3",
+          "voltageMinMv": 2700,
+          "voltageMaxMv": 3600,
+          "blockStructureCode": "G",
+          "sectorBytes": 65536,
+          "subsectorBytes": 4096,
+          "completeOrderingNumberSelected": false,
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            1,
+            40,
+            91
+          ]
+        },
+        "catalogStatusAccess": {
+          "value": "read-only",
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            69
           ]
         }
+      },
+      "protocolFacts": {
+        "readStatusCommand": "05",
+        "readFlagStatusCommand": "70",
+        "clearFlagStatusCommand": "50",
+        "flagStatusRegister": {
+          "readCommand": "70",
+          "clearCommand": "50",
+          "readBytes": 1,
+          "bitsLowFirst": [
+            "ADDRESS_4BYTE",
+            "PROTECTION_ERROR",
+            "PROGRAM_SUSPEND",
+            "VPP_ERROR",
+            "PROGRAM_ERROR",
+            "ERASE_ERROR",
+            "ERASE_SUSPEND",
+            "READY"
+          ],
+          "readyMask": "80",
+          "readyValue": "80",
+          "suspendMask": "44",
+          "executorConfigured": false,
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            26,
+            27,
+            29
+          ]
+        },
+        "statusWriteExecutionReview": {
+          "canReadStatus": true,
+          "canWriteStatus": false,
+          "flagStatusExecutorConfigured": false,
+          "stateTableRejectsWrsrDuringSuspend": true,
+          "document": "datasheets/st-micron/N25Q512A83.pdf",
+          "pages": [
+            69
+          ],
+          "currentStatusReadCommands": [
+            "05"
+          ],
+          "requiredFlagStatusReadCommand": "70",
+          "assessment": "The catalog exposes status reads. A status-write executor must check flag-status suspension, readiness, errors and the applicable die state."
+        }
+      },
+      "referenceModels": [
+        "N25Q512A"
+      ],
+      "verification": {
+        "record": "datasheets/n25q-dec18zy-review.json",
+        "date": "2026-12-18",
+        "flagStatusExecutorConfigured": false,
+        "statusWriteEnabled": false,
+        "hardwareTestPerformed": false
       }
     },
     {
