@@ -27,6 +27,11 @@ try
         await AvrLegacyRegisterChecks.RunAsync();
         return 0;
     }
+    if (args is ["--gigadevice-lf256-status"])
+    {
+        await GigaDeviceLf256StatusChecks.RunAsync();
+        return 0;
+    }
     if (args is ["--gigadevice-vq64-status"])
     {
         await GigaDeviceVq64StatusChecks.RunAsync();

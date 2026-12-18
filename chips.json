@@ -157009,10 +157009,10 @@
       },
       "clockHz": 0,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
-        "regtype": 2,
+        "source": "Datasheet",
+        "model": "GD25LF256F",
+        "match": "model",
+        "regtype": 4,
         "registers": [
           {
             "index": 0,
@@ -157021,7 +157021,7 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
@@ -157030,8 +157030,8 @@
               "BP4",
               "SRP0"
             ],
-            "readOnlyMask": "83",
-            "editableMask": "7C",
+            "readOnlyMask": "FF",
+            "editableMask": "00",
             "oneTimeMask": "00"
           },
           {
@@ -157043,10 +157043,30 @@
             "bits": [
               "SRP1",
               "QE",
-              "",
-              "",
-              "",
-              "",
+              "SUS2",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS1"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "SR3",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
+              "DC0",
+              "DC1",
+              "PWD",
+              "ADS",
+              "ADP",
+              "PWDRD",
               "",
               ""
             ],
@@ -157055,15 +157075,7 @@
             "oneTimeMask": "00"
           }
         ],
-        "writeCommands": [
-          {
-            "command": "01",
-            "registers": [
-              0,
-              1
-            ]
-          }
-        ],
+        "writeCommands": [],
         "protocol": "catalog-status-v1"
       },
       "source": [
@@ -157071,6 +157083,11 @@
           "kind": "datasheet",
           "location": "https://www.gigadevice.com/product/flash/spi-nor-flash/gd25lf256f",
           "details": "GigaDevice GD25LF256F industrial product table, p. 1: 256 Mbit, 1.65V~2.0V; MHz by mode: 166(x1 x2 x4),104(x2 x4 DTR)."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://github.com/polaris-chn/spi_ctrl/blob/master/GD25LF256F.pdf",
+          "details": "GigaDevice GD25LF256F Rev.1.3, 2025-04-03. PDF pp. 5,10,54 verify 32 MiB, 256-byte pages and C86319. PDF pp. 30-38,56-60 define three status registers, permanent QE=1, password protection, FSR and EAR. The catalog exposes read-only 05h/35h/15h status access. Hardware 01h writes SR1/SR2 and 11h writes SR3; a one-byte 01h write clears alterable SR2 bits. PDF pp. 105-110 specify command clocks and temperature-dependent operation times."
         }
       ]
     },
