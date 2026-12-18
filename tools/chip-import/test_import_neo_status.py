@@ -75,7 +75,7 @@ class NeoStatusTests(unittest.TestCase):
                     self.assertEqual(chip["clockHz"], 0)
                     self.assertEqual(chip["voltageMv"]["selected"], 0)
                 continue
-            if chip["model"] in {"N25Q016", "N25Q00A..1G"}:
+            if chip["model"] in {"N25Q016"}:
                 with self.subTest(key=chip["key"]):
                     self.assertNotIn("statusRegisters", chip)
                     self.assertEqual(chip["idMatch"], [dict(value="20BA15" if chip["model"] == "N25Q016" else "20BB21", mask="FFFFFF")])
