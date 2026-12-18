@@ -10,7 +10,10 @@ internal static class PendingSerialStatusChecks
         ChipCatalog catalog = CatalogChecks.Load(Path.Combine(AppContext.BaseDirectory, "chips.json"));
         (string Model, string Id, long Capacity, int Registers)[] cases = [
             ("W25R256JW", "EF6019", 33554432, 3),
-            ("GD25LF512MF", "C8631A", 67108864, 2)
+            ("GD25LF512MF", "C8631A", 67108864, 2),
+            ("A25L80PT", "372024", 1048576, 1),
+            ("A25L80PU", "372014", 1048576, 1),
+            ("EN25F64", "1C3117", 8388608, 1)
         ];
         int snapshots = 0, edits = 0;
         foreach (var item in cases)
@@ -43,7 +46,7 @@ internal static class PendingSerialStatusChecks
                 snapshots++;
             }
         }
-        Console.WriteLine($"PASS: 2 pending serial selections, {snapshots} register snapshots and {edits} rejected edits before bus access");
+        Console.WriteLine($"PASS: {cases.Length} pending serial selections, {snapshots} register snapshots and {edits} rejected edits before bus access");
     }
 
     private static async Task ExpectRejectedAsync(Func<Task> action)
