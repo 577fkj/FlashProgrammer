@@ -5410,18 +5410,22 @@ class DatasheetReviewChecks(unittest.TestCase):
         self.assertEqual({v["max"] for v in xmc["voltageBySource"].values()}, {1950, 2000})
 
     def test_n25_voltage_codes_and_protection_bits(self):
-        for model, ident, mask in (("N25Q032A", "20BA16", "1C"), ("N25Q032..3E", "20BA16", "0C"),
-                                   ("N25Q064A", "20BA17", "1C"), ("N25Q064..3E", "20BA17", "0C"),
-                                   ("N25Q0U64A", "20BB17", "1C"), ("N25Q128..1E", "20BB18", "0C"),
-                                   ("N25Q0128A", "20BB18", "1C"), ("N25Q0U128A", "20BB18", "1C"),
-                                   ("N25Q256..1E", "20BB19", "0C")):
+        for model, ident in (("N25Q032A", "20BA16"), ("N25Q032..3E", "20BA16"),
+                             ("N25Q064A", "20BA17"), ("N25Q064..3E", "20BA17"),
+                             ("N25Q0U64A", "20BB17"), ("N25Q128..1E", "20BB18"),
+                             ("N25Q0128A", "20BB18"), ("N25Q0U128A", "20BB18"), ("N25Q256..1E", "20BB19")):
             with self.subTest(model=model):
                 values = self.reviews[model]["verifiedValues"]
                 self.assertEqual(values["idMatch.value"], ident)
                 self.assertEqual(values["voltageMv.operatingRange"]["min"], 2700 if ident[2:4] == "BA" else 1700)
                 register = self.chips[model]["statusRegisters"]["registers"][0]
                 self.assertEqual(register["bits"][5:], ["TB", "" if ident.endswith("16") else "BP3", "SRWD"])
-                self.assertEqual(register["editableMask"], mask)
+                self.assertEqual((register["editableMask"], register["readOnlyMask"]), ("00", "FF"))
+                self.assertEqual(self.chips[model]["statusRegisters"]["writeCommands"], [])
+                access = values["statusBitAccess"]
+                self.assertEqual(access["manufacturerWritableBits"],
+                                 [2, 3, 4, 5, 7] if ident.endswith("16") else [2, 3, 4, 5, 6, 7])
+                self.assertEqual(access["catalogEditableBits"], [])
 
     def test_m25p_legacy_signatures_are_not_jedec_ids(self):
         for model, code, page in (("M25P05", "10", 128), ("ST25P05", "10", 128),

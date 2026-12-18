@@ -8,7 +8,10 @@ internal static class MicronStatusChecks
     public static async Task RunAsync()
     {
         ChipCatalog catalog = CatalogChecks.Load(Path.Combine(AppContext.BaseDirectory, "chips.json"));
-        string[] models = ["N25Q256A13", "N25Q512A83", "MT25QL128AB", "MT25QL256A", "MT25QL512A", "MT25QL02GC"];
+        string[] models = ["N25Q256A13", "N25Q512A83", "MT25QL128AB", "MT25QL256A", "MT25QL512A", "MT25QL02GC",
+            "N25Q032A", "N25Q064A", "N25Q00AA13G", "N25Q0128A", "N25Q0U64A", "N25Q0U128A",
+            "N25Q00A..3G", "N25Q032..1E", "N25Q032..3E", "N25Q064..1E", "N25Q064..3E",
+            "N25Q128..1E", "N25Q128..3E", "N25Q256..1E", "N25Q256..3E", "N25Q512..1G", "N25Q512..3G"];
         int snapshots = 0;
         foreach (string model in models)
         {
@@ -40,7 +43,18 @@ internal static class MicronStatusChecks
                 profile, canceledBus, canceled.Token));
             Check(canceledBus.Transfers == 0, "cancellation precedes status transfers");
         }
-        Console.WriteLine($"PASS: six Micron selections, {snapshots} status snapshots, read-only transactions and cancellation");
+        foreach (string model in new[] { "N25Q016", "N25Q00A..1G" })
+        {
+            ChipEntry chip = catalog.SelectableChips.Single(x => x.Model == model);
+            Check(chip.StatusRegisters is null, model + " has no unconfirmed status transaction definition");
+            try
+            {
+                _ = NorStatusProfile.FromCatalog(catalog, chip);
+                throw new InvalidOperationException(model + " unexpectedly created a status profile");
+            }
+            catch (NotSupportedException) { }
+        }
+        Console.WriteLine($"PASS: {models.Length} Micron selections, {snapshots} status snapshots, read-only transactions, two unavailable profiles and cancellation");
     }
 
     private static void Check(bool condition, string message)
