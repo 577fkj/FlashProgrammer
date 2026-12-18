@@ -6496,8 +6496,10 @@ class DatasheetReviewChecks(unittest.TestCase):
         for model, (version, date, pages, count) in expected.items():
             with self.subTest(model=model):
                 record = self.reviews[model]
-                earlier = record["documents"][-1]
-                comparison = record["earlierPublicationComparisons"][-1]
+                earlier = next(document for document in record["documents"]
+                               if document["version"] == [version])
+                comparison = next(item for item in record["earlierPublicationComparisons"]
+                                  if item["document"] == earlier["path"])
                 self.assertEqual(earlier["version"], [version])
                 self.assertEqual(earlier["publicationDate"], date)
                 self.assertEqual(earlier["pageCount"], pages)
