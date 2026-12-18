@@ -540341,11 +540341,15 @@
         "voltageMv.operatingRange",
         "ioModes",
         "frequencyByModeMHz",
-        "voltageMv.selected"
+        "voltageMv.selected",
+        "packageOptions",
+        "productTable.temperatureRangesC",
+        "productTable.featureNames"
       ],
       "remainingFields": [
-        "JEDEC ID, program page size, command set and status registers require an exact device datasheet",
-        "Package, addressing, host clock and timeout policy"
+        "Obtain the exact GD25LF512MF manufacturer datasheet. The current product page requires contacting GigaDevice and signing in to request technical documentation; no full PDF has been retrieved.",
+        "JEDEC ID, program page size, addressing, command set and status-register layout remain unverified. The GD25LF256F datasheet is not assigned to this model.",
+        "The imported status definition remains read-only. Package-specific electrical limits and the host clock and timeout policy require the exact datasheet and physical ordering suffix."
       ],
       "verifiedValues": {
         "bus": "SPI_NOR",
@@ -540362,8 +540366,54 @@
             1
           ],
           "valid": true
+        },
+        "packageOptions": {
+          "value": [
+            "SOP16 300mil",
+            "WSON8 8x6mm",
+            "TFBGA24 5x5 ball array"
+          ],
+          "document": "datasheets/gigadevice/GD25LF512MF-web-table.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "productTable.temperatureRangesC": {
+          "value": [
+            [
+              -40,
+              85
+            ],
+            [
+              -40,
+              105
+            ],
+            [
+              -40,
+              125
+            ]
+          ],
+          "document": "datasheets/gigadevice/GD25LF512MF-web-table.pdf",
+          "pages": [
+            1
+          ]
+        },
+        "productTable.featureNames": {
+          "value": "PASSWORD,CRC,ECC,Default 4I/O,H/W RESET,WP#,Security Registers with OTP Locks,Suspend,Unique ID",
+          "document": "datasheets/gigadevice/GD25LF512MF-web-table.pdf",
+          "pages": [
+            1
+          ]
         }
-      }
+      },
+      "catalogAccessPolicy": {
+        "statusWrites": "disabled",
+        "statusReadDefinition": "Imported command and bit labels remain unverified for this exact model.",
+        "reason": "An exact-model manufacturer datasheet is required before enabling status writes."
+      },
+      "sourceSearchRecords": [
+        "datasheets/pending-serial-dec18zzb-review.json"
+      ]
     },
     {
       "key": "spi-nor-gd25lq128e-gd25lb128e-gd25lr128e-gd25lq128d-gd25lq128c",
@@ -649778,8 +649828,9 @@
         "bus"
       ],
       "remainingFields": [
-        "JEDEC ID, page size, status registers, program and erase commands, timing",
-        "host clock and timeout policy"
+        "Obtain the exact W25R256JW manufacturer datasheet. The Winbond documentation index lists it, but the download redirects to a 403 response; distributor candidates have not yielded a PDF.",
+        "JEDEC ID, page size, status-register layout, status-write command lengths, program/erase commands and timing remain unverified. Imported W25Q256JW_1.8V status metadata is read-only.",
+        "The host clock selection and timeout policy require an exact-model command review."
       ],
       "verifiedValues": {
         "geometry.capacityBytes": 33554432,
@@ -649791,6 +649842,14 @@
       },
       "referenceModels": [
         "W25R256JW"
+      ],
+      "catalogAccessPolicy": {
+        "statusWrites": "disabled",
+        "statusReadDefinition": "Imported command and bit labels remain unverified for this exact model.",
+        "reason": "An exact-model manufacturer datasheet is required before enabling status writes."
+      },
+      "sourceSearchRecords": [
+        "datasheets/pending-serial-dec18zzb-review.json"
       ]
     },
     {
