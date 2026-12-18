@@ -22,6 +22,11 @@ try
         Console.WriteLine("AVR ENABLE CHECKS PASSED");
         return 0;
     }
+    if (args is ["--avr-legacy-registers"])
+    {
+        await AvrLegacyRegisterChecks.RunAsync();
+        return 0;
+    }
     if (args is ["--macronix-status"])
     {
         await MacronixStatusChecks.RunAsync();
