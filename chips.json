@@ -144483,10 +144483,10 @@
       },
       "clockHz": 468750,
       "statusRegisters": {
-        "source": "NeoProgrammer 2.2.0.10",
-        "model": "default",
-        "match": "manufacturer-default",
-        "regtype": 2,
+        "source": "Datasheet",
+        "model": "GD25VQ64C",
+        "match": "model",
+        "regtype": 4,
         "registers": [
           {
             "index": 0,
@@ -144495,7 +144495,7 @@
             "readLength": 1,
             "readByteIndex": 0,
             "bits": [
-              "BUSY",
+              "WIP",
               "WEL",
               "BP0",
               "BP1",
@@ -144517,11 +144517,31 @@
             "bits": [
               "SRP1",
               "QE",
+              "SUS2",
+              "LB1",
+              "LB2",
+              "LB3",
+              "CMP",
+              "SUS1"
+            ],
+            "readOnlyMask": "FF",
+            "editableMask": "00",
+            "oneTimeMask": "00"
+          },
+          {
+            "index": 2,
+            "name": "SR3",
+            "readCommand": "15",
+            "readLength": 1,
+            "readByteIndex": 0,
+            "bits": [
               "",
               "",
               "",
               "",
-              "",
+              "HPF",
+              "DRV0",
+              "DRV1",
               ""
             ],
             "readOnlyMask": "FF",
@@ -144533,8 +144553,7 @@
           {
             "command": "01",
             "registers": [
-              0,
-              1
+              0
             ]
           }
         ],
@@ -144545,6 +144564,11 @@
           "kind": "datasheet",
           "location": "https://s3.amazonaws.com/snapeda/datasheet/GD5F4GQ6UEYIG_GigaDevice.pdf",
           "details": "GigaDevice Product Selection Guide (March 2020), PDF p. 19, GD25VQ64C: 64 Mbit, 2.3-3.6 V, 4/32/64 KiB organization, 104 MHz (x1/x2/x4)."
+        },
+        {
+          "kind": "datasheet",
+          "location": "https://uploadcdn.oneyac.com/attachments/files/brand_pdf/gigadevice/40/6D/GD25VQ64C.pdf",
+          "details": "GigaDevice GD25VQ64C Rev.1.2, 2018-12-04, PDF pp. 11-18: three status registers read with 05h/35h/15h. Status writes 01h/31h/11h each carry one data byte. The catalog enables BP0-BP4 through 01h only; SR2 and SR3 are read-only. PDF pp. 4,15,19,50,51 verify 8 MiB, 256-byte pages, C84217, three-byte addressing, 60 MHz 03h maximum and 40 ms status-write maximum."
         }
       ]
     },
